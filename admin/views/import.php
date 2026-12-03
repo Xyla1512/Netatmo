@@ -312,7 +312,34 @@ function runModules(mods, idx, dateBegin, dateEnd, totalDays, originalDateBegin)
     runChunk(mods, idx, mod, orig, dateEnd, totalDays, orig);
 }
 
-function runChunk(mods, modIdx, mod, chunkBegin, dateEnd, totalDays, originalDateBegin){
+// Pausen vor den Wiederholungen eines gescheiterten Abschnitts (ms).
+// Danach haelt der Import an, statt zum naechsten Modul zu springen:
+// sonst fehlt der restliche Verlauf des Moduls stillschweigend.
+const RETRY_WAITS = [5000, 15000, 45000];
+
+function chunkFailed(msg, mods, modIdx, mod, chunkBegin, dateEnd, totalDays, originalDateBegin, attempt){
+    log(`  ❌ ${msg}`, 'error');
+    if(stopped){ done(); return; }
+    if(attempt < RETRY_WAITS.length){
+        const wait = RETRY_WAITS[attempt];
+        log(`  ⏳ Neuer Versuch ${attempt + 2}/${RETRY_WAITS.length + 1} in ${wait / 1000} s`, 'warn');
+        setTimeout(() => runChunk(mods, modIdx, mod, chunkBegin, dateEnd, totalDays, originalDateBegin, attempt + 1), wait);
+        return;
+    }
+    halted(mod, chunkBegin);
+}
+
+function halted(mod, chunkBegin){
+    const dateStr = new Date(chunkBegin * 1000).toLocaleDateString('de-DE');
+    const msg = `⚠️ Import angehalten: ${mod.module_name} ab ${dateStr} nicht geladen. `
+              + `Bereits gespeicherte Tage bleiben erhalten. Import mit Von-Datum ${dateStr} erneut starten.`;
+    $('#naws-progress-label').text('Angehalten');
+    log('\n' + msg, 'error');
+    $('#naws-import-summary').text(msg);
+    resetUI();
+}
+
+function runChunk(mods, modIdx, mod, chunkBegin, dateEnd, totalDays, originalDateBegin, attempt = 0){
     if(stopped){ done(); return; }
 
     const elapsed  = chunkBegin - (dateEnd - totalDays * 86400);
@@ -334,8 +361,7 @@ function runChunk(mods, modIdx, mod, chunkBegin, dateEnd, totalDays, originalDat
     .done(function(resp){
         if(!resp.success){
             const msg = resp.data?.message || 'Unbekannter Fehler';
-            log(`  ❌ ${msg}`, 'error');
-            setTimeout(() => runModules(mods, modIdx + 1, originalDateBegin, dateEnd, totalDays, originalDateBegin), 600);
+            chunkFailed(msg, mods, modIdx, mod, chunkBegin, dateEnd, totalDays, originalDateBegin, attempt);
             return;
         }
         const d = resp.data;
@@ -360,8 +386,8 @@ function runChunk(mods, modIdx, mod, chunkBegin, dateEnd, totalDays, originalDat
         }
     })
     .fail(function(xhr){
-        log(`  ❌ HTTP ${xhr.status} — ${xhr.responseText?.substring(0,300)}`, 'error');
-        setTimeout(() => runModules(mods, modIdx + 1, originalDateBegin, dateEnd, totalDays, originalDateBegin), 800);
+        const msg = `HTTP ${xhr.status} — ${xhr.responseText?.substring(0,300)}`;
+        chunkFailed(msg, mods, modIdx, mod, chunkBegin, dateEnd, totalDays, originalDateBegin, attempt);
     });
 }
 

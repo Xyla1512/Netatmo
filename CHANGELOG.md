@@ -2,6 +2,11 @@
 
 All notable changes to the XTX Netatmo plugin are documented here.
 
+## [Unreleased]
+
+### Fixed
+- **History import: one failed request lost the rest of a module.** When a 40-day section failed (an error from Netatmo such as a rate limit, or an HTTP error), the import jumped straight to the next module, the remaining history of that module was never fetched, and the log still ended with "Fertig". The same section is now tried again after 5, 15 and 45 seconds. If it still fails, the import stops and names the module and the date from which history is missing, so it can be started again from that date; days already stored are kept.
+
 ## [2.2.2]
 
 ### Fixed
