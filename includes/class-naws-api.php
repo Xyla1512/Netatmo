@@ -540,6 +540,13 @@ class NAWS_API {
             'date_max_gust',
         ];
 
+        // Daily values from getmeasure are stamped in the station's time zone;
+        // remember it so they land on the right calendar day.
+        $zones = NAWS_Importer::station_timezones_from( $devices );
+        if ( $zones && get_option( NAWS_Importer::OPT_STATION_TZ, [] ) !== $zones ) {
+            update_option( NAWS_Importer::OPT_STATION_TZ, $zones, false );
+        }
+
         foreach ( $devices as $device ) {
             $station_id = $device['_id'];
 

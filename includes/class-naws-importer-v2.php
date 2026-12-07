@@ -43,6 +43,43 @@ class NAWS_Importer {
         return self::FETCH_TYPES[ $class ] ?? [];
     }
 
+    /** Option: station_id => IANA time zone, from getstationsdata place.timezone. */
+    const OPT_STATION_TZ = 'naws_station_timezones';
+
+    /**
+     * Time zone a station's daily values belong to.
+     *
+     * Netatmo stamps scale=1day values at midnight in the station's own zone,
+     * not in WordPress's. Falls back to the site zone when unknown or invalid.
+     */
+    public static function station_timezone( string $station_id ): DateTimeZone {
+        $zones = get_option( self::OPT_STATION_TZ, [] );
+        $name  = is_array( $zones ) ? ( $zones[ $station_id ] ?? '' ) : '';
+        if ( is_string( $name ) && '' !== $name ) {
+            try {
+                return new DateTimeZone( $name );
+            } catch ( \Exception $e ) {
+                // Unknown zone name: fall through to the site zone.
+            }
+        }
+        return naws_timezone();
+    }
+
+    /**
+     * station_id => time zone name, from a getstationsdata device list. Pure.
+     */
+    public static function station_timezones_from( array $devices ): array {
+        $zones = [];
+        foreach ( $devices as $device ) {
+            $id = $device['_id'] ?? '';
+            $tz = $device['place']['timezone'] ?? '';
+            if ( is_string( $id ) && '' !== $id && is_string( $tz ) && '' !== $tz ) {
+                $zones[ $id ] = $tz;
+            }
+        }
+        return $zones;
+    }
+
     public static function classify_module( $module_type ) {
         $map = [
             'NAMain'    => 'NAMain',

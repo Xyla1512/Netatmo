@@ -65,6 +65,7 @@ class NAWS_Database {
     }
 }
 
+require_once __DIR__ . '/../includes/class-naws-importer-v2.php';
 require_once __DIR__ . '/../includes/class-naws-api.php';
 
 class Fake_API extends NAWS_API {
