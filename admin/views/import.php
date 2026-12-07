@@ -30,7 +30,7 @@ $naws_import_state = NAWS_Import_Job::status_for_ui();
         <strong><?php esc_html_e( 'What is imported', 'xtx-integration-for-netatmo' ); ?></strong>
         <ul class="naws-import-what">
             <li><strong><?php esc_html_e( 'Outdoor Module', 'xtx-integration-for-netatmo' ); ?> (NAModule1)</strong> → <?php esc_html_e( 'temperature (minimum, maximum, average), humidity', 'xtx-integration-for-netatmo' ); ?></li>
-            <li><strong><?php esc_html_e( 'Base station (Indoor)', 'xtx-integration-for-netatmo' ); ?> (NAMain)</strong> → <?php esc_html_e( 'air pressure, indoor humidity', 'xtx-integration-for-netatmo' ); ?></li>
+            <li><strong><?php esc_html_e( 'Base station (Indoor)', 'xtx-integration-for-netatmo' ); ?> (NAMain)</strong> → <?php esc_html_e( 'indoor temperature, air pressure, indoor humidity', 'xtx-integration-for-netatmo' ); ?></li>
             <li><strong><?php esc_html_e( 'Indoor modules', 'xtx-integration-for-netatmo' ); ?> (NAModule4)</strong> → <?php esc_html_e( 'temperature, humidity, CO₂, noise', 'xtx-integration-for-netatmo' ); ?></li>
             <li><strong><?php esc_html_e( 'Rain Gauge', 'xtx-integration-for-netatmo' ); ?> (NAModule3)</strong> → <?php esc_html_e( 'daily rain total', 'xtx-integration-for-netatmo' ); ?></li>
             <li><strong><?php esc_html_e( 'Wind Gauge', 'xtx-integration-for-netatmo' ); ?> (NAModule2)</strong> → <?php esc_html_e( 'wind speed, gusts, wind direction (from hourly values)', 'xtx-integration-for-netatmo' ); ?></li>

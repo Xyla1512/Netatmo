@@ -4197,10 +4197,6 @@ msgstr "aktive"
 msgid "after 3 errors in a row"
 msgstr "etter 3 feil på rad"
 
-#: admin/views/import.php:33
-msgid "air pressure, indoor humidity"
-msgstr "lufttrykk, luftfuktighet inne"
-
 #: admin/views/shortcodes.php:258
 msgid "all"
 msgstr "alle"
@@ -4338,6 +4334,10 @@ msgstr "ufullstendig (%1$d av %2$d dager)"
 #: admin/views/shortcodes.php:155
 msgid "index only"
 msgstr "kun indeks"
+
+#: admin/views/import.php:33
+msgid "indoor temperature, air pressure, indoor humidity"
+msgstr "temperatur inne, lufttrykk, luftfuktighet inne"
 
 #: admin/views/shortcodes.php:382
 msgid "inline (the curve in running text), tile (a card: name, current value, low and high, a large curve) or month (daily means with the band from low to high and rain per day, with a date axis; needs no param, days 7–366)."
