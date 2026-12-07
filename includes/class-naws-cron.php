@@ -154,6 +154,46 @@ class NAWS_Cron {
         self::schedule( $just_synced === true ? time() + self::base_interval() : null );
     }
 
+    /** Option: last time one of the plugin's cron hooks ran in a cron request. */
+    const OPT_CRON_TICK = 'naws_last_cron_tick';
+
+    /** A real server cron counts as running if it was seen this recently. */
+    const CRON_TICK_FRESH = 1200;
+
+    /**
+     * Unix bounds of the nightly fetch: the day before yesterday 00:00:00 to
+     * yesterday 23:59:59. Netatmo's daily value for yesterday may still be
+     * incomplete at 00:01 (modules upload late); fetching two days in the one
+     * call per module puts it right the next night at no extra cost.
+     *
+     * @return int[] [ start, end ]
+     */
+    public static function daily_window( string $yesterday, DateTimeZone $tz ): array {
+        $end   = new DateTimeImmutable( $yesterday . ' 23:59:59', $tz );
+        $start = ( new DateTimeImmutable( $yesterday . ' 00:00:00', $tz ) )->modify( '-1 day' );
+        return [ $start->getTimestamp(), $end->getTimestamp() ];
+    }
+
+    /**
+     * real_ok | real_stalled | visitors — for the cron help. Pure.
+     *
+     * @param bool $wp_cron_disabled DISABLE_WP_CRON is set.
+     * @param int  $last_tick        Last cron-context run of a plugin hook (0 = never).
+     */
+    public static function cron_status( bool $wp_cron_disabled, int $last_tick, int $now ): string {
+        if ( ! $wp_cron_disabled ) {
+            return 'visitors';
+        }
+        return ( $last_tick > 0 && $now - $last_tick <= self::CRON_TICK_FRESH ) ? 'real_ok' : 'real_stalled';
+    }
+
+    /** Remember that a plugin hook just ran inside a cron request. */
+    public static function record_tick(): void {
+        if ( function_exists( 'wp_doing_cron' ) && wp_doing_cron() ) {
+            update_option( self::OPT_CRON_TICK, time(), false );
+        }
+    }
+
     public static function deactivate() {
         wp_clear_scheduled_hook( self::HOOK_FETCH );
         wp_clear_scheduled_hook( self::HOOK_DAILY );
@@ -361,6 +401,7 @@ class NAWS_Cron {
     // ────────────────────────────────────────────────────────────────
 
     public function run_fetch() {
+        self::record_tick();
         try {
             $this->do_fetch();
         } catch ( \Throwable $e ) {
@@ -443,9 +484,7 @@ class NAWS_Cron {
         $last_run = get_option( 'naws_last_daily_summary', '' );
         if ( $last_run !== $yesterday ) {
             try {
-                $tz        = naws_timezone();
-                $day_start = ( new DateTimeImmutable( $yesterday . ' 00:00:00', $tz ) )->getTimestamp();
-                $day_end   = ( new DateTimeImmutable( $yesterday . ' 23:59:59', $tz ) )->getTimestamp();
+                [ $day_start, $day_end ] = self::daily_window( $yesterday, naws_timezone() );
                 $jobs      = NAWS_Importer::build_job_list( $day_start, $day_end );
                 $ok        = 0;
                 foreach ( $jobs as $job ) {
@@ -471,11 +510,10 @@ class NAWS_Cron {
     // ────────────────────────────────────────────────────────────────
 
     public function run_daily_summary() {
-        $tz        = naws_timezone();
+        self::record_tick();
         $yesterday = wp_date( 'Y-m-d', strtotime( 'yesterday' ) );
 
-        $day_start = ( new DateTimeImmutable( $yesterday . ' 00:00:00', $tz ) )->getTimestamp();
-        $day_end   = ( new DateTimeImmutable( $yesterday . ' 23:59:59', $tz ) )->getTimestamp();
+        [ $day_start, $day_end ] = self::daily_window( $yesterday, naws_timezone() );
 
         $jobs    = NAWS_Importer::build_job_list( $day_start, $day_end );
         $ok      = 0;

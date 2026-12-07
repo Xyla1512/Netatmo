@@ -462,9 +462,7 @@ class NAWS_Import_Job {
 
     /** Cron target and status-poll hook: run one section if one is due. */
     public static function step(): void {
-        if ( function_exists( 'wp_doing_cron' ) && wp_doing_cron() ) {
-            update_option( 'naws_last_cron_tick', time(), false );
-        }
+        NAWS_Cron::record_tick();
 
         $job = self::get();
         if ( ! $job || 'idle' === self::decide( $job, time(), 0, false ) ) {
