@@ -1,16 +1,13 @@
 <?php
 /**
- * Tests fuer die Import-Schleife in admin/views/import.php, in Node mit
+ * Tests fuer das Skript der Import-Seite (admin/views/import.php), in Node mit
  * gestellten Serverantworten.
  *
- * Der Fehler, der diese Datei rechtfertigt: scheiterte ein Abschnitt (Fehler-
- * antwort oder HTTP-Fehler), sprang der Import sofort zum naechsten Modul.
- * Der restliche Verlauf des Moduls fehlte dann stillschweigend, und am Ende
- * stand trotzdem "Fertig".
- *
- * Erwartet wird jetzt: derselbe Abschnitt wird mit wachsender Pause erneut
- * versucht; scheitert er weiter, haelt der Import an und sagt, ab welchem
- * Modul und Datum der Verlauf fehlt.
+ * Seit 2026-12 laeuft der Verlauf-Import im Hintergrund (NAWS_Import_Job):
+ * die Seite startet ihn nur, fragt alle 10 Sekunden den Stand ab
+ * (naws_import_status) und zeigt ihn an -- Balken, Modul und Datum, Takt,
+ * Aufrufe der letzten Stunde, Haenge-Hinweis, Fortsetzen nach einem Halt.
+ * Ist nichts aktiv, fragt sie nur noch einmal pro Minute.
  *
  *   php tests/test-import-js.php
  *
@@ -29,110 +26,173 @@ if ( ! preg_match( "/<<<'EOJS'\r?\n(.*?)\r?\nEOJS/s", $src, $m ) ) { echo "Skrip
 $tmp = tempnam( sys_get_temp_dir(), 'nawsimp' );
 file_put_contents( $tmp, $m[1] );
 
-// Harness: minimales jQuery/DOM, setTimeout zeichnet Pausen auf, $.post
-// antwortet nach einem Drehbuch je Szenario.
+// Harness: ein jQuery-Ersatz, der je Selektor Sichtbarkeit, Text, HTML, CSS
+// und Wert festhaelt; setTimeout zeichnet nur auf (kein echtes Abfragen);
+// $.post antwortet aus dem Szenario.
 $harness = <<<'JS'
 const fs = require('fs');
 const script = fs.readFileSync(process.argv[2], 'utf8');
-const scenario = process.argv[3];
+const sc = JSON.parse(process.argv[3]);
 
-function run(responder) {
-  const calls = [], delays = [], logs = [], handlers = {}, texts = {};
-  let summary = '';
-  const el = (sel) => {
-    const o = {
-      on(ev, fn) { handlers[sel] = fn; return o; },
-      val() { return { '#naws-import-from': '2024-01-01', '#naws-import-to': '2024-03-31' }[sel]; },
-      text(t) { if (t !== undefined) { texts[sel] = t; if (sel === '#naws-import-summary') summary = t; } return o; },
-      show() { return o; }, hide() { return o; }, css() { return o; }, empty() { return o; },
-      append() { return o; }, find() { return o; }, remove() { return o; }, prop() { return o; },
-      closest() { return o; },
-    };
-    return o;
+const dom = {}, handlers = {}, calls = [], delays = [];
+const node = (sel) => dom[sel] || (dom[sel] = { shown: null, text: '', html: '', css: {}, prop: {}, val: '', attr: {} });
+const vals = { '#naws-import-from': '2025-01-01', '#naws-import-to': '2025-01-31' };
+const $ = (sel) => {
+  const key = typeof sel === 'string' ? sel : 'document';
+  const n = node(key);
+  if (vals[key] !== undefined && n.val === '') n.val = vals[key];
+  const o = {
+    on(ev, a, b) { if (typeof a === 'string') { handlers[a + ':' + ev] = b; } else { handlers[key + ':' + ev] = a; } return o; },
+    val(v) { if (v === undefined) return n.val; n.val = v; return o; },
+    text(t) { if (t === undefined) return n.text; n.text = String(t); return o; },
+    html(h) { if (h === undefined) return n.html; n.html = String(h); return o; },
+    show() { n.shown = true; return o; }, hide() { n.shown = false; return o; },
+    toggle(b) { n.shown = !!b; return o; },
+    css(k, v) { n.css[k] = v; return o; }, prop(k, v) { if (v === undefined) return n.prop[k]; n.prop[k] = v; return o; },
+    attr(k, v) { if (v === undefined) return n.attr[k]; n.attr[k] = v; return o; },
+    append(h) { n.html += h; return o; }, empty() { n.html = ''; return o; },
+    find() { return o; }, closest() { return o; }, remove() { return o; }, scrollTop() { return o; },
+    get(i) { return { scrollHeight: 0, scrollTop: 0, open: false }; }, length: 1,
   };
-  const $ = (sel) => el(sel);
-  $.post = (url, data) => {
-    calls.push(data);
-    const r = responder(data, calls.length);
-    const p = { _d: null, _f: null,
-      done(cb) { p._d = cb; return p; }, fail(cb) { p._f = cb; return p; } };
-    setImmediate(() => { if (r.http) { p._f && p._f({ status: r.http, responseText: 'x' }); } else { p._d && p._d(r); } });
-    return p;
-  };
-  const logEl = { innerHTML: '', scrollTop: 0, scrollHeight: 0,
-    insertAdjacentHTML(_, h) { logs.push(h.replace(/<[^>]+>/g, '')); } };
-  const g = {
-    jQuery: $, nawsAdmin: { nonce: 'n', ajax_url: '/a' },
-    MODULES: [
-      { module_id: 'm1', module_name: 'Aussen', module_type: 'NAModule1', device_id: 'd', types: ['Temperature'] },
-      { module_id: 'm2', module_name: 'Regen',  module_type: 'NAModule3', device_id: 'd', types: ['sum_rain'] },
-    ],
-    NAWS_DATE_RANGE: { from: '', to: '' },
-    document: { getElementById: (id) => id === 'naws-import-log' ? logEl : null, createElement: () => ({}) },
-    setTimeout: (fn, ms) => { delays.push(ms); setImmediate(fn); return 0; },
-    alert: () => {}, confirm: () => false, location: { reload() {} },
-  };
-  new Function(...Object.keys(g), script)(...Object.values(g));
-  handlers['#naws-start-import']();
-  return new Promise((res) => {
-    const tick = () => setImmediate(() => {
-      if (texts['#naws-progress-label'] === 'Fertig' || texts['#naws-progress-label'] === 'Angehalten' || calls.length > 50) {
-        res({ calls: calls.map((c) => c.module_id + '@' + c.date_begin), delays, logs, summary });
-      } else { tick(); }
-    });
-    tick();
-  });
-}
-
-const T0 = Math.floor(new Date('2024-01-01T00:00:00').getTime() / 1000);
-const step = 40 * 86400;
-const ok = (data) => ({ success: true, data: { inserted: 40, rows_fetched: 40,
-  next_begin: data.module_id === 'm1' && +data.date_begin < T0 + step ? +data.date_begin + step : null } });
-
-const scenarios = {
-  // m1: Abschnitt 1 ok, Abschnitt 2 scheitert zweimal (Fehlerantwort, dann HTTP 502), dann ok.
-  retry: (data, n) => {
-    if (data.module_id === 'm1' && +data.date_begin === T0 + step && n <= 3) {
-      return n === 2 ? { success: false, data: { message: 'Netatmo: 429' } } : { http: 502 };
-    }
-    return ok(data);
-  },
-  // m1: Abschnitt 2 scheitert immer.
-  stop: (data) => (data.module_id === 'm1' && +data.date_begin === T0 + step)
-    ? { success: false, data: { message: 'Netatmo: 429' } } : ok(data),
+  return o;
 };
-run(scenarios[scenario]).then((r) => console.log(JSON.stringify({ T0, step, ...r })));
+$.post = (url, data) => {
+  calls.push(data);
+  const r = (sc.respond && sc.respond[data.action]) || { success: true, data: {} };
+  const p = { done(cb) { p._d = cb; return p; }, fail(cb) { p._f = cb; return p; }, always(cb) { p._a = cb; return p; } };
+  setImmediate(() => { if (r.http) { p._f && p._f({ status: r.http }); } else { p._d && p._d(r); } p._a && p._a(); });
+  return p;
+};
+const I18N = {
+  running: '%1$s from %2$s · section %3$d of %4$d', next: 'Next section in %1$d min · done around %2$s',
+  waiting_limit: 'This site made %d Netatmo calls in the last hour – waiting.', paused_rate: 'Netatmo reports too many calls. The import continues at %s.',
+  halted: 'Import stopped.', done: 'Import finished: %d days saved.', cancelled: 'Import cancelled. %d days saved stay.',
+  calls: 'Netatmo calls of this site, last hour: %d', stall: 'The import has been waiting for WP-Cron for %d minutes.',
+  estimate: 'Expected duration for this period: %2$s (%1$d calls).', minutes: '%d min', hours: '%s h',
+  start_failed: 'Could not start: %s', request_failed: 'Request failed.', estimate_none: '',
+};
+const g = {
+  jQuery: $, nawsAdmin: { nonce: 'n', ajax_url: '/a' }, NAWS_IMPORT_I18N: I18N,
+  NAWS_IMPORT_STATE: sc.state, MODULES: [], NAWS_DATE_RANGE: { from: '', to: '' },
+  document: { getElementById: () => null, createElement: () => ({}) },
+  setTimeout: (fn, ms) => { delays.push(ms); return delays.length; }, clearTimeout: () => {},
+  alert: () => {}, confirm: () => true, location: { reload() {} },
+};
+new Function(...Object.keys(g), script)(...Object.values(g));
+const before = delays.length;
+if (sc.click) handlers[sc.click + ':click']();
+if (sc.change) handlers[sc.change + ':change']();
+setTimeout(() => {}, 0);
+setImmediate(() => setImmediate(() => {
+  console.log(JSON.stringify({ dom, calls, delays, before }));
+}));
 JS;
 
-function run_scenario( string $harness, string $tmp, string $name ): array {
-    $proc = proc_open( [ 'node', '-', $tmp, $name ], [ 0 => [ 'pipe', 'r' ], 1 => [ 'pipe', 'w' ], 2 => [ 'pipe', 'w' ] ], $pipes );
+function run_scenario( string $harness, string $tmp, array $sc ): array {
+    $proc = proc_open( [ 'node', '-', $tmp, json_encode( $sc ) ], [ 0 => [ 'pipe', 'r' ], 1 => [ 'pipe', 'w' ], 2 => [ 'pipe', 'w' ] ], $pipes );
     fwrite( $pipes[0], $harness );
     fclose( $pipes[0] );
     $out = stream_get_contents( $pipes[1] );
     $err = stream_get_contents( $pipes[2] );
     proc_close( $proc );
     $r = json_decode( (string) $out, true );
-    if ( ! is_array( $r ) ) { echo "Node-Fehler ($name): $err\n"; exit( 1 ); }
+    if ( ! is_array( $r ) ) { echo "Node-Fehler: $err\n"; exit( 1 ); }
     return $r;
 }
 
-echo "\nImport: Abschnitt scheitert kurz\n" . str_repeat( '-', 74 ) . "\n";
-$r  = run_scenario( $harness, $tmp, 'retry' );
-$t0 = $r['T0']; $s = $r['step'];
-check( 'derselbe Abschnitt wird wiederholt, dann geht es weiter',
-    $r['calls'], [ "m1@$t0", 'm1@' . ( $t0 + $s ), 'm1@' . ( $t0 + $s ), 'm1@' . ( $t0 + $s ), "m2@$t0" ] );
-check( 'Pausen vor den Wiederholungen wachsen', array_values( array_filter( $r['delays'], fn( $d ) => $d >= 5000 ) ), [ 5000, 15000 ] );
-check( 'am Ende "Fertig"', str_contains( $r['summary'], 'Fertig' ), true );
+$base = [ 'status' => 'none', 'percent' => 0, 'done_calls' => 0, 'total_calls' => 0, 'module' => '', 'from_date' => '',
+          'next_in' => 0, 'eta' => 0, 'eta_time' => '', 'due_time' => '', 'calls_last_hour' => 0, 'stalled_for' => 0,
+          'inserted' => 0, 'message' => '', 'log' => [], 'tz_mismatch' => false, 'from' => '', 'to' => '' ];
+$running = [ 'status' => 'running', 'percent' => 62, 'done_calls' => 16, 'total_calls' => 26, 'module' => 'Wind',
+             'from_date' => '2025-03-14', 'next_in' => 120, 'eta_time' => '16:40', 'calls_last_hour' => 27 ] + $base;
+$d    = fn( $r, $sel ) => $r['dom'][ $sel ] ?? [ 'shown' => null, 'text' => '', 'html' => '', 'css' => [], 'prop' => [] ];
+$has  = fn( $hay, $needle ) => strpos( (string) $hay, (string) $needle ) !== false;
+$last = fn( $r ) => end( $r['delays'] );
 
-echo "\nImport: Abschnitt scheitert dauerhaft\n" . str_repeat( '-', 74 ) . "\n";
-$r = run_scenario( $harness, $tmp, 'stop' );
-check( 'kein Sprung zum naechsten Modul', count( array_filter( $r['calls'], fn( $c ) => str_starts_with( $c, 'm2@' ) ) ), 0 );
-check( 'vier Versuche fuer den Abschnitt', count( array_filter( $r['calls'], fn( $c ) => $c === 'm1@' . ( $t0 + $s ) ) ), 4 );
-check( 'kein "Fertig" am Ende',  str_contains( $r['summary'], 'Fertig' ), false );
-check( 'sagt, dass angehalten wurde', str_contains( $r['summary'], 'angehalten' ), true );
-$datum = gmdate( 'd.m.Y', $t0 + $s + 43200 );
-check( 'nennt Modul und Datum, ab dem es fehlt',
-    (bool) preg_match( '/Aussen.*' . preg_quote( ltrim( substr( $datum, 0, 2 ), '0' ), '/' ) . '\.' . ltrim( substr( $datum, 3, 2 ), '0' ) . '\.2024/', $r['summary'] ), true );
+echo "\nImport laeuft\n" . str_repeat( '-', 74 ) . "\n";
+$r = run_scenario( $harness, $tmp, [ 'state' => $running ] );
+check( 'Balken 62 %', $d( $r, '#naws-progress-fill' )['css']['width'] ?? null, '62%' );
+check( 'Beschriftung 62 %', $has( $d( $r, '#naws-progress-label' )['text'], '62' ), true );
+check( 'Statuszeile nennt Modul', $has( $d( $r, '#naws-import-status-line' )['text'], 'Wind' ), true );
+check( 'Statuszeile nennt Datum', $has( $d( $r, '#naws-import-status-line' )['text'], '2025-03-14' ), true );
+check( 'Statuszeile: naechster in 2 min', $has( $d( $r, '#naws-import-status-line' )['text'], 'in 2 min' ), true );
+check( 'Statuszeile: fertig etwa', $has( $d( $r, '#naws-import-status-line' )['text'], '16:40' ), true );
+check( 'Aufrufe angezeigt', $has( $d( $r, '#naws-import-calls' )['text'], '27' ), true );
+check( 'Abbrechen sichtbar', $d( $r, '#naws-stop-import' )['shown'], true );
+check( 'Start versteckt', $d( $r, '#naws-start-import' )['shown'], false );
+check( 'Fortsetzen versteckt', $d( $r, '#naws-resume-import' )['shown'], false );
+check( 'kein Haenge-Hinweis', $d( $r, '#naws-import-stall' )['shown'], false );
+check( 'Datum gesperrt', $d( $r, '#naws-import-from' )['prop']['disabled'] ?? null, true );
+check( 'Abfrage alle 10 s', $last( $r ), 10000 );
+
+echo "\nImport haengt / wartet / Pause / Halt / fertig\n" . str_repeat( '-', 74 ) . "\n";
+$r = run_scenario( $harness, $tmp, [ 'state' => [ 'stalled_for' => 1500 ] + $running ] );
+check( 'Haenge-Hinweis sichtbar', $d( $r, '#naws-import-stall' )['shown'], true );
+check( 'Haenge-Hinweis 25 Minuten', $has( $d( $r, '#naws-import-stall-text' )['text'], '25' ), true );
+
+$r = run_scenario( $harness, $tmp, [ 'state' => [ 'status' => 'waiting_limit', 'calls_last_hour' => 52 ] + $running ] );
+check( 'wartet auf Limit: nennt Aufrufe', $has( $d( $r, '#naws-import-status-line' )['text'], '52' ), true );
+
+$r = run_scenario( $harness, $tmp, [ 'state' => [ 'status' => 'paused_rate', 'due_time' => '17:40' ] + $running ] );
+check( 'Limit-Pause nennt Uhrzeit', $has( $d( $r, '#naws-import-status-line' )['text'], '17:40' ), true );
+check( 'Limit-Pause: Abbrechen sichtbar', $d( $r, '#naws-stop-import' )['shown'], true );
+
+$r = run_scenario( $harness, $tmp, [ 'state' => [ 'status' => 'halted', 'message' => 'Wind from 2025-03-14 not loaded: boom' ] + $running ] );
+check( 'Halt: Fortsetzen sichtbar', $d( $r, '#naws-resume-import' )['shown'], true );
+check( 'Halt: Meldung', $has( $d( $r, '#naws-import-status-line' )['text'], 'Wind from 2025-03-14 not loaded' ), true );
+check( 'Halt: Start versteckt', $d( $r, '#naws-start-import' )['shown'], false );
+check( 'Halt: Abfrage 60 s', $last( $r ), 60000 );
+
+$r = run_scenario( $harness, $tmp, [ 'state' => [ 'status' => 'done', 'percent' => 100, 'inserted' => 985 ] + $running ] );
+check( 'fertig: Start sichtbar', $d( $r, '#naws-start-import' )['shown'], true );
+check( 'fertig: Abbrechen versteckt', $d( $r, '#naws-stop-import' )['shown'], false );
+check( 'fertig: Tage genannt', $has( $d( $r, '#naws-import-status-line' )['text'], '985' ), true );
+check( 'fertig: Abfrage 60 s', $last( $r ), 60000 );
+check( 'fertig: Datum frei', $d( $r, '#naws-import-from' )['prop']['disabled'] ?? null, false );
+
+$r = run_scenario( $harness, $tmp, [ 'state' => $base ] );
+check( 'kein Auftrag: Fortschritt versteckt', $d( $r, '#naws-import-progress' )['shown'], false );
+check( 'kein Auftrag: Start sichtbar', $d( $r, '#naws-start-import' )['shown'], true );
+
+$r = run_scenario( $harness, $tmp, [ 'state' => [ 'tz_mismatch' => true ] + $base ] );
+check( 'Zeitzonen-Hinweis', $d( $r, '#naws-import-tz' )['shown'], true );
+
+$r = run_scenario( $harness, $tmp, [ 'state' => [ 'log' => [ [ 1767225600, 'error', 'Wind <b>x</b> failed' ] ] ] + $running ] );
+check( 'Protokoll zeigt Eintrag', $has( $d( $r, '#naws-import-log' )['html'], 'Wind' ), true );
+check( 'Protokoll maskiert HTML', $has( $d( $r, '#naws-import-log' )['html'], '<b>' ), false );
+
+echo "\nStart, Abbrechen, Fortsetzen, Schaetzung\n" . str_repeat( '-', 74 ) . "\n";
+$r = run_scenario( $harness, $tmp, [ 'state' => $base, 'click' => '#naws-start-import',
+    'respond' => [ 'naws_import_start' => [ 'success' => false, 'data' => [ 'message' => 'Bitte gueltigen Zeitraum', 'code' => 'import_range' ] ] ] ] );
+$start = array_values( array_filter( $r['calls'], fn( $c ) => ( $c['action'] ?? '' ) === 'naws_import_start' ) );
+check( 'Start sendet Aktion', count( $start ), 1 );
+check( 'Start sendet Zeitraum', [ $start[0]['from'] ?? null, $start[0]['to'] ?? null ], [ '2025-01-01', '2025-01-31' ] );
+check( 'Start sendet Nonce', $start[0]['nonce'] ?? null, 'n' );
+check( 'Fehler sichtbar', $d( $r, '#naws-import-error' )['shown'], true );
+check( 'Fehler nennt Grund', $has( $d( $r, '#naws-import-error' )['text'], 'Bitte gueltigen Zeitraum' ), true );
+check( 'kein Wechsel auf 10 s', in_array( 10000, array_slice( $r['delays'], $r['before'] ), true ), false );
+
+$r = run_scenario( $harness, $tmp, [ 'state' => $base, 'click' => '#naws-start-import',
+    'respond' => [ 'naws_import_start' => [ 'success' => true, 'data' => $running ] ] ] );
+check( 'Start ok: Abbrechen sichtbar', $d( $r, '#naws-stop-import' )['shown'], true );
+check( 'Start ok: Abfrage 10 s', $last( $r ), 10000 );
+check( 'Start ok: Fehler versteckt', $d( $r, '#naws-import-error' )['shown'], false );
+
+$r = run_scenario( $harness, $tmp, [ 'state' => $running, 'click' => '#naws-stop-import',
+    'respond' => [ 'naws_import_cancel' => [ 'success' => true, 'data' => [ 'status' => 'cancelled', 'inserted' => 40 ] + $running ] ] ] );
+check( 'Abbrechen sendet Aktion', in_array( 'naws_import_cancel', array_column( $r['calls'], 'action' ), true ), true );
+check( 'Abbrechen: Start wieder sichtbar', $d( $r, '#naws-start-import' )['shown'], true );
+
+$r = run_scenario( $harness, $tmp, [ 'state' => [ 'status' => 'halted' ] + $running, 'click' => '#naws-resume-import',
+    'respond' => [ 'naws_import_resume' => [ 'success' => true, 'data' => $running ] ] ] );
+check( 'Fortsetzen sendet Aktion', in_array( 'naws_import_resume', array_column( $r['calls'], 'action' ), true ), true );
+check( 'Fortsetzen: Abfrage 10 s', $last( $r ), 10000 );
+
+$r = run_scenario( $harness, $tmp, [ 'state' => $base, 'change' => '#naws-import-from',
+    'respond' => [ 'naws_import_estimate' => [ 'success' => true, 'data' => [ 'calls' => 26, 'seconds' => 4500 ] ] ] ] );
+check( 'Schaetzung fragt an', in_array( 'naws_import_estimate', array_column( $r['calls'], 'action' ), true ), true );
+check( 'Schaetzung zeigt Aufrufe', $has( $d( $r, '#naws-import-estimate' )['text'], '26' ), true );
+check( 'Schaetzung zeigt Dauer', $has( $d( $r, '#naws-import-estimate' )['text'], '1.3 h' ) || $has( $d( $r, '#naws-import-estimate' )['text'], '1,3 h' ), true );
 
 @unlink( $tmp );
 echo "\n" . str_repeat( '-', 74 ) . "\n";

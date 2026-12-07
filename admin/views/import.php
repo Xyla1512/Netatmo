@@ -1,6 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+$naws_import_state = NAWS_Import_Job::status_for_ui();
 ?>
 <div class="wrap naws-admin-wrap">
 <h1 class="naws-admin-page-title">
@@ -17,17 +18,27 @@ if ( ! defined( 'ABSPATH' ) ) exit;
         <h2><?php esc_html_e( 'Import Configuration', 'xtx-integration-for-netatmo' ); ?></h2>
     </div>
 
+    <div class="naws-panel-body" style="padding-bottom:0"><div class="naws-info-box naws-info-box-info naws-import-how" style="margin:0;">
+        <strong><?php esc_html_e( 'How the import works', 'xtx-integration-for-netatmo' ); ?></strong>
+        <p><?php esc_html_e( 'The import runs in the background and fetches one piece about every 3 minutes, so that your Netatmo limit (100 calls per hour from March 2027) stays free for the regular readings. You can close this page; the import goes on.', 'xtx-integration-for-netatmo' ); ?></p>
+        <p id="naws-import-estimate" class="naws-import-estimate"></p>
+        <p><?php esc_html_e( 'The limit counts every app and website that uses your Netatmo account together. If other apps use the same account, keep that in mind.', 'xtx-integration-for-netatmo' ); ?></p>
+        <p><?php esc_html_e( 'Already imported days do not need to be imported again. A new import of an old period is voluntary: it replaces the stored daily values of that period with the values Netatmo delivers today.', 'xtx-integration-for-netatmo' ); ?></p>
+    </div></div>
+
     <div class="naws-panel-body" style="padding-bottom:0"><div class="naws-info-box naws-info-box-info" style="margin:0;">
-        <strong>ℹ️ <?php esc_html_e( 'What is imported', 'xtx-integration-for-netatmo' ); ?></strong>
-        <ul style="margin:0.4rem 0 0 1rem; padding:0; font-size:0.85rem;">
-            <li>🌡️ <strong><?php esc_html_e( 'Outdoor Module', 'xtx-integration-for-netatmo' ); ?> (NAModule1)</strong> → Temp Min/Max</li>
-            <li>🔵 <strong><?php esc_html_e( 'Base station (Indoor)', 'xtx-integration-for-netatmo' ); ?> (NAMain)</strong> → <?php esc_html_e( 'Pressure (relative)', 'xtx-integration-for-netatmo' ); ?></li>
-            <li>🌧️ <strong><?php esc_html_e( 'Rain Gauge', 'xtx-integration-for-netatmo' ); ?> (NAModule3)</strong> → <?php esc_html_e( 'Total last 24h', 'xtx-integration-for-netatmo' ); ?></li>
-            <li>💨 <strong><?php esc_html_e( 'Wind Gauge', 'xtx-integration-for-netatmo' ); ?> (NAModule2)</strong> → <?php esc_html_e( 'Wind Speed', 'xtx-integration-for-netatmo' ); ?></li>
+        <strong><?php esc_html_e( 'What is imported', 'xtx-integration-for-netatmo' ); ?></strong>
+        <ul class="naws-import-what">
+            <li><strong><?php esc_html_e( 'Outdoor Module', 'xtx-integration-for-netatmo' ); ?> (NAModule1)</strong> → <?php esc_html_e( 'temperature (minimum, maximum, average), humidity', 'xtx-integration-for-netatmo' ); ?></li>
+            <li><strong><?php esc_html_e( 'Base station (Indoor)', 'xtx-integration-for-netatmo' ); ?> (NAMain)</strong> → <?php esc_html_e( 'air pressure, indoor humidity', 'xtx-integration-for-netatmo' ); ?></li>
+            <li><strong><?php esc_html_e( 'Indoor modules', 'xtx-integration-for-netatmo' ); ?> (NAModule4)</strong> → <?php esc_html_e( 'temperature, humidity, CO₂, noise', 'xtx-integration-for-netatmo' ); ?></li>
+            <li><strong><?php esc_html_e( 'Rain Gauge', 'xtx-integration-for-netatmo' ); ?> (NAModule3)</strong> → <?php esc_html_e( 'daily rain total', 'xtx-integration-for-netatmo' ); ?></li>
+            <li><strong><?php esc_html_e( 'Wind Gauge', 'xtx-integration-for-netatmo' ); ?> (NAModule2)</strong> → <?php esc_html_e( 'wind speed, gusts, wind direction (from hourly values)', 'xtx-integration-for-netatmo' ); ?></li>
         </ul>
-        <p style="margin:0.4rem 0 0; color:#94a3b8; font-size:0.78rem;">
-            <?php esc_html_e( 'Leave empty to import all available data', 'xtx-integration-for-netatmo' ); ?>
-        </p>
+    </div></div>
+
+    <div id="naws-import-tz" class="naws-panel-body" style="display:none; padding-bottom:0;"><div class="naws-info-box naws-import-warn-box" style="margin:0;">
+        <?php esc_html_e( 'The time zone of your station differs from the time zone of this website (Settings → General). Daily values are dated in the station’s time zone. Set the website to the station’s time zone so that the days match.', 'xtx-integration-for-netatmo' ); ?>
     </div></div>
 
     <?php if ( empty($modules) ) : ?>
@@ -45,9 +56,6 @@ if ( ! defined( 'ABSPATH' ) ) exit;
                 <?php echo $skip ? '⏭' : '✅'; ?>
                 <?php echo esc_html(NAWS_Helpers::display_name($m)); ?>
                 <small>(<?php echo esc_html($m['module_type']); ?>)</small>
-                <?php if(!$skip): ?>
-                <small style="color:#94a3b8;">→ <?php echo esc_html(implode(', ',$types)); ?></small>
-                <?php endif; ?>
             </span>
         <?php endforeach; ?>
         </div>
@@ -60,51 +68,59 @@ if ( ! defined( 'ABSPATH' ) ) exit;
             <th><label for="naws-import-from"><?php esc_html_e( 'From', 'xtx-integration-for-netatmo' ); ?></label></th>
             <td>
                 <input type="date" id="naws-import-from" class="regular-text"
-                    value="<?php echo esc_attr(gmdate( 'Y-01-01', strtotime('-2 years'))); ?>"
-                    max="<?php echo esc_attr(gmdate( 'Y-m-d', strtotime('-1 day'))); ?>">
+                    value="<?php echo esc_attr( $naws_import_state['from'] ? $naws_import_state['from'] : wp_date( 'Y-01-01', strtotime( '-2 years' ) ) ); ?>"
+                    max="<?php echo esc_attr( wp_date( 'Y-m-d', strtotime( '-1 day' ) ) ); ?>">
             </td>
         </tr>
         <tr>
             <th><label for="naws-import-to"><?php esc_html_e( 'To', 'xtx-integration-for-netatmo' ); ?></label></th>
             <td>
                 <input type="date" id="naws-import-to" class="regular-text"
-                    value="<?php echo esc_attr(gmdate( 'Y-m-d', strtotime('-1 day'))); ?>"
-                    max="<?php echo esc_attr(gmdate( 'Y-m-d', strtotime('-1 day'))); ?>">
+                    value="<?php echo esc_attr( $naws_import_state['to'] ? $naws_import_state['to'] : wp_date( 'Y-m-d', strtotime( '-1 day' ) ) ); ?>"
+                    max="<?php echo esc_attr( wp_date( 'Y-m-d', strtotime( '-1 day' ) ) ); ?>">
             </td>
         </tr>
     </table>
     </div>
 
-    <!-- Progress bar -->
-    <div id="naws-import-progress" class="naws-panel-body" style="display:none; padding-top:0.5rem; padding-bottom:0.5rem;">
-        <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:#94a3b8; margin-bottom:0.25rem;">
-            <span id="naws-progress-label">Starte…</span>
-            <span id="naws-progress-pct">0 %</span>
-        </div>
-        <div style="background:#1e293b; border-radius:4px; height:8px; overflow:hidden;">
-            <div id="naws-progress-fill" style="width:0%; height:100%;
-                 background:linear-gradient(90deg,#00d4ff,#10b981); transition:width .4s;"></div>
+    <!-- Progress -->
+    <div id="naws-import-progress" class="naws-panel-body naws-import-progress" style="display:none;">
+        <div class="naws-import-bar"><div id="naws-progress-fill" class="naws-import-bar-fill" style="width:0%;"></div></div>
+        <p id="naws-progress-label" class="naws-import-pct"></p>
+        <p id="naws-import-status-line" class="naws-import-line"></p>
+        <p id="naws-import-calls" class="naws-import-line naws-import-muted"></p>
+        <div id="naws-import-stall" class="naws-info-box naws-import-warn-box" style="display:none;">
+            <strong id="naws-import-stall-text"></strong>
+            <p><?php esc_html_e( 'Your site has few visitors right now – WordPress only works when someone opens a page. Keep this page open and the import goes on, or set up a cron job once (see the help below).', 'xtx-integration-for-netatmo' ); ?></p>
         </div>
     </div>
 
+    <p id="naws-import-error" class="naws-panel-body naws-import-error" style="display:none;"></p>
+
     <!-- Buttons -->
     <div class="naws-panel-body" style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
-        <button id="naws-start-import" class="button button-primary button-large">
-            ⬇️ <?php esc_html_e( 'Import Data', 'xtx-integration-for-netatmo' ); ?>
+        <button type="button" id="naws-start-import" class="button button-primary button-large">
+            <?php esc_html_e( 'Start import', 'xtx-integration-for-netatmo' ); ?>
         </button>
-        <button id="naws-stop-import"  class="button button-large" style="display:none;">
-            ⏹ Abbrechen
+        <button type="button" id="naws-resume-import" class="button button-primary button-large" style="display:none;">
+            <?php esc_html_e( 'Resume import', 'xtx-integration-for-netatmo' ); ?>
         </button>
-        <select id="naws-debug-module" style="font-size:0.8rem;padding:4px 8px;background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:4px;display:none;">
+        <button type="button" id="naws-stop-import" class="button button-large" style="display:none;">
+            <?php esc_html_e( 'Cancel import', 'xtx-integration-for-netatmo' ); ?>
+        </button>
+        <select id="naws-debug-module" style="font-size:0.8rem;padding:4px 8px;display:none;">
             <option value="0">Modul wählen…</option>
         </select>
-        <button id="naws-debug-btn" class="button button-small" title="Rohdaten der API-Anfrage für gewähltes Modul anzeigen">
+        <button type="button" id="naws-debug-btn" class="button button-small" title="Rohdaten der API-Anfrage für gewähltes Modul anzeigen">
             🔍 Debug
         </button>
-        <button id="naws-db-check-btn" class="button button-small" title="Zeige DB-Einträge für das Import-Datum">
+        <button type="button" id="naws-db-check-btn" class="button button-small" title="Zeige DB-Einträge für das Import-Datum">
             🗄️ DB prüfen
         </button>
-        <span id="naws-import-summary" style="font-size:0.85rem; color:#94a3b8;"></span>
+    </div>
+
+    <div class="naws-panel-body" style="padding-top:0;">
+        <?php $naws_cron_help_context = 'import'; include NAWS_PLUGIN_DIR . 'admin/views/partials/cron-help.php'; ?>
     </div>
 
     <?php endif; ?>
@@ -189,27 +205,29 @@ if ( ! defined( 'ABSPATH' ) ) exit;
     </div>
     <?php endif; ?>
 
-    <!-- Log -->
+    <!-- Import log (the job's own log, also after a reload) -->
+    <div class="naws-admin-panel" style="margin-bottom:1.5rem;">
+        <div class="naws-panel-header">
+            <h2>📋 <?php esc_html_e( 'Import Log', 'xtx-integration-for-netatmo' ); ?></h2>
+        </div>
+        <div id="naws-import-log" class="naws-import-log"></div>
+    </div>
+
+    <!-- Debug / DB check output -->
     <div class="naws-admin-panel">
         <div class="naws-panel-header">
-            <h2>📋 Import Log</h2>
-            <button id="naws-clear-log" class="button button-small" style="margin-left:auto;">Clear</button>
+            <h2>🔍 Debug</h2>
+            <button type="button" id="naws-clear-log" class="button button-small" style="margin-left:auto;">Clear</button>
         </div>
-        <div id="naws-import-log"
-             style="max-height:450px; overflow-y:auto; padding:0.6rem 1rem;
-                    font-size:0.78rem; font-family:monospace; background:#0a0e1a;
-                    border-radius:0 0 0.5rem 0.5rem; line-height:1.7;">
-            <span style="color:#475569;">Log erscheint hier…</span>
-        </div>
+        <div id="naws-debug-log" class="naws-import-log"></div>
     </div>
 </div>
 
 </div><!-- .naws-admin-two-col -->
 </div>
 
-<?php // Styles moved to assets/css/admin.css ?>
 <?php
-// Build PHP-derived data for injection into the inline script.
+// Modules for the debug dropdown.
 $_naws_mod_json = [];
 foreach ( $modules as $m ) {
     $t = NAWS_Importer::get_import_types( $m['module_type'] );
@@ -222,8 +240,43 @@ foreach ( $modules as $m ) {
         'types'       => $t,
     ];
 }
+$_naws_rr = NAWS_Database::get_data_range();
+$_naws_import_i18n = [
+    /* translators: 1: module name, 2: date, 3: sections done, 4: sections in total. */
+    'running'        => __( '%1$s from %2$s · section %3$d of %4$d', 'xtx-integration-for-netatmo' ),
+    /* translators: 1: minutes until the next section, 2: clock time when the import should be done. */
+    'next'           => __( 'Next section in %1$d min · done around %2$s', 'xtx-integration-for-netatmo' ),
+    /* translators: %d: Netatmo calls of this site in the last hour. */
+    'waiting_limit'  => __( 'This site already made %d Netatmo calls in the last hour – the import waits a little.', 'xtx-integration-for-netatmo' ),
+    /* translators: %s: clock time. */
+    'paused_rate'    => __( 'Netatmo reports too many calls. The import continues at %s.', 'xtx-integration-for-netatmo' ),
+    'halted'         => __( 'The import has stopped.', 'xtx-integration-for-netatmo' ),
+    /* translators: %d: number of days saved. */
+    'done'           => __( 'Import finished: %d days saved.', 'xtx-integration-for-netatmo' ),
+    /* translators: %d: number of days saved. */
+    'cancelled'      => __( 'Import cancelled. %d days already saved stay.', 'xtx-integration-for-netatmo' ),
+    /* translators: %d: Netatmo calls of this site in the last hour. */
+    'calls'          => __( 'Netatmo calls of this site, last hour: %d', 'xtx-integration-for-netatmo' ),
+    /* translators: %d: minutes. */
+    'stall'          => __( 'The import has been waiting for WP-Cron for %d minutes.', 'xtx-integration-for-netatmo' ),
+    /* translators: 1: number of Netatmo calls, 2: duration such as "1.5 h". */
+    'estimate'       => __( 'Expected duration for the chosen period: %2$s (%1$d Netatmo calls).', 'xtx-integration-for-netatmo' ),
+    /* translators: %d: minutes. */
+    'minutes'        => __( '%d min', 'xtx-integration-for-netatmo' ),
+    /* translators: %s: hours with one decimal. */
+    'hours'          => __( '%s h', 'xtx-integration-for-netatmo' ),
+    /* translators: %s: reason. */
+    'start_failed'   => __( 'That did not work: %s', 'xtx-integration-for-netatmo' ),
+    'request_failed' => __( 'Request failed.', 'xtx-integration-for-netatmo' ),
+];
 wp_add_inline_script( 'naws-admin',
-    'const MODULES = ' . wp_json_encode( $_naws_mod_json ) . ';',
+    'const MODULES = ' . wp_json_encode( $_naws_mod_json ) . ';'
+    . 'const NAWS_IMPORT_I18N = ' . wp_json_encode( $_naws_import_i18n ) . ';'
+    . 'const NAWS_IMPORT_STATE = ' . wp_json_encode( $naws_import_state ) . ';'
+    . 'const NAWS_DATE_RANGE = ' . wp_json_encode( [
+        'from' => $_naws_rr['date_begin'] ? gmdate( 'Y-m-d', $_naws_rr['date_begin'] ) : '',
+        'to'   => gmdate( 'Y-m-d', strtotime( 'yesterday' ) ),
+    ] ) . ';',
     'before'
 );
 
@@ -233,187 +286,154 @@ wp_add_inline_script( 'naws-admin', <<<'EOJS'
 
 const NONCE   = nawsAdmin.nonce;
 const AJAXURL = nawsAdmin.ajax_url;
+const I       = NAWS_IMPORT_I18N;
+const ACTIVE  = ['running', 'waiting_limit', 'paused_rate'];
+const POLL_ACTIVE = 10000;
+const POLL_IDLE   = 60000;
 
-// Pre-populate debug dropdown on page load
-(function(){
-    const sel = document.getElementById('naws-debug-module');
-    if(!sel) return;
-    MODULES.forEach(function(m, i){
-        const opt = document.createElement('option');
-        opt.value = i;
-        opt.textContent = m.module_name + ' (' + m.module_type + ')';
-        sel.appendChild(opt);
+/* ── Helpers ────────────────────────────────────────────────── */
+// printf-style: %s / %d in order, or %1$s / %2$d by position.
+function fmt(str) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    let i = 0;
+    return String(str).replace(/%(?:(\d+)\$)?([sd])/g, function (_, pos, type) {
+        const v = pos ? args[pos - 1] : args[i++];
+        return type === 'd' ? String(parseInt(v, 10) || 0) : String(v === undefined ? '' : v);
     });
-    if(MODULES.length) sel.style.display = '';
-})();
-
-let stopped      = false;
-let insertedDays = 0;
-const logEl      = document.getElementById('naws-import-log');
-
-/* ── Logging ────────────────────────────────────────────────── */
-function log(msg, type = 'info'){
-    const colors = {ok:'#10b981', error:'#ef4444', info:'#94a3b8', warn:'#f59e0b', skip:'#475569'};
-    const ts     = new Date().toLocaleTimeString('de-DE');
-    logEl.insertAdjacentHTML('beforeend',
-        `<div style="color:${colors[type]||'#94a3b8'}"><span style="color:#334155">${ts}</span>  ${msg}</div>`);
-    logEl.scrollTop = logEl.scrollHeight;
 }
-$('#naws-clear-log').on('click', () => { logEl.innerHTML = ''; });
-
-/* ── Progress ───────────────────────────────────────────────── */
-function progress(label, pct){
-    $('#naws-import-progress').show();
-    $('#naws-progress-label').text(label);
-    $('#naws-progress-pct').text(Math.round(pct) + ' %');
-    $('#naws-progress-fill').css('width', Math.round(pct) + '%');
+function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+}
+function duration(seconds) {
+    if (seconds < 3600) { return fmt(I.minutes, Math.max(1, Math.round(seconds / 60))); }
+    return fmt(I.hours, (Math.round(seconds / 360) / 10).toLocaleString());
 }
 
-/* ── Import flow ────────────────────────────────────────────── */
-$('#naws-start-import').on('click', function(){
-    const from = $('#naws-import-from').val();
-    const to   = $('#naws-import-to').val();
-    if(!from || !to || from >= to){ alert('Gültigen Datumsbereich wählen.'); return; }
+/* ── Status ─────────────────────────────────────────────────── */
+let timer = null;
+function schedule(s) {
+    if (timer) { clearTimeout(timer); }
+    timer = setTimeout(poll, ACTIVE.indexOf(s.status) !== -1 ? POLL_ACTIVE : POLL_IDLE);
+}
 
-    stopped      = false;
-    insertedDays = 0;
-    logEl.innerHTML = '';
-    progress('Starte…', 0);
+function statusLine(s) {
+    switch (s.status) {
+        case 'running':
+            return fmt(I.running, s.module, s.from_date, s.done_calls, s.total_calls)
+                + ' · ' + fmt(I.next, Math.ceil(s.next_in / 60), s.eta_time);
+        case 'waiting_limit': return fmt(I.waiting_limit, s.calls_last_hour);
+        case 'paused_rate':   return fmt(I.paused_rate, s.due_time);
+        case 'halted':        return I.halted + ' ' + s.message;
+        case 'done':          return fmt(I.done, s.inserted);
+        case 'cancelled':     return fmt(I.cancelled, s.inserted);
+    }
+    return '';
+}
 
-    const dateBegin = Math.floor(new Date(from + 'T00:00:00').getTime() / 1000);
-    const dateEnd   = Math.floor(new Date(to   + 'T23:59:59').getTime() / 1000);
-    const totalDays = Math.ceil((dateEnd - dateBegin) / 86400);
-
-    $('#naws-start-import').hide();
-    $('#naws-stop-import').show();
-    $('#naws-import-summary').text('');
-
-    log(`Import: ${from} → ${to} (${totalDays} Tage, ${MODULES.length} Module)`, 'info');
-    if(!MODULES.length){ log('Keine importierbaren Module.','warn'); resetUI(); return; }
-
-    MODULES.forEach(m => log(`  📋 ${m.module_name} (${m.module_type}) → ${m.types.join(', ')}`, 'info'));
-
-    // Populate debug module dropdown
-    const sel = $('#naws-debug-module');
-    sel.empty();
-    MODULES.forEach(function(m, i){
-        sel.append(`<option value="${i}">${m.module_name} (${m.module_type})</option>`);
+function renderLog(log) {
+    const colors = { ok: 'naws-log-ok', error: 'naws-log-error', warn: 'naws-log-warn', info: 'naws-log-info' };
+    let html = '';
+    (log || []).slice().reverse().forEach(function (e) {
+        const ts = new Date(e[0] * 1000).toLocaleString();
+        html += '<div class="' + (colors[e[1]] || 'naws-log-info') + '"><span class="naws-log-ts">' + esc(ts) + '</span> ' + esc(e[2]) + '</div>';
     });
-    sel.show();
+    $('#naws-import-log').html(html);
+}
 
-    runModules(MODULES, 0, dateBegin, dateEnd, totalDays, dateBegin);
+function renderStatus(s) {
+    const active = ACTIVE.indexOf(s.status) !== -1;
+    const halted = s.status === 'halted';
+
+    $('#naws-import-progress').toggle(s.status !== 'none');
+    $('#naws-progress-fill').css('width', s.percent + '%');
+    $('#naws-progress-label').text(s.percent + ' %');
+    $('#naws-import-status-line').text(statusLine(s));
+    $('#naws-import-calls').text(fmt(I.calls, s.calls_last_hour));
+    $('#naws-import-stall').toggle(active && s.stalled_for > 0);
+    $('#naws-import-stall-text').text(fmt(I.stall, Math.round(s.stalled_for / 60)));
+    $('#naws-import-tz').toggle(!!s.tz_mismatch);
+
+    $('#naws-start-import').toggle(!active && !halted);
+    $('#naws-stop-import').toggle(active || halted);
+    $('#naws-resume-import').toggle(halted);
+    $('#naws-import-from').prop('disabled', active || halted);
+    $('#naws-import-to').prop('disabled', active || halted);
+
+    renderLog(s.log);
+    schedule(s);
+}
+
+function fail(resp) {
+    const msg = (resp && resp.data && resp.data.message) ? resp.data.message : I.request_failed;
+    $('#naws-import-error').text(fmt(I.start_failed, msg)).show();
+}
+
+function send(action, extra) {
+    const data = $.extend ? $.extend({ action: action, nonce: NONCE }, extra || {}) : Object.assign({ action: action, nonce: NONCE }, extra || {});
+    return $.post(AJAXURL, data);
+}
+
+// One status request; the server also runs a due step (keeps the import
+// moving while this page is open, even when WP-Cron does not fire).
+function poll() {
+    timer = null;
+    send('naws_import_status')
+        .done(function (resp) { if (resp && resp.success) { renderStatus(resp.data); } else { schedule({ status: 'none' }); } })
+        .fail(function () { schedule({ status: 'none' }); });
+}
+
+function act(action, extra) {
+    $('#naws-import-error').hide();
+    send(action, extra)
+        .done(function (resp) { if (resp && resp.success) { renderStatus(resp.data); } else { fail(resp); } })
+        .fail(function () { fail(null); });
+}
+
+$('#naws-start-import').on('click', function () {
+    act('naws_import_start', { from: $('#naws-import-from').val(), to: $('#naws-import-to').val() });
+});
+$('#naws-stop-import').on('click', function () { act('naws_import_cancel'); });
+$('#naws-resume-import').on('click', function () { act('naws_import_resume'); });
+
+// Estimate before the start (sections × 3 minutes).
+function estimate() {
+    const from = $('#naws-import-from').val(), to = $('#naws-import-to').val();
+    if (!from || !to) { $('#naws-import-estimate').text(''); return; }
+    send('naws_import_estimate', { from: from, to: to })
+        .done(function (resp) {
+            $('#naws-import-estimate').text(resp && resp.success
+                ? fmt(I.estimate, resp.data.calls, duration(resp.data.seconds))
+                : ((resp && resp.data && resp.data.message) || ''));
+        });
+}
+$('#naws-import-from').on('change', estimate);
+$('#naws-import-to').on('change', estimate);
+
+// The stall hint points at the cron help: open it.
+$('#naws-import-stall').on('click', function () {
+    const d = document.getElementById('naws-cron-help-import');
+    if (d) { d.open = true; }
 });
 
-function runModules(mods, idx, dateBegin, dateEnd, totalDays, originalDateBegin){
-    if(stopped || idx >= mods.length){ done(); return; }
-    const mod = mods[idx];
-    log(`\n▶ ${mod.module_name} (${mod.module_type})`, 'info');
-    const orig = originalDateBegin !== undefined ? originalDateBegin : dateBegin;
-    runChunk(mods, idx, mod, orig, dateEnd, totalDays, orig);
+renderStatus(NAWS_IMPORT_STATE);
+estimate();
+
+/* ── Debug / DB check / clear table / migration ─────────────── */
+function log(msg, type) {
+    const colors = { ok: 'naws-log-ok', error: 'naws-log-error', info: 'naws-log-info', warn: 'naws-log-warn', skip: 'naws-log-info' };
+    $('#naws-debug-log').append('<div class="' + (colors[type] || 'naws-log-info') + '">' + esc(msg) + '</div>');
 }
+$('#naws-clear-log').on('click', function () { $('#naws-debug-log').html(''); });
 
-// Pausen vor den Wiederholungen eines gescheiterten Abschnitts (ms).
-// Danach haelt der Import an, statt zum naechsten Modul zu springen:
-// sonst fehlt der restliche Verlauf des Moduls stillschweigend.
-const RETRY_WAITS = [5000, 15000, 45000];
-
-function chunkFailed(msg, mods, modIdx, mod, chunkBegin, dateEnd, totalDays, originalDateBegin, attempt){
-    log(`  ❌ ${msg}`, 'error');
-    if(stopped){ done(); return; }
-    if(attempt < RETRY_WAITS.length){
-        const wait = RETRY_WAITS[attempt];
-        log(`  ⏳ Neuer Versuch ${attempt + 2}/${RETRY_WAITS.length + 1} in ${wait / 1000} s`, 'warn');
-        setTimeout(() => runChunk(mods, modIdx, mod, chunkBegin, dateEnd, totalDays, originalDateBegin, attempt + 1), wait);
-        return;
-    }
-    halted(mod, chunkBegin);
-}
-
-function halted(mod, chunkBegin){
-    const dateStr = new Date(chunkBegin * 1000).toLocaleDateString('de-DE');
-    const msg = `⚠️ Import angehalten: ${mod.module_name} ab ${dateStr} nicht geladen. `
-              + `Bereits gespeicherte Tage bleiben erhalten. Import mit Von-Datum ${dateStr} erneut starten.`;
-    $('#naws-progress-label').text('Angehalten');
-    log('\n' + msg, 'error');
-    $('#naws-import-summary').text(msg);
-    resetUI();
-}
-
-function runChunk(mods, modIdx, mod, chunkBegin, dateEnd, totalDays, originalDateBegin, attempt = 0){
-    if(stopped){ done(); return; }
-
-    const elapsed  = chunkBegin - (dateEnd - totalDays * 86400);
-    const modFrac  = modIdx / mods.length;
-    const chunkFrac= Math.min(1, elapsed / (totalDays * 86400));
-    const pct      = (modFrac + chunkFrac / mods.length) * 100;
-    const dateStr  = new Date(chunkBegin * 1000).toLocaleDateString('de-DE');
-    progress(`${mod.module_name}: ab ${dateStr}`, pct);
-
-    $.post(AJAXURL, {
-        action:      'naws_import_chunk',
-        nonce:       NONCE,
-        device_id:   mod.device_id,
-        module_id:   mod.module_id,
-        module_type: mod.module_type,
-        date_begin:  chunkBegin,
-        date_end:    dateEnd,
-    })
-    .done(function(resp){
-        if(!resp.success){
-            const msg = resp.data?.message || 'Unbekannter Fehler';
-            chunkFailed(msg, mods, modIdx, mod, chunkBegin, dateEnd, totalDays, originalDateBegin, attempt);
-            return;
-        }
-        const d = resp.data;
-        if(d.skipped){
-            log(`  ⏭ ${d.message}`, 'skip');
-            runModules(mods, modIdx + 1, originalDateBegin, dateEnd, totalDays, originalDateBegin);
-            return;
-        }
-
-        insertedDays += d.inserted || 0;
-        const note   = d.debug?.note    ? ` ⚠️ ${d.debug.note}`  : '';
-        const range  = d.debug?.first   ? ` [${d.debug.first} → ${d.debug.last}]` : '';
-        const color  = d.rows_fetched > 0 ? 'ok' : 'warn';
-        log(`  ${d.rows_fetched > 0 ? '✅' : '⚠️'} ${d.rows_fetched} Tage gelesen, ${d.inserted} gespeichert${range}${note}`, color);
-
-        $('#naws-import-summary').text(`${insertedDays} Tagesdaten gespeichert`);
-
-        if(d.next_begin && d.next_begin < dateEnd && !stopped){
-            setTimeout(() => runChunk(mods, modIdx, mod, d.next_begin, dateEnd, totalDays, originalDateBegin), 400);
-        } else {
-            runModules(mods, modIdx + 1, originalDateBegin, dateEnd, totalDays, originalDateBegin);
-        }
-    })
-    .fail(function(xhr){
-        const msg = `HTTP ${xhr.status} — ${xhr.responseText?.substring(0,300)}`;
-        chunkFailed(msg, mods, modIdx, mod, chunkBegin, dateEnd, totalDays, originalDateBegin, attempt);
-    });
-}
-
-function done(){
-    progress('Fertig', 100);
-    const msg = stopped ? '⏹ Abgebrochen.' : `✅ Fertig – ${insertedDays} Tagesdaten gespeichert.`;
-    log('\n' + msg, stopped ? 'warn' : 'ok');
-    $('#naws-import-summary').text(msg);
-    resetUI();
-}
-
-function resetUI(){
-    $('#naws-start-import').show();
-    $('#naws-stop-import').hide();
-}
-
-$('#naws-stop-import').on('click', () => { stopped = true; });
-
-/* ── Populate debug module dropdown ─────────────────────────── */
-function populateDebugDropdown() {
+(function () {
     const sel = $('#naws-debug-module');
-    sel.find('option:not(:first)').remove();
-    MODULES.forEach(function(m, i) {
-        sel.append(`<option value="${i}">${m.module_name} (${m.module_type}) → ${m.types.join(',')}</option>`);
+    MODULES.forEach(function (m, i) {
+        sel.append('<option value="' + i + '">' + esc(m.module_name + ' (' + m.module_type + ')') + '</option>');
     });
-}
+    if (MODULES.length) { sel.show(); }
+})();
 
 /* ── Debug: show raw API response for selected module ───────── */
 $('#naws-debug-btn').on('click', function(){
@@ -582,16 +602,5 @@ $('#naws-migrate-btn').on('click', function(){
 
 })(jQuery);
 EOJS
-);
-
-// Pass dateRange as a separate data constant (must run before the main script body).
-$_naws_rr        = NAWS_Database::get_data_range();
-$_naws_yesterday = gmdate( 'Y-m-d', strtotime( 'yesterday' ) );
-wp_add_inline_script( 'naws-admin',
-    'const NAWS_DATE_RANGE = ' . wp_json_encode( [
-        'from' => $_naws_rr['date_begin'] ? gmdate( 'Y-m-d', $_naws_rr['date_begin'] ) : '',
-        'to'   => $_naws_yesterday,
-    ] ) . ';',
-    'before'
 );
 ?>

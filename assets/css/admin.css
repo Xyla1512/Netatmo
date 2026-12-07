@@ -1251,3 +1251,42 @@
   border-color: var(--naws-admin-primary);
   color: var(--naws-admin-primary);
 }
+
+/* ── History import page (background job) ───────────────────────────── */
+.naws-import-how p { margin: 0.4rem 0 0; font-size: 0.85rem; }
+.naws-import-estimate { font-weight: 600; }
+.naws-import-what { margin: 0.4rem 0 0 1rem; padding: 0; font-size: 0.85rem; list-style: disc; }
+.naws-import-warn-box {
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-radius: var(--naws-admin-radius);
+  padding: 0.6rem 0.9rem;
+  color: #78350f;
+  font-size: 0.85rem;
+}
+.naws-import-warn-box p { margin: 0.3rem 0 0; }
+.naws-import-progress { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.naws-import-bar { background: var(--naws-admin-border); border-radius: 4px; height: 10px; overflow: hidden; }
+.naws-import-bar-fill { height: 100%; background: linear-gradient(90deg, var(--naws-admin-primary), var(--naws-admin-success)); transition: width .4s; }
+.naws-import-pct { margin: 0.3rem 0 0; font-weight: 600; }
+.naws-import-line { margin: 0.2rem 0 0; font-size: 0.85rem; }
+.naws-import-muted { color: var(--naws-admin-muted); }
+.naws-import-progress .naws-import-warn-box { margin-top: 0.6rem; cursor: pointer; }
+.naws-import-error { color: var(--naws-admin-error); font-weight: 600; margin: 0; }
+.naws-import-log {
+  max-height: 450px;
+  overflow-y: auto;
+  padding: 0.6rem 1rem;
+  font-size: 0.78rem;
+  font-family: monospace;
+  background: #0a0e1a;
+  color: #94a3b8;
+  border-radius: 0 0 0.5rem 0.5rem;
+  line-height: 1.7;
+  min-height: 2rem;
+}
+.naws-import-log .naws-log-ts { color: #475569; }
+.naws-import-log .naws-log-ok { color: #10b981; }
+.naws-import-log .naws-log-error { color: #ef4444; }
+.naws-import-log .naws-log-warn { color: #f59e0b; }
+.naws-import-log .naws-log-info { color: #94a3b8; }
