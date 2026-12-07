@@ -1,0 +1,111 @@
+<?php
+/**
+ * Tests fuer Tageswerte (getmeasure scale=1day) im Abrufweg.
+ *
+ * Vergleich auf dev am 2026-12-07 (984 Tage, alle Module): 1day liefert fuer
+ * Basis, Aussen-, Innenmodule und Regen dieselben Tageszeilen wie bisher die
+ * selbst gemittelten Stundenwerte (Feuchte, Wind-Mittel, CO2 als ganze Zahl);
+ * min_temp/max_temp kommen von Netatmo aus den feinen Werten. Nur die
+ * Windrichtung ist bei 1day unbrauchbar (Median 14 Grad daneben) -- der
+ * Windmesser bleibt bei 1hour.
+ *
+ * Dazu die Falle, die 1024-Tage-Abschnitte erst gefaehrlich machen: eine leere
+ * Antwort rueckte bisher nur EINEN Tag vor. Ein Zeitraum vor der Inbetriebnahme
+ * eines Moduls haette so bis zu 1024 Aufrufe gekostet.
+ *
+ *   php tests/test-importer-daily.php
+ *
+ * @package NAWS
+ */
+
+define( 'ABSPATH', __DIR__ );
+define( 'DAY_IN_SECONDS', 86400 );
+
+function get_option( $k, $d = false ) { return $GLOBALS['naws_test_options'][ $k ] ?? $d; }
+function naws_timezone(): DateTimeZone { return new DateTimeZone( 'UTC' ); }
+function is_wp_error( $x ) { return false; }
+
+// Gestellte API: zeichnet jeden Aufruf auf und antwortet leer.
+class NAWS_API {
+    public static $calls = [];
+    public function get_measure( $device_id, $module_id, $types, $date_begin, $date_end, $scale = '30min', $optimize = false, $limit = 1024, $real_time = false ) {
+        self::$calls[] = compact( 'module_id', 'types', 'date_begin', 'date_end', 'scale', 'optimize', 'real_time' );
+        return [];
+    }
+}
+
+require_once __DIR__ . '/../includes/class-naws-importer-v2.php';
+
+$passed = 0;
+$failed = 0;
+
+function check( string $name, $got, $want ): void {
+    global $passed, $failed;
+    if ( $got === $want ) { $passed++; printf( "  ok    %s\n", $name ); return; }
+    $failed++;
+    printf( "  FAIL  %s\n          erwartet %s, ist %s\n", $name, var_export( $want, true ), var_export( $got, true ) );
+}
+
+echo "\nTageswerte im Abrufweg\n" . str_repeat( '-', 74 ) . "\n";
+
+check( 'Wind bleibt Stunde',  NAWS_Importer::scale_for( 'NAModule2' ), '1hour' );
+check( 'Aussen Tag',          NAWS_Importer::scale_for( 'NAModule1' ), '1day' );
+check( 'Basis Tag',           NAWS_Importer::scale_for( 'NAMain' ),    '1day' );
+check( 'Regen Tag',           NAWS_Importer::scale_for( 'NAModule3' ), '1day' );
+check( 'Innen Tag',           NAWS_Importer::scale_for( 'NAModule4' ), '1day' );
+check( 'Tage je Abschnitt 1day',  NAWS_Importer::days_per_chunk( '1day' ),  1024 );
+check( 'Tage je Abschnitt 1hour', NAWS_Importer::days_per_chunk( '1hour' ), 40 );
+check( 'Tagesabschnitt 1024', NAWS_Importer::chunk_end( 0, 10**9, '1day' ),  1024 * 86400 - 1 );
+check( 'Stundenabschnitt 40', NAWS_Importer::chunk_end( 0, 10**9, '1hour' ), 40 * 86400 - 1 );
+check( 'Ende begrenzt',       NAWS_Importer::chunk_end( 0, 500, '1day' ), 500 );
+check( 'Aussen holt min/max', NAWS_Importer::FETCH_TYPES['NAModule1'], [ 'Temperature', 'min_temp', 'max_temp', 'Humidity' ] );
+
+// Stations-Zeitzone: 2026-01-10 00:00 Europe/Berlin = 2026-01-09 23:00 UTC.
+// Nach UTC zugeordnet waere es der 09.01. -- genau der Fehler, um den es geht.
+$body = [ [ 'beg_time' => 1767999600, 'step_time' => 86400, 'value' => [ [ 3.4, -1.2, 7.9, 88 ] ] ] ];
+$d = NAWS_Importer::parse_response( $body, [ 'Temperature', 'min_temp', 'max_temp', 'Humidity' ], new DateTimeZone( 'Europe/Berlin' ) );
+check( 'Tag nach Stationszeit', array_keys( $d ), [ '2026-01-10' ] );
+$c = NAWS_Importer::map_to_columns( 'NAModule1', $d['2026-01-10'] );
+check( 'min aus min_temp',    $c['temp_min'], -1.2 );
+check( 'max aus max_temp',    $c['temp_max'], 7.9 );
+check( 'avg aus Temperature', $c['temp_avg'], 3.4 );
+check( 'Feuchte',             $c['humidity_avg'], 88.0 );
+
+// Stundenwerte ohne min_temp/max_temp: Rueckfall wie bisher.
+$c2 = NAWS_Importer::map_to_columns( 'NAModule1', [ 'Temperature' => [ 1.0, 5.0 ] ] );
+check( 'Rueckfall min', $c2['temp_min'], 1.0 );
+check( 'Rueckfall max', $c2['temp_max'], 5.0 );
+
+// Format ohne optimize (Zeitstempel als Schluessel) bleibt lesbar.
+$d3 = NAWS_Importer::parse_response( [ '1767999600' => [ 1013.2, 51 ] ], [ 'Pressure', 'Humidity' ], new DateTimeZone( 'Europe/Berlin' ) );
+check( 'Format A nach Stationszeit', array_keys( $d3 ), [ '2026-01-10' ] );
+
+// Kompaktes Format ueber die Zeitumstellung (25.10.2026): drei Tageswerte ab
+// Mitternacht 24.10. Berliner Sommerzeit muessen auf 24., 25., 26. landen.
+$beg = ( new DateTimeImmutable( '2026-10-24 00:00:00', new DateTimeZone( 'Europe/Berlin' ) ) )->getTimestamp();
+$d4  = NAWS_Importer::parse_response( [ [ 'beg_time' => $beg, 'step_time' => 86400, 'value' => [ [ 1 ], [ 2 ], [ 3 ] ] ] ], [ 'sum_rain' ], new DateTimeZone( 'Europe/Berlin' ) );
+check( 'Zeitumstellung verschiebt keinen Tag', array_keys( $d4 ), [ '2026-10-24', '2026-10-25', '2026-10-26' ] );
+
+// Leere Antwort: ein Aufruf, weiter zum Abschnittsende.
+NAWS_API::$calls = [];
+$r = NAWS_Importer::fetch_chunk( '70:ee', '02:00', 'NAModule1', 0, 2000 * 86400 );
+check( 'leer: weiter zum Abschnittsende', $r['next_begin'], 1024 * 86400 );
+check( 'leer: genau ein Aufruf', count( NAWS_API::$calls ), 1 );
+check( 'Skala 1day',     NAWS_API::$calls[0]['scale'], '1day' );
+check( 'real_time an',   NAWS_API::$calls[0]['real_time'], true );
+check( 'optimize aus (jeder Wert mit eigenem Zeitstempel)', NAWS_API::$calls[0]['optimize'], false );
+check( 'Abschnitt 1024', NAWS_API::$calls[0]['date_end'], 1024 * 86400 - 1 );
+
+// Leerer letzter Abschnitt: fertig.
+$r = NAWS_Importer::fetch_chunk( '70:ee', '02:00', 'NAModule1', 0, 10 * 86400 );
+check( 'leer am Ende: fertig', $r['next_begin'], null );
+
+// Wind: Stundenwerte, 40 Tage, ohne optimize/real_time wie bisher.
+NAWS_API::$calls = [];
+NAWS_Importer::fetch_chunk( '70:ee', '06:00', 'NAModule2', 0, 2000 * 86400 );
+check( 'Wind 1hour',          NAWS_API::$calls[0]['scale'], '1hour' );
+check( 'Wind 40 Tage',        NAWS_API::$calls[0]['date_end'], 40 * 86400 - 1 );
+check( 'Wind ohne real_time', NAWS_API::$calls[0]['real_time'], false );
+
+printf( "\n  %d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );
+exit( $failed > 0 ? 1 : 0 );

@@ -7,31 +7,50 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * Historical data importer
  *
+ * Used by the background history import, the nightly summary, its catch-up
+ * and the admin "run daily summary" button: every daily row is built here.
+ *
  * Strategy:
  *  - One row per day per station in naws_daily_summary
  *  - Each module contributes its columns to that one row via UPSERT
- *  - Fetches hourly data from getmeasure API, aggregates to daily values
- *  - Rain: sum of hourly values = daily total mm
- *  - Temp: min/max/avg of hourly values
- *  - Pressure: avg of hourly values (filtered 850-1100 hPa)
- *  - Wind: avg WindStrength, max GustStrength, circular-mean WindAngle
+ *  - Daily values straight from getmeasure scale=1day (one value per day,
+ *    up to 1024 days per call) for the base station, outdoor, indoor and rain
+ *    modules. Netatmo stamps them at midnight in the STATION's time zone.
+ *    Temperature min/max come from min_temp/max_temp (Netatmo's fine data);
+ *    humidity, CO2, noise arrive as whole numbers.
+ *  - Wind stays at scale=1hour (40 days per call): Netatmo's daily WindAngle
+ *    is no circular mean (compared on dev 2026-12-07: median 14 degrees off,
+ *    up to 180), so avg WindStrength, max GustStrength and the circular-mean
+ *    WindAngle are still built here from hourly values.
+ *  - Pressure: filtered to 850-1100 hPa
  */
 class NAWS_Importer {
 
     const FETCH_TYPES = [
         'NAMain'    => [ 'Pressure', 'Humidity' ],
-        'NAModule1' => [ 'Temperature', 'Humidity' ],
+        'NAModule1' => [ 'Temperature', 'min_temp', 'max_temp', 'Humidity' ],
         'NAModule2' => [ 'WindStrength', 'WindAngle', 'GustStrength', 'GustAngle' ],
-        'NAModule3' => [ 'sum_rain' ],   // scale=1day: actual daily total mm
+        'NAModule3' => [ 'sum_rain' ],
         'NAModule4' => [ 'Temperature', 'Humidity', 'CO2', 'Noise' ],
     ];
 
-    // Rain: scale=1day, type=sum_rain, optimize=true, real_time=true
-    //       → one value per day = correct Netatmo daily total in mm
-    // Temp/Pressure/Wind: scale=1hour → 24 values → aggregated daily
-    const RAIN_SCALE     = '1day';
-    const TEMP_SCALE     = '1hour';
-    const DAYS_PER_CHUNK = 40;
+    /** getmeasure returns at most 1024 values per call. */
+    const MAX_VALUES = 1024;
+
+    /** Scale a module class is fetched at. */
+    public static function scale_for( string $class ): string {
+        return 'NAModule2' === $class ? '1hour' : '1day';
+    }
+
+    /** Days one call covers at that scale: 1024 daily or 40 x 24 hourly values. */
+    public static function days_per_chunk( string $scale ): int {
+        return '1hour' === $scale ? 40 : self::MAX_VALUES;
+    }
+
+    /** Last second of the section that starts at $begin. */
+    public static function chunk_end( int $begin, int $end, string $scale ): int {
+        return min( $end, $begin + self::days_per_chunk( $scale ) * DAY_IN_SECONDS - 1 );
+    }
 
     // ──────────────────────────────────────────────────────────────────
     // Public
@@ -105,47 +124,50 @@ class NAWS_Importer {
             return new WP_Error( 'skip', "Modultyp {$module_type} wird nicht importiert." );
         }
 
-        // Rain: 1day scale + real_time=true → API returns actual daily total mm per day
-        // Temp/Pressure/Wind: 1hour scale → we aggregate to min/max/avg
-        $is_rain   = ( $class === 'NAModule3' );
-        $scale     = $is_rain ? self::RAIN_SCALE : self::TEMP_SCALE;
-        $optimize  = $is_rain;   // optimize=true for rain (compact format with sum_rain)
-        $real_time = $is_rain;   // real_time=true for rain (correct day alignment)
+        // Daily modules: scale=1day, real_time=true (days aligned to the
+        // station's midnight), optimize=true (compact answer). Wind: hourly,
+        // aggregated below, as before.
+        $scale     = self::scale_for( $class );
+        $daily_scale = ( '1day' === $scale );
+        // optimize=false: every value carries its own timestamp. The compact
+        // form gives one start time plus a fixed step, which drifts by an hour
+        // across a DST change and would put a value on the wrong day.
+        $optimize  = false;
+        $real_time = $daily_scale;
+        $tz        = $daily_scale ? self::station_timezone( (string) $device_id ) : naws_timezone();
 
-        $chunk_end = min( $date_end, $date_begin + ( self::DAYS_PER_CHUNK * DAY_IN_SECONDS ) - 1 );
-
-        // No timestamp alignment needed: the JS already sends Berlin-midnight for date_begin
-        // and Berlin 23:59:59 for date_end. The filter below uses date_begin/date_end directly.
+        $chunk_end = self::chunk_end( (int) $date_begin, (int) $date_end, $scale );
+        $next_section = $chunk_end < $date_end ? $chunk_end + 1 : null;
 
         $api  = new NAWS_API();
         $body = $api->get_measure(
             $device_id, $module_id, $types,
             $date_begin, $chunk_end,
-            $scale, $optimize, 1024, $real_time
+            $scale, $optimize, self::MAX_VALUES, $real_time
         );
 
         if ( is_wp_error( $body ) ) return $body;
 
         if ( empty( $body ) ) {
-            // Empty body = no data for this period (e.g. dry days, sensor offline)
-            // Advance by 1 day so we don't skip 40 days of potential data
-            $next = $date_begin + DAY_IN_SECONDS;
+            // No data in the whole section (module not yet installed, sensor
+            // offline, dry spell for rain). Move on to the next section: one
+            // day at a time would cost up to 1024 calls for nothing.
             return [
                 'inserted'     => 0,
                 'rows_fetched' => 0,
-                'next_begin'   => $next <= $date_end ? $next : null,
-                'debug'        => [ 'note' => 'API returned empty body – advancing 1 day' ],
+                'next_begin'   => $next_section,
+                'debug'        => [ 'note' => 'No data in this section – moving to the next one' ],
             ];
         }
 
         // Parse API response into daily buckets
-        $daily = self::parse_hourly_to_daily( $body, $types );
+        $daily = self::parse_response( $body, $types, $tz );
 
         if ( empty( $daily ) ) {
             return [
                 'inserted'     => 0,
                 'rows_fetched' => 0,
-                'next_begin'   => $chunk_end < $date_end ? $chunk_end + 1 : null,
+                'next_begin'   => $next_section,
                 'debug'        => [ 'note' => 'Response received but parsed 0 days' ],
             ];
         }
@@ -158,7 +180,7 @@ class NAWS_Importer {
 
         // Compute allowed day range from the ORIGINAL function parameters (not modified vars).
         // The API sometimes returns ±1 extra day; we only save days within [date_begin..date_end].
-        $tz_filter   = naws_timezone();
+        $tz_filter   = $tz;
         $allowed_min   = ( new DateTimeImmutable( '@' . $date_begin ) )
                             ->setTimezone( $tz_filter )
                             ->format( 'Y-m-d' );
@@ -184,20 +206,15 @@ class NAWS_Importer {
         }
 
         $last_day = max( array_keys( $daily ) );
-        if ( $chunk_end < $date_end ) {
-            // next_begin = site-local midnight of the day after last_day
-            $tz_b      = naws_timezone();
-            $dt_next   = new DateTime( $last_day . ' 00:00:00', $tz_b );
-            $dt_next->modify( '+1 day' );
-            $next_begin = $dt_next->getTimestamp();
-        } else {
-            $next_begin = null;
-        }
 
+        // A section never holds more than MAX_VALUES values (1024 days, or
+        // 40 x 24 hours), so Netatmo cannot have cut the answer short: the
+        // next section starts right after this one, even if its last days
+        // were empty.
         return [
             'inserted'     => $inserted,
             'rows_fetched' => count( $daily ),
-            'next_begin'   => $next_begin,
+            'next_begin'   => $next_section,
             'debug'        => [
                 'class' => $class,
                 'types' => $types,
@@ -232,31 +249,27 @@ class NAWS_Importer {
     // ──────────────────────────────────────────────────────────────────
 
     /**
-     * Parse Netatmo getmeasure response into daily buckets.
-     *
-     * Works for both scale=1hour and scale=1day:
-     *   scale=1hour → many timestamps per day, aggregated into daily min/max/avg
-     *   scale=1day  → one timestamp per day, value IS the daily total (rain)
-     *
-     * Netatmo returns: { "1735687800": [val], "1735774200": [val], ... }
-     *
-     * Returns: [ 'Y-m-d' => [ 'TypeName' => [v, ...], ... ], ... ]
-     */
-    /**
-     * Convert a Unix timestamp to a calendar date string in the site timezone.
-     * This is critical: Netatmo returns UTC timestamps, but we want local calendar days.
+     * Calendar date of a Unix timestamp in the given zone.
      * e.g. 1713479400 = 2024-04-18 22:30 UTC = 2024-04-19 00:30 Berlin → "2024-04-19"
      */
-    private static function ts_to_local_date( int $ts ): string {
-        static $tz = null;
-        if ( $tz === null ) $tz = naws_timezone();
+    private static function ts_to_local_date( int $ts, DateTimeZone $tz ): string {
         // '@timestamp' creates UTC object; setTimezone() then converts to local date correctly
         return ( new DateTimeImmutable( '@' . $ts ) )
                     ->setTimezone( $tz )
                     ->format( 'Y-m-d' );
     }
 
-    private static function parse_hourly_to_daily( $body, $types ) {
+    /**
+     * Parse a getmeasure answer into daily buckets.
+     *
+     *   scale=1hour → many timestamps per day, aggregated later
+     *   scale=1day  → one timestamp per day (midnight in the station's zone)
+     *
+     * Returns: [ 'Y-m-d' => [ 'TypeName' => [v, ...], ... ], ... ]
+     *
+     * @param DateTimeZone $tz Zone whose calendar days the values belong to.
+     */
+    public static function parse_response( array $body, array $types, DateTimeZone $tz ): array {
         $daily = [];
 
         // Detect format: optimize=true returns a sequential array of entry objects
@@ -282,7 +295,13 @@ class NAWS_Importer {
                 foreach ( $entry['value'] as $i => $val_arr ) {
                     if ( ! is_array( $val_arr ) ) $val_arr = [ $val_arr ];
                     $entry_ts = $ts + ( $i * $step );
-                    $day_key  = self::ts_to_local_date( $entry_ts );
+                    // Daily steps: date of the middle of the bucket. beg_time
+                    // plus n x 86400 drifts an hour across a DST change, and
+                    // midnight minus an hour is the day before.
+                    if ( $step >= DAY_IN_SECONDS ) {
+                        $entry_ts += intdiv( $step, 2 );
+                    }
+                    $day_key  = self::ts_to_local_date( $entry_ts, $tz );
                     foreach ( $types as $j => $type ) {
                         $v = $val_arr[ $j ] ?? null;
                         if ( $v !== null && $v !== false ) {
@@ -298,7 +317,7 @@ class NAWS_Importer {
         foreach ( $body as $ts_str => $val_arr ) {
             if ( ! is_numeric( $ts_str ) ) continue;
             $ts      = intval( $ts_str );
-            $day_key = self::ts_to_local_date( $ts );
+            $day_key = self::ts_to_local_date( $ts, $tz );
             if ( ! is_array( $val_arr ) ) $val_arr = [ $val_arr ];
             foreach ( $types as $j => $type ) {
                 $v = $val_arr[ $j ] ?? null;
@@ -314,15 +333,23 @@ class NAWS_Importer {
      * Map parsed hourly values for one module class to DB column values.
      * Returns only the columns this module contributes.
      */
-    private static function map_to_columns( $class, $vals ) {
+    public static function map_to_columns( string $class, array $vals ): array {
         $cols = [];
 
         if ( $class === 'NAModule1' ) {
             // Outdoor temperature + humidity module
+            // Daily values bring Netatmo's own min/max (from its fine data);
+            // hourly values fall back to the extremes of the hourly means.
             $temps = $vals['Temperature'] ?? [];
+            $mins  = $vals['min_temp'] ?? $temps;
+            $maxs  = $vals['max_temp'] ?? $temps;
+            if ( ! empty( $mins ) ) {
+                $cols['temp_min'] = round( min( $mins ), 1 );
+            }
+            if ( ! empty( $maxs ) ) {
+                $cols['temp_max'] = round( max( $maxs ), 1 );
+            }
             if ( ! empty( $temps ) ) {
-                $cols['temp_min'] = round( min( $temps ), 1 );
-                $cols['temp_max'] = round( max( $temps ), 1 );
                 $cols['temp_avg'] = round( array_sum( $temps ) / count( $temps ), 1 );
             }
             $hum = $vals['Humidity'] ?? [];
