@@ -255,7 +255,7 @@
     // Copy buttons of the cron-job help (admin/views/partials/cron-help.php).
     // navigator.clipboard needs a secure context; on a plain-http admin a
     // temporary textarea and execCommand still work.
-    $(document).on('click', '.naws-copy-btn', function () {
+    $(document).on('click', '.naws-cron-copy', function () {
         var btn  = this;
         var text = btn.getAttribute('data-copy') || '';
         var label = btn.getAttribute('data-label') || btn.textContent;

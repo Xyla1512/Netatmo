@@ -54,7 +54,15 @@ check( 'nennt DISABLE_WP_CRON', $has( $h, "define( 'DISABLE_WP_CRON', true );" )
 check( 'curl mit Site-Adresse', $has( $h, 'curl -s &quot;https://wetter.example.org/wp-cron.php?doing_wp_cron&quot; &gt;/dev/null 2&gt;&amp;1' ), true );
 check( 'wget mit Site-Adresse', $has( $h, 'wget -q -O /dev/null &quot;https://wetter.example.org/wp-cron.php?doing_wp_cron&quot;' ), true );
 check( 'Adresse allein', $has( $h, '>https://wetter.example.org/wp-cron.php?doing_wp_cron<' ), true );
-check( 'vier Kopierknoepfe', substr_count( $h, 'naws-copy-btn' ), 4 );
+check( 'vier Kopierknoepfe', substr_count( $h, 'naws-cron-copy' ), 4 );
+// naws-copy-btn gehoert der Shortcode-Seite: dort absolut in die Ecke des
+// Codeblocks gesetzt und mit eigenem Klick-Handler. Im Cron-Kasten lagen die
+// Knoepfe so uebereinander in einer Ecke (dev 07.12.).
+check( 'nicht die Klasse der Shortcode-Seite', substr_count( $h, 'naws-copy-btn' ), 0 );
+$js = file_get_contents( __DIR__ . '/../assets/js/admin.js' );
+check( 'Handler nur fuer Cron-Knoepfe', strpos( $js, "'.naws-copy-btn'" ) === false && strpos( $js, "'.naws-cron-copy'" ) !== false, true );
+$css = file_get_contents( __DIR__ . '/../assets/css/admin.css' );
+check( 'eigene Stilregeln', substr_count( $css, '.naws-cron-help .naws-cron-copy' ) >= 3, true );
 check( 'Warnung erst Schritt 2', $has( $h, 'Set up step 2 first' ), true );
 check( 'fuer jede Website empfohlen', $has( $h, 'recommended for every site' ), true );
 check( 'cPanel + Plesk', $has( $h, 'cPanel' ) && $has( $h, 'Plesk' ), true );

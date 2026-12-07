@@ -1244,9 +1244,9 @@
 .naws-cron-help .naws-cron-cmd code { word-break: break-all; }
 .naws-cron-help .naws-cron-warn { color: #b45309; }
 /* Own hover/focus rules with two classes: themes and resets must not recolour them. */
-.naws-cron-help .naws-copy-btn { flex-shrink: 0; }
-.naws-cron-help .naws-copy-btn:hover,
-.naws-cron-help .naws-copy-btn:focus {
+.naws-cron-help .naws-cron-copy { flex-shrink: 0; }
+.naws-cron-help .naws-cron-copy:hover,
+.naws-cron-help .naws-cron-copy:focus {
   background: var(--naws-admin-surface);
   border-color: var(--naws-admin-primary);
   color: var(--naws-admin-primary);

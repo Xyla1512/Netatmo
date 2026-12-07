@@ -52,7 +52,7 @@ $naws_cron_rows = [
     <h4><?php esc_html_e( 'Step 1: switch off the visitor trigger', 'xtx-integration-for-netatmo' ); ?></h4>
     <p><?php echo wp_kses_post( __( 'Add this line to <code>wp-config.php</code>, above the line “That’s all, stop editing!”:', 'xtx-integration-for-netatmo' ) ); ?></p>
     <p class="naws-cron-cmd"><code>define( 'DISABLE_WP_CRON', true );</code>
-        <button type="button" class="button naws-copy-btn" data-copy="<?php echo esc_attr( "define( 'DISABLE_WP_CRON', true );" ); ?>"><?php esc_html_e( 'Copy', 'xtx-integration-for-netatmo' ); ?></button></p>
+        <button type="button" class="button naws-cron-copy" data-copy="<?php echo esc_attr( "define( 'DISABLE_WP_CRON', true );" ); ?>"><?php esc_html_e( 'Copy', 'xtx-integration-for-netatmo' ); ?></button></p>
     <p class="naws-cron-warn"><strong><?php esc_html_e( 'Set up step 2 first.', 'xtx-integration-for-netatmo' ); ?></strong>
         <?php esc_html_e( 'Without the cron job at your host, no scheduled task runs at all once this line is in place.', 'xtx-integration-for-netatmo' ); ?></p>
 
@@ -60,7 +60,7 @@ $naws_cron_rows = [
     <?php foreach ( $naws_cron_rows as $naws_cron_row ) : ?>
         <p class="naws-cron-label"><?php echo esc_html( $naws_cron_row[0] ); ?></p>
         <p class="naws-cron-cmd"><code><?php echo esc_html( $naws_cron_row[1] ); ?></code>
-            <button type="button" class="button naws-copy-btn" data-copy="<?php echo esc_attr( $naws_cron_row[1] ); ?>"><?php esc_html_e( 'Copy', 'xtx-integration-for-netatmo' ); ?></button></p>
+            <button type="button" class="button naws-cron-copy" data-copy="<?php echo esc_attr( $naws_cron_row[1] ); ?>"><?php esc_html_e( 'Copy', 'xtx-integration-for-netatmo' ); ?></button></p>
     <?php endforeach; ?>
 
     <h4><?php esc_html_e( 'Where do I find this?', 'xtx-integration-for-netatmo' ); ?></h4>
