@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class NAWS_Importer {
 
     const FETCH_TYPES = [
-        'NAMain'    => [ 'Pressure', 'Humidity' ],
+        'NAMain'    => [ 'Temperature', 'Pressure', 'Humidity' ],
         'NAModule1' => [ 'Temperature', 'min_temp', 'max_temp', 'Humidity' ],
         'NAModule2' => [ 'WindStrength', 'WindAngle', 'GustStrength', 'GustAngle' ],
         'NAModule3' => [ 'sum_rain' ],
@@ -410,7 +410,11 @@ class NAWS_Importer {
             }
 
         } elseif ( $class === 'NAMain' ) {
-            // Main station: pressure + indoor humidity
+            // Main station: indoor temperature, pressure, indoor humidity
+            $temp = $vals['Temperature'] ?? [];
+            if ( ! empty( $temp ) ) {
+                $cols['indoor_temp_avg'] = round( array_sum( $temp ) / count( $temp ), 1 );
+            }
             $press = $vals['Pressure'] ?? $vals['AbsolutePressure'] ?? [];
             // Filter invalid values (only sea-level pressure range)
             $press = array_values( array_filter( $press, fn($v) => $v > 850 && $v < 1100 ) );

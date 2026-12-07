@@ -15,6 +15,9 @@ All notable changes to the XTX Netatmo plugin are documented here.
 - **Call counter.** Every Netatmo request of the plugin is counted over a rolling hour; the import uses it to stay below the limit.
 - **Station time zone.** The plugin remembers the time zone Netatmo reports for each station and warns on the import page when the site's time zone differs.
 
+### Fixed
+- **The import left the base station's indoor temperature empty.** Since 1.6.4 it fetched only pressure and humidity of the base station, so its indoor temperature was filled only for the days the site had recorded live readings itself (on the test site 99 of 984 days) — which also showed in the module comparison. The temperature now comes along in the same call; importing a period again fills it in.
+
 German and Norwegian Bokmål translations included.
 
 ## [2.2.2]

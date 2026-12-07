@@ -76,6 +76,13 @@ $b = NAWS_Importer::day_bounds( '2026-03-01', '2026-03-31', $ber );
 check( 'Tagesgrenzen Beginn', $loc( $b[0] ), '2026-03-01 00:00:00' );
 check( 'Tagesgrenzen Ende',   $loc( $b[1] ), '2026-03-31 23:59:59' );
 check( 'Aussen holt min/max', NAWS_Importer::FETCH_TYPES['NAModule1'], [ 'Temperature', 'min_temp', 'max_temp', 'Humidity' ] );
+// Basisstation: Innentemperatur kommt im selben Aufruf mit (fehlte seit 1.6.4,
+// auf dev waren nur 99 von 984 Tagen aus dem Nachtlauf gefuellt).
+check( 'Basis holt Temperatur', NAWS_Importer::FETCH_TYPES['NAMain'], [ 'Temperature', 'Pressure', 'Humidity' ] );
+$cm = NAWS_Importer::map_to_columns( 'NAMain', [ 'Temperature' => [ 21.0, 22.0 ], 'Pressure' => [ 1012.0 ], 'Humidity' => [ 48.0 ] ] );
+check( 'Basis: Innentemperatur', $cm['indoor_temp_avg'] ?? null, 21.5 );
+check( 'Basis: Luftdruck bleibt', $cm['pressure_avg'], 1012.0 );
+check( 'Basis: Innenfeuchte bleibt', $cm['indoor_humidity_avg'], 48.0 );
 
 // Stations-Zeitzone: 2026-01-10 00:00 Europe/Berlin = 2026-01-09 23:00 UTC.
 // Nach UTC zugeordnet waere es der 09.01. -- genau der Fehler, um den es geht.
