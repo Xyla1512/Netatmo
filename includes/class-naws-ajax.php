@@ -15,7 +15,11 @@ class NAWS_Ajax {
     private function __construct() {
         // Admin-only AJAX
         add_action( 'wp_ajax_naws_sync_now',           [ $this, 'sync_now' ] );
-        add_action( 'wp_ajax_naws_import_chunk',        [ $this, 'import_chunk' ] );
+        add_action( 'wp_ajax_naws_import_start',        [ $this, 'import_start' ] );
+        add_action( 'wp_ajax_naws_import_status',       [ $this, 'import_status' ] );
+        add_action( 'wp_ajax_naws_import_cancel',       [ $this, 'import_cancel' ] );
+        add_action( 'wp_ajax_naws_import_resume',       [ $this, 'import_resume' ] );
+        add_action( 'wp_ajax_naws_import_estimate',     [ $this, 'import_estimate' ] );
         add_action( 'wp_ajax_naws_import_get_jobs',      [ $this, 'import_get_jobs' ] );
         add_action( 'wp_ajax_naws_import_debug',          [ $this, 'import_debug' ] );
         add_action( 'wp_ajax_naws_migrate_readings',      [ $this, 'migrate_readings' ] );
@@ -100,40 +104,65 @@ class NAWS_Ajax {
         ] );
     }
 
-    public function import_chunk() {
+    // ── Background history import (NAWS_Import_Job) ──────────────────────
+
+    /** Nonce + manage_options for every import endpoint. */
+    private function import_guard() {
         check_ajax_referer( 'naws_admin_nonce', 'nonce' );
-        if ( ! current_user_can( 'manage_options' ) ) { wp_send_json_error( [ 'message' => 'Unauthorized.' ], 403 ); }
-
-        $device_id   = sanitize_text_field( wp_unslash( $_POST['device_id']   ?? ''  ) );
-        $module_id   = sanitize_text_field( wp_unslash( $_POST['module_id']   ?? ''  ) );
-        $module_type = sanitize_text_field( wp_unslash( $_POST['module_type'] ?? ''  ) );
-        $date_begin  = intval( $_POST['date_begin'] ?? 0 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-        $date_end    = intval( $_POST['date_end']   ?? time() ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-
-        if ( empty( $device_id ) || empty( $module_id ) || empty( $module_type ) || ! $date_begin ) {
-            wp_send_json_error( [ 'message' => 'Missing required parameters.' ] );
-            return;
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( [ 'message' => 'Unauthorized.' ], 403 );
         }
+    }
 
-        $result = NAWS_Importer::fetch_chunk( $device_id, $module_id, $module_type, $date_begin, $date_end );
+    /** From/To of the request as Y-m-d strings (checked by NAWS_Import_Job::period()). */
+    private function import_period_input() {
+        return [
+            sanitize_text_field( wp_unslash( $_POST['from'] ?? '' ) ), // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in import_guard()
+            sanitize_text_field( wp_unslash( $_POST['to'] ?? '' ) ),   // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in import_guard()
+        ];
+    }
 
-        if ( is_wp_error( $result ) ) {
-            // "skip" errors are informational, not real errors
-            if ( $result->get_error_code() === 'skip' ) {
-                wp_send_json_success( [
-                    'inserted'     => 0,
-                    'rows_fetched' => 0,
-                    'next_begin'   => null,
-                    'skipped'      => true,
-                    'message'      => $result->get_error_message(),
-                ] );
-            } else {
-                wp_send_json_error( [ 'message' => $result->get_error_message() ] );
-            }
-            return;
+    private function import_error( WP_Error $e ) {
+        wp_send_json_error( [ 'message' => $e->get_error_message(), 'code' => $e->get_error_code() ] );
+    }
+
+    public function import_start() {
+        $this->import_guard();
+        [ $from, $to ] = $this->import_period_input();
+        $job = NAWS_Import_Job::start( $from, $to );
+        if ( is_wp_error( $job ) ) {
+            $this->import_error( $job );
         }
+        wp_send_json_success( NAWS_Import_Job::status_for_ui() );
+    }
 
-        wp_send_json_success( $result );
+    /** Status poll of the open import page; also runs a due step (see NAWS_Import_Job). */
+    public function import_status() {
+        $this->import_guard();
+        NAWS_Import_Job::maybe_step();
+        wp_send_json_success( NAWS_Import_Job::status_for_ui() );
+    }
+
+    public function import_cancel() {
+        $this->import_guard();
+        NAWS_Import_Job::cancel();
+        wp_send_json_success( NAWS_Import_Job::status_for_ui() );
+    }
+
+    public function import_resume() {
+        $this->import_guard();
+        NAWS_Import_Job::resume();
+        wp_send_json_success( NAWS_Import_Job::status_for_ui() );
+    }
+
+    public function import_estimate() {
+        $this->import_guard();
+        [ $from, $to ] = $this->import_period_input();
+        $est = NAWS_Import_Job::estimate( $from, $to );
+        if ( is_wp_error( $est ) ) {
+            $this->import_error( $est );
+        }
+        wp_send_json_success( $est );
     }
 
     public function import_debug() {

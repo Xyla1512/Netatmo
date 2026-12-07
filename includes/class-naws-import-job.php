@@ -223,6 +223,87 @@ class NAWS_Import_Job {
         ];
     }
 
+    /**
+     * What the import page shows. Pure.
+     *
+     * @param string $station_tz Zone of the station (dates of the import cursor).
+     * @param string $site_tz    Zone of the site (clock times shown to the user).
+     */
+    public static function ui_state( ?array $job, int $now, int $calls_last_hour, bool $tz_mismatch, string $station_tz, string $site_tz ): array {
+        $state = [
+            'status'          => 'none',
+            'percent'         => 0,
+            'done_calls'      => 0,
+            'total_calls'     => 0,
+            'module'          => '',
+            'from_date'       => '',
+            'next_in'         => 0,
+            'eta'             => 0,
+            'eta_time'        => '',
+            'due_time'        => '',
+            'calls_last_hour' => $calls_last_hour,
+            'stalled_for'     => 0,
+            'inserted'        => 0,
+            'message'         => '',
+            'log'             => [],
+            'tz_mismatch'     => $tz_mismatch,
+            'from'            => '',
+            'to'              => '',
+        ];
+        if ( ! $job ) {
+            return $state;
+        }
+
+        $status = (string) ( $job['status'] ?? 'none' );
+        $total  = (int) ( $job['total'] ?? 0 );
+        $steps  = (int) ( $job['steps'] ?? 0 );
+        $active = in_array( $status, self::ACTIVE, true );
+        $due    = (int) ( $job['next_due'] ?? 0 );
+        $sec    = $job['sections'][ $job['index'] ?? 0 ] ?? null;
+
+        $state['status']      = $status;
+        $state['done_calls']  = $steps;
+        $state['total_calls'] = $total;
+        $state['percent']     = 'done' === $status ? 100 : ( $total > 0 ? (int) round( $steps * 100 / $total ) : 0 );
+        $state['module']      = $sec ? (string) $sec[3] : '';
+        $state['from_date']   = $sec ? self::date_of( (int) $job['cursor'], $station_tz ) : '';
+        $state['inserted']    = (int) ( $job['inserted'] ?? 0 );
+        $state['message']     = (string) ( $job['message'] ?? '' );
+        $state['log']         = $job['log'] ?? [];
+        $state['from']        = (string) ( $job['from'] ?? '' );
+        $state['to']          = (string) ( $job['to'] ?? '' );
+
+        if ( $active ) {
+            $state['next_in']     = max( 0, $due - $now );
+            $state['eta']         = max( $now, $due ) + max( 0, $total - $steps - 1 ) * self::STEP_GAP;
+            $state['eta_time']    = self::time_of( $state['eta'], $site_tz );
+            $state['due_time']    = self::time_of( $due, $site_tz );
+            $state['stalled_for'] = $now - $due > self::STALL_AFTER ? $now - $due : 0;
+        }
+        return $state;
+    }
+
+    /** Do two zones disagree on the clock in winter or summer? Pure. */
+    public static function zones_differ( DateTimeZone $a, DateTimeZone $b ): bool {
+        $year = (int) gmdate( 'Y' );
+        foreach ( [ "$year-01-15 12:00:00", "$year-07-15 12:00:00" ] as $when ) {
+            $t = new DateTimeImmutable( $when, new DateTimeZone( 'UTC' ) );
+            if ( $a->getOffset( $t ) !== $b->getOffset( $t ) ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static function time_of( int $ts, string $tz_name ): string {
+        try {
+            $tz = new DateTimeZone( $tz_name );
+        } catch ( \Exception $e ) {
+            $tz = new DateTimeZone( 'UTC' );
+        }
+        return ( new DateTimeImmutable( '@' . $ts ) )->setTimezone( $tz )->format( 'H:i' );
+    }
+
     private static function log( array $job, int $now, string $level, string $text ): array {
         $log   = $job['log'] ?? [];
         $log[] = [ $now, $level, $text ];
@@ -349,6 +430,26 @@ class NAWS_Import_Job {
             self::schedule( $job );
         }
         return $job;
+    }
+
+    /** ui_state() for the current job, with this site's zones and counter. */
+    public static function status_for_ui(): array {
+        $job        = self::get();
+        $station_id = $job['sections'][0][2] ?? '';
+        if ( '' === $station_id ) {
+            $zones      = get_option( NAWS_Importer::OPT_STATION_TZ, [] );
+            $station_id = is_array( $zones ) && $zones ? (string) array_key_first( $zones ) : '';
+        }
+        $station = NAWS_Importer::station_timezone( (string) $station_id );
+        $site    = naws_timezone();
+        return self::ui_state(
+            $job,
+            time(),
+            NAWS_Call_Counter::count(),
+            self::zones_differ( $station, $site ),
+            $station->getName(),
+            $site->getName()
+        );
     }
 
     public static function mark_notice_seen(): void {

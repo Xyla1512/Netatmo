@@ -152,5 +152,31 @@ check( 'Array -> inserted', $r['inserted'], 7 );
 $r = NAWS_Import_Job::result_from( new WP_Error( 'skip', 'Modultyp' ) );
 check( 'skip -> ok, Abschnitt fertig', [ $r['ok'], $r['next_begin'] ], [ true, null ] );
 
+// ── Stand fuer die Import-Seite ──────────────────────────────────────────
+$run = [ 'status' => 'running', 'steps' => 16, 'total' => 26, 'next_due' => 10120, 'index' => 1,
+         'cursor' => 1741910400, 'inserted' => 900, 'message' => '', 'log' => [ [ 1, 'ok', 'x' ] ],
+         'from' => '2024-03-28', 'to' => '2026-12-06', 'started' => 1, 'finished' => 0 ] + $job;
+$u = NAWS_Import_Job::ui_state( $run, 10000, 27, false, 'UTC', 'UTC' );
+check( 'ui: Status',          $u['status'], 'running' );
+check( 'ui: Prozent',         $u['percent'], 62 );
+check( 'ui: Modul',           $u['module'], 'Wind' );
+check( 'ui: ab Datum',        $u['from_date'], '2025-03-14' );
+check( 'ui: naechster in',    $u['next_in'], 120 );
+check( 'ui: Aufrufe',         $u['calls_last_hour'], 27 );
+check( 'ui: haengt nicht',    $u['stalled_for'], 0 );
+check( 'ui: fertig etwa',     $u['eta'], 10120 + 9 * 180 );
+check( 'ui: Uhrzeit fertig',  $u['eta_time'], gmdate( 'H:i', 10120 + 9 * 180 ) );
+check( 'ui: Uhrzeit naechster', $u['due_time'], gmdate( 'H:i', 10120 ) );
+check( 'ui: knapp ueberfaellig haengt nicht', NAWS_Import_Job::ui_state( $run, 10120 + 100, 0, false, 'UTC', 'UTC' )['stalled_for'], 0 );
+check( 'ui: 25 min ueberfaellig haengt', NAWS_Import_Job::ui_state( $run, 10120 + 1500, 0, false, 'UTC', 'UTC' )['stalled_for'], 1500 );
+check( 'ui: angehalten haengt nicht', NAWS_Import_Job::ui_state( [ 'status' => 'halted' ] + $run, 99999, 0, false, 'UTC', 'UTC' )['stalled_for'], 0 );
+check( 'ui: fertig 100 %', NAWS_Import_Job::ui_state( [ 'status' => 'done' ] + $run, 10000, 0, false, 'UTC', 'UTC' )['percent'], 100 );
+$none = NAWS_Import_Job::ui_state( null, 10000, 3, true, 'UTC', 'UTC' );
+check( 'ui: kein Auftrag', [ $none['status'], $none['calls_last_hour'], $none['tz_mismatch'] ], [ 'none', 3, true ] );
+
+check( 'Zonen gleich',            NAWS_Import_Job::zones_differ( new DateTimeZone( 'Europe/Berlin' ), new DateTimeZone( 'Europe/Paris' ) ), false );
+check( 'Zonen UTC vs Berlin',     NAWS_Import_Job::zones_differ( new DateTimeZone( 'UTC' ), new DateTimeZone( 'Europe/Berlin' ) ), true );
+check( 'Offset +01:00 vs Berlin (Sommerzeit fehlt)', NAWS_Import_Job::zones_differ( new DateTimeZone( '+01:00' ), new DateTimeZone( 'Europe/Berlin' ) ), true );
+
 printf( "\n  %d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );
 exit( $failed > 0 ? 1 : 0 );
