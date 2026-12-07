@@ -288,6 +288,21 @@ class NAWS_API {
     }
 
     /**
+     * Did Netatmo refuse because the user's hourly quota is used up?
+     *
+     * The answer's form from 2027-03-01 is not documented: Netatmo has
+     * historically sent HTTP 403 with error code 26 ("user usage reached"),
+     * HTTP 429 is the usual form elsewhere. Both count. Pure function.
+     *
+     * @param  int      $http_code  HTTP status.
+     * @param  int|null $error_code Netatmo's error.code, if any.
+     * @return bool
+     */
+    public static function is_rate_limited( int $http_code, ?int $error_code ): bool {
+        return 429 === $http_code || 26 === $error_code;
+    }
+
+    /**
      * Get all station data with modules and dashboard_data.
      *
      * Netatmo answers this endpoint with HTTP 503, error code 27 and
@@ -311,6 +326,7 @@ class NAWS_API {
         $url = add_query_arg( [ 'get_favorites' => 'false' ], self::STATIONS_URL );
 
         for ( $attempt = 1; $attempt <= self::MAX_FETCH_ATTEMPTS; $attempt++ ) {
+            NAWS_Call_Counter::record();
             $response = wp_remote_get( $url, [
                 'headers' => [ 'Authorization' => 'Bearer ' . $this->access_token ],
                 'timeout' => 30,
@@ -358,7 +374,13 @@ class NAWS_API {
                     $data['error']['message'] ?? 'Unknown API error',
                     null === $error_code ? '?' : $error_code,
                     $http_code
-                ) );
+                ), [ 'http' => $http_code, 'netatmo' => $error_code ] );
+            }
+
+            // A refusal without a JSON error body (a bare 429 from a proxy, an
+            // HTML error page) must not pass for an account without stations.
+            if ( $http_code >= 400 ) {
+                return new WP_Error( 'api_error', sprintf( 'Netatmo answered HTTP %d without details.', $http_code ), [ 'http' => $http_code, 'netatmo' => null ] );
             }
 
             return $data['body']['devices'] ?? [];
@@ -409,6 +431,7 @@ class NAWS_API {
         // feeds the daily summary and the historical import, where giving up
         // costs a day of a module rather than a single reading.
         for ( $attempt = 1; $attempt <= self::MAX_FETCH_ATTEMPTS; $attempt++ ) {
+            NAWS_Call_Counter::record();
             $response = wp_remote_post( self::MEASURE_URL, [
                 'headers' => [
                     'Authorization' => 'Bearer ' . $this->access_token,
@@ -451,7 +474,7 @@ class NAWS_API {
             // caught above by the status; what reaches here is a body that is
             // broken for some other reason and will not mend itself.
             if ( ! is_array( $data ) ) {
-                return new WP_Error( 'api_error', 'Invalid JSON response: ' . substr( $raw, 0, 200 ) );
+                return new WP_Error( 'api_error', sprintf( 'Invalid JSON response (HTTP %d): %s', $http_code, substr( $raw, 0, 200 ) ), [ 'http' => $http_code, 'netatmo' => null ] );
             }
 
             // Gate on the error key, not on the code: an error without a code
@@ -462,7 +485,7 @@ class NAWS_API {
                     null === $error_code ? '?' : $error_code,
                     $data['error']['message'] ?? 'Unknown error',
                     $http_code
-                ) );
+                ), [ 'http' => $http_code, 'netatmo' => $error_code ] );
             }
 
             return $data['body'] ?? [];

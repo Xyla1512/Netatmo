@@ -186,6 +186,7 @@ class NAWS_Ajax {
         }
 
         // Make raw HTTP request – capture everything
+        NAWS_Call_Counter::record();
         $response = wp_remote_post( 'https://api.netatmo.com/api/getmeasure', [
             'headers' => [
                 'Authorization' => 'Bearer ' . $access_token,

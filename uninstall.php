@@ -33,3 +33,6 @@ foreach ( [ 'dwd', 'rainviewer', 'osm' ] as $naws_source ) {
     delete_transient( 'naws_radar_fails_' . $naws_source );
 }
 wp_unschedule_hook( 'naws_radar_refresh' );
+
+// Bookkeeping of the Netatmo request counter: worthless without the plugin.
+delete_option( 'naws_api_calls' );

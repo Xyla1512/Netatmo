@@ -113,6 +113,16 @@ check( 'HTTP 404 wird nicht wiederholt',
 check( 'eine gelungene Antwort wird nicht wiederholt',
     NAWS_API::retry_delay( 200, null, '', 1 ), null );
 
+// ── Limit erreicht? ──────────────────────────────────────────────────────
+// Netatmo senkt ab 01.03.2027 das Limit auf 100 Aufrufe/Nutzer/Stunde. Welche
+// Form die Ablehnung hat, ist nicht belegt: frueher HTTP 403 mit Code 26
+// ("user usage reached"), ueblich waere 429. Beides zaehlt als Limit.
+check( '429 ist Limit',            NAWS_API::is_rate_limited( 429, null ), true );
+check( '403 + Code 26 ist Limit',  NAWS_API::is_rate_limited( 403, 26 ),  true );
+check( 'Code 26 allein ist Limit', NAWS_API::is_rate_limited( 200, 26 ),  true );
+check( '403 ohne 26 kein Limit',   NAWS_API::is_rate_limited( 403, 13 ),  false );
+check( '503 kein Limit',           NAWS_API::is_rate_limited( 503, 27 ),  false );
+
 // ── Reinheit ─────────────────────────────────────────────────────────────
 // Zweimal dieselbe Frage, zweimal dieselbe Antwort: keine Uhr, kein Zaehler,
 // kein Zustand zwischen den Aufrufen.

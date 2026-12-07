@@ -45,6 +45,7 @@ naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-labels.php' );
 naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-crypto.php' );
 naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-helpers.php' );
 naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-database.php' );
+naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-call-counter.php' );
 naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-api.php' );
 naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-importer-v2.php' );
 naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-cron.php' );
