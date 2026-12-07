@@ -71,6 +71,22 @@ check( 'Aufrufe 985 Tage', NAWS_Import_Job::count_calls( $s ), 1 + 25 );
 check( 'Schaetzung', NAWS_Import_Job::estimate_seconds( 26 ), 25 * 180 );
 check( 'Schaetzung ohne Aufrufe', NAWS_Import_Job::estimate_seconds( 0 ), 0 );
 
+// Andere Anlagen: zwei Stationen in verschiedenen Zeitzonen, drei Innenmodule,
+// kein Wind- und kein Regenmesser. Jedes Modul bekommt seinen Abschnitt in
+// der Zone seiner eigenen Station; ohne Windmesser reicht ein Aufruf je Modul.
+$mods2 = [
+    [ 'A', 'NAMain', 'A', 'Haus' ], [ 'a1', 'NAModule1', 'A', 'Garten' ],
+    [ 'i1', 'NAModule4', 'A', 'Keller' ], [ 'i2', 'NAModule4', 'A', 'Bad' ], [ 'i3', 'NAModule4', 'A', 'Buero' ],
+    [ 'B', 'NAMain', 'B', 'Ferienhaus' ], [ 'b1', 'NAModule1', 'B', 'Terrasse' ],
+];
+$zone2 = fn( $device, $type ) => new DateTimeZone( 'A' === $device ? 'Europe/Berlin' : 'America/New_York' );
+$s2 = NAWS_Import_Job::plan_sections( $mods2, '2024-01-01', '2026-09-11', $zone2 );
+check( 'sieben Module, sieben Abschnitte', count( $s2 ), 7 );
+check( 'ohne Wind: ein Aufruf je Modul', NAWS_Import_Job::count_calls( $s2 ), 7 );
+check( 'Station B in ihrer Zone', ( new DateTimeImmutable( '@' . $s2[5][4] ) )->setTimezone( new DateTimeZone( 'America/New_York' ) )->format( 'Y-m-d H:i' ), '2024-01-01 00:00' );
+check( 'Innenmodul in Zone seiner Station', ( new DateTimeImmutable( '@' . $s2[4][4] ) )->setTimezone( new DateTimeZone( 'Europe/Berlin' ) )->format( 'Y-m-d H:i' ), '2024-01-01 00:00' );
+check( 'nur Basisstation: ein Aufruf', NAWS_Import_Job::count_calls( NAWS_Import_Job::plan_sections( [ [ 'A', 'NAMain', 'A', 'Haus' ] ], '2016-01-01', '2026-09-11', $zone2 ) ), 4 );
+
 // ── Wann laeuft ein Schritt? ─────────────────────────────────────────────
 $job = [ 'status' => 'running', 'next_due' => 1000, 'attempts' => 0, 'index' => 0, 'cursor' => 0,
          'sections' => $s, 'inserted' => 0, 'steps' => 0, 'log' => [], 'message' => '' ];
