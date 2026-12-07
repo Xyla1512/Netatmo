@@ -1,0 +1,156 @@
+<?php
+/**
+ * Tests fuer den Verlauf-Import im Hintergrund (NAWS_Import_Job).
+ *
+ * Netatmo erlaubt ab 01.03.2027 nur noch 100 Aufrufe pro Nutzer und Stunde,
+ * ueber alle Apps des Kontos zusammen, und rechnet den Import voll an
+ * (Ticket 3523508). Empfohlen: 20-30 Import-Aufrufe pro Stunde im Hintergrund.
+ *
+ * Festgelegt (Frank, 2026-12-07): ein Abschnitt alle 3 Minuten; Import wartet,
+ * solange die Website in der letzten Stunde schon 50 Aufrufe gemacht hat;
+ * Limit-Fehler -> 60 Minuten Pause ohne verbrauchten Versuch; andere Fehler
+ * -> neue Versuche nach 3, 10, 30 Minuten, danach angehalten mit Modul und
+ * Datum; nie stillschweigend ueberspringen.
+ *
+ * Geprueft werden die reinen Entscheider; der WordPress-Kleber ist duenn.
+ *
+ *   php tests/test-import-job.php
+ *
+ * @package NAWS
+ */
+
+define( 'ABSPATH', __DIR__ );
+define( 'DAY_IN_SECONDS', 86400 );
+
+function is_wp_error( $x ) { return $x instanceof WP_Error; }
+class WP_Error {
+    private $code; private $msg; private $data;
+    public function __construct( $code = '', $msg = '', $data = null ) { $this->code = $code; $this->msg = $msg; $this->data = $data; }
+    public function get_error_code() { return $this->code; }
+    public function get_error_message() { return $this->msg; }
+    public function get_error_data() { return $this->data; }
+}
+function naws_timezone(): DateTimeZone { return new DateTimeZone( 'UTC' ); }
+
+require_once __DIR__ . '/../includes/class-naws-api.php';
+require_once __DIR__ . '/../includes/class-naws-importer-v2.php';
+require_once __DIR__ . '/../includes/class-naws-import-job.php';
+
+$passed = 0;
+$failed = 0;
+
+function check( string $name, $got, $want ): void {
+    global $passed, $failed;
+    if ( $got === $want ) { $passed++; printf( "  ok    %s\n", $name ); return; }
+    $failed++;
+    printf( "  FAIL  %s\n          erwartet %s, ist %s\n", $name, var_export( $want, true ), var_export( $got, true ) );
+}
+
+echo "\nVerlauf-Import im Hintergrund\n" . str_repeat( '-', 74 ) . "\n";
+
+$ok   = fn( $next, $ins = 1 ) => [ 'ok' => true,  'next_begin' => $next, 'inserted' => $ins, 'kind' => null, 'message' => '' ];
+$fail = fn( $kind )            => [ 'ok' => false, 'next_begin' => null,  'inserted' => 0,    'kind' => $kind, 'message' => 'boom' ];
+
+// ── Abschnitte planen ────────────────────────────────────────────────────
+$mods = [ [ 'b', 'NAMain', 'b', 'Basis' ], [ 'w', 'NAModule2', 'b', 'Wind' ], [ 'x', 'NAPlug', 'b', 'Relais' ] ];
+$s = NAWS_Import_Job::plan_sections( $mods, 0, 985 * 86400 - 1 );
+check( 'Relais uebersprungen', count( $s ), 2 );
+check( 'Basis 1day', $s[0][6], '1day' );
+check( 'Wind 1hour', $s[1][6], '1hour' );
+check( 'Abschnitt traegt Modulname', $s[1][3], 'Wind' );
+check( 'Aufrufe 985 Tage', NAWS_Import_Job::count_calls( $s ), 1 + 25 );
+check( 'Schaetzung', NAWS_Import_Job::estimate_seconds( 26 ), 25 * 180 );
+check( 'Schaetzung ohne Aufrufe', NAWS_Import_Job::estimate_seconds( 0 ), 0 );
+
+// ── Wann laeuft ein Schritt? ─────────────────────────────────────────────
+$job = [ 'status' => 'running', 'next_due' => 1000, 'attempts' => 0, 'index' => 0, 'cursor' => 0,
+         'sections' => $s, 'inserted' => 0, 'steps' => 0, 'log' => [], 'message' => '' ];
+check( 'zu frueh',     NAWS_Import_Job::decide( $job, 999, 0, false ),  'wait' );
+check( 'gesperrt',     NAWS_Import_Job::decide( $job, 1000, 0, true ),  'locked' );
+check( 'Limit',        NAWS_Import_Job::decide( $job, 1000, 50, false ), 'limit' );
+check( 'unter Limit',  NAWS_Import_Job::decide( $job, 1000, 49, false ), 'run' );
+check( 'halted ruht',  NAWS_Import_Job::decide( [ 'status' => 'halted' ] + $job, 5000, 0, false ), 'idle' );
+check( 'done ruht',    NAWS_Import_Job::decide( [ 'status' => 'done' ] + $job, 5000, 0, false ), 'idle' );
+check( 'kein Auftrag', NAWS_Import_Job::decide( [], 5000, 0, false ), 'idle' );
+// Reaktivierung: faelliger Auftrag ohne geplantes Ereignis wird ausgefuehrt.
+check( 'nach Reaktivierung run', NAWS_Import_Job::decide( [ 'status' => 'waiting_limit', 'next_due' => 10 ] + $job, 99999, 0, false ), 'run' );
+check( 'Limit-Pause laeuft weiter', NAWS_Import_Job::decide( [ 'status' => 'paused_rate', 'next_due' => 10 ] + $job, 99999, 0, false ), 'run' );
+
+$skip = NAWS_Import_Job::apply_limit_skip( $job, 2000 );
+check( 'Limit: Status',  $skip['status'], 'waiting_limit' );
+check( 'Limit: 3 min',   $skip['next_due'], 2180 );
+check( 'Limit: Cursor bleibt', $skip['cursor'], 0 );
+
+// ── Ergebnisse verarbeiten ───────────────────────────────────────────────
+$j = NAWS_Import_Job::apply_result( $job, $ok( 40 * 86400, 40 ), 2000 );
+check( 'Erfolg: Cursor vor', $j['cursor'], 40 * 86400 );
+check( 'Erfolg: Abschnitt bleibt', $j['index'], 0 );
+check( 'Erfolg: 3 min spaeter', $j['next_due'], 2180 );
+check( 'Erfolg: Tage gezaehlt', $j['inserted'], 40 );
+check( 'Erfolg: Schritt gezaehlt', $j['steps'], 1 );
+
+$j = NAWS_Import_Job::apply_result( $job, $ok( null ), 2000 );
+check( 'Abschnitt fertig: naechster', $j['index'], 1 );
+check( 'Abschnitt fertig: Cursor = Beginn', $j['cursor'], $s[1][4] );
+check( 'Abschnitt fertig: laeuft', $j['status'], 'running' );
+
+// next_begin hinter dem Abschnittsende zaehlt als fertig.
+$j = NAWS_Import_Job::apply_result( $job, $ok( $s[0][5] + 1 ), 2000 );
+check( 'next_begin hinter Ende: naechster', $j['index'], 1 );
+
+$last = [ 'index' => 1 ] + $job;
+$j = NAWS_Import_Job::apply_result( $last, $ok( null, 0 ), 2000 );
+check( 'letzter Abschnitt: fertig', $j['status'], 'done' );
+check( 'fertig: Zeit', $j['finished'], 2000 );
+
+$j = NAWS_Import_Job::apply_result( $job, $fail( 'rate' ), 2000 );
+check( 'Limit-Fehler: Pause', $j['status'], 'paused_rate' );
+check( 'Limit-Fehler: 60 min', $j['next_due'], 5600 );
+check( 'Limit-Fehler: kein Versuch verbraucht', $j['attempts'], 0 );
+check( 'Limit-Fehler: Cursor bleibt', $j['cursor'], 0 );
+
+$j = $job; $dues = [];
+for ( $i = 0; $i < 4; $i++ ) {
+    $j = NAWS_Import_Job::apply_result( $j, $fail( 'other' ), 2000 );
+    $dues[] = $j['next_due'];
+}
+check( 'Pausen 3, 10, 30 min', array_slice( $dues, 0, 3 ), [ 2180, 2600, 3800 ] );
+check( 'nach 4. Fehlschlag angehalten', $j['status'], 'halted' );
+check( 'Halt: Cursor bleibt', $j['cursor'], 0 );
+check( 'Halt: nennt Modul', strpos( $j['message'], 'Basis' ) !== false, true );
+check( 'Halt: nennt Datum', strpos( $j['message'], '1970-01-01' ) !== false, true );
+
+check( 'Anmeldung: sofort angehalten', NAWS_Import_Job::apply_result( $job, $fail( 'auth' ), 2000 )['status'], 'halted' );
+
+$f = NAWS_Import_Job::apply_result( $job, $fail( 'other' ), 2000 );
+check( 'Erfolg setzt Versuche zurueck', NAWS_Import_Job::apply_result( $f, $ok( 86400 ), 2200 )['attempts'], 0 );
+
+$big = [ 'log' => array_fill( 0, 200, [ 1, 'info', 'x' ] ) ] + $job;
+check( 'Protokoll hoechstens 200', count( NAWS_Import_Job::apply_result( $big, $ok( 86400 ), 2000 )['log'] ), 200 );
+
+// Datum im Protokoll nach Zeitzone: Cursor 2026-01-09 23:00 UTC = 10.01. in Berlin.
+$tzjob = [ 'cursor' => 1767999600 ] + $job;
+$j = NAWS_Import_Job::apply_result( $tzjob, $fail( 'auth' ), 2000, 'Europe/Berlin' );
+check( 'Halt-Datum in Ortszeit', strpos( $j['message'], '2026-01-10' ) !== false, true );
+
+// ── Fehler einordnen ─────────────────────────────────────────────────────
+check( 'classify 429',         NAWS_Import_Job::classify_error( 'api_error', 429, null ), 'rate' );
+check( 'classify 403/26',      NAWS_Import_Job::classify_error( 'api_error', 403, 26 ), 'rate' );
+check( 'classify 503',         NAWS_Import_Job::classify_error( 'api_error', 503, 27 ), 'other' );
+check( 'classify 403 sonst',   NAWS_Import_Job::classify_error( 'api_error', 403, 13 ), 'auth' );
+check( 'classify kein Token',  NAWS_Import_Job::classify_error( 'auth_required', 0, null ), 'auth' );
+check( 'classify Token weg',   NAWS_Import_Job::classify_error( 'no_refresh_token', 0, null ), 'auth' );
+check( 'classify Netz',        NAWS_Import_Job::classify_error( 'http_request_failed', 0, null ), 'other' );
+
+$r = NAWS_Import_Job::result_from( new WP_Error( 'api_error', 'x', [ 'http' => 429, 'netatmo' => null ] ) );
+check( 'WP_Error -> rate', $r['kind'], 'rate' );
+check( 'WP_Error -> nicht ok', $r['ok'], false );
+$r = NAWS_Import_Job::result_from( [ 'inserted' => 7, 'rows_fetched' => 7, 'next_begin' => 123 ] );
+check( 'Array -> ok', $r['ok'], true );
+check( 'Array -> next_begin', $r['next_begin'], 123 );
+check( 'Array -> inserted', $r['inserted'], 7 );
+$r = NAWS_Import_Job::result_from( new WP_Error( 'skip', 'Modultyp' ) );
+check( 'skip -> ok, Abschnitt fertig', [ $r['ok'], $r['next_begin'] ], [ true, null ] );
+
+printf( "\n  %d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );
+exit( $failed > 0 ? 1 : 0 );

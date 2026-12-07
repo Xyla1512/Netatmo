@@ -36,3 +36,9 @@ wp_unschedule_hook( 'naws_radar_refresh' );
 
 // Bookkeeping of the Netatmo request counter: worthless without the plugin.
 delete_option( 'naws_api_calls' );
+
+// Background history import: the job, its lock and the cron heartbeat.
+delete_option( 'naws_import_job' );
+delete_option( 'naws_import_lock' );
+delete_option( 'naws_last_cron_tick' );
+wp_unschedule_hook( 'naws_import_step' );

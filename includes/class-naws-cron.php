@@ -158,6 +158,10 @@ class NAWS_Cron {
         wp_clear_scheduled_hook( self::HOOK_FETCH );
         wp_clear_scheduled_hook( self::HOOK_DAILY );
         wp_unschedule_hook( 'naws_radar_refresh' );
+        // The import job itself stays and goes on after reactivation.
+        if ( class_exists( 'NAWS_Import_Job' ) ) {
+            NAWS_Import_Job::deactivate();
+        }
     }
 
     // ────────────────────────────────────────────────────────────────

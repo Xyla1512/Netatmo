@@ -48,6 +48,7 @@ naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-database.php' );
 naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-call-counter.php' );
 naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-api.php' );
 naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-importer-v2.php' );
+naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-import-job.php' );
 naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-cron.php' );
 naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-astro.php' );
 naws_require( NAWS_PLUGIN_DIR . 'includes/class-naws-calc.php' );
@@ -191,6 +192,7 @@ final class NAWS_Plugin {
 
         // Always boot cron and shortcodes
         NAWS_Cron::instance();
+        NAWS_Import_Job::instance();
         NAWS_Shortcodes::instance();
         NAWS_Ajax::instance();
         NAWS_Rest_API::init();
