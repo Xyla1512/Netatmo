@@ -405,6 +405,9 @@ class NAWS_Import_Job {
         if ( $current && in_array( $current['status'] ?? '', self::ACTIVE, true ) ) {
             return new WP_Error( 'import_running', __( 'An import is already running.', 'xtx-integration-for-netatmo' ) );
         }
+        if ( $current && 'halted' === ( $current['status'] ?? '' ) ) {
+            return new WP_Error( 'import_halted', __( 'A stopped import is waiting. Resume it or cancel it first.', 'xtx-integration-for-netatmo' ) );
+        }
         $p = self::period( $from, $to );
         if ( is_wp_error( $p ) ) {
             return $p;
@@ -567,10 +570,30 @@ class NAWS_Import_Job {
         }
     }
 
+    /**
+     * Whether the cron event must change. The page polls every 10 s; every
+     * write of WordPress's cron option risks losing another plugin's event
+     * written at the same moment, so it is only touched when needed. Pure.
+     */
+    public static function needs_reschedule( ?int $have, int $want, bool $active ): bool {
+        return $active ? $have !== $want : null !== $have;
+    }
+
     private static function schedule( array $job ): void {
+        $active = in_array( $job['status'] ?? '', self::ACTIVE, true );
+        $want   = $active ? max( time(), (int) $job['next_due'] ) : 0;
+        $have   = wp_next_scheduled( self::HOOK );
+        $have   = false === $have ? null : (int) $have;
+        // A due event in the past counts as the right one: WP-Cron runs it.
+        if ( $active && null !== $have && $have <= time() && $want <= time() ) {
+            return;
+        }
+        if ( ! self::needs_reschedule( $have, $want, $active ) ) {
+            return;
+        }
         wp_clear_scheduled_hook( self::HOOK );
-        if ( in_array( $job['status'] ?? '', self::ACTIVE, true ) ) {
-            wp_schedule_single_event( max( time(), (int) $job['next_due'] ), self::HOOK );
+        if ( $active ) {
+            wp_schedule_single_event( $want, self::HOOK );
         }
     }
 

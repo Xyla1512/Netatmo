@@ -20,7 +20,6 @@ class NAWS_Ajax {
         add_action( 'wp_ajax_naws_import_cancel',       [ $this, 'import_cancel' ] );
         add_action( 'wp_ajax_naws_import_resume',       [ $this, 'import_resume' ] );
         add_action( 'wp_ajax_naws_import_estimate',     [ $this, 'import_estimate' ] );
-        add_action( 'wp_ajax_naws_import_get_jobs',      [ $this, 'import_get_jobs' ] );
         add_action( 'wp_ajax_naws_import_debug',          [ $this, 'import_debug' ] );
         add_action( 'wp_ajax_naws_migrate_readings',      [ $this, 'migrate_readings' ] );
         add_action( 'wp_ajax_naws_clear_daily_summary',   [ $this, 'clear_daily_summary' ] );
@@ -472,25 +471,6 @@ class NAWS_Ajax {
             'next_from' => $has_more ? $next_from : null,
             'date_to'   => $date_to,
         ] );
-    }
-
-    public function import_get_jobs() {
-        check_ajax_referer( 'naws_admin_nonce', 'nonce' );
-        if ( ! current_user_can( 'manage_options' ) ) { wp_send_json_error( [ 'message' => 'Unauthorized.' ], 403 ); }
-
-        $date_from = sanitize_text_field( wp_unslash( $_POST['date_from'] ?? ''  ) );
-        $date_to   = sanitize_text_field( wp_unslash( $_POST['date_to']   ?? ''  ) );
-
-        if ( ! $date_from || ! $date_to ) {
-            wp_send_json_error( [ 'message' => 'date_from and date_to required.' ] );
-            return;
-        }
-
-        $date_begin = strtotime( $date_from . ' 00:00:00' );
-        $date_end   = strtotime( $date_to   . ' 23:59:59' );
-
-        $jobs = NAWS_Importer::build_job_list( $date_begin, $date_end );
-        wp_send_json_success( [ 'jobs' => $jobs ] );
     }
 
     public function get_modules() {

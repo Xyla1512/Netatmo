@@ -113,8 +113,17 @@ check( 'Abbrechen', $r['data']['status'] ?? null, 'cancelled' );
 check( 'Abbrechen leert Ereignis', count( $GLOBALS['events'] ), 0 );
 
 $GLOBALS['opts']['naws_import_job'] = [ 'status' => 'halted', 'next_due' => 0 ] + $GLOBALS['opts']['naws_import_job'];
+// Ein alter Tab darf einen angehaltenen Import nicht durch einen neuen ersetzen.
+$r = call( 'import_start', [ 'from' => '2025-01-01', 'to' => '2025-01-31' ] );
+check( 'Start bei angehaltenem Import abgelehnt', $r['data']['code'] ?? null, 'import_halted' );
+
 $r = call( 'import_resume' );
 check( 'Fortsetzen', $r['data']['status'] ?? null, 'running' );
+
+// Toter Endpunkt ist weg.
+check( 'kein naws_import_get_jobs mehr', strpos( file_get_contents( __DIR__ . '/../includes/class-naws-ajax.php' ), 'naws_import_get_jobs' ), false );
+// Deinstallation raeumt die Stations-Zeitzonen mit ab.
+check( 'Deinstallation loescht Zeitzonen', strpos( file_get_contents( __DIR__ . '/../uninstall.php' ), "delete_option( 'naws_station_timezones' )" ) !== false, true );
 
 printf( "\n  %d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );
 exit( $failed > 0 ? 1 : 0 );

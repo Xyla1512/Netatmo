@@ -27,8 +27,9 @@ function check( string $name, $got, $want ): void {
 
 echo "\nCronjob-Befehle\n" . str_repeat( '-', 74 ) . "\n";
 $c = NAWS_Admin::cron_commands( 'https://example.com' );
-check( 'curl', $c['curl'], 'curl -s https://example.com/wp-cron.php?doing_wp_cron >/dev/null 2>&1' );
-check( 'wget', $c['wget'], 'wget -q -O /dev/null https://example.com/wp-cron.php?doing_wp_cron' );
+// Adresse in Anfuehrungszeichen: das ? ist sonst in manchen Shells ein Platzhalter.
+check( 'curl', $c['curl'], 'curl -s "https://example.com/wp-cron.php?doing_wp_cron" >/dev/null 2>&1' );
+check( 'wget', $c['wget'], 'wget -q -O /dev/null "https://example.com/wp-cron.php?doing_wp_cron"' );
 check( 'url',  $c['url'],  'https://example.com/wp-cron.php?doing_wp_cron' );
 check( 'Unterordner mit Schraegstrich', NAWS_Admin::cron_commands( 'https://example.com/wp/' )['url'], 'https://example.com/wp/wp-cron.php?doing_wp_cron' );
 

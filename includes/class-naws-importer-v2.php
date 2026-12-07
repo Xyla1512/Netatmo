@@ -61,6 +61,29 @@ class NAWS_Importer {
         return min( $end, $next->getTimestamp() - 1 );
     }
 
+    /**
+     * Start of the first day with wind data in [$begin, $end], from one
+     * scale=1day call over up to 1024 days. Nothing found: the second after
+     * the searched range (null if that is past $end). On an error the caller
+     * just goes on with $begin.
+     */
+    private static function first_wind_day( $api, string $device_id, string $module_id, int $begin, int $end, DateTimeZone $tz ): ?int {
+        $probe_end = self::chunk_end( $begin, $end, '1day', $tz );
+        $body      = $api->get_measure( $device_id, $module_id, [ 'WindStrength' ], $begin, $probe_end, '1day', false, self::MAX_VALUES, true );
+        if ( is_wp_error( $body ) ) {
+            return $begin;
+        }
+        $days = $body ? array_keys( self::parse_response( $body, [ 'WindStrength' ], self::station_timezone( $device_id ) ) ) : [];
+        sort( $days );
+        foreach ( $days as $day ) {
+            $ts = ( new DateTimeImmutable( $day . ' 00:00:00', $tz ) )->getTimestamp();
+            if ( $ts >= $begin ) {
+                return $ts;
+            }
+        }
+        return $probe_end < $end ? $probe_end + 1 : null;
+    }
+
     /** Zone the values of a module are dated in: station zone for daily values, site zone for the hourly wind. */
     public static function bucket_zone( string $device_id, string $module_type ): DateTimeZone {
         $class = self::classify_module( $module_type );
@@ -174,7 +197,13 @@ class NAWS_Importer {
         if ( empty( $body ) ) {
             // No data in the whole section (module not yet installed, sensor
             // offline, dry spell for rain). Move on to the next section: one
-            // day at a time would cost up to 1024 calls for nothing.
+            // day at a time would cost up to 1024 calls for nothing. For the
+            // hourly wind an empty 40 days usually means a From date before
+            // the gauge existed: one daily call finds its first day instead of
+            // dozens of empty 40-day calls.
+            if ( ! $daily_scale && null !== $next_section ) {
+                $next_section = self::first_wind_day( $api, (string) $device_id, (string) $module_id, $next_section, (int) $date_end, $tz );
+            }
             return [
                 'inserted'     => 0,
                 'rows_fetched' => 0,
@@ -431,7 +460,7 @@ class NAWS_Importer {
             }
 
         } elseif ( $class === 'NAModule3' ) {
-            // scale=1day + type=sum_rain + optimize=true + real_time=true
+            // scale=1day + type=sum_rain + real_time=true (optimize=false)
             // → one value per day = correct daily total in mm
             $rain = array_values( array_filter(
                 $vals['sum_rain'] ?? $vals['Rain'] ?? [],

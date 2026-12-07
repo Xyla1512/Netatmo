@@ -56,8 +56,10 @@ const $ = (sel) => {
   };
   return o;
 };
+let disabledDuring = null;
 $.post = (url, data) => {
   calls.push(data);
+  if (data.action === 'naws_import_start') disabledDuring = node('#naws-start-import').prop.disabled === true;
   const r = (sc.respond && sc.respond[data.action]) || { success: true, data: {} };
   const p = { done(cb) { p._d = cb; return p; }, fail(cb) { p._f = cb; return p; }, always(cb) { p._a = cb; return p; } };
   setImmediate(() => { if (r.http) { p._f && p._f({ status: r.http }); } else { p._d && p._d(r); } p._a && p._a(); });
@@ -84,7 +86,7 @@ if (sc.click) handlers[sc.click + ':click']();
 if (sc.change) handlers[sc.change + ':change']();
 setTimeout(() => {}, 0);
 setImmediate(() => setImmediate(() => {
-  console.log(JSON.stringify({ dom, calls, delays, before }));
+  console.log(JSON.stringify({ dom, calls, delays, before, disabled_during: disabledDuring }));
 }));
 JS;
 
@@ -115,6 +117,7 @@ check( 'Balken 62 %', $d( $r, '#naws-progress-fill' )['css']['width'] ?? null, '
 check( 'Beschriftung 62 %', $has( $d( $r, '#naws-progress-label' )['text'], '62' ), true );
 check( 'Statuszeile nennt Modul', $has( $d( $r, '#naws-import-status-line' )['text'], 'Wind' ), true );
 check( 'Statuszeile nennt Datum', $has( $d( $r, '#naws-import-status-line' )['text'], '2025-03-14' ), true );
+check( 'Statuszeile: laufender Abschnitt 17 von 26', $has( $d( $r, '#naws-import-status-line' )['text'], 'section 17 of 26' ), true );
 check( 'Statuszeile: naechster in 2 min', $has( $d( $r, '#naws-import-status-line' )['text'], 'in 2 min' ), true );
 check( 'Statuszeile: fertig etwa', $has( $d( $r, '#naws-import-status-line' )['text'], '16:40' ), true );
 check( 'Aufrufe angezeigt', $has( $d( $r, '#naws-import-calls' )['text'], '27' ), true );
@@ -171,6 +174,9 @@ check( 'Start sendet Nonce', $start[0]['nonce'] ?? null, 'n' );
 check( 'Fehler sichtbar', $d( $r, '#naws-import-error' )['shown'], true );
 check( 'Fehler nennt Grund', $has( $d( $r, '#naws-import-error' )['text'], 'Bitte gueltigen Zeitraum' ), true );
 check( 'kein Wechsel auf 10 s', in_array( 10000, array_slice( $r['delays'], $r['before'] ), true ), false );
+check( 'Knopf waehrend der Anfrage gesperrt', $r['disabled_during'], true );
+check( 'Knopf danach wieder frei', $d( $r, '#naws-start-import' )['prop']['disabled'] ?? null, false );
+check( 'nach Fehler Stand neu abfragen', in_array( 'naws_import_status', array_column( $r['calls'], 'action' ), true ), true );
 
 $r = run_scenario( $harness, $tmp, [ 'state' => $base, 'click' => '#naws-start-import',
     'respond' => [ 'naws_import_start' => [ 'success' => true, 'data' => $running ] ] ] );

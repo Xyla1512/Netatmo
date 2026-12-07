@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: XTX Integration for Netatmo\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/xtx-integration-for-netatmo\n"
-"POT-Creation-Date: 2026-12-07 16:21+0000\n"
+"POT-Creation-Date: 2026-12-07 16:38+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -57,7 +57,7 @@ msgid "%1$s brought the warmest %2$s day since records began"
 msgstr ""
 
 #. translators: 1: module name, 2: date.
-#: includes/class-naws-import-job.php:133
+#: includes/class-naws-import-job.php:143
 msgid "%1$s from %2$s"
 msgstr ""
 
@@ -86,12 +86,12 @@ msgid "%1$s in review"
 msgstr ""
 
 #. translators: 1: module and date, 2: error message.
-#: includes/class-naws-import-job.php:185
+#: includes/class-naws-import-job.php:199
 msgid "%1$s not loaded: %2$s. Days already saved stay. Resume to try again."
 msgstr ""
 
 #. translators: 1: module and date, 2: error message.
-#: includes/class-naws-import-job.php:176
+#: includes/class-naws-import-job.php:190
 msgid "%1$s not loaded: the connection to Netatmo needs attention (%2$s). Check it under Settings, then resume."
 msgstr ""
 
@@ -141,17 +141,17 @@ msgid "%1$s, last %2$s: from %3$s to %4$s, latest %5$s"
 msgstr ""
 
 #. translators: 1: module and date, 2: number of days saved.
-#: includes/class-naws-import-job.php:142
+#: includes/class-naws-import-job.php:156
 msgid "%1$s: %2$d days saved."
 msgstr ""
 
 #. translators: 1: module and date, 2: error message, 3: minutes.
-#: includes/class-naws-import-job.php:193
+#: includes/class-naws-import-job.php:207
 msgid "%1$s: %2$s – new attempt in %3$d minutes."
 msgstr ""
 
 #. translators: 1: module and date, 2: error message.
-#: includes/class-naws-import-job.php:169
+#: includes/class-naws-import-job.php:183
 msgid "%1$s: Netatmo limit reached (%2$s) – pausing for one hour."
 msgstr ""
 
@@ -442,6 +442,10 @@ msgstr ""
 msgid "A single calendar year; overrides period when set."
 msgstr ""
 
+#: includes/class-naws-import-job.php:409
+msgid "A stopped import is waiting. Resume it or cancel it first."
+msgstr ""
+
 #: admin/views/rest-api-docs.php:38
 msgid "API key revoked. The API is no longer accessible."
 msgstr ""
@@ -547,7 +551,7 @@ msgstr ""
 msgid "Alternate Background"
 msgstr ""
 
-#: includes/class-naws-import-job.php:381
+#: includes/class-naws-import-job.php:406
 msgid "An import is already running."
 msgstr ""
 
@@ -1361,7 +1365,7 @@ msgid "Error Log"
 msgstr ""
 
 #. translators: 1: number of consecutive errors, 2: minutes since the last sync.
-#: includes/class-naws-cron.php:593
+#: includes/class-naws-cron.php:618
 msgid "Error backoff: %1$d consecutive errors, last sync %2$d min ago"
 msgstr ""
 
@@ -1468,7 +1472,7 @@ msgstr ""
 msgid "Fifteen records from the daily summary — hottest day, coldest night, wettest month, longest dry spell, strongest gust and more — each with its date, as tiles or as a table."
 msgstr ""
 
-#: includes/class-naws-admin.php:895
+#: includes/class-naws-admin.php:896
 msgid "File too large. Maximum size: 100 MB."
 msgstr ""
 
@@ -1825,7 +1829,7 @@ msgid "If your host only asks for an address:"
 msgstr ""
 
 #. translators: 1: first day, 2: last day, 3: number of modules, 4: number of Netatmo calls.
-#: includes/class-naws-import-job.php:411
+#: includes/class-naws-import-job.php:439
 msgid "Import %1$s to %2$s started: %3$d modules, %4$d calls."
 msgstr ""
 
@@ -1842,7 +1846,7 @@ msgid "Import Log"
 msgstr ""
 
 #. translators: %d: number of days saved.
-#: admin/views/import.php:257 includes/class-naws-import-job.php:423
+#: admin/views/import.php:257 includes/class-naws-import-job.php:451
 msgid "Import cancelled. %d days already saved stay."
 msgstr ""
 
@@ -1851,7 +1855,7 @@ msgid "Import chunk complete!"
 msgstr ""
 
 #. translators: %d: number of days saved.
-#: admin/views/import.php:255 includes/class-naws-import-job.php:154
+#: admin/views/import.php:255 includes/class-naws-import-job.php:168
 msgid "Import finished: %d days saved."
 msgstr ""
 
@@ -1859,7 +1863,7 @@ msgstr ""
 msgid "Import from File"
 msgstr ""
 
-#: includes/class-naws-import-job.php:437
+#: includes/class-naws-import-job.php:465
 msgid "Import resumed."
 msgstr ""
 
@@ -1911,7 +1915,7 @@ msgstr ""
 msgid "Invalid date format or parameters."
 msgstr ""
 
-#: includes/class-naws-admin.php:874 includes/class-naws-admin.php:889
+#: includes/class-naws-admin.php:875 includes/class-naws-admin.php:890
 msgid "Invalid file. Please select a valid NAWS export file (.json)."
 msgstr ""
 
@@ -2348,7 +2352,7 @@ msgstr ""
 msgid "Netatmo reports too many calls. The import continues at %s."
 msgstr ""
 
-#: includes/class-naws-import-job.php:167
+#: includes/class-naws-import-job.php:181
 msgid "Netatmo reports too many calls. The import continues in one hour."
 msgstr ""
 
@@ -2399,7 +2403,7 @@ msgstr ""
 msgid "Night Mode"
 msgstr ""
 
-#: includes/class-naws-cron.php:615
+#: includes/class-naws-cron.php:640
 msgid "Night mode active (reduced polling)"
 msgstr ""
 
@@ -2471,7 +2475,7 @@ msgstr ""
 msgid "No modules found."
 msgstr ""
 
-#: includes/class-naws-import-job.php:389
+#: includes/class-naws-import-job.php:417
 msgid "No modules to import."
 msgstr ""
 
@@ -2495,7 +2499,7 @@ msgstr ""
 msgid "No state determinable right now — neither station readings nor forecast are available. Nothing would be output."
 msgstr ""
 
-#: includes/class-naws-cron.php:582
+#: includes/class-naws-cron.php:607
 msgid "No successful sync yet"
 msgstr ""
 
@@ -2721,7 +2725,7 @@ msgstr ""
 msgid "Play or pause the rain radar"
 msgstr ""
 
-#: includes/class-naws-import-job.php:358
+#: includes/class-naws-import-job.php:383
 msgid "Please choose a valid period."
 msgstr ""
 
@@ -3411,7 +3415,7 @@ msgid "Sync Now"
 msgstr ""
 
 #. translators: %d: minutes since the last sync.
-#: includes/class-naws-cron.php:621
+#: includes/class-naws-cron.php:646
 msgid "Sync OK (%d min ago)"
 msgstr ""
 
@@ -3620,7 +3624,7 @@ msgstr ""
 msgid "The outdoor temperature is at or below the threshold."
 msgstr ""
 
-#: includes/class-naws-import-job.php:362
+#: includes/class-naws-import-job.php:387
 msgid "The period must end yesterday at the latest, and \"From\" must not be after \"To\"."
 msgstr ""
 
@@ -3740,7 +3744,7 @@ msgstr ""
 msgid "This site already made %d Netatmo calls in the last hour – the import waits a little."
 msgstr ""
 
-#: includes/class-naws-import-job.php:117
+#: includes/class-naws-import-job.php:127
 msgid "This site already made many Netatmo calls in the last hour – the import waits."
 msgstr ""
 
@@ -3944,7 +3948,7 @@ msgid "Warning since %s"
 msgstr ""
 
 #. translators: %d: minutes since the last sync.
-#: includes/class-naws-cron.php:607
+#: includes/class-naws-cron.php:632
 msgid "Warning: last sync %d minutes ago"
 msgstr ""
 

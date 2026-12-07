@@ -28,9 +28,10 @@ function is_wp_error( $x ) { return false; }
 // Gestellte API: zeichnet jeden Aufruf auf und antwortet leer.
 class NAWS_API {
     public static $calls = [];
+    public static $replies = [];
     public function get_measure( $device_id, $module_id, $types, $date_begin, $date_end, $scale = '30min', $optimize = false, $limit = 1024, $real_time = false ) {
         self::$calls[] = compact( 'module_id', 'types', 'date_begin', 'date_end', 'scale', 'optimize', 'real_time' );
-        return [];
+        return self::$replies ? array_shift( self::$replies ) : [];
     }
 }
 
@@ -122,6 +123,32 @@ NAWS_Importer::fetch_chunk( '70:ee', '06:00', 'NAModule2', 0, 2000 * 86400 );
 check( 'Wind 1hour',          NAWS_API::$calls[0]['scale'], '1hour' );
 check( 'Wind 40 Tage',        NAWS_API::$calls[0]['date_end'], 40 * 86400 - 1 );
 check( 'Wind ohne real_time', NAWS_API::$calls[0]['real_time'], false );
+
+// Wind vor Inbetriebnahme: ein leerer 40-Tage-Abschnitt loest EINE Tagesabfrage
+// aus, die den ersten Tag mit Wind findet -- statt Dutzender leerer Abschnitte.
+NAWS_API::$calls   = [];
+NAWS_API::$replies = [ [], [ (string) ( 500 * 86400 ) => [ 3.2 ], (string) ( 501 * 86400 ) => [ 2.0 ] ] ];
+$r = NAWS_Importer::fetch_chunk( '70:ee', '06:00', 'NAModule2', 0, 2000 * 86400 );
+check( 'Wind leer: Suche nach erstem Tag', count( NAWS_API::$calls ), 2 );
+check( 'Suche per Tageswerte', [ NAWS_API::$calls[1]['scale'], NAWS_API::$calls[1]['types'] ], [ '1day', [ 'WindStrength' ] ] );
+check( 'Suche ab Abschnittsende', NAWS_API::$calls[1]['date_begin'], 40 * 86400 );
+check( 'Suche hoechstens 1024 Tage', NAWS_API::$calls[1]['date_end'], ( 40 + 1024 ) * 86400 - 1 );
+check( 'springt zum ersten Windtag', $r['next_begin'], 500 * 86400 );
+
+NAWS_API::$calls   = [];
+NAWS_API::$replies = [ [], [] ];
+$r = NAWS_Importer::fetch_chunk( '70:ee', '06:00', 'NAModule2', 0, 2000 * 86400 );
+check( 'Suche leer: hinter den Suchbereich', $r['next_begin'], ( 40 + 1024 ) * 86400 );
+
+NAWS_API::$calls   = [];
+NAWS_API::$replies = [ [] ];
+$r = NAWS_Importer::fetch_chunk( '70:ee', '06:00', 'NAModule2', 0, 30 * 86400 );
+check( 'letzter Windabschnitt leer: keine Suche', [ count( NAWS_API::$calls ), $r['next_begin'] ], [ 1, null ] );
+
+NAWS_API::$calls   = [];
+NAWS_API::$replies = [ [] ];
+NAWS_Importer::fetch_chunk( '70:ee', '02:00', 'NAModule1', 0, 2000 * 86400 );
+check( 'Tageswerte leer: keine Suche', count( NAWS_API::$calls ), 1 );
 
 printf( "\n  %d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );
 exit( $failed > 0 ? 1 : 0 );

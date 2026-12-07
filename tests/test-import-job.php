@@ -162,6 +162,15 @@ check( 'geloescht',              NAWS_Import_Job::still_current( $mine, null ), 
 // Sperre laenger als der laengste Netatmo-Aufruf (3 x 60 s + 2 x 15 s Pause).
 check( 'Sperre >= 300 s', NAWS_Import_Job::LOCK_TTL >= 300, true );
 
+// Den Cron-Eintrag nur neu schreiben, wenn sich der Zeitpunkt aendert: die
+// Seite fragt alle 10 s, und jedes Schreiben der cron-Option kann andere
+// geplante Aufgaben verlieren.
+check( 'gleicher Zeitpunkt: nichts tun',  NAWS_Import_Job::needs_reschedule( 5000, 5000, true ), false );
+check( 'anderer Zeitpunkt: neu planen',   NAWS_Import_Job::needs_reschedule( 5000, 5180, true ), true );
+check( 'kein Ereignis: planen',           NAWS_Import_Job::needs_reschedule( null, 5000, true ), true );
+check( 'inaktiv mit Ereignis: entfernen', NAWS_Import_Job::needs_reschedule( 5000, 0, false ), true );
+check( 'inaktiv ohne Ereignis: nichts',   NAWS_Import_Job::needs_reschedule( null, 0, false ), false );
+
 // ── Fehler einordnen ─────────────────────────────────────────────────────
 check( 'classify 429',         NAWS_Import_Job::classify_error( 'api_error', 429, null ), 'rate' );
 check( 'classify 403/26',      NAWS_Import_Job::classify_error( 'api_error', 403, 26 ), 'rate' );

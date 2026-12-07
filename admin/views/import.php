@@ -321,7 +321,8 @@ function schedule(s) {
 function statusLine(s) {
     switch (s.status) {
         case 'running':
-            return fmt(I.running, s.module, s.from_date, s.done_calls, s.total_calls)
+            // The section being fetched now: one more than those done.
+            return fmt(I.running, s.module, s.from_date, Math.min(s.done_calls + 1, s.total_calls), s.total_calls)
                 + ' · ' + fmt(I.next, Math.ceil(s.next_in / 60), s.eta_time);
         case 'waiting_limit': return fmt(I.waiting_limit, s.calls_last_hour);
         case 'paused_rate':   return fmt(I.paused_rate, s.due_time);
@@ -384,11 +385,18 @@ function poll() {
         .fail(function () { schedule({ status: 'none' }); });
 }
 
+// Buttons stay locked while a request runs (no double start); after a
+// failure the page asks for the current state (another tab may have started).
+function lock(on) {
+    ['#naws-start-import', '#naws-stop-import', '#naws-resume-import'].forEach(function (sel) { $(sel).prop('disabled', on); });
+}
 function act(action, extra) {
     $('#naws-import-error').hide();
+    lock(true);
     send(action, extra)
-        .done(function (resp) { if (resp && resp.success) { renderStatus(resp.data); } else { fail(resp); } })
-        .fail(function () { fail(null); });
+        .done(function (resp) { if (resp && resp.success) { renderStatus(resp.data); } else { fail(resp); poll(); } })
+        .fail(function () { fail(null); poll(); })
+        .always(function () { lock(false); });
 }
 
 $('#naws-start-import').on('click', function () {

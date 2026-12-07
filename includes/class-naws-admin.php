@@ -582,8 +582,9 @@ class NAWS_Admin {
     public static function cron_commands( string $site_url ): array {
         $url = trailingslashit( $site_url ) . 'wp-cron.php?doing_wp_cron';
         return [
-            'curl' => 'curl -s ' . $url . ' >/dev/null 2>&1',
-            'wget' => 'wget -q -O /dev/null ' . $url,
+            // Quoted: an unquoted ? is a glob character in some shells.
+            'curl' => 'curl -s "' . $url . '" >/dev/null 2>&1',
+            'wget' => 'wget -q -O /dev/null "' . $url . '"',
             'url'  => $url,
         ];
     }

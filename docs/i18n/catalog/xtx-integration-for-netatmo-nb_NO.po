@@ -55,7 +55,7 @@ msgid "%1$s brought the warmest %2$s day since records began"
 msgstr "%1$s ga den varmeste %2$s-dagen siden målingene startet"
 
 #. translators: 1: module name, 2: date.
-#: includes/class-naws-import-job.php:133
+#: includes/class-naws-import-job.php:143
 msgid "%1$s from %2$s"
 msgstr "%1$s fra %2$s"
 
@@ -84,12 +84,12 @@ msgid "%1$s in review"
 msgstr "%1$s i tilbakeblikk"
 
 #. translators: 1: module and date, 2: error message.
-#: includes/class-naws-import-job.php:185
+#: includes/class-naws-import-job.php:199
 msgid "%1$s not loaded: %2$s. Days already saved stay. Resume to try again."
 msgstr "%1$s ikke lastet: %2$s. Dager som allerede er lagret, blir værende. Fortsett for å prøve igjen."
 
 #. translators: 1: module and date, 2: error message.
-#: includes/class-naws-import-job.php:176
+#: includes/class-naws-import-job.php:190
 msgid "%1$s not loaded: the connection to Netatmo needs attention (%2$s). Check it under Settings, then resume."
 msgstr "%1$s ikke lastet: tilkoblingen til Netatmo trenger tilsyn (%2$s). Kontroller den under Innstillinger, og fortsett deretter."
 
@@ -139,17 +139,17 @@ msgid "%1$s, last %2$s: from %3$s to %4$s, latest %5$s"
 msgstr "%1$s, siste %2$s: fra %3$s til %4$s, sist %5$s"
 
 #. translators: 1: module and date, 2: number of days saved.
-#: includes/class-naws-import-job.php:142
+#: includes/class-naws-import-job.php:156
 msgid "%1$s: %2$d days saved."
 msgstr "%1$s: %2$d dager lagret."
 
 #. translators: 1: module and date, 2: error message, 3: minutes.
-#: includes/class-naws-import-job.php:193
+#: includes/class-naws-import-job.php:207
 msgid "%1$s: %2$s – new attempt in %3$d minutes."
 msgstr "%1$s: %2$s – nytt forsøk om %3$d minutter."
 
 #. translators: 1: module and date, 2: error message.
-#: includes/class-naws-import-job.php:169
+#: includes/class-naws-import-job.php:183
 msgid "%1$s: Netatmo limit reached (%2$s) – pausing for one hour."
 msgstr "%1$s: Netatmo-grensen er nådd (%2$s) – pause i én time."
 
@@ -440,6 +440,10 @@ msgstr "En måned i tilbakeblikk: middeltemperatur, høyeste og laveste temperat
 msgid "A single calendar year; overrides period when set."
 msgstr "Et enkelt kalenderår; overstyrer period når det er satt."
 
+#: includes/class-naws-import-job.php:409
+msgid "A stopped import is waiting. Resume it or cancel it first."
+msgstr "En stoppet import venter. Fortsett eller avbryt den først."
+
 #: admin/views/rest-api-docs.php:38
 msgid "API key revoked. The API is no longer accessible."
 msgstr "API-nøkkelen er tilbakekalt. API-et er ikke lenger tilgjengelig."
@@ -545,7 +549,7 @@ msgstr "Dager som allerede er importert, trenger ikke importeres på nytt. En ny
 msgid "Alternate Background"
 msgstr "Alternativ bakgrunn"
 
-#: includes/class-naws-import-job.php:381
+#: includes/class-naws-import-job.php:406
 msgid "An import is already running."
 msgstr "En import kjører allerede."
 
@@ -1359,7 +1363,7 @@ msgid "Error Log"
 msgstr "Feillogg"
 
 #. translators: 1: number of consecutive errors, 2: minutes since the last sync.
-#: includes/class-naws-cron.php:593
+#: includes/class-naws-cron.php:618
 msgid "Error backoff: %1$d consecutive errors, last sync %2$d min ago"
 msgstr "Feil-backoff: %1$d feil på rad, siste sync %2$d min. siden"
 
@@ -1466,7 +1470,7 @@ msgstr "Henting feiler"
 msgid "Fifteen records from the daily summary — hottest day, coldest night, wettest month, longest dry spell, strongest gust and more — each with its date, as tiles or as a table."
 msgstr "Femten rekorder fra dagssammendraget — varmeste dag, kaldeste natt, våteste måned, lengste tørkeperiode, sterkeste vindkast og mer — hver med sin dato, som fliser eller som tabell."
 
-#: includes/class-naws-admin.php:895
+#: includes/class-naws-admin.php:896
 msgid "File too large. Maximum size: 100 MB."
 msgstr "Filen er for stor. Maksimal størrelse: 100 MB."
 
@@ -1823,7 +1827,7 @@ msgid "If your host only asks for an address:"
 msgstr "Hvis verten din bare vil ha en adresse:"
 
 #. translators: 1: first day, 2: last day, 3: number of modules, 4: number of Netatmo calls.
-#: includes/class-naws-import-job.php:411
+#: includes/class-naws-import-job.php:439
 msgid "Import %1$s to %2$s started: %3$d modules, %4$d calls."
 msgstr "Import %1$s til %2$s startet: %3$d moduler, %4$d kall."
 
@@ -1840,7 +1844,7 @@ msgid "Import Log"
 msgstr "Importlogg"
 
 #. translators: %d: number of days saved.
-#: admin/views/import.php:257 includes/class-naws-import-job.php:423
+#: admin/views/import.php:257 includes/class-naws-import-job.php:451
 msgid "Import cancelled. %d days already saved stay."
 msgstr "Import avbrutt. %d dager som allerede er lagret, blir værende."
 
@@ -1849,7 +1853,7 @@ msgid "Import chunk complete!"
 msgstr "Import-del fullført!"
 
 #. translators: %d: number of days saved.
-#: admin/views/import.php:255 includes/class-naws-import-job.php:154
+#: admin/views/import.php:255 includes/class-naws-import-job.php:168
 msgid "Import finished: %d days saved."
 msgstr "Import ferdig: %d dager lagret."
 
@@ -1857,7 +1861,7 @@ msgstr "Import ferdig: %d dager lagret."
 msgid "Import from File"
 msgstr "Importer fra fil"
 
-#: includes/class-naws-import-job.php:437
+#: includes/class-naws-import-job.php:465
 msgid "Import resumed."
 msgstr "Import gjenopptatt."
 
@@ -1909,7 +1913,7 @@ msgstr "Interaktive årssammenligningsdiagrammer for temperatur, lufttrykk og ne
 msgid "Invalid date format or parameters."
 msgstr "Ugyldig datoformat eller parametere."
 
-#: includes/class-naws-admin.php:874 includes/class-naws-admin.php:889
+#: includes/class-naws-admin.php:875 includes/class-naws-admin.php:890
 msgid "Invalid file. Please select a valid NAWS export file (.json)."
 msgstr "Ugyldig fil. Velg en gyldig NAWS-eksportfil (.json)."
 
@@ -2346,7 +2350,7 @@ msgstr "Netatmo-historikkimport stoppet: %s"
 msgid "Netatmo reports too many calls. The import continues at %s."
 msgstr "Netatmo melder for mange kall. Importen fortsetter kl. %s."
 
-#: includes/class-naws-import-job.php:167
+#: includes/class-naws-import-job.php:181
 msgid "Netatmo reports too many calls. The import continues in one hour."
 msgstr "Netatmo melder for mange kall. Importen fortsetter om én time."
 
@@ -2397,7 +2401,7 @@ msgstr "Neste supermåne"
 msgid "Night Mode"
 msgstr "Nattmodus"
 
-#: includes/class-naws-cron.php:615
+#: includes/class-naws-cron.php:640
 msgid "Night mode active (reduced polling)"
 msgstr "Nattmodus aktiv (redusert polling)"
 
@@ -2469,7 +2473,7 @@ msgstr "Ingen moduler funnet."
 msgid "No modules found."
 msgstr "Ingen moduler funnet."
 
-#: includes/class-naws-import-job.php:389
+#: includes/class-naws-import-job.php:417
 msgid "No modules to import."
 msgstr "Ingen moduler å importere."
 
@@ -2493,7 +2497,7 @@ msgstr "Ingen cron-jobb hos verten ennå – WP-Cron kjører når besøkende åp
 msgid "No state determinable right now — neither station readings nor forecast are available. Nothing would be output."
 msgstr "Ingen tilstand kan fastslås nå — verken stasjonsmålinger eller varsel foreligger. Ingenting ville blitt vist."
 
-#: includes/class-naws-cron.php:582
+#: includes/class-naws-cron.php:607
 msgid "No successful sync yet"
 msgstr "Ingen vellykket sync ennå"
 
@@ -2719,7 +2723,7 @@ msgstr "Avspillingsknapp – symbol"
 msgid "Play or pause the rain radar"
 msgstr "Spill av eller pause nedbørsradaren"
 
-#: includes/class-naws-import-job.php:358
+#: includes/class-naws-import-job.php:383
 msgid "Please choose a valid period."
 msgstr "Velg en gyldig periode."
 
@@ -3409,7 +3413,7 @@ msgid "Sync Now"
 msgstr "Synkroniser nå"
 
 #. translators: %d: minutes since the last sync.
-#: includes/class-naws-cron.php:621
+#: includes/class-naws-cron.php:646
 msgid "Sync OK (%d min ago)"
 msgstr "Sync OK (%d min. siden)"
 
@@ -3618,7 +3622,7 @@ msgstr "Utetemperaturen er på eller over terskelen."
 msgid "The outdoor temperature is at or below the threshold."
 msgstr "Utetemperaturen er på eller under terskelen."
 
-#: includes/class-naws-import-job.php:362
+#: includes/class-naws-import-job.php:387
 msgid "The period must end yesterday at the latest, and \"From\" must not be after \"To\"."
 msgstr "Perioden må slutte senest i går, og «Fra» kan ikke være etter «Til»."
 
@@ -3738,7 +3742,7 @@ msgstr "Denne serveren kjenner ikke metoden aes-256-gcm. Tilgangsdata kan ikke l
 msgid "This site already made %d Netatmo calls in the last hour – the import waits a little."
 msgstr "Dette nettstedet har allerede gjort %d Netatmo-kall siste time – importen venter litt."
 
-#: includes/class-naws-import-job.php:117
+#: includes/class-naws-import-job.php:127
 msgid "This site already made many Netatmo calls in the last hour – the import waits."
 msgstr "Dette nettstedet har allerede gjort mange Netatmo-kall siste time – importen venter."
 
@@ -3942,7 +3946,7 @@ msgid "Warning since %s"
 msgstr "Varsel siden %s"
 
 #. translators: %d: minutes since the last sync.
-#: includes/class-naws-cron.php:607
+#: includes/class-naws-cron.php:632
 msgid "Warning: last sync %d minutes ago"
 msgstr "Advarsel: Siste sync %d minutter siden"
 
