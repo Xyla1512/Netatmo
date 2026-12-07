@@ -252,4 +252,31 @@
         update();
     })();
 
+    // Copy buttons of the cron-job help (admin/views/partials/cron-help.php).
+    // navigator.clipboard needs a secure context; on a plain-http admin a
+    // temporary textarea and execCommand still work.
+    $(document).on('click', '.naws-copy-btn', function () {
+        var btn  = this;
+        var text = btn.getAttribute('data-copy') || '';
+        var label = btn.getAttribute('data-label') || btn.textContent;
+        btn.setAttribute('data-label', label);
+        var done = function () {
+            btn.textContent = nawsAdmin.strings.sc_copied;
+            setTimeout(function () { btn.textContent = label; }, 2000);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(done);
+            return;
+        }
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        if (document.execCommand('copy')) { done(); }
+        document.body.removeChild(ta);
+    });
+
 })(jQuery);

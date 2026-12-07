@@ -233,8 +233,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                     </select>
                                     <p class="description"><?php esc_html_e( 'Minimum: 5 minutes. Note: Netatmo updates sensors every 5 minutes.', 'xtx-integration-for-netatmo' ); ?></p>
                                     <p class="description"><?php esc_html_e( 'A backoff kicks in automatically on trouble: after 3 consecutive errors the interval doubles (up to 120 minutes) and resets on the first success. This applies whether or not night mode is on.', 'xtx-integration-for-netatmo' ); ?></p>
-                                    <?php // Raw output: the text carries <code> markup, so it goes through wp_kses_post(). ?>
-                                    <p class="description"><?php echo wp_kses_post( __( 'WP-Cron is triggered by page views, not by a clock: if nobody opens the site, no fetch happens — during quiet nights possibly for hours. Night mode then has nothing left to slow down, and a gap appears in the readings; the daily summary retrieves the missing values from the Netatmo API later. The schedule only becomes reliable once <code>define( \'DISABLE_WP_CRON\', true );</code> is set in <code>wp-config.php</code> and a real server cron calls <code>wp-cron.php</code> at the interval you want.', 'xtx-integration-for-netatmo' ) ); ?></p>
+                                    <p class="description"><?php esc_html_e( 'WP-Cron only runs when someone opens the site, so quiet sites get gaps. A cron job at your host fixes that:', 'xtx-integration-for-netatmo' ); ?></p>
+                                    <?php $naws_cron_help_context = 'settings'; include NAWS_PLUGIN_DIR . 'admin/views/partials/cron-help.php'; ?>
                                 </td>
                             </tr>
                             <tr>

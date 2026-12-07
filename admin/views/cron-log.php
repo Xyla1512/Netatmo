@@ -40,8 +40,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
         </table>
         <?php endif; ?>
 
-        <?php // Explains gaps in the table above. Raw output: the text carries <code> markup. ?>
-        <p class="description" style="padding:0 1.25rem 1rem;"><?php echo wp_kses_post( __( 'WP-Cron is triggered by page views, not by a clock: if nobody opens the site, no fetch happens — during quiet nights possibly for hours. Night mode then has nothing left to slow down, and a gap appears in the readings; the daily summary retrieves the missing values from the Netatmo API later. The schedule only becomes reliable once <code>define( \'DISABLE_WP_CRON\', true );</code> is set in <code>wp-config.php</code> and a real server cron calls <code>wp-cron.php</code> at the interval you want.', 'xtx-integration-for-netatmo' ) ); ?></p>
+        <p class="description" style="padding:0 1.25rem;"><?php esc_html_e( 'WP-Cron only runs when someone opens the site, so quiet sites get gaps. A cron job at your host fixes that:', 'xtx-integration-for-netatmo' ); ?></p>
+        <?php $naws_cron_help_context = 'cron-log'; include NAWS_PLUGIN_DIR . 'admin/views/partials/cron-help.php'; ?>
     </div>
 
     <div class="naws-admin-panel" id="naws-error-log" style="margin-top:1rem;">

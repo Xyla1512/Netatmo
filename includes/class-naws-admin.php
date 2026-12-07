@@ -23,6 +23,7 @@ class NAWS_Admin {
         add_action( 'admin_post_naws_manual_sync',   [ $this, 'handle_manual_sync' ] );
         add_action( 'admin_post_naws_import_historical', [ $this, 'handle_import_historical' ] );
         add_action( 'admin_post_naws_disconnect',    [ $this, 'handle_disconnect' ] );
+        add_action( 'admin_post_naws_import_notice_seen', [ $this, 'handle_import_notice_seen' ] );
         add_action( 'admin_post_naws_clear_error_log', [ $this, 'handle_clear_error_log' ] );
         add_action( 'admin_post_naws_export_weather', [ $this, 'handle_export_weather' ] );
         add_action( 'admin_post_naws_export_full',    [ $this, 'handle_export_full' ] );
@@ -512,6 +513,79 @@ class NAWS_Admin {
 
     public function admin_notices() {
         settings_errors( 'naws' );
+
+        if ( ! current_user_can( 'manage_options' ) || ! class_exists( 'NAWS_Import_Job' ) ) {
+            return;
+        }
+        $notice = self::import_notice( NAWS_Import_Job::get() );
+        if ( ! $notice ) {
+            return;
+        }
+        $link = $notice['dismissible']
+            ? wp_nonce_url( admin_url( 'admin-post.php?action=naws_import_notice_seen' ), 'naws_import_notice_seen' )
+            : admin_url( 'admin.php?page=naws-import' );
+        $label = $notice['dismissible']
+            ? __( 'Hide this notice', 'xtx-integration-for-netatmo' )
+            : __( 'Open the import page', 'xtx-integration-for-netatmo' );
+        printf(
+            '<div class="notice notice-%1$s naws-import-notice"><p>%2$s <a href="%3$s">%4$s</a></p></div>',
+            esc_attr( $notice['type'] ),
+            esc_html( $notice['text'] ),
+            esc_url( $link ),
+            esc_html( $label )
+        );
+    }
+
+    /**
+     * The import notice shown on every admin screen, or null. Pure.
+     *
+     * A halted import stays visible until it is resumed or cancelled; a
+     * finished one is announced once and can be hidden.
+     *
+     * @return array|null [ type => warning|success, text, dismissible ]
+     */
+    public static function import_notice( ?array $job ): ?array {
+        $status = $job['status'] ?? '';
+        if ( 'halted' === $status ) {
+            return [
+                'type'        => 'warning',
+                /* translators: %s: what stopped, with module name and date. */
+                'text'        => sprintf( __( 'Netatmo history import stopped: %s', 'xtx-integration-for-netatmo' ), (string) ( $job['message'] ?? '' ) ),
+                'dismissible' => false,
+            ];
+        }
+        if ( 'done' === $status && empty( $job['notice_seen'] ) ) {
+            return [
+                'type'        => 'success',
+                /* translators: %d: number of days saved. */
+                'text'        => sprintf( __( 'Netatmo history import finished: %d days saved.', 'xtx-integration-for-netatmo' ), (int) ( $job['inserted'] ?? 0 ) ),
+                'dismissible' => true,
+            ];
+        }
+        return null;
+    }
+
+    /** "Hide this notice" link of the finished-import notice. */
+    public function handle_import_notice_seen() {
+        check_admin_referer( 'naws_import_notice_seen' );
+        if ( ! current_user_can( 'manage_options' ) ) wp_die( 'Unauthorized' );
+        NAWS_Import_Job::mark_notice_seen();
+        wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=naws-import' ) );
+        exit;
+    }
+
+    /**
+     * Server cron commands for this site. Pure.
+     *
+     * @return array [ curl, wget, url ]
+     */
+    public static function cron_commands( string $site_url ): array {
+        $url = trailingslashit( $site_url ) . 'wp-cron.php?doing_wp_cron';
+        return [
+            'curl' => 'curl -s ' . $url . ' >/dev/null 2>&1',
+            'wget' => 'wget -q -O /dev/null ' . $url,
+            'url'  => $url,
+        ];
     }
 
     // ----------------------------------------------------------------

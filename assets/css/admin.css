@@ -1222,3 +1222,32 @@
 .naws-cmp-row select { min-width: 12em; }
 .naws-cmp-preview { margin-top: 14px; min-height: 40px; }
 .naws-cmp-preview[aria-busy="true"] { opacity: .55; transition: opacity .2s; }
+
+/* ── Cron-job help (admin/views/partials/cron-help.php) ─────────────── */
+.naws-cron-help {
+  margin: 0.75rem 0;
+  border: 1px solid var(--naws-admin-border);
+  border-radius: var(--naws-admin-radius);
+  background: var(--naws-admin-surface2);
+  padding: 0.5rem 1rem;
+}
+#naws-cron-help-cron-log { margin: 0.75rem 1.25rem 1rem; }
+.naws-cron-help > summary { cursor: pointer; font-weight: 600; color: var(--naws-admin-text); }
+.naws-cron-help h4 { margin: 1rem 0 0.25rem; }
+.naws-cron-help p { margin: 0.25rem 0; }
+.naws-cron-help .naws-cron-state { margin: 0.75rem 0 0.5rem; display: flex; gap: 0.4rem; align-items: center; }
+.naws-cron-state-real_ok .dashicons { color: var(--naws-admin-success); }
+.naws-cron-state-real_stalled .dashicons { color: #b45309; }
+.naws-cron-state-visitors .dashicons { color: var(--naws-admin-primary); }
+.naws-cron-help .naws-cron-label { color: var(--naws-admin-muted); margin-top: 0.5rem; }
+.naws-cron-help .naws-cron-cmd { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.naws-cron-help .naws-cron-cmd code { word-break: break-all; }
+.naws-cron-help .naws-cron-warn { color: #b45309; }
+/* Own hover/focus rules with two classes: themes and resets must not recolour them. */
+.naws-cron-help .naws-copy-btn { flex-shrink: 0; }
+.naws-cron-help .naws-copy-btn:hover,
+.naws-cron-help .naws-copy-btn:focus {
+  background: var(--naws-admin-surface);
+  border-color: var(--naws-admin-primary);
+  color: var(--naws-admin-primary);
+}
