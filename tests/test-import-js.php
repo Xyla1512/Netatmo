@@ -194,6 +194,14 @@ check( 'Schaetzung fragt an', in_array( 'naws_import_estimate', array_column( $r
 check( 'Schaetzung zeigt Aufrufe', $has( $d( $r, '#naws-import-estimate' )['text'], '26' ), true );
 check( 'Schaetzung zeigt Dauer', $has( $d( $r, '#naws-import-estimate' )['text'], '1.3 h' ) || $has( $d( $r, '#naws-import-estimate' )['text'], '1,3 h' ), true );
 
+echo "
+Seitentext
+" . str_repeat( '-', 74 ) . "
+";
+// Ein Neuimport ueberschreibt Tageszeilen; die Tabelle vorher zu leeren
+// loescht nur Daten. Die Seite darf das nicht empfehlen.
+check( 'kein Rat, vor dem Neuimport zu leeren', strpos( $src, 'vor einem Neuimport empfehlen wir' ), false );
+
 @unlink( $tmp );
 echo "\n" . str_repeat( '-', 74 ) . "\n";
 printf( "%d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );

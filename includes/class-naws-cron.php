@@ -180,11 +180,32 @@ class NAWS_Cron {
      * @param bool $wp_cron_disabled DISABLE_WP_CRON is set.
      * @param int  $last_tick        Last cron-context run of a plugin hook (0 = never).
      */
-    public static function cron_status( bool $wp_cron_disabled, int $last_tick, int $now ): string {
+    public static function cron_status( bool $wp_cron_disabled, int $last_tick, int $now, int $fresh = self::CRON_TICK_FRESH ): string {
         if ( ! $wp_cron_disabled ) {
             return 'visitors';
         }
-        return ( $last_tick > 0 && $now - $last_tick <= self::CRON_TICK_FRESH ) ? 'real_ok' : 'real_stalled';
+        return ( $last_tick > 0 && $now - $last_tick <= $fresh ) ? 'real_ok' : 'real_stalled';
+    }
+
+    /**
+     * How old the cron heartbeat may be before the help warns. The tick is
+     * written when a plugin hook runs, so on a 60-minute fetch interval a
+     * working cron job only shows up once an hour. Pure.
+     *
+     * @param int $interval_min Effective fetch interval in minutes (backoff included).
+     */
+    public static function tick_freshness( int $interval_min ): int {
+        return max( self::CRON_TICK_FRESH, 2 * $interval_min * MINUTE_IN_SECONDS + 300 );
+    }
+
+    /** Effective fetch interval in minutes: the backoff interval if one is set, else the configured one. */
+    public static function effective_interval(): int {
+        $state = self::get_polling_state();
+        if ( (int) $state['current_interval'] > 0 ) {
+            return max( 1, intdiv( (int) $state['current_interval'], MINUTE_IN_SECONDS ) ); // stored in seconds
+        }
+        $opts = get_option( 'naws_settings', [] );
+        return self::normalise_interval( $opts['cron_interval'] ?? self::DEFAULT_INTERVAL );
     }
 
     /** Remember that a plugin hook just ran inside a cron request. */
@@ -488,9 +509,11 @@ class NAWS_Cron {
                 $jobs      = NAWS_Importer::build_job_list( $day_start, $day_end );
                 $ok        = 0;
                 foreach ( $jobs as $job ) {
+                    // Each module's window in the zone its values are dated in.
+                    [ $s, $e ] = self::daily_window( $yesterday, NAWS_Importer::bucket_zone( (string) $job['device_id'], (string) $job['module_type'] ) );
                     $r = NAWS_Importer::fetch_chunk(
                         $job['device_id'], $job['module_id'], $job['module_type'],
-                        $day_start, $day_end
+                        $s, $e
                     );
                     if ( ! is_wp_error( $r ) ) $ok++;
                 }
@@ -520,12 +543,14 @@ class NAWS_Cron {
         $errors  = [];
 
         foreach ( $jobs as $job ) {
+            // Each module's window in the zone its values are dated in.
+            [ $s, $e ] = self::daily_window( $yesterday, NAWS_Importer::bucket_zone( (string) $job['device_id'], (string) $job['module_type'] ) );
             $result = NAWS_Importer::fetch_chunk(
                 $job['device_id'],
                 $job['module_id'],
                 $job['module_type'],
-                $day_start,
-                $day_end
+                $s,
+                $e
             );
 
             if ( is_wp_error( $result ) ) {

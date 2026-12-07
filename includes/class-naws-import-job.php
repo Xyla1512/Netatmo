@@ -23,7 +23,7 @@ class NAWS_Import_Job {
     const OPTION      = 'naws_import_job';
     const HOOK        = 'naws_import_step';
     const LOCK        = 'naws_import_lock';
-    const LOCK_TTL    = 120;
+    const LOCK_TTL    = 300; // longer than the slowest getmeasure: 3 x 60 s timeout + 2 x 15 s pause
     const STEP_GAP    = 180;
     const CALL_LIMIT  = 50;
     const RATE_PAUSE  = 3600;
@@ -60,16 +60,25 @@ class NAWS_Import_Job {
     /**
      * Split the period into sections, module by module.
      *
-     * @param  array $modules [ module_id, module_type, device_id, module_name ] each.
-     * @return array          [ module_id, module_type, device_id, module_name, begin, end, scale ] each.
+     * Each module's bounds are midnight to midnight in the zone its values
+     * are dated in (station zone for daily values, site zone for the wind):
+     * bounds in another zone would miss the first day and reach into today.
+     *
+     * @param  array         $modules [ module_id, module_type, device_id, module_name ] each.
+     * @param  string        $from    First day, Y-m-d.
+     * @param  string        $to      Last day, Y-m-d.
+     * @param  callable|null $zone_of ( device_id, module_type ) => DateTimeZone; default NAWS_Importer::bucket_zone().
+     * @return array                   [ module_id, module_type, device_id, module_name, begin, end, scale ] each.
      */
-    public static function plan_sections( array $modules, int $begin, int $end ): array {
+    public static function plan_sections( array $modules, string $from, string $to, ?callable $zone_of = null ): array {
+        $zone_of  = $zone_of ?? [ 'NAWS_Importer', 'bucket_zone' ];
         $sections = [];
         foreach ( $modules as $m ) {
             $class = NAWS_Importer::classify_module( $m[1] );
             if ( ! $class ) {
                 continue;
             }
+            [ $begin, $end ] = NAWS_Importer::day_bounds( $from, $to, $zone_of( (string) $m[2], (string) $m[1] ) );
             $sections[] = [ $m[0], $m[1], $m[2], $m[3], $begin, $end, NAWS_Importer::scale_for( $class ) ];
         }
         return $sections;
@@ -79,8 +88,9 @@ class NAWS_Import_Job {
     public static function count_calls( array $sections ): int {
         $calls = 0;
         foreach ( $sections as $s ) {
-            $span   = DAY_IN_SECONDS * NAWS_Importer::days_per_chunk( $s[6] );
-            $calls += (int) ceil( ( $s[5] - $s[4] + 1 ) / $span );
+            // Calendar days; round() absorbs the hour a DST change adds or takes.
+            $days   = (int) round( ( $s[5] - $s[4] + 1 ) / DAY_IN_SECONDS );
+            $calls += (int) ceil( $days / NAWS_Importer::days_per_chunk( $s[6] ) );
         }
         return $calls;
     }
@@ -133,7 +143,11 @@ class NAWS_Import_Job {
             sprintf( __( '%1$s from %2$s', 'xtx-integration-for-netatmo' ), $section[3], self::date_of( (int) $job['cursor'], $tz_name ) ) : '';
 
         if ( ! empty( $r['ok'] ) ) {
-            $job['inserted'] = (int) ( $job['inserted'] ?? 0 ) + (int) $r['inserted'];
+            // Days, not module-days: every module covers the same days, so the
+            // count is that of the module with the most saved.
+            $mod = $section ? (string) $section[0] : '';
+            $job['inserted_by'][ $mod ] = (int) ( $job['inserted_by'][ $mod ] ?? 0 ) + (int) $r['inserted'];
+            $job['inserted'] = (int) max( $job['inserted_by'] );
             $job['steps']    = (int) ( $job['steps'] ?? 0 ) + 1;
             $job['attempts'] = 0;
             $job['status']   = 'running';
@@ -191,6 +205,17 @@ class NAWS_Import_Job {
         $job['next_due'] = $now + $wait;
         return self::log( $job, $now, 'warn', /* translators: 1: module and date, 2: error message, 3: minutes. */
                 sprintf( __( '%1$s: %2$s – new attempt in %3$d minutes.', 'xtx-integration-for-netatmo' ), $where, $r['message'], intdiv( $wait, 60 ) ) );
+    }
+
+    /**
+     * Whether the job a step started from is still the stored one. A cancel
+     * (or a cancel and a new start) while the step waited for Netatmo must
+     * not be overwritten by that step's result.
+     */
+    public static function still_current( array $before, ?array $now ): bool {
+        return $now
+            && in_array( $now['status'] ?? '', self::ACTIVE, true )
+            && ( $now['started'] ?? null ) === ( $before['started'] ?? null );
     }
 
     /** rate | auth | other */
@@ -349,7 +374,7 @@ class NAWS_Import_Job {
         return $out;
     }
 
-    /** Unix bounds of a Y-m-d range in the site zone, or WP_Error. */
+    /** Checks a Y-m-d range (site zone); returns its bounds or WP_Error. */
     public static function period( string $from, string $to ) {
         $tz = naws_timezone();
         $f  = DateTimeImmutable::createFromFormat( '!Y-m-d', $from, $tz );
@@ -370,7 +395,7 @@ class NAWS_Import_Job {
         if ( is_wp_error( $p ) ) {
             return $p;
         }
-        $calls = self::count_calls( self::plan_sections( self::modules(), $p[0], $p[1] ) );
+        $calls = self::count_calls( self::plan_sections( self::modules(), $from, $to ) );
         return [ 'calls' => $calls, 'seconds' => self::estimate_seconds( $calls ) ];
     }
 
@@ -384,7 +409,7 @@ class NAWS_Import_Job {
         if ( is_wp_error( $p ) ) {
             return $p;
         }
-        $sections = self::plan_sections( self::modules(), $p[0], $p[1] );
+        $sections = self::plan_sections( self::modules(), $from, $to );
         if ( ! $sections ) {
             return new WP_Error( 'import_modules', __( 'No modules to import.', 'xtx-integration-for-netatmo' ) );
         }
@@ -483,7 +508,7 @@ class NAWS_Import_Job {
 
         try {
             // Re-read under the lock: another request may just have stepped.
-            $job      = self::get();
+            $job      = self::fresh();
             $now      = time();
             $decision = $job ? self::decide( $job, $now, NAWS_Call_Counter::count( $now ), false ) : 'idle';
 
@@ -494,7 +519,16 @@ class NAWS_Import_Job {
                 $s   = $job['sections'][ $job['index'] ];
                 $res = NAWS_Importer::fetch_chunk( $s[2], $s[0], $s[1], (int) $job['cursor'], (int) $s[5] );
                 $r   = self::result_from( $res );
-                $tz  = NAWS_Importer::station_timezone( (string) $s[2] )->getName();
+
+                // The request can take a while: if the job was cancelled (or
+                // cancelled and started anew) meanwhile, keep that state.
+                $latest = self::fresh();
+                if ( ! self::still_current( $job, $latest ) ) {
+                    $job = $latest;
+                    return;
+                }
+
+                $tz  = NAWS_Importer::bucket_zone( (string) $s[2], (string) $s[1] )->getName();
                 $job = self::apply_result( $job, $r, time(), $tz );
                 self::save( $job );
 
@@ -508,11 +542,16 @@ class NAWS_Import_Job {
             }
         } finally {
             self::release_lock();
+            if ( $job ) {
+                self::schedule( $job );
+            }
         }
+    }
 
-        if ( $job ) {
-            self::schedule( $job );
-        }
+    /** The stored job, bypassing the request's options cache. */
+    private static function fresh(): ?array {
+        wp_cache_delete( self::OPTION, 'options' );
+        return self::get();
     }
 
     /** Same as step(); the name says who calls it. */

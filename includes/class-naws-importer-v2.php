@@ -47,9 +47,32 @@ class NAWS_Importer {
         return '1hour' === $scale ? 40 : self::MAX_VALUES;
     }
 
-    /** Last second of the section that starts at $begin. */
-    public static function chunk_end( int $begin, int $end, string $scale ): int {
-        return min( $end, $begin + self::days_per_chunk( $scale ) * DAY_IN_SECONDS - 1 );
+    /**
+     * Last second of the section that starts at $begin: the end of the
+     * N-th calendar day in $tz (the zone the values are dated in), not
+     * N x 86400 seconds. Across a DST change fixed seconds would end a
+     * section at 23:00 or 01:00, split a day over two sections, and the
+     * second would overwrite it from a single hour; a daily section could
+     * also hold 1025 midnights against a limit of 1024.
+     */
+    public static function chunk_end( int $begin, int $end, string $scale, DateTimeZone $tz ): int {
+        $next = ( new DateTimeImmutable( '@' . $begin ) )->setTimezone( $tz )->setTime( 0, 0 )
+            ->modify( '+' . self::days_per_chunk( $scale ) . ' days' );
+        return min( $end, $next->getTimestamp() - 1 );
+    }
+
+    /** Zone the values of a module are dated in: station zone for daily values, site zone for the hourly wind. */
+    public static function bucket_zone( string $device_id, string $module_type ): DateTimeZone {
+        $class = self::classify_module( $module_type );
+        return ( $class && '1day' === self::scale_for( $class ) ) ? self::station_timezone( $device_id ) : naws_timezone();
+    }
+
+    /** Unix bounds of Y-m-d $from 00:00:00 to $to 23:59:59 in $tz. */
+    public static function day_bounds( string $from, string $to, DateTimeZone $tz ): array {
+        return [
+            ( new DateTimeImmutable( $from . ' 00:00:00', $tz ) )->getTimestamp(),
+            ( new DateTimeImmutable( $to . ' 23:59:59', $tz ) )->getTimestamp(),
+        ];
     }
 
     // ──────────────────────────────────────────────────────────────────
@@ -125,8 +148,8 @@ class NAWS_Importer {
         }
 
         // Daily modules: scale=1day, real_time=true (days aligned to the
-        // station's midnight), optimize=true (compact answer). Wind: hourly,
-        // aggregated below, as before.
+        // station's midnight). Wind: hourly, aggregated below, as before.
+        // Callers pass bounds at midnight of bucket_zone() (day_bounds()).
         $scale     = self::scale_for( $class );
         $daily_scale = ( '1day' === $scale );
         // optimize=false: every value carries its own timestamp. The compact
@@ -134,9 +157,9 @@ class NAWS_Importer {
         // across a DST change and would put a value on the wrong day.
         $optimize  = false;
         $real_time = $daily_scale;
-        $tz        = $daily_scale ? self::station_timezone( (string) $device_id ) : naws_timezone();
+        $tz        = self::bucket_zone( (string) $device_id, (string) $module_type );
 
-        $chunk_end = self::chunk_end( (int) $date_begin, (int) $date_end, $scale );
+        $chunk_end = self::chunk_end( (int) $date_begin, (int) $date_end, $scale, $tz );
         $next_section = $chunk_end < $date_end ? $chunk_end + 1 : null;
 
         $api  = new NAWS_API();

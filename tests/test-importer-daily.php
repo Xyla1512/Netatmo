@@ -55,9 +55,25 @@ check( 'Regen Tag',           NAWS_Importer::scale_for( 'NAModule3' ), '1day' );
 check( 'Innen Tag',           NAWS_Importer::scale_for( 'NAModule4' ), '1day' );
 check( 'Tage je Abschnitt 1day',  NAWS_Importer::days_per_chunk( '1day' ),  1024 );
 check( 'Tage je Abschnitt 1hour', NAWS_Importer::days_per_chunk( '1hour' ), 40 );
-check( 'Tagesabschnitt 1024', NAWS_Importer::chunk_end( 0, 10**9, '1day' ),  1024 * 86400 - 1 );
-check( 'Stundenabschnitt 40', NAWS_Importer::chunk_end( 0, 10**9, '1hour' ), 40 * 86400 - 1 );
-check( 'Ende begrenzt',       NAWS_Importer::chunk_end( 0, 500, '1day' ), 500 );
+$utc = new DateTimeZone( 'UTC' );
+check( 'Tagesabschnitt 1024', NAWS_Importer::chunk_end( 0, 10**9, '1day', $utc ),  1024 * 86400 - 1 );
+check( 'Stundenabschnitt 40', NAWS_Importer::chunk_end( 0, 10**9, '1hour', $utc ), 40 * 86400 - 1 );
+check( 'Ende begrenzt',       NAWS_Importer::chunk_end( 0, 500, '1day', $utc ), 500 );
+// Abschnitte in Kalendertagen der Zone, nicht in festen Sekunden: ueber eine
+// Zeitumstellung hinweg endet ein Abschnitt trotzdem um Mitternacht (sonst
+// teilt sich ein Tag auf zwei Abschnitte, und der zweite ueberschreibt ihn
+// aus einer einzigen Stunde) und umfasst nie mehr als 1024 Mitternachten.
+$ber  = new DateTimeZone( 'Europe/Berlin' );
+$at   = fn( $s ) => ( new DateTimeImmutable( $s, $ber ) )->getTimestamp();
+$loc  = fn( $ts ) => ( new DateTimeImmutable( '@' . $ts ) )->setTimezone( $ber )->format( 'Y-m-d H:i:s' );
+check( 'Wind ueber Zeitumstellung endet um Mitternacht', $loc( NAWS_Importer::chunk_end( $at( '2026-10-01 00:00' ), 10**10, '1hour', $ber ) ), '2026-11-09 23:59:59' );
+check( 'Tage Winter->Sommer: 1024 Mitternachten', $loc( NAWS_Importer::chunk_end( $at( '2024-01-01 00:00' ), 10**10, '1day', $ber ) ), '2026-10-20 23:59:59' );
+$GLOBALS['naws_test_options']['naws_station_timezones'] = [ 'st' => 'Europe/Berlin' ];
+check( 'Zone Tageswerte = Station', NAWS_Importer::bucket_zone( 'st', 'NAModule1' )->getName(), 'Europe/Berlin' );
+check( 'Zone Wind = Website',       NAWS_Importer::bucket_zone( 'st', 'NAModule2' )->getName(), 'UTC' );
+$b = NAWS_Importer::day_bounds( '2026-03-01', '2026-03-31', $ber );
+check( 'Tagesgrenzen Beginn', $loc( $b[0] ), '2026-03-01 00:00:00' );
+check( 'Tagesgrenzen Ende',   $loc( $b[1] ), '2026-03-31 23:59:59' );
 check( 'Aussen holt min/max', NAWS_Importer::FETCH_TYPES['NAModule1'], [ 'Temperature', 'min_temp', 'max_temp', 'Humidity' ] );
 
 // Stations-Zeitzone: 2026-01-10 00:00 Europe/Berlin = 2026-01-09 23:00 UTC.

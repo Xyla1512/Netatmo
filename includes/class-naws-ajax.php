@@ -838,12 +838,14 @@ class NAWS_Ajax {
         $errors = [];
 
         foreach ( $jobs as $job ) {
+            // The chosen day in the zone the module's values are dated in.
+            [ $s, $e ] = NAWS_Importer::day_bounds( $date, $date, NAWS_Importer::bucket_zone( (string) $job['device_id'], (string) $job['module_type'] ) );
             $result = NAWS_Importer::fetch_chunk(
                 $job['device_id'],
                 $job['module_id'],
                 $job['module_type'],
-                $day_start,
-                $day_end
+                $s,
+                $e
             );
             if ( is_wp_error( $result ) ) {
                 $errors[] = $job['module_name'] . ': ' . $result->get_error_message();

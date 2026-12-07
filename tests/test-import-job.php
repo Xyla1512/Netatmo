@@ -54,7 +54,15 @@ $fail = fn( $kind )            => [ 'ok' => false, 'next_begin' => null,  'inser
 
 // ── Abschnitte planen ────────────────────────────────────────────────────
 $mods = [ [ 'b', 'NAMain', 'b', 'Basis' ], [ 'w', 'NAModule2', 'b', 'Wind' ], [ 'x', 'NAPlug', 'b', 'Relais' ] ];
-$s = NAWS_Import_Job::plan_sections( $mods, 0, 985 * 86400 - 1 );
+// Website UTC, Station Europe/Berlin: Tageswerte-Abschnitte in Stationszeit,
+// Wind in Websitezeit -- sonst fehlt der erste Tag und der letzte ragt in heute.
+$zone_of = fn( $device, $type ) => new DateTimeZone( 'NAModule2' === $type ? 'UTC' : 'Europe/Berlin' );
+$s = NAWS_Import_Job::plan_sections( $mods, '2024-01-01', '2026-09-11', $zone_of );
+$bl = fn( $ts ) => ( new DateTimeImmutable( '@' . $ts ) )->setTimezone( new DateTimeZone( 'Europe/Berlin' ) )->format( 'Y-m-d H:i:s' );
+check( 'Tageswerte ab Mitternacht Station', $bl( $s[0][4] ), '2024-01-01 00:00:00' );
+check( 'Tageswerte bis Mitternacht Station', $bl( $s[0][5] ), '2026-09-11 23:59:59' );
+check( 'Wind ab Mitternacht UTC', gmdate( 'Y-m-d H:i:s', $s[1][4] ), '2024-01-01 00:00:00' );
+check( 'Wind bis Mitternacht UTC', gmdate( 'Y-m-d H:i:s', $s[1][5] ), '2026-09-11 23:59:59' );
 check( 'Relais uebersprungen', count( $s ), 2 );
 check( 'Basis 1day', $s[0][6], '1day' );
 check( 'Wind 1hour', $s[1][6], '1hour' );
@@ -133,6 +141,26 @@ check( 'Protokoll hoechstens 200', count( NAWS_Import_Job::apply_result( $big, $
 $tzjob = [ 'cursor' => 1767999600 ] + $job;
 $j = NAWS_Import_Job::apply_result( $tzjob, $fail( 'auth' ), 2000, 'Europe/Berlin' );
 check( 'Halt-Datum in Ortszeit', strpos( $j['message'], '2026-01-10' ) !== false, true );
+
+// Tage zaehlen je Modul, nicht Modul-Tage aufsummiert: 985 Tage bei sechs
+// Modulen sind 985 Tage, nicht 5910.
+$j = NAWS_Import_Job::apply_result( $job, $ok( null, 985 ), 2000 );
+$j = NAWS_Import_Job::apply_result( $j, $ok( $s[1][4] + 40 * 86400, 40 ), 2200 );
+check( 'Tage = groesstes Modul', $j['inserted'], 985 );
+$j = NAWS_Import_Job::apply_result( $j, $ok( null, 945 ), 2400 );
+check( 'Wind summiert sich', $j['inserted'], 985 );
+
+// Abbrechen waehrend eines Schritts: das Ergebnis des Schritts darf den
+// abgebrochenen (oder neu gestarteten) Auftrag nicht ueberschreiben.
+$mine = [ 'status' => 'running', 'started' => 100 ];
+check( 'Auftrag unveraendert',   NAWS_Import_Job::still_current( $mine, [ 'status' => 'running', 'started' => 100 ] ), true );
+check( 'Limit-Wartezeit gilt',   NAWS_Import_Job::still_current( $mine, [ 'status' => 'waiting_limit', 'started' => 100 ] ), true );
+check( 'abgebrochen',            NAWS_Import_Job::still_current( $mine, [ 'status' => 'cancelled', 'started' => 100 ] ), false );
+check( 'neu gestartet',          NAWS_Import_Job::still_current( $mine, [ 'status' => 'running', 'started' => 200 ] ), false );
+check( 'geloescht',              NAWS_Import_Job::still_current( $mine, null ), false );
+
+// Sperre laenger als der laengste Netatmo-Aufruf (3 x 60 s + 2 x 15 s Pause).
+check( 'Sperre >= 300 s', NAWS_Import_Job::LOCK_TTL >= 300, true );
 
 // ── Fehler einordnen ─────────────────────────────────────────────────────
 check( 'classify 429',         NAWS_Import_Job::classify_error( 'api_error', 429, null ), 'rate' );

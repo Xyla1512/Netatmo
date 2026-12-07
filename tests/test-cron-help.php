@@ -19,10 +19,12 @@ require_once __DIR__ . '/i18n-stubs.php';
 $GLOBALS['tick'] = 0;
 function trailingslashit( $s ) { return rtrim( $s, '/\\' ) . '/'; }
 function site_url() { return 'https://wetter.example.org'; }
-function get_option( $k, $d = false ) { return 'naws_last_cron_tick' === $k ? $GLOBALS['tick'] : $d; }
+$GLOBALS['opts'] = [];
+function get_option( $k, $d = false ) { return 'naws_last_cron_tick' === $k ? $GLOBALS['tick'] : ( $GLOBALS['opts'][ $k ] ?? $d ); }
 function esc_html( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES ); }
 function esc_attr( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES ); }
 function wp_kses_post( $s ) { return (string) $s; }
+function wp_parse_args( $a, $d ) { return array_merge( $d, (array) $a ); }
 function human_time_diff( $a, $b ) { return (int) round( abs( $b - $a ) / 60 ) . ' mins'; }
 require_once __DIR__ . '/../includes/class-naws-cron.php';
 require_once __DIR__ . '/../includes/class-naws-admin.php';
@@ -70,6 +72,17 @@ $GLOBALS['tick'] = time() - 2400;
 $h = render( 'cron-log' );
 check( 'Status: haengt', $has( $h, 'naws-cron-state-real_stalled' ), true );
 check( 'Status: 40 Minuten', $has( $h, '40 mins' ), true );
+
+// Im Fehler-Backoff (60 min, gespeichert in Sekunden) ist ein 50 Minuten
+// alter Lauf normal.
+$GLOBALS['opts']['naws_polling_state'] = [ 'current_interval' => 3600 ];
+$GLOBALS['tick'] = time() - 3000;
+check( 'Backoff 60 min: kein Fehlalarm', $has( render( 'cron-log' ), 'naws-cron-state-real_ok' ), true );
+// 600 = 10 Minuten (Sekunden!): ein 40 Minuten alter Lauf haengt.
+$GLOBALS['opts']['naws_polling_state'] = [ 'current_interval' => 600 ];
+$GLOBALS['tick'] = time() - 2400;
+check( 'Intervall in Sekunden gelesen', $has( render( 'cron-log' ), 'naws-cron-state-real_stalled' ), true );
+$GLOBALS['opts'] = [];
 
 $GLOBALS['tick'] = 0;
 check( 'Status: nie gelaufen', $has( render( 'cron-log' ), 'no cron call has arrived yet' ), true );

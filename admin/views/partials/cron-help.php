@@ -15,7 +15,7 @@ $naws_cron_ctx   = isset( $naws_cron_help_context ) ? (string) $naws_cron_help_c
 $naws_cron_cmds  = NAWS_Admin::cron_commands( site_url() );
 $naws_cron_tick  = (int) get_option( NAWS_Cron::OPT_CRON_TICK, 0 );
 $naws_cron_now   = time();
-$naws_cron_state = NAWS_Cron::cron_status( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON, $naws_cron_tick, $naws_cron_now );
+$naws_cron_state = NAWS_Cron::cron_status( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON, $naws_cron_tick, $naws_cron_now, NAWS_Cron::tick_freshness( NAWS_Cron::effective_interval() ) );
 
 if ( 'real_ok' === $naws_cron_state ) {
     $naws_cron_icon = 'dashicons-yes-alt';

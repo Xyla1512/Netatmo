@@ -160,7 +160,7 @@ $naws_import_state = NAWS_Import_Job::status_for_ui();
             <p style="font-size:0.85rem;color:#94a3b8;margin:0 0 0.75rem;">
                 <?php if ( $summary_count > 0 ) : ?>
                     <strong style="color:#ef4444;"><?php echo number_format($summary_count); ?> Einträge</strong>
-                    in <code>naws_daily_summary</code> vorhanden – vor einem Neuimport empfehlen wir die Tabelle zu leeren.
+                    in <code>naws_daily_summary</code> vorhanden. Ein Neuimport überschreibt die Tage seines Zeitraums – leeren ist dafür nicht nötig und löscht alle Tageswerte.
                 <?php else : ?>
                     <code>naws_daily_summary</code> ist leer – bereit für den Import.
                 <?php endif; ?>
