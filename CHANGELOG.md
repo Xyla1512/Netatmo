@@ -4,8 +4,18 @@ All notable changes to the XTX Netatmo plugin are documented here.
 
 ## [Unreleased]
 
-### Fixed
-- **History import: one failed request lost the rest of a module.** When a 40-day section failed (an error from Netatmo such as a rate limit, or an HTTP error), the import jumped straight to the next module, the remaining history of that module was never fetched, and the log still ended with "Fertig". The same section is now tried again after 5, 15 and 45 seconds. If it still fails, the import stops and names the module and the date from which history is missing, so it can be started again from that date; days already stored are kept.
+### Changed
+- **History import runs in the background, at a pace that leaves room for Netatmo's new limit.** From 1 March 2027 Netatmo allows 100 calls per hour and user, shared by every app and website of the account, and the import counts in full (there is no bulk export). The import used to run in the open admin page, as fast as the answers came. Now "Start import" stores a job and WP-Cron fetches one section about every 3 minutes — the page can be closed. While the site has already made 50 Netatmo calls in the last hour the import waits; when Netatmo reports too many calls (HTTP 429, or error 26) it pauses for an hour without using up an attempt. Any other failure is tried again after 3, 10 and 30 minutes; after that the import stops, names the module and the date from which history is missing, keeps the days already stored, and shows a notice on every admin screen until it is resumed or cancelled. Nothing is skipped silently any more: before, a failed 40-day section made the import jump to the next module and still end with "Fertig". A finished import is announced once.
+- **Daily values instead of hourly values for the import.** Outdoor, base station, indoor modules and rain gauge are fetched as daily values (Netatmo `scale=1day`, up to 1024 days per call, dated in the station's own time zone), so a full history takes a handful of calls instead of several hundred. The wind gauge stays hourly, because a daily wind direction from Netatmo is not a true average. Daily minimum and maximum temperature come from Netatmo's own `min_temp`/`max_temp`. Humidity, average wind speed and CO₂ of imported days are whole numbers, as Netatmo delivers them. Days imported before keep their values; importing an old period again is voluntary and replaces its daily values with what Netatmo delivers today.
+- **The nightly run fetches yesterday as daily values and the day before again.** A daily value from Netatmo may still be incomplete just after midnight (modules upload late); the next night puts it right in the same call.
+
+### Added
+- **Import page with progress, pace and an estimate.** Progress bar, module and date, "next section in … · done around …", the Netatmo calls of this site in the last hour, the job's own log (also after a reload) and, before the start, the expected duration of the chosen period. A yellow hint appears when a step is more than 15 minutes overdue: WP-Cron is not firing.
+- **Help "Set up a cron job at your host"** on the import page, in the settings and in the Cron Log: why WordPress needs it, the `wp-config.php` line, the cron command and address with this site's own URL (copy buttons), where hosts keep their cron jobs, and a status line that tells whether a real cron job is running.
+- **Call counter.** Every Netatmo request of the plugin is counted over a rolling hour; the import uses it to stay below the limit.
+- **Station time zone.** The plugin remembers the time zone Netatmo reports for each station and warns on the import page when the site's time zone differs.
+
+German and Norwegian Bokmål translations included.
 
 ## [2.2.2]
 

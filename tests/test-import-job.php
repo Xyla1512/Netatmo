@@ -32,6 +32,7 @@ class WP_Error {
 }
 function naws_timezone(): DateTimeZone { return new DateTimeZone( 'UTC' ); }
 
+require_once __DIR__ . '/i18n-stubs.php';
 require_once __DIR__ . '/../includes/class-naws-api.php';
 require_once __DIR__ . '/../includes/class-naws-importer-v2.php';
 require_once __DIR__ . '/../includes/class-naws-import-job.php';

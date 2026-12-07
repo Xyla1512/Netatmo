@@ -78,7 +78,7 @@ class NAWS_Importer {
             try {
                 return new DateTimeZone( $name );
             } catch ( \Exception $e ) {
-                // Unknown zone name: fall through to the site zone.
+                return naws_timezone(); // Unknown zone name: use the site zone.
             }
         }
         return naws_timezone();

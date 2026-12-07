@@ -88,7 +88,15 @@ Netatmo sensors transmit every 5 minutes. The plugin sync interval is configurab
 
 = Can I import historical data? =
 
-Yes. The plugin includes a chunk-based historical importer that fetches data from the Netatmo getmeasure API without hitting rate limits.
+Yes. Under Netatmo → History Import, choose a period and start the import. It runs in the background on the Netatmo getmeasure API and stores one value per day; the page shows the progress and an estimate before you start. You can close the page while it runs.
+
+= The history import is slow or stops – why? =
+
+On purpose. From March 2027 Netatmo allows 100 calls per hour and user, shared by every app and website that uses the same Netatmo account, and the import counts towards it. The import therefore fetches one piece about every 3 minutes (one piece covers up to 1024 days, or 40 days for the wind gauge), waits while this site has already made many calls in the last hour, and pauses for an hour when Netatmo reports too many calls. If a piece keeps failing, the import stops after three new attempts (3, 10 and 30 minutes later), names the module and the date, and shows a notice in the admin area; days already stored are kept, and "Resume import" carries on from there. If the import waits for a long time without progress, WP-Cron is not running – see the next question.
+
+= Do I need a server cron job? =
+
+It is recommended for every site with this plugin, not only for the import. WordPress has no clock of its own: scheduled tasks (fetching the readings, the daily summary, the history import) only run when someone opens the site, so a quiet site gets gaps. A cron job at your host calls WordPress every few minutes. Netatmo → Settings, the Cron Log and the History Import page each have a help box "Set up a cron job at your host" with the exact command and address for your site, ready to copy, and a status line that shows whether a real cron job is running.
 
 = Is the REST API secure? =
 

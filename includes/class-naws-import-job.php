@@ -114,7 +114,7 @@ class NAWS_Import_Job {
     /** The site is busy: skip this round, try again in STEP_GAP. */
     public static function apply_limit_skip( array $job, int $now ): array {
         if ( 'waiting_limit' !== ( $job['status'] ?? '' ) ) {
-            $job = self::log( $job, $now, 'warn', 'This site already made many Netatmo calls in the last hour – the import waits.' );
+            $job = self::log( $job, $now, 'warn', __( 'This site already made many Netatmo calls in the last hour – the import waits.', 'xtx-integration-for-netatmo' ) );
         }
         $job['status']   = 'waiting_limit';
         $job['next_due'] = $now + self::STEP_GAP;
@@ -129,7 +129,8 @@ class NAWS_Import_Job {
      */
     public static function apply_result( array $job, array $r, int $now, string $tz_name = 'UTC' ): array {
         $section = $job['sections'][ $job['index'] ] ?? null;
-        $where   = $section ? sprintf( '%s from %s', $section[3], self::date_of( (int) $job['cursor'], $tz_name ) ) : '';
+        $where   = $section ? /* translators: 1: module name, 2: date. */
+            sprintf( __( '%1$s from %2$s', 'xtx-integration-for-netatmo' ), $section[3], self::date_of( (int) $job['cursor'], $tz_name ) ) : '';
 
         if ( ! empty( $r['ok'] ) ) {
             $job['inserted'] = (int) ( $job['inserted'] ?? 0 ) + (int) $r['inserted'];
@@ -137,7 +138,8 @@ class NAWS_Import_Job {
             $job['attempts'] = 0;
             $job['status']   = 'running';
             $job['message']  = '';
-            $job = self::log( $job, $now, 'ok', sprintf( '%s: %d days saved.', $where, (int) $r['inserted'] ) );
+            $job = self::log( $job, $now, 'ok', /* translators: 1: module and date, 2: number of days saved. */
+                sprintf( __( '%1$s: %2$d days saved.', 'xtx-integration-for-netatmo' ), $where, (int) $r['inserted'] ) );
 
             $next = $r['next_begin'];
             if ( null !== $next && $section && $next <= $section[5] ) {
@@ -148,7 +150,8 @@ class NAWS_Import_Job {
                     $job['status']   = 'done';
                     $job['finished'] = $now;
                     $job['next_due'] = 0;
-                    return self::log( $job, $now, 'ok', sprintf( 'Import finished: %d days saved.', (int) $job['inserted'] ) );
+                    return self::log( $job, $now, 'ok', /* translators: %d: number of days saved. */
+                    sprintf( __( 'Import finished: %d days saved.', 'xtx-integration-for-netatmo' ), (int) $job['inserted'] ) );
                 }
                 $job['cursor'] = (int) $job['sections'][ $job['index'] ][4];
             }
@@ -161,14 +164,16 @@ class NAWS_Import_Job {
         if ( 'rate' === $kind ) {
             $job['status']   = 'paused_rate';
             $job['next_due'] = $now + self::RATE_PAUSE;
-            $job['message']  = 'Netatmo reports too many calls. The import continues in one hour.';
-            return self::log( $job, $now, 'warn', sprintf( '%s: Netatmo limit reached (%s) – pausing for one hour.', $where, $r['message'] ) );
+            $job['message']  = __( 'Netatmo reports too many calls. The import continues in one hour.', 'xtx-integration-for-netatmo' );
+            return self::log( $job, $now, 'warn', /* translators: 1: module and date, 2: error message. */
+                sprintf( __( '%1$s: Netatmo limit reached (%2$s) – pausing for one hour.', 'xtx-integration-for-netatmo' ), $where, $r['message'] ) );
         }
 
         if ( 'auth' === $kind ) {
             $job['status']   = 'halted';
             $job['next_due'] = 0;
-            $job['message']  = sprintf( '%s not loaded: the connection to Netatmo needs attention (%s). Check it under Settings, then resume.', $where, $r['message'] );
+            $job['message']  = /* translators: 1: module and date, 2: error message. */
+                sprintf( __( '%1$s not loaded: the connection to Netatmo needs attention (%2$s). Check it under Settings, then resume.', 'xtx-integration-for-netatmo' ), $where, $r['message'] );
             return self::log( $job, $now, 'error', $job['message'] );
         }
 
@@ -176,14 +181,16 @@ class NAWS_Import_Job {
         if ( $job['attempts'] > count( self::RETRY_WAITS ) ) {
             $job['status']   = 'halted';
             $job['next_due'] = 0;
-            $job['message']  = sprintf( '%s not loaded: %s. Days already saved stay. Resume to try again.', $where, $r['message'] );
+            $job['message']  = /* translators: 1: module and date, 2: error message. */
+                sprintf( __( '%1$s not loaded: %2$s. Days already saved stay. Resume to try again.', 'xtx-integration-for-netatmo' ), $where, $r['message'] );
             return self::log( $job, $now, 'error', $job['message'] );
         }
 
         $wait            = self::RETRY_WAITS[ $job['attempts'] - 1 ];
         $job['status']   = 'running';
         $job['next_due'] = $now + $wait;
-        return self::log( $job, $now, 'warn', sprintf( '%s: %s – new attempt in %d minutes.', $where, $r['message'], intdiv( $wait, 60 ) ) );
+        return self::log( $job, $now, 'warn', /* translators: 1: module and date, 2: error message, 3: minutes. */
+                sprintf( __( '%1$s: %2$s – new attempt in %3$d minutes.', 'xtx-integration-for-netatmo' ), $where, $r['message'], intdiv( $wait, 60 ) ) );
     }
 
     /** rate | auth | other */
@@ -400,7 +407,8 @@ class NAWS_Import_Job {
             'log'         => [],
             'notice_seen' => false,
         ];
-        $job = self::log( $job, $now, 'info', sprintf( 'Import %s to %s started: %d modules, %d calls.', $from, $to, count( $sections ), $job['total'] ) );
+        $job = self::log( $job, $now, 'info', /* translators: 1: first day, 2: last day, 3: number of modules, 4: number of Netatmo calls. */
+            sprintf( __( 'Import %1$s to %2$s started: %3$d modules, %4$d calls.', 'xtx-integration-for-netatmo' ), $from, $to, count( $sections ), $job['total'] ) );
         self::save( $job );
         self::schedule( $job );
         return $job;
@@ -411,7 +419,8 @@ class NAWS_Import_Job {
         if ( $job && in_array( $job['status'] ?? '', self::ACTIVE, true ) ) {
             $job['status']   = 'cancelled';
             $job['next_due'] = 0;
-            $job = self::log( $job, time(), 'warn', sprintf( 'Import cancelled. %d days already saved stay.', (int) $job['inserted'] ) );
+            $job = self::log( $job, time(), 'warn', /* translators: %d: number of days saved. */
+                sprintf( __( 'Import cancelled. %d days already saved stay.', 'xtx-integration-for-netatmo' ), (int) $job['inserted'] ) );
             self::save( $job );
         }
         wp_clear_scheduled_hook( self::HOOK );
@@ -425,7 +434,7 @@ class NAWS_Import_Job {
             $job['attempts'] = 0;
             $job['next_due'] = time();
             $job['message']  = '';
-            $job = self::log( $job, time(), 'info', 'Import resumed.' );
+            $job = self::log( $job, time(), 'info', __( 'Import resumed.', 'xtx-integration-for-netatmo' ) );
             self::save( $job );
             self::schedule( $job );
         }
