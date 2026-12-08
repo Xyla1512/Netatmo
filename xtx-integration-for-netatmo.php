@@ -220,6 +220,9 @@ final class NAWS_Plugin {
         // Daily event missing → schedule it (NAWS_Cron::schedule handles daily only if missing)
         if ( ! $next_daily ) {
             NAWS_Cron::schedule();
+        } else {
+            // Daylight saving time shifts a 24-hour repeat off 00:01.
+            NAWS_Cron::realign_daily();
         }
 
         if ( $needs_sync && ! defined( 'NAWS_WATCHDOG_SYNC_DONE' ) ) {

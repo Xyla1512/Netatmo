@@ -130,13 +130,52 @@ class NAWS_Cron {
 
         // Daily summary: fire at 00:01 site-local time each night
         if ( ! wp_next_scheduled( self::HOOK_DAILY ) ) {
-            $tz             = naws_timezone();
-            $today_00_01    = ( new DateTimeImmutable( 'today 00:01:00', $tz ) )->getTimestamp();
-            $next_run       = $today_00_01 < time()
-                ? $today_00_01 + DAY_IN_SECONDS
-                : $today_00_01;
-            wp_schedule_event( $next_run, 'naws_daily', self::HOOK_DAILY );
+            wp_schedule_event( self::next_daily_run( time(), naws_timezone() ), 'naws_daily', self::HOOK_DAILY );
         }
+    }
+
+    /**
+     * The next 00:01 local time strictly after $now. Pure.
+     *
+     * Built from the calendar day, not by adding 86400 seconds, so the day
+     * the clocks change still lands on 00:01.
+     */
+    public static function next_daily_run( int $now, DateTimeZone $tz ): int {
+        $today = ( new DateTimeImmutable( '@' . $now ) )->setTimezone( $tz )->setTime( 0, 1, 0 );
+        if ( $today->getTimestamp() > $now ) {
+            return $today->getTimestamp();
+        }
+        return $today->modify( '+1 day' )->setTime( 0, 1, 0 )->getTimestamp();
+    }
+
+    /**
+     * Move the daily event back to 00:01 local time when it has drifted.
+     *
+     * A WP-Cron event repeats every 86400 seconds, so one scheduled in summer
+     * fires at 23:01 after the clocks go back (and at 01:01 after they go
+     * forward). At 23:01 the day is not over: the run fetched the finished day
+     * before yesterday again — six calls for nothing — and the real day only
+     * came in through the catch-up after midnight (found on dev 2026-12-08).
+     *
+     * Leaves an overdue event alone, so WP-Cron runs it first; a missing one
+     * is schedule()'s job. Called by the watchdog on every request: one
+     * wp_next_scheduled() lookup, a write only on the two nights a year.
+     *
+     * @return bool true if the event was moved.
+     */
+    public static function realign_daily( ?int $now = null ): bool {
+        $now  = $now ?? time();
+        $next = wp_next_scheduled( self::HOOK_DAILY );
+        if ( ! $next || $next <= $now ) {
+            return false;
+        }
+        $want = self::next_daily_run( $now, naws_timezone() );
+        if ( abs( $next - $want ) <= MINUTE_IN_SECONDS ) {
+            return false;
+        }
+        wp_clear_scheduled_hook( self::HOOK_DAILY );
+        wp_schedule_event( $want, 'naws_daily', self::HOOK_DAILY );
+        return true;
     }
 
     /**

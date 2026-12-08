@@ -17,6 +17,7 @@ All notable changes to the XTX Netatmo plugin are documented here.
 
 ### Fixed
 - **The import left the base station's indoor temperature empty.** Since 1.6.4 it fetched only pressure and humidity of the base station, so its indoor temperature was filled only for the days the site had recorded live readings itself (on the test site 99 of 984 days) — which also showed in the module comparison. The temperature now comes along in the same call; importing a period again fills it in.
+- **The nightly run started at 23:01 in winter.** WordPress repeats a scheduled event every 24 hours, so a run planned for 00:01 in summer time fires an hour early once the clocks go back (and an hour late after they go forward). At 23:01 the day is not over: the run fetched the finished day before again — six Netatmo calls for nothing — and the real day only came in through the catch-up after midnight. The plugin now moves the event back to 00:01 local time by itself whenever the clocks change.
 
 German and Norwegian Bokmål translations included.
 
