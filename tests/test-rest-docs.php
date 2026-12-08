@@ -45,7 +45,7 @@ preg_match( '/id="ex-php">.*?<div class="naws-code-block" id="naws-snippet-code"
 check( 'Codeblock gefunden', isset( $m[1] ), true );
 $code = $m[1] ?? '';
 $code = str_replace( "<?php echo esc_html( \$base_url ); ?>", 'https://wetter.example/wp-json/naws/v1', $code );
-$code = str_replace( "<?php echo esc_html( \$api_key ?: 'DEIN_API_KEY' ); ?>", 'naws_test', $code );
+$code = str_replace( "<?php echo esc_html( \$api_key ?: 'YOUR_API_KEY' ); ?>", 'naws_test', $code );
 check( 'keine PHP-Ausgabe mehr im Code', str_contains( $code, '<?php' ), false );
 $code = html_entity_decode( strip_tags( $code ), ENT_QUOTES, 'UTF-8' );
 check( 'ohne oeffnendes <?php (Snippet-Plugin)', str_starts_with( ltrim( $code ), '<?php' ), false );
@@ -75,8 +75,8 @@ check( 'php -l: keine Syntaxfehler', str_contains( $lint_out, 'No syntax errors'
 // Repo, nicht aus einer Eingabe, und der Test soll ihn so ausfuehren wie ein
 // Snippet-Plugin, naemlich innerhalb einer Funktion.
 ( function () use ( $code ) { eval( $code ); } )();
-check( 'Shortcode registriert', isset( $GLOBALS['sc']['wetter_aktuell'] ), true );
-$cb = $GLOBALS['sc']['wetter_aktuell'] ?? fn() => '';
+check( 'Shortcode registriert', isset( $GLOBALS['sc']['weather_now'] ), true );
+$cb = $GLOBALS['sc']['weather_now'] ?? fn() => '';
 
 $GLOBALS['answer'] = [ 'code' => 200, 'body' => json_encode( [ 'readings' => [
     [ 'module_name' => 'Außen', 'parameter' => 'Temperature', 'value' => 18.46, 'unit' => '°C' ],
@@ -92,12 +92,12 @@ check( 'Ausgabe: Modulname escaped',      str_contains( $html, 'Innen &lt;b&gt;'
 
 $cb( [] );
 check( 'zweiter Aufruf aus dem Zwischenspeicher', count( $GLOBALS['http'] ), 1 );
-$one = $cb( [ 'modul' => 'Außen' ] );
-check( 'modul="Außen" zeigt nur dieses Modul', substr_count( $one, '<li>' ), 1 );
+$one = $cb( [ 'module' => 'Außen' ] );
+check( 'module="Außen" zeigt nur dieses Modul', substr_count( $one, '<li>' ), 1 );
 
 $GLOBALS['tr'] = [];
 $GLOBALS['answer'] = [ 'code' => 401, 'body' => '{}' ];
-check( 'Fehler: freundlicher Text', $cb( [] ), '<p>Wetterdaten sind gerade nicht verfügbar.</p>' );
+check( 'Fehler: freundlicher Text', $cb( [] ), '<p>Weather data is not available right now.</p>' );
 check( 'Fehler wird nicht zwischengespeichert', $GLOBALS['tr'], [] );
 
 echo "\n" . str_repeat( '-', 74 ) . "\n";

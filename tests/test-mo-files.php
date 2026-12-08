@@ -226,6 +226,19 @@ $plural_formen = [
         'de_DE' => [ '%d Sommertag', '%d Sommertage' ],
         'nb_NO' => [ '%d sommerdag', '%d sommerdager' ],
     ],
+    // Import-Seite und Dashboard: frueher fest auf Deutsch (2026-12-08).
+    "%s entry\0%s entries" => [
+        'de_DE' => [ '%s Eintrag', '%s Einträge' ],
+        'nb_NO' => [ '%s oppføring', '%s oppføringer' ],
+    ],
+    "%d module processed.\0%d modules processed." => [
+        'de_DE' => [ '%d Modul verarbeitet.', '%d Module verarbeitet.' ],
+        'nb_NO' => [ '%d modul behandlet.', '%d moduler behandlet.' ],
+    ],
+    "%1\$d module processed — errors: %2\$s\0%1\$d modules processed — errors: %2\$s" => [
+        'de_DE' => [ '%1$d Modul verarbeitet — Fehler: %2$s', '%1$d Module verarbeitet — Fehler: %2$s' ],
+        'nb_NO' => [ '%1$d modul behandlet — feil: %2$s', '%1$d moduler behandlet — feil: %2$s' ],
+    ],
 ];
 
 foreach ( $plural_formen as $plural_original => $je_sprache ) {

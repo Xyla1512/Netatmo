@@ -167,7 +167,7 @@ class NAWS_Importer {
         $types = $class ? ( self::FETCH_TYPES[ $class ] ?? [] ) : [];
 
         if ( empty( $types ) ) {
-            return new WP_Error( 'skip', "Modultyp {$module_type} wird nicht importiert." );
+            return new WP_Error( 'skip', "Module type {$module_type} is not imported." );
         }
 
         // Daily modules: scale=1day, real_time=true (days aligned to the

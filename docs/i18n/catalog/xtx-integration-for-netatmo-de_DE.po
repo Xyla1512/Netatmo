@@ -34,10 +34,22 @@ msgstr "„%s“: Dieses Modul ist auf der Seite „Module“ deaktiviert."
 msgid "\"%s\": this station has no such module. The shortcode builder on the Shortcodes page lists the modules."
 msgstr "„%s“: Diese Station hat kein solches Modul. Der Baukasten auf der Seite „Shortcodes“ listet die Module auf."
 
+#. translators: 1: days processed, 2: entries saved, 3: first date, 4: last date.
+#: admin/views/import.php:288
+msgid "%1$d days processed, %2$d entries saved (%3$s → %4$s)"
+msgstr "%1$d Tage verarbeitet, %2$d Einträge gespeichert (%3$s → %4$s)"
+
 #. translators: 1: width of the map section in km, 2: DWD or RainViewer, 3: date and time last shown, 4: size on disk
 #: admin/views/settings.php:567
 msgid "%1$d km, %2$s, last shown %3$s, %4$s"
 msgstr "%1$d km, %2$s, zuletzt gezeigt %3$s, %4$s"
+
+#. translators: 1: number of modules, 2: error messages.
+#: includes/class-naws-ajax.php:844
+msgid "%1$d module processed — errors: %2$s"
+msgid_plural "%1$d modules processed — errors: %2$s"
+msgstr[0] "%1$d Modul verarbeitet — Fehler: %2$s"
+msgstr[1] "%1$d Module verarbeitet — Fehler: %2$s"
 
 #. translators: 1: month and year, e.g. "October 2026"; 2: month name, e.g. "October"
 #: includes/class-naws-labels.php:175
@@ -60,7 +72,7 @@ msgid "%1$s from %2$s"
 msgstr "%1$s ab %2$s"
 
 #. translators: 1: module name, 2: date, 3: sections done, 4: sections in total.
-#: admin/views/import.php:246
+#: admin/views/import.php:247
 msgid "%1$s from %2$s · section %3$d of %4$d"
 msgstr "%1$s ab %2$s · Abschnitt %3$d von %4$d"
 
@@ -159,6 +171,11 @@ msgid_plural "%d all-clears"
 msgstr[0] "%d Entwarnung"
 msgstr[1] "%d Entwarnungen"
 
+#. translators: %d: number of daily entries.
+#: admin/views/import.php:292
+msgid "%d daily entries migrated"
+msgstr "%d Tageswerte migriert"
+
 #. translators: %d: number of days
 #. translators: %d: number of days.
 #: admin/views/dashboard.php:406 includes/class-naws-sparkline.php:468 includes/class-naws-windrose.php:364 templates/records.php:59
@@ -167,6 +184,11 @@ msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] "%d Tag"
 msgstr[1] "%d Tage"
+
+#. translators: %d: number of deleted entries.
+#: admin/views/import.php:282
+msgid "%d entries deleted. The page reloads…"
+msgstr "%d Einträge gelöscht. Die Seite wird neu geladen…"
 
 #. translators: %d: number of errors.
 #: admin/views/dashboard.php:169
@@ -196,9 +218,16 @@ msgstr[1] "%d ungültige Adressen wurden verworfen."
 
 #. translators: %d: minutes.
 #. translators: %d: number of minutes.
-#: admin/views/import.php:265 includes/class-naws-labels.php:368
+#: admin/views/import.php:266 includes/class-naws-labels.php:368
 msgid "%d min"
 msgstr "%d Min."
+
+#. translators: %d: number of modules.
+#: includes/class-naws-ajax.php:842
+msgid "%d module processed."
+msgid_plural "%d modules processed."
+msgstr[0] "%d Modul verarbeitet."
+msgstr[1] "%d Module verarbeitet."
 
 #. translators: %d: number of modules.
 #: admin/views/export.php:84
@@ -240,8 +269,15 @@ msgstr "%d-Tage-Vorhersage"
 msgid "%s ago"
 msgstr "vor %s"
 
+#. translators: %s: number of rows.
+#: admin/views/import.php:162
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s Eintrag"
+msgstr[1] "%s Einträge"
+
 #. translators: %s: hours with one decimal.
-#: admin/views/import.php:267
+#: admin/views/import.php:268
 msgid "%s h"
 msgstr "%s Std."
 
@@ -283,6 +319,10 @@ msgstr "(bei %1$d von %2$d Tagen)"
 #: includes/class-naws-labels.php:473
 msgid "(none)"
 msgstr "(keine)"
+
+#: admin/views/rest-api-docs.php:328
+msgid "-30 days"
+msgstr "-30 Tage"
 
 #: admin/views/appearance.php:55
 msgid "0 °C"
@@ -348,6 +388,10 @@ msgstr "25 °C"
 msgid "3 days"
 msgstr "3 Tage"
 
+#: admin/views/shortcodes.php:443
+msgid "30 days, two readings only"
+msgstr "30 Tage, nur zwei Messwerte"
+
 #: admin/views/appearance.php:72
 msgid "30 mm and above"
 msgstr "30 mm und darüber"
@@ -372,6 +416,10 @@ msgstr "5 mm"
 msgid "5 °C"
 msgstr "5 °C"
 
+#: admin/views/shortcodes.php:442
+msgid "7 days, one row per day"
+msgstr "7 Tage, eine Zeile pro Tag"
+
 #: admin/views/shortcodes.php:352
 msgid "7d, 30d, 90d or any number of days with a d; year for the running calendar year; all for everything recorded. Ignored when from or to is set."
 msgstr "7d, 30d, 90d oder eine beliebige Zahl Tage mit d; year für das laufende Kalenderjahr; all für alles Aufgezeichnete. Wird ignoriert, sobald from oder to gesetzt ist."
@@ -379,6 +427,10 @@ msgstr "7d, 30d, 90d oder eine beliebige Zahl Tage mit d; year für das laufende
 #: admin/views/shortcodes.php:501
 msgid "96 px, centred"
 msgstr "96 px, zentriert"
+
+#: admin/views/import.php:165
+msgid "<code>naws_daily_summary</code> is empty – ready for the import."
+msgstr "<code>naws_daily_summary</code> ist leer – bereit für den Import."
 
 #: admin/views/live-settings.php:371
 msgid "<strong>Module toggle (left):</strong> Hides the entire module. Individual settings are preserved."
@@ -444,6 +496,10 @@ msgstr "Ein einzelnes Kalenderjahr; überschreibt period, wenn gesetzt."
 msgid "A stopped import is waiting. Resume it or cancel it first."
 msgstr "Ein angehaltener Import wartet. Setze ihn fort oder brich ihn zuerst ab."
 
+#: admin/views/rest-api-docs.php:93
+msgid "API key"
+msgstr "API-Schlüssel"
+
 #: admin/views/rest-api-docs.php:38
 msgid "API key revoked. The API is no longer accessible."
 msgstr "API-Key widerrufen. Die API ist nicht mehr erreichbar."
@@ -489,6 +545,10 @@ msgstr "Füge diese Zeile in die <code>wp-config.php</code> ein, über der Zeile
 msgid "Additional attributes"
 msgstr "Weitere Attribute"
 
+#: admin/views/rest-api-docs.php:231
+msgid "Additional indoor module"
+msgstr "Zusatzmodul (innen)"
+
 #: includes/class-naws-labels.php:467
 msgid "Adjust rules"
 msgstr "Regeln anpassen"
@@ -529,6 +589,10 @@ msgstr "Entwarnung"
 msgid "All colors have been reset to defaults."
 msgstr "Alle Farben wurden auf die Standardwerte zurückgesetzt."
 
+#: includes/class-naws-ajax.php:450
+msgid "All days migrated."
+msgstr "Alle Tage migriert."
+
 #: admin/views/rest-api-docs.php:178
 msgid "All endpoints are read-only (GET). No data can be modified via the API."
 msgstr "Alle Endpunkte sind schreibgeschützt (GET). Über die API können keine Daten verändert werden."
@@ -536,6 +600,10 @@ msgstr "Alle Endpunkte sind schreibgeschützt (GET). Über die API können keine
 #: admin/views/rest-api-docs.php:135
 msgid "All endpoints are relative to this base URL. Send your API key in the X-NAWS-Key header (see Authentication below)."
 msgstr "Alle Endpunkte beziehen sich auf diese Base-URL. Schick deinen API-Key im Header X-NAWS-Key mit (siehe Authentifizierung weiter unten)."
+
+#: includes/class-naws-ajax.php:424
+msgid "All past days are already migrated. Today is processed automatically at 00:01."
+msgstr "Alle vergangenen Tage sind bereits migriert. Der heutige Tag wird um 00:01 Uhr automatisch verarbeitet."
 
 #: admin/views/settings.php:543
 msgid "Allow rain radar"
@@ -646,6 +714,10 @@ msgstr "Automatisch (aus Netatmo-Stationskoordinaten)"
 msgid "Automatic deletion"
 msgstr "Automatische Löschung"
 
+#: admin/views/rest-api-docs.php:336
+msgid "Available fields"
+msgstr "Verfügbare Felder"
+
 #: templates/table.php:63
 msgid "Average"
 msgstr "Mittel"
@@ -682,6 +754,10 @@ msgstr "Basis"
 msgid "Base Theme"
 msgstr "Basis-Theme"
 
+#: admin/views/rest-api-docs.php:133
+msgid "Base URL"
+msgstr "Basis-URL"
+
 #: admin/views/appearance.php:195
 msgid "Base colors for background, surfaces, text and borders. Applied to all shortcodes."
 msgstr "Grundfarben für Hintergrund, Oberflächen, Text und Rahmen. Diese gelten für alle Shortcodes."
@@ -690,9 +766,18 @@ msgstr "Grundfarben für Hintergrund, Oberflächen, Text und Rahmen. Diese gelte
 msgid "Base station (Indoor)"
 msgstr "Basisstation (Indoor)"
 
+#: admin/views/rest-api-docs.php:227
+msgid "Base station (indoor)"
+msgstr "Basisstation (innen)"
+
 #: includes/class-naws-labels.php:412
 msgid "Base station not reporting"
 msgstr "Basisstation meldet sich nicht"
+
+#. translators: 1: rows imported, 2: rows skipped, 3: first row, 4: last row.
+#: admin/views/export.php:213
+msgid "Batch: %1$d imported, %2$d skipped (rows %3$d–%4$d)"
+msgstr "Stapel: %1$d importiert, %2$d übersprungen (Zeilen %3$d–%4$d)"
 
 #: admin/views/modules.php:37
 msgid "Battery"
@@ -761,6 +846,10 @@ msgstr "CO₂ Basis"
 msgid "CO₂ Concentration"
 msgstr "CO₂-Konzentration"
 
+#: admin/views/live-settings.php:86
+msgid "CO₂ concentration"
+msgstr "CO₂-Konzentration"
+
 #: includes/class-naws-labels.php:421
 msgid "CO₂ high"
 msgstr "CO₂ hoch"
@@ -810,9 +899,17 @@ msgstr "Höhe des Diagramms in Pixeln, 200 bis 900"
 msgid "Chart height in px"
 msgstr "Diagramm-Höhe in px"
 
+#: admin/views/import.php:118
+msgid "Check database"
+msgstr "Datenbank prüfen"
+
 #: admin/views/appearance.php:301
 msgid "Choose Icon Set"
 msgstr "Icon-Set wählen"
+
+#: admin/views/import.php:112
+msgid "Choose a module…"
+msgstr "Modul wählen…"
 
 #: admin/views/appearance.php:299
 msgid "Choose an icon set for the frontend and customize colors per sensor."
@@ -861,6 +958,10 @@ msgstr "Client Secret"
 #: includes/class-naws-labels.php:242 templates/live.php:234
 msgid "Close"
 msgstr "Schließen"
+
+#: admin/views/rest-api-docs.php:533
+msgid "Code"
+msgstr "Code"
 
 #: includes/class-naws-labels.php:130
 msgid "Coldest day"
@@ -1191,13 +1292,17 @@ msgstr "Dez"
 msgid "Decimal places"
 msgstr "Nachkommastellen"
 
-#: admin/views/shortcodes.php:66 admin/views/shortcodes.php:206 admin/views/shortcodes.php:217 admin/views/shortcodes.php:238
-#: admin/views/shortcodes.php:256 admin/views/shortcodes.php:273 admin/views/shortcodes.php:287 admin/views/shortcodes.php:327
-#: admin/views/shortcodes.php:341 admin/views/shortcodes.php:351 admin/views/shortcodes.php:373 admin/views/shortcodes.php:400
-#: admin/views/shortcodes.php:415 admin/views/shortcodes.php:433 admin/views/shortcodes.php:461 admin/views/shortcodes.php:477
-#: admin/views/shortcodes.php:496 admin/views/shortcodes.php:547
+#: admin/views/rest-api-docs.php:275 admin/views/rest-api-docs.php:326 admin/views/shortcodes.php:66 admin/views/shortcodes.php:206
+#: admin/views/shortcodes.php:217 admin/views/shortcodes.php:238 admin/views/shortcodes.php:256 admin/views/shortcodes.php:273
+#: admin/views/shortcodes.php:287 admin/views/shortcodes.php:327 admin/views/shortcodes.php:341 admin/views/shortcodes.php:351
+#: admin/views/shortcodes.php:373 admin/views/shortcodes.php:400 admin/views/shortcodes.php:415 admin/views/shortcodes.php:433
+#: admin/views/shortcodes.php:461 admin/views/shortcodes.php:477 admin/views/shortcodes.php:496 admin/views/shortcodes.php:547
 msgid "Default"
 msgstr "Standard"
+
+#: admin/views/import.php:170 admin/views/import.php:283
+msgid "Delete all entries"
+msgstr "Alle Einträge löschen"
 
 #: includes/class-naws-admin.php:298
 msgid "Delete all stored rain radar images and map tiles? They are fetched again the next time a page shows the radar."
@@ -1216,6 +1321,10 @@ msgstr "Alle Messungen löschen, die älter als %d Tage sind? Das ist endgültig
 msgid "Delete raw readings automatically once they are older than"
 msgstr "Rohmessungen automatisch löschen, sobald sie älter sind als"
 
+#: admin/views/import.php:280
+msgid "Deleting…"
+msgstr "Lösche…"
+
 #: includes/class-naws-forecast.php:992
 msgid "Dense drizzle"
 msgstr "Starker Nieselregen"
@@ -1228,12 +1337,13 @@ msgstr "Starker gefr. Niesel"
 msgid "Depositing rime fog"
 msgstr "Raureif-Nebel"
 
-#: admin/views/notifications.php:73 admin/views/shortcodes.php:64 admin/views/shortcodes.php:91 admin/views/shortcodes.php:143
-#: admin/views/shortcodes.php:206 admin/views/shortcodes.php:217 admin/views/shortcodes.php:238 admin/views/shortcodes.php:256
-#: admin/views/shortcodes.php:273 admin/views/shortcodes.php:287 admin/views/shortcodes.php:327 admin/views/shortcodes.php:341
-#: admin/views/shortcodes.php:351 admin/views/shortcodes.php:373 admin/views/shortcodes.php:400 admin/views/shortcodes.php:415
-#: admin/views/shortcodes.php:433 admin/views/shortcodes.php:460 admin/views/shortcodes.php:477 admin/views/shortcodes.php:495
-#: admin/views/shortcodes.php:546
+#: admin/views/notifications.php:73 admin/views/rest-api-docs.php:168 admin/views/rest-api-docs.php:225 admin/views/rest-api-docs.php:242
+#: admin/views/rest-api-docs.php:275 admin/views/rest-api-docs.php:326 admin/views/rest-api-docs.php:533 admin/views/shortcodes.php:64
+#: admin/views/shortcodes.php:91 admin/views/shortcodes.php:143 admin/views/shortcodes.php:206 admin/views/shortcodes.php:217
+#: admin/views/shortcodes.php:238 admin/views/shortcodes.php:256 admin/views/shortcodes.php:273 admin/views/shortcodes.php:287
+#: admin/views/shortcodes.php:327 admin/views/shortcodes.php:341 admin/views/shortcodes.php:351 admin/views/shortcodes.php:373
+#: admin/views/shortcodes.php:400 admin/views/shortcodes.php:415 admin/views/shortcodes.php:433 admin/views/shortcodes.php:460
+#: admin/views/shortcodes.php:477 admin/views/shortcodes.php:495 admin/views/shortcodes.php:546
 msgid "Description"
 msgstr "Beschreibung"
 
@@ -1281,6 +1391,15 @@ msgstr "Wird als Standard-Titel im Live-Dashboard und in Shortcodes angezeigt. L
 #: admin/views/shortcodes.php:455
 msgid "Displays a multi-day weather forecast with temperature, precipitation, wind and weather condition. The number of days and location are configurable in the plugin settings."
 msgstr "Zeigt eine mehrtägige Wettervorhersage mit Temperatur, Niederschlag, Wind und Wetterlage. Anzahl der Tage und Standort sind in den Plugin-Einstellungen konfigurierbar."
+
+#: admin/views/export.php:214
+msgid "Done!"
+msgstr "Fertig!"
+
+#. translators: 1: days processed, 2: entries saved.
+#: admin/views/import.php:290
+msgid "Done! %1$d days → %2$d entries in the daily summary"
+msgstr "Fertig! %1$d Tage → %2$d Einträge in der Tagesübersicht"
 
 #: admin/views/export.php:96
 msgid "Download Full Backup"
@@ -1334,9 +1453,17 @@ msgstr "Reduziertes Polling zwischen 23:00 und 06:00 Uhr aktivieren"
 msgid "Enables/disables the individual charts in the <code>[naws_history]</code> widget. Pick a row up with the mouse and move it — that is the order the front end uses."
 msgstr "Aktiviert / deaktiviert die einzelnen Graphen im <code>[naws_history]</code>-Widget. Die Zeilen lassen sich mit der Maus anfassen und verschieben — das ändert die Reihenfolge im Frontend."
 
+#: admin/views/rest-api-docs.php:329
+msgid "End date (YYYY-MM-DD)"
+msgstr "Enddatum (JJJJ-MM-TT)"
+
 #: admin/views/rest-api-docs.php:280
 msgid "End time – ISO 8601 or Unix timestamp"
 msgstr "Endzeitpunkt – ISO 8601 oder Unix-Timestamp"
+
+#: admin/views/rest-api-docs.php:168
+msgid "Endpoint"
+msgstr "Endpunkt"
 
 #: admin/views/rest-api-docs.php:154
 msgid "Endpoint Reference"
@@ -1354,6 +1481,10 @@ msgstr "Trage Client ID und Secret ein und klicke auf \"Mit Netatmo verbinden\".
 msgid "Enter a city name, optionally with postal code for better accuracy."
 msgstr "Geben Sie einen Stadtnamen ein, optional mit PLZ für bessere Genauigkeit."
 
+#: admin/views/rest-api-docs.php:533
+msgid "Error"
+msgstr "Fehler"
+
 #: admin/views/rest-api-docs.php:531
 msgid "Error Codes"
 msgstr "Fehlercodes"
@@ -1363,7 +1494,7 @@ msgid "Error Log"
 msgstr "Fehlerprotokoll"
 
 #. translators: 1: number of consecutive errors, 2: minutes since the last sync.
-#: includes/class-naws-cron.php:618
+#: includes/class-naws-cron.php:657
 msgid "Error backoff: %1$d consecutive errors, last sync %2$d min ago"
 msgstr "Error-Backoff: %1$d Fehler in Folge, letzter Sync vor %2$d Min."
 
@@ -1375,8 +1506,9 @@ msgstr "Ein Fehler ist aufgetreten."
 msgid "Error toggling module. Please try again."
 msgstr "Fehler beim Umschalten des Moduls. Bitte erneut versuchen."
 
+#. translators: %s: error message.
 #. translators: %s: the error message of the failed fetch
-#: includes/class-naws-labels.php:468
+#: admin/views/export.php:206 admin/views/import.php:273 includes/class-naws-labels.php:468
 msgid "Error: %s"
 msgstr "Fehler: %s"
 
@@ -1401,9 +1533,25 @@ msgstr "Jede Erneuerung löscht die alten Bilder; ein Radar, das 7 Tage keine Se
 msgid "Every request must carry a valid API key — in the HTTP header, and nowhere else:"
 msgstr "Jede Anfrage muss einen gültigen API-Key tragen — ausschließlich im HTTP-Header:"
 
+#: admin/views/rest-api-docs.php:248
+msgid "Example"
+msgstr "Beispiel"
+
+#: admin/views/rest-api-docs.php:186 admin/views/rest-api-docs.php:208
+msgid "Example response"
+msgstr "Beispiel-Antwort"
+
 #: admin/views/shortcodes.php:94
 msgid "Example shortcode"
 msgstr "Beispiel-Shortcode"
+
+#: admin/views/rest-api-docs.php:350
+msgid "Example: monthly data for 2025"
+msgstr "Beispiel: Monatsdaten 2025"
+
+#: admin/views/rest-api-docs.php:287
+msgid "Examples"
+msgstr "Beispiele"
 
 #: includes/class-naws-helpers.php:827
 msgid "Excellent"
@@ -1434,7 +1582,7 @@ msgid "Expand button — at rest and on hover"
 msgstr "Vergrößern-Knopf — in Ruhe und beim Überfahren"
 
 #. translators: 1: number of Netatmo calls, 2: duration such as "1.5 h".
-#: admin/views/import.php:263
+#: admin/views/import.php:264
 msgid "Expected duration for the chosen period: %2$s (%1$d Netatmo calls)."
 msgstr "Voraussichtliche Dauer für den gewählten Zeitraum: %2$s (%1$d Netatmo-Aufrufe)."
 
@@ -1457,6 +1605,11 @@ msgstr "Alle Tagesdaten als JSON-Datei exportieren. Enthält Temperatur, Druck, 
 #: admin/views/export.php:74
 msgid "Export weather data, module configuration and all plugin settings. Useful for migrating to a new WordPress installation."
 msgstr "Wetterdaten, Modul-Konfiguration und alle Plugin-Einstellungen exportieren. Ideal für die Migration auf eine neue WordPress-Installation."
+
+#. translators: 1: date of the export, 2: address of the site it came from.
+#: admin/views/export.php:200
+msgid "Exported on %1$s from %2$s"
+msgstr "Exportiert am %1$s von %2$s"
 
 #: includes/class-naws-forecast.php:1069 templates/history.php:129
 msgid "Feb"
@@ -1603,6 +1756,10 @@ msgstr "Grid-Linien"
 msgid "Grid, axis and tooltip colors for all charts."
 msgstr "Grid, Achsen und Tooltip-Farben für alle Charts."
 
+#: admin/views/rest-api-docs.php:297
+msgid "Grouped response"
+msgstr "Gruppierte Antwort"
+
 #: admin/views/shortcodes.php:221
 msgid "Grouping: day, week, month, year"
 msgstr "Gruppierung: day, week, month, year"
@@ -1639,6 +1796,11 @@ msgstr "Böen, 10-Minuten-Spitze"
 #: admin/views/shortcodes.php:73 admin/views/shortcodes.php:159
 msgid "HTML wrapper tag"
 msgstr "HTML-Wrapper-Tag"
+
+#. translators: %d: HTTP status code.
+#: admin/views/export.php:209 admin/views/import.php:276
+msgid "HTTP error %d"
+msgstr "HTTP-Fehler %d"
 
 #: admin/views/rest-api-docs.php:144
 msgid "HTTP header"
@@ -1839,12 +2001,12 @@ msgstr "Import-Konfiguration"
 msgid "Import Historical Data"
 msgstr "Verlaufsdaten importieren"
 
-#: admin/views/import.php:211
+#: admin/views/import.php:212
 msgid "Import Log"
 msgstr "Import-Protokoll"
 
 #. translators: %d: number of days saved.
-#: admin/views/import.php:257 includes/class-naws-import-job.php:451
+#: admin/views/import.php:258 includes/class-naws-import-job.php:451
 msgid "Import cancelled. %d days already saved stay."
 msgstr "Import abgebrochen. %d bereits gespeicherte Tage bleiben."
 
@@ -1852,8 +2014,13 @@ msgstr "Import abgebrochen. %d bereits gespeicherte Tage bleiben."
 msgid "Import chunk complete!"
 msgstr "Import-Abschnitt abgeschlossen!"
 
+#. translators: 1: rows imported, 2: rows skipped.
+#: admin/views/export.php:216
+msgid "Import finished: %1$d imported, %2$d skipped."
+msgstr "Import abgeschlossen: %1$d importiert, %2$d übersprungen."
+
 #. translators: %d: number of days saved.
-#: admin/views/import.php:255 includes/class-naws-import-job.php:168
+#: admin/views/import.php:256 includes/class-naws-import-job.php:168
 msgid "Import finished: %d days saved."
 msgstr "Import fertig: %d Tage gespeichert."
 
@@ -1864,6 +2031,20 @@ msgstr "Aus Datei importieren"
 #: includes/class-naws-import-job.php:465
 msgid "Import resumed."
 msgstr "Import fortgesetzt."
+
+#. translators: 1: export type, 2: number of rows.
+#: admin/views/export.php:198
+msgid "Import started: %1$s (%2$s rows)"
+msgstr "Import gestartet: %1$s (%2$s Zeilen)"
+
+#: admin/views/export.php:201
+msgid "Importing modules and settings…"
+msgstr "Importiere Module und Einstellungen…"
+
+#. translators: 1: current row, 2: rows in total.
+#: admin/views/export.php:211
+msgid "Importing row %1$s/%2$s…"
+msgstr "Importiere Zeile %1$s/%2$s…"
 
 #: admin/views/export.php:117
 msgid "Importing will overwrite existing daily data for matching dates."
@@ -2195,6 +2376,10 @@ msgstr "Max. Ergebnisse (1–5000)"
 msgid "Max. number of records"
 msgstr "Max. Anzahl Datensätze"
 
+#: admin/views/live-settings.php:98
+msgid "Max. temperature (day)"
+msgstr "Max-Temperatur (Tag)"
+
 #: templates/forecast.php:112
 msgid "Max. wind speed"
 msgstr "Max. Windgeschwindigkeit"
@@ -2219,6 +2404,22 @@ msgstr "Gemessen an der Böenspitze des Windmessers. Ohne Windmodul entfällt di
 msgid "Message"
 msgstr "Meldung"
 
+#: admin/views/rest-api-docs.php:168
+msgid "Method"
+msgstr "Methode"
+
+#: admin/views/import.php:294
+msgid "Migrate again"
+msgstr "Nochmals migrieren"
+
+#: admin/views/import.php:202 admin/views/import.php:293
+msgid "Migrate now"
+msgstr "Jetzt migrieren"
+
+#: admin/views/import.php:183
+msgid "Migrate readings → daily summary"
+msgstr "Rohwerte → Tagesübersicht migrieren"
+
 #: templates/history.php:134 templates/table.php:66
 msgid "Min"
 msgstr "Min"
@@ -2226,6 +2427,10 @@ msgstr "Min"
 #: includes/class-naws-database.php:1137 includes/class-naws-helpers.php:103 includes/class-naws-helpers.php:105 includes/class-naws-helpers.php:895
 #: includes/class-naws-labels.php:70
 msgid "Min Temperature (day)"
+msgstr "Min-Temperatur (Tag)"
+
+#: admin/views/live-settings.php:97
+msgid "Min. temperature (day)"
 msgstr "Min-Temperatur (Tag)"
 
 #: includes/class-naws-icons.php:76
@@ -2252,6 +2457,10 @@ msgstr "Modul-MAC (leer = alle Module)"
 msgid "Module not reporting"
 msgstr "Modul meldet sich nicht"
 
+#: admin/views/rest-api-docs.php:223
+msgid "Module types"
+msgstr "Modul-Typen"
+
 #: admin/views/appearance.php:44
 msgid "Module4 CO2"
 msgstr "Modul4 CO₂"
@@ -2272,6 +2481,11 @@ msgstr "Module"
 #: admin/views/live-settings.php:151
 msgid "Modules & Sensors"
 msgstr "Module &amp; Sensoren"
+
+#. translators: %s: number of modules.
+#: admin/views/export.php:203
+msgid "Modules imported: %s"
+msgstr "Module importiert: %s"
 
 #: includes/class-naws-forecast.php:1054
 msgid "Mon"
@@ -2331,7 +2545,7 @@ msgid "Netatmo Refresh Token expired!"
 msgstr "Netatmo Refresh Token abgelaufen!"
 
 #. translators: %d: Netatmo calls of this site in the last hour.
-#: admin/views/import.php:259
+#: admin/views/import.php:260
 msgid "Netatmo calls of this site, last hour: %d"
 msgstr "Netatmo-Aufrufe dieser Website in der letzten Stunde: %d"
 
@@ -2346,7 +2560,7 @@ msgid "Netatmo history import stopped: %s"
 msgstr "Netatmo-Verlaufsimport angehalten: %s"
 
 #. translators: %s: clock time.
-#: admin/views/import.php:252
+#: admin/views/import.php:253
 msgid "Netatmo reports too many calls. The import continues at %s."
 msgstr "Netatmo meldet zu viele Aufrufe. Der Import macht um %s weiter."
 
@@ -2389,7 +2603,7 @@ msgid "Next run:"
 msgstr "Nächste Ausführung:"
 
 #. translators: 1: minutes until the next section, 2: clock time when the import should be done.
-#: admin/views/import.php:248
+#: admin/views/import.php:249
 msgid "Next section in %1$d min · done around %2$s"
 msgstr "Nächster Abschnitt in %1$d Min. · fertig etwa %2$s"
 
@@ -2401,7 +2615,7 @@ msgstr "Nächster Supermond"
 msgid "Night Mode"
 msgstr "Nachtmodus"
 
-#: includes/class-naws-cron.php:640
+#: includes/class-naws-cron.php:679
 msgid "Night mode active (reduced polling)"
 msgstr "Nachtmodus aktiv (reduziertes Polling)"
 
@@ -2432,6 +2646,10 @@ msgstr "Noch keine Daten vorhanden."
 #: includes/class-naws-shortcodes.php:160 templates/heatmap.php:78
 msgid "No data for this period."
 msgstr "Keine Daten für diesen Zeitraum."
+
+#: includes/class-naws-ajax.php:406
+msgid "No data found in naws_readings."
+msgstr "Keine Daten in naws_readings gefunden."
 
 #: admin/views/export.php:62
 msgid "No data to export. Import historical data first."
@@ -2473,6 +2691,10 @@ msgstr "Noch keine Module gefunden. Bitte zuerst synchronisieren."
 msgid "No modules found."
 msgstr "Keine Module gefunden."
 
+#: admin/views/import.php:277
+msgid "No modules to debug."
+msgstr "Keine Module für Debug."
+
 #: includes/class-naws-import-job.php:417
 msgid "No modules to import."
 msgstr "Keine Module zum Importieren."
@@ -2497,7 +2719,7 @@ msgstr "Noch kein Cronjob beim Hoster – WP-Cron läuft, wenn Besucher die Webs
 msgid "No state determinable right now — neither station readings nor forecast are available. Nothing would be output."
 msgstr "Zurzeit kein Zustand bestimmbar — weder Stationswerte noch Vorhersage liegen vor. Es würde nichts ausgegeben."
 
-#: includes/class-naws-cron.php:607
+#: includes/class-naws-cron.php:646
 msgid "No successful sync yet"
 msgstr "Noch kein erfolgreicher Sync"
 
@@ -2658,6 +2880,10 @@ msgstr "Außentemperatur"
 msgid "Outdoor Temperature (current)"
 msgstr "Außentemperatur (aktuell)"
 
+#: admin/views/rest-api-docs.php:228
+msgid "Outdoor module"
+msgstr "Außenmodul"
+
 #: admin/views/live-settings.php:93
 msgid "Outdoor sensor"
 msgstr "Außensensor"
@@ -2670,6 +2896,10 @@ msgstr "Outline"
 msgid "Overcast"
 msgstr "Bedeckt"
 
+#: admin/views/rest-api-docs.php:157
+msgid "Overview"
+msgstr "Übersicht"
+
 #: admin/views/export.php:135
 msgid "Overwrite existing settings (full backup only)"
 msgstr "Bestehende Einstellungen überschreiben (nur bei Komplett-Backup)"
@@ -2678,9 +2908,13 @@ msgstr "Bestehende Einstellungen überschreiben (nur bei Komplett-Backup)"
 msgid "Own font family"
 msgstr "Eigene Schriftfamilie"
 
-#: templates/table.php:61
+#: admin/views/rest-api-docs.php:242 admin/views/rest-api-docs.php:275 admin/views/rest-api-docs.php:326 templates/table.php:61
 msgid "Parameter"
 msgstr "Parameter"
+
+#: admin/views/rest-api-docs.php:185
+msgid "Parameters:"
+msgstr "Parameter:"
 
 #: includes/class-naws-labels.php:39
 msgid "Partial"
@@ -2772,11 +3006,11 @@ msgstr "Luftdruck"
 msgid "Pressure (Annual Mean)"
 msgstr "Luftdruck (Jahresmittel)"
 
-#: includes/class-naws-helpers.php:95 includes/class-naws-helpers.php:891 includes/class-naws-labels.php:66
+#: admin/views/live-settings.php:85 includes/class-naws-helpers.php:95 includes/class-naws-helpers.php:891 includes/class-naws-labels.php:66
 msgid "Pressure (absolute)"
 msgstr "Luftdruck absolut"
 
-#: includes/class-naws-helpers.php:94 includes/class-naws-helpers.php:890 includes/class-naws-labels.php:65
+#: admin/views/live-settings.php:84 includes/class-naws-helpers.php:94 includes/class-naws-helpers.php:890 includes/class-naws-labels.php:65
 msgid "Pressure (relative)"
 msgstr "Luftdruck relativ"
 
@@ -2792,6 +3026,11 @@ msgstr "Vorschau — Icon-Farben"
 #: includes/class-naws-labels.php:216
 msgid "Previous month: %s"
 msgstr "Vorheriger Monat: %s"
+
+#. translators: %s: date.
+#: admin/views/import.php:286
+msgid "Processing from %s…"
+msgstr "Verarbeite ab %s…"
 
 #: admin/views/export.php:149
 msgid "Processing import..."
@@ -2826,7 +3065,7 @@ msgstr "Regen"
 msgid "Rain (24 h)"
 msgstr "Regen (24 h)"
 
-#: includes/class-naws-labels.php:79
+#: admin/views/live-settings.php:120 includes/class-naws-labels.php:79
 msgid "Rain (current)"
 msgstr "Regen aktuell"
 
@@ -2838,7 +3077,7 @@ msgstr "Regen (stündl.)"
 msgid "Rain (last hour)"
 msgstr "Regen (letzte Stunde)"
 
-#: admin/views/import.php:35 includes/class-naws-helpers.php:910
+#: admin/views/import.php:35 admin/views/live-settings.php:116 includes/class-naws-helpers.php:910
 msgid "Rain Gauge"
 msgstr "Regenmesser"
 
@@ -2849,6 +3088,10 @@ msgstr "Regenbalken"
 #: admin/views/appearance.php:86
 msgid "Rain bars on dark ground"
 msgstr "Regenbalken auf dunklem Grund"
+
+#: admin/views/rest-api-docs.php:230
+msgid "Rain gauge"
+msgstr "Regenmesser"
 
 #: includes/class-naws-labels.php:433
 msgid "Rain has fallen in the last hour, at or above the threshold. No all-clear: showers within an hour count as one rain."
@@ -2910,6 +3153,10 @@ msgstr "Rohwerte: Temperature, Humidity, Pressure, WindStrength, GustStrength, R
 msgid "Raw sensor readings with time range, grouping and filtering"
 msgstr "Rohe Sensordaten mit Zeitraum, Gruppierung und Filterung"
 
+#: admin/views/rest-api-docs.php:225
+msgid "Readings"
+msgstr "Messwerte"
+
 #: admin/views/shortcodes.php:199
 msgid "Ready-made, complete widgets with Chart.js visualizations and automatic data refresh."
 msgstr "Fertige, vollständige Widgets mit Chart.js-Visualisierungen und automatischem Daten-Refresh."
@@ -2918,6 +3165,11 @@ msgstr "Fertige, vollständige Widgets mit Chart.js-Visualisierungen und automat
 #: admin/views/partials/cron-help.php:23
 msgid "Real cron job detected – last run %s ago."
 msgstr "Echter Cronjob erkannt – letzter Lauf vor %s."
+
+#. translators: %s: number of entries, such as "1,234 entries".
+#: admin/views/import.php:279
+msgid "Really delete all %s? This cannot be undone."
+msgstr "Wirklich alle %s löschen? Das lässt sich nicht rückgängig machen."
 
 #: admin/views/cron-log.php:9 admin/views/dashboard.php:132 admin/views/dashboard.php:400
 msgid "Recent Sync Events"
@@ -2964,7 +3216,7 @@ msgstr "Refresh Token vorhanden."
 msgid "Regenerate Key"
 msgstr "Key neu generieren"
 
-#: admin/views/import.php:270 includes/class-naws-admin.php:309
+#: admin/views/import.php:271 includes/class-naws-admin.php:309
 msgid "Request failed."
 msgstr "Anfrage fehlgeschlagen."
 
@@ -2979,6 +3231,10 @@ msgstr "Alle zurücksetzen"
 #: admin/views/appearance.php:172
 msgid "Reset all colors to defaults?"
 msgstr "Alle Farben auf Standardwerte zurücksetzen?"
+
+#: admin/views/import.php:157
+msgid "Reset table"
+msgstr "Tabelle zurücksetzen"
 
 #: admin/views/settings.php:462
 msgid "Resolved location"
@@ -3039,6 +3295,10 @@ msgstr "Regel"
 #: includes/class-naws-labels.php:472
 msgid "Rules switched on:"
 msgstr "Eingeschaltete Regeln:"
+
+#: admin/views/import.php:284
+msgid "Running…"
+msgstr "Läuft…"
 
 #: admin/views/settings.php:305
 msgid "Runs once a night, after the daily summary. Only the raw readings go: the ten-minute values behind the live dashboard, [naws_table], [naws_chart], the wind rose and the REST readings endpoint. The daily table is never touched, so history, heatmap, records and climate indices keep their full range. At least 30 days."
@@ -3149,6 +3409,10 @@ msgstr "Einstellungen"
 msgid "Settings & OAuth"
 msgstr "Einstellungen & OAuth"
 
+#: admin/views/export.php:204
+msgid "Settings imported"
+msgstr "Einstellungen importiert"
+
 #: admin/views/appearance.php:161 admin/views/notifications.php:22 admin/views/rest-api-docs.php:18 admin/views/settings.php:39
 msgid "Settings saved."
 msgstr "Einstellungen gespeichert."
@@ -3189,6 +3453,14 @@ msgstr "Icon über dem Live-Dashboard anzeigen. Der Shortcode [naws_weather_icon
 msgid "Show the last 24 hours as small curves"
 msgstr "Die letzten 24 Stunden als kleine Kurven zeigen"
 
+#: admin/views/import.php:114
+msgid "Show the raw API response for the chosen module"
+msgstr "Rohdaten der API-Anfrage für das gewählte Modul anzeigen"
+
+#: admin/views/import.php:117
+msgid "Show the stored days for the import period"
+msgstr "Gespeicherte Tage für den Importzeitraum anzeigen"
+
 #: admin/views/shortcodes.php:454
 msgid "Shows a weather forecast based on station location."
 msgstr "Zeigt eine Wettervorhersage basierend auf dem Stationsstandort."
@@ -3198,8 +3470,8 @@ msgid "Shows animated metric cards with the latest sensor values from all or spe
 msgstr "Zeigt animierte Messkarten mit den aktuellen Sensorwerten aller oder einzelner Module."
 
 #: admin/views/rest-api-docs.php:425
-msgid "Shows the current readings on another WordPress site. Paste the code into a snippet plugin (for example Code Snippets or WPCode) without the opening <?php line and let it run everywhere, or put it into the functions.php of a child theme. Then place [wetter_aktuell] on a page – in Elementor with the Shortcode widget, not the HTML widget. [wetter_aktuell modul=\"Outdoor\"] shows one module only."
-msgstr "Zeigt die aktuellen Messwerte auf einer anderen WordPress-Seite an. Füge den Code in ein Snippet-Plugin ein (zum Beispiel Code Snippets oder WPCode), ohne die Zeile <?php am Anfang, und lass ihn überall ausführen – oder setz ihn in die functions.php eines Child-Themes. Dann [wetter_aktuell] auf eine Seite setzen – in Elementor mit dem Shortcode-Widget, nicht mit dem HTML-Widget. [wetter_aktuell modul=\"Außen\"] zeigt nur ein Modul."
+msgid "Shows the current readings on another WordPress site. Paste the code into a snippet plugin (for example Code Snippets or WPCode) without the opening <?php line and let it run everywhere, or put it into the functions.php of a child theme. Then place [weather_now] on a page – in Elementor with the Shortcode widget, not the HTML widget. [weather_now module=\"Outdoor\"] shows one module only."
+msgstr "Zeigt die aktuellen Messwerte auf einer anderen WordPress-Seite an. Füge den Code in ein Snippet-Plugin ein (zum Beispiel Code Snippets oder WPCode), ohne die Zeile <?php am Anfang, und lass ihn überall ausführen – oder setz ihn in die functions.php eines Child-Themes. Dann [weather_now] auf eine Seite setzen – in Elementor mit dem Shortcode-Widget, nicht mit dem HTML-Widget. [weather_now module=\"Außen\"] zeigt nur ein Modul."
 
 #: admin/views/shortcodes.php:490
 msgid "Shows the current weather state as an animated icon. Deliberately without a visible caption — the state is carried by the aria-label for screen readers. If the icon sits on the same page as the live dashboard it refreshes along with that page's polling cycle. When no state can be determined, nothing is output."
@@ -3274,6 +3546,10 @@ msgstr "Standardschriften"
 #: includes/class-naws-labels.php:114
 msgid "Standardized Precipitation Index (SPI)"
 msgstr "Standardisierter Niederschlagsindex (SPI)"
+
+#: admin/views/rest-api-docs.php:328
+msgid "Start date (YYYY-MM-DD)"
+msgstr "Startdatum (JJJJ-MM-TT)"
 
 #: admin/views/import.php:103
 msgid "Start import"
@@ -3413,7 +3689,7 @@ msgid "Sync Now"
 msgstr "Jetzt synchronisieren"
 
 #. translators: %d: minutes since the last sync.
-#: includes/class-naws-cron.php:646
+#: includes/class-naws-cron.php:685
 msgid "Sync OK (%d min ago)"
 msgstr "Sync OK (vor %d Min.)"
 
@@ -3496,7 +3772,7 @@ msgid "Text when no value available"
 msgstr "Text wenn kein Wert verfügbar"
 
 #. translators: %s: reason.
-#: admin/views/import.php:269
+#: admin/views/import.php:270
 msgid "That did not work: %s"
 msgstr "Das hat nicht geklappt: %s"
 
@@ -3581,11 +3857,11 @@ msgid "The icon shows current weather. Station readings take precedence over the
 msgstr "Das Icon zeigt das aktuelle Wetter. Die Messwerte der Station haben Vorrang vor der Vorhersage; die Vorhersage springt nur dort ein, wo die Station nichts messen kann — Bewölkung, Gewitter und Niederschlag ohne Regenmesser."
 
 #. translators: %d: minutes.
-#: admin/views/import.php:261
+#: admin/views/import.php:262
 msgid "The import has been waiting for WP-Cron for %d minutes."
 msgstr "Der Import wartet seit %d Minuten auf WP-Cron."
 
-#: admin/views/import.php:253
+#: admin/views/import.php:254
 msgid "The import has stopped."
 msgstr "Der Import ist angehalten."
 
@@ -3738,7 +4014,7 @@ msgid "This server does not know the aes-256-gcm cipher. Credentials cannot be s
 msgstr "Dieser Server kennt das Verfahren aes-256-gcm nicht. Zugangsdaten können nicht verschlüsselt gespeichert werden — sie werden deshalb gar nicht gespeichert."
 
 #. translators: %d: Netatmo calls of this site in the last hour.
-#: admin/views/import.php:250
+#: admin/views/import.php:251
 msgid "This site already made %d Netatmo calls in the last hour – the import waits a little."
 msgstr "Diese Website hat in der letzten Stunde schon %d Netatmo-Aufrufe gemacht – der Import wartet kurz."
 
@@ -3846,7 +4122,8 @@ msgstr "Tooltip Titel"
 msgid "Total"
 msgstr "Total"
 
-#: includes/class-naws-database.php:1141 includes/class-naws-helpers.php:98 includes/class-naws-helpers.php:894 includes/class-naws-labels.php:81
+#: admin/views/live-settings.php:122 includes/class-naws-database.php:1141 includes/class-naws-helpers.php:98 includes/class-naws-helpers.php:894
+#: includes/class-naws-labels.php:81
 msgid "Total last 24h"
 msgstr "Summe letzte 24h"
 
@@ -3870,7 +4147,8 @@ msgstr "Dienstag"
 msgid "Two daily series from any modules in one chart over months and years — indoor against outdoor humidity, one room against another, temperature against rain. Values come from the daily summary, one point per day; a gap stays a gap. Two units get an axis each. Pick the series below, copy the shortcode, and check the preview."
 msgstr "Zwei Tagesreihen beliebiger Module in einem Diagramm über Monate und Jahre – Luftfeuchte innen gegen außen, ein Zimmer gegen ein anderes, Temperatur gegen Regen. Die Werte kommen aus der Tagesübersicht, ein Punkt je Tag; eine Lücke bleibt eine Lücke. Zwei Einheiten bekommen je eine Achse. Reihen unten wählen, Shortcode kopieren und die Vorschau prüfen."
 
-#: admin/views/modules.php:34 admin/views/shortcodes.php:574
+#: admin/views/modules.php:34 admin/views/rest-api-docs.php:225 admin/views/rest-api-docs.php:242 admin/views/rest-api-docs.php:275
+#: admin/views/rest-api-docs.php:326 admin/views/shortcodes.php:574
 msgid "Type"
 msgstr "Typ"
 
@@ -3946,7 +4224,7 @@ msgid "Warning since %s"
 msgstr "Warnung seit %s"
 
 #. translators: %d: minutes since the last sync.
-#: includes/class-naws-cron.php:632
+#: includes/class-naws-cron.php:671
 msgid "Warning: last sync %d minutes ago"
 msgstr "Warnung: Letzter Sync vor %d Minuten"
 
@@ -4083,7 +4361,8 @@ msgstr "Windmesser"
 msgid "Wind Rose"
 msgstr "Windrose"
 
-#: admin/views/settings.php:350 includes/class-naws-helpers.php:99 includes/class-naws-helpers.php:897 includes/class-naws-labels.php:75
+#: admin/views/live-settings.php:108 admin/views/settings.php:350 includes/class-naws-helpers.php:99 includes/class-naws-helpers.php:897
+#: includes/class-naws-labels.php:75
 msgid "Wind Speed"
 msgstr "Windgeschwindigkeit"
 
@@ -4094,6 +4373,14 @@ msgstr "Windrichtung"
 #: includes/class-naws-labels.php:320
 msgid "Wind force (Beaufort)"
 msgstr "Windstärke (Beaufort)"
+
+#: admin/views/rest-api-docs.php:229
+msgid "Wind gauge"
+msgstr "Windmesser"
+
+#: admin/views/live-settings.php:105
+msgid "Wind module"
+msgstr "Wind-Modul"
 
 #: includes/class-naws-labels.php:297
 msgid "Wind rose"
@@ -4156,6 +4443,11 @@ msgstr "Jahresvergleich — Graphen"
 #: admin/views/shortcodes.php:240
 msgid "Year to open with. A year with no readings falls back to the current one."
 msgstr "Jahr, mit dem die Karte startet. Ein Jahr ohne Messwerte fällt auf das aktuelle zurück."
+
+#. translators: 1: number of raw readings, 2: first date, 3: last date.
+#: admin/views/import.php:189
+msgid "You have <strong>%1$s raw readings</strong> in <code>naws_readings</code> (%2$s – %3$s). All <strong>completed days up to yesterday</strong> are transferred to the daily data table. Today is processed automatically by the cron job at 00:01."
+msgstr "Du hast <strong>%1$s Rohwerte</strong> in <code>naws_readings</code> (%2$s – %3$s). Alle <strong>abgeschlossenen Tage bis gestern</strong> werden in die Tagesdaten-Tabelle übertragen. Der heutige Tag wird um 00:01 Uhr automatisch vom Cron-Job verarbeitet."
 
 #: admin/views/settings.php:143
 msgid "Your Netatmo Client ID"
@@ -4326,6 +4618,10 @@ msgstr "heiß"
 msgid "in %s"
 msgstr "in %s"
 
+#: admin/views/import.php:163
+msgid "in <code>naws_daily_summary</code>. A new import overwrites the days of its period – emptying the table is not needed for that and deletes all daily values."
+msgstr "in <code>naws_daily_summary</code> vorhanden. Ein Neuimport überschreibt die Tage seines Zeitraums – leeren ist dafür nicht nötig und löscht alle Tageswerte."
+
 #. translators: 1: number of days with readings, 2: number of days in the month
 #: includes/class-naws-labels.php:192
 msgid "incomplete (%1$d of %2$d days)"
@@ -4365,6 +4661,10 @@ msgstr "letzter abgeschlossener Monat"
 #: admin/views/shortcodes.php:380
 msgid "line or bars. Bars are for rain only; left out, rain gets bars and everything else a line."
 msgstr "line oder bars. Balken gibt es nur für Regen; ohne Angabe bekommt Regen Balken und alles andere eine Linie."
+
+#: admin/views/shortcodes.php:423
+msgid "list view"
+msgstr "Listenansicht"
 
 #. translators: 1: longest day of the year, 2: shortest day of the year.
 #: includes/class-naws-labels.php:367
@@ -4407,6 +4707,10 @@ msgstr "none, value (der letzte Wert oder die Regensumme hinter der Kurve) oder 
 msgid "not yet reached"
 msgstr "noch nicht erreicht"
 
+#: admin/views/rest-api-docs.php:280
+msgid "now"
+msgstr "jetzt"
+
 #. translators: %s: a date, e.g. "October 3"
 #: includes/class-naws-labels.php:189
 msgid "on %s"
@@ -4419,6 +4723,20 @@ msgstr "ein fester Sommer, acht Richtungen"
 #: admin/views/shortcodes.php:364
 msgid "one period, the table visible, 420 px wide"
 msgstr "ein Zeitraum, die Tabelle sichtbar, 420 px breit"
+
+#. translators: %s: year.
+#: admin/views/shortcodes.php:227
+msgid "only %s"
+msgstr "nur %s"
+
+#: admin/views/shortcodes.php:424
+msgid "only temperature and humidity"
+msgstr "nur Temperatur und Feuchte"
+
+#. translators: %s: year.
+#: admin/views/shortcodes.php:246
+msgid "opens with %s"
+msgstr "startet mit %s"
 
 #: admin/views/shortcodes.php:377
 msgid "outdoor, indoor, wind, rain, in-<name> or a MAC address. Left out, the module that measures the reading. Ignored with days."
@@ -4440,6 +4758,14 @@ msgstr "angenehm"
 #: includes/class-naws-labels.php:374
 msgid "pleasantly cool"
 msgstr "angenehm kühl"
+
+#: admin/views/shortcodes.php:245
+msgid "precipitation per day"
+msgstr "Niederschlag pro Tag"
+
+#: admin/views/shortcodes.php:229
+msgid "precipitation per month"
+msgstr "Niederschlag pro Monat"
 
 #: admin/views/shortcodes.php:387
 msgid "pressure over two days, the latest value after it"
@@ -4555,13 +4881,17 @@ msgstr "drei Kacheln über zwei Tage"
 msgid "threshold %s"
 msgstr "Schwelle %s"
 
-#: admin/views/shortcodes.php:274
+#: admin/views/rest-api-docs.php:329 admin/views/shortcodes.php:274
 msgid "today"
 msgstr "heute"
 
 #: admin/views/rest-api-docs.php:283 admin/views/rest-api-docs.php:332
 msgid "true = convert to user units (°F, inHg etc.), false = raw metric values"
 msgstr "true = in Benutzer-Einheiten umrechnen (°F, inHg etc.), false = metrische Rohwerte"
+
+#: admin/views/export.php:207 admin/views/import.php:274
+msgid "unknown"
+msgstr "unbekannt"
 
 #: admin/views/shortcodes.php:555
 msgid "uses the backend setting"
@@ -4590,6 +4920,10 @@ msgstr "Windgeschwindigkeit, Böen, Windrichtung (aus Stundenwerten)"
 #: admin/views/shortcodes.php:559
 msgid "with small curves of the last 24 hours"
 msgstr "mit kleinen Kurven der letzten 24 Stunden"
+
+#: admin/views/shortcodes.php:247
+msgid "without the colour scale"
+msgstr "ohne Farbskala"
 
 #: admin/views/shortcodes.php:357
 msgid "yes or no: the buttons for 7, 30 and 90 days, this year and everything recorded. Every period is rendered on the server; the script only swaps."
@@ -4929,6 +5263,11 @@ msgctxt "forecast_days_label"
 msgid "Forecast days"
 msgstr "Vorhersage-Tage"
 
+#: admin/views/import.php:221
+msgctxt "import_debug_log"
+msgid "Clear"
+msgstr "Leeren"
+
 #: templates/infobar.php:70
 msgctxt "infobar_feels_like"
 msgid "Feels like"
@@ -5129,6 +5468,31 @@ msgstr "Kopieren"
 msgctxt "rest_copy"
 msgid "Copy code"
 msgstr "Code kopieren"
+
+#: admin/views/rest-api-docs.php:160
+msgctxt "rest_tab"
+msgid "Current"
+msgstr "Aktuell"
+
+#: admin/views/rest-api-docs.php:162
+msgctxt "rest_tab"
+msgid "Daily data"
+msgstr "Tagesdaten"
+
+#: admin/views/rest-api-docs.php:159
+msgctxt "rest_tab"
+msgid "Modules"
+msgstr "Module"
+
+#: admin/views/rest-api-docs.php:161
+msgctxt "rest_tab"
+msgid "Readings"
+msgstr "Messwerte"
+
+#: admin/views/rest-api-docs.php:158
+msgctxt "rest_tab"
+msgid "Station"
+msgstr "Station"
 
 #: admin/views/shortcodes.php:167
 msgctxt "sc_calc_col_key"

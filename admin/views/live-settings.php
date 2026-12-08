@@ -81,9 +81,9 @@ $module_defs = [
         'params' => [
             'Temperature_indoor' => [ 'label' => __( 'Indoor Temperature', 'xtx-integration-for-netatmo' ), 'unit' => '°C'  ],
             'Humidity_indoor'    => [ 'label' => _x( 'Humidity', 'param_humidity', 'xtx-integration-for-netatmo' ),    'unit' => '%'   ],
-            'Pressure'           => [ 'label' => 'Luftdruck relativ',      'unit' => 'hPa' ],
-            'AbsolutePressure'   => [ 'label' => 'Luftdruck absolut',      'unit' => 'hPa' ],
-            'CO2'                => [ 'label' => 'CO₂-Konzentration',      'unit' => 'ppm' ],
+            'Pressure'           => [ 'label' => __( 'Pressure (relative)', 'xtx-integration-for-netatmo' ), 'unit' => 'hPa' ],
+            'AbsolutePressure'   => [ 'label' => __( 'Pressure (absolute)', 'xtx-integration-for-netatmo' ), 'unit' => 'hPa' ],
+            'CO2'                => [ 'label' => __( 'CO₂ concentration', 'xtx-integration-for-netatmo' ), 'unit' => 'ppm' ],
             'Noise'              => [ 'label' => __( 'Noise Level', 'xtx-integration-for-netatmo' ), 'unit' => 'dB'  ],
         ],
     ],
@@ -94,18 +94,18 @@ $module_defs = [
         'color'  => '#d4541a',
         'params' => [
             'Temperature'  => [ 'label' => __( 'Outdoor Temperature (current)', 'xtx-integration-for-netatmo' ), 'unit' => '°C' ],
-            'min_temp'     => [ 'label' => 'Min-Temperatur (Tag)',       'unit' => '°C' ],
-            'max_temp'     => [ 'label' => 'Max-Temperatur (Tag)',       'unit' => '°C' ],
+            'min_temp'     => [ 'label' => __( 'Min. temperature (day)', 'xtx-integration-for-netatmo' ), 'unit' => '°C' ],
+            'max_temp'     => [ 'label' => __( 'Max. temperature (day)', 'xtx-integration-for-netatmo' ), 'unit' => '°C' ],
             'Humidity'     => [ 'label' => _x( 'Humidity', 'param_humidity', 'xtx-integration-for-netatmo' ), 'unit' => '%'  ],
         ],
     ],
     [
         'type'   => 'NAModule2',
         'label'  => NAWS_Helpers::type_display_name( 'NAModule2' ) ?: __( 'Wind Gauge', 'xtx-integration-for-netatmo' ),
-        'sub'    => 'Wind-Modul',
+        'sub'    => __( 'Wind module', 'xtx-integration-for-netatmo' ),
         'color'  => '#0a9272',
         'params' => [
-            'WindStrength' => [ 'label' => 'Windgeschwindigkeit',   'unit' => 'km/h' ],
+            'WindStrength' => [ 'label' => __( 'Wind Speed', 'xtx-integration-for-netatmo' ), 'unit' => 'km/h' ],
             'GustStrength' => [ 'label' => __( 'Gust Speed', 'xtx-integration-for-netatmo' ), 'unit' => 'km/h' ],
             'WindAngle'    => [ 'label' => __( 'Wind Direction (compass)', 'xtx-integration-for-netatmo' ), 'unit' => '°'    ],
             'GustAngle'    => [ 'label' => __( 'Gust Direction', 'xtx-integration-for-netatmo' ), 'unit' => '°'    ],
@@ -113,13 +113,13 @@ $module_defs = [
     ],
     [
         'type'   => 'NAModule3',
-        'label'  => NAWS_Helpers::type_display_name( 'NAModule3' ) ?: 'Regenmesser',
+        'label'  => NAWS_Helpers::type_display_name( 'NAModule3' ) ?: __( 'Rain Gauge', 'xtx-integration-for-netatmo' ),
         'sub'    => __( 'Precipitation module', 'xtx-integration-for-netatmo' ),
         'color'  => '#0579b0',
         'params' => [
-            'Rain'         => [ 'label' => 'Regen aktuell',       'unit' => 'mm' ],
+            'Rain'         => [ 'label' => __( 'Rain (current)', 'xtx-integration-for-netatmo' ), 'unit' => 'mm' ],
             'sum_rain_1'   => [ 'label' => __( 'Total last hour', 'xtx-integration-for-netatmo' ), 'unit' => 'mm' ],
-            'sum_rain_24'  => [ 'label' => 'Summe letzte 24h',     'unit' => 'mm' ],
+            'sum_rain_24'  => [ 'label' => __( 'Total last 24h', 'xtx-integration-for-netatmo' ), 'unit' => 'mm' ],
         ],
     ],
 ];

@@ -224,9 +224,9 @@ $value_params = [
             <tr><td><code>show_range_picker</code></td><td><?php esc_html_e( 'Show range picker (true/false)', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">true</span></td></tr>
         </table>
         <div class="naws-inline-examples">
-            <div class="naws-inline-ex"><code>[naws_history year="2025"]</code> &rarr; nur 2025</div>
+            <div class="naws-inline-ex"><code>[naws_history year="2025"]</code> &rarr; <?php echo esc_html( sprintf( /* translators: %s: year. */ __( 'only %s', 'xtx-integration-for-netatmo' ), '2025' ) ); ?></div>
             <div class="naws-inline-ex"><code>[naws_history year="2023,2025"]</code> &rarr; 2023 &amp; 2025</div>
-            <div class="naws-inline-ex"><code>[naws_history fields="rain_sum" group_by="month"]</code> &rarr; Niederschlag/Monat</div>
+            <div class="naws-inline-ex"><code>[naws_history fields="rain_sum" group_by="month"]</code> &rarr; <?php esc_html_e( 'precipitation per month', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
     </div>
 
@@ -242,9 +242,9 @@ $value_params = [
             <tr><td><code>legend</code></td><td><?php esc_html_e( 'Show the colour scale below the grid (yes/no)', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">yes</span></td></tr>
         </table>
         <div class="naws-inline-examples">
-            <div class="naws-inline-ex"><code>[naws_heatmap type="rain"]</code> &rarr; Niederschlag pro Tag</div>
-            <div class="naws-inline-ex"><code>[naws_heatmap year="2025"]</code> &rarr; startet mit 2025</div>
-            <div class="naws-inline-ex"><code>[naws_heatmap legend="no"]</code> &rarr; ohne Farbskala</div>
+            <div class="naws-inline-ex"><code>[naws_heatmap type="rain"]</code> &rarr; <?php esc_html_e( 'precipitation per day', 'xtx-integration-for-netatmo' ); ?></div>
+            <div class="naws-inline-ex"><code>[naws_heatmap year="2025"]</code> &rarr; <?php echo esc_html( sprintf( /* translators: %s: year. */ __( 'opens with %s', 'xtx-integration-for-netatmo' ), '2025' ) ); ?></div>
+            <div class="naws-inline-ex"><code>[naws_heatmap legend="no"]</code> &rarr; <?php esc_html_e( 'without the colour scale', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
     </div>
 
@@ -387,7 +387,7 @@ $value_params = [
             <div class="naws-inline-ex"><code>[naws_sparkline param="Pressure" hours="48" show="value"]</code> &rarr; <?php esc_html_e( 'pressure over two days, the latest value after it', 'xtx-integration-for-netatmo' ); ?></div>
             <div class="naws-inline-ex"><code>[naws_sparkline param="Rain" width="120" height="24"]</code> &rarr; <?php esc_html_e( 'rain of the last day as bars, 120 × 24 pixels', 'xtx-integration-for-netatmo' ); ?></div>
             <div class="naws-inline-ex"><code>[naws_sparkline param="temp_avg" days="30" band="minmax"]</code> &rarr; <?php esc_html_e( 'the last 30 days: daily means with the band from low to high', 'xtx-integration-for-netatmo' ); ?></div>
-            <div class="naws-inline-ex"><code>[naws_sparkline param="Temperature" layout="tile" title="Temperatur außen"]</code> &rarr; <?php esc_html_e( 'a card: name, current value, low and high, a large curve', 'xtx-integration-for-netatmo' ); ?></div>
+            <div class="naws-inline-ex"><code>[naws_sparkline param="Temperature" layout="tile" title="Outdoor temperature"]</code> &rarr; <?php esc_html_e( 'a card: name, current value, low and high, a large curve', 'xtx-integration-for-netatmo' ); ?></div>
             <div class="naws-inline-ex"><code>[naws_sparkline layout="month" days="32"]</code> &rarr; <?php esc_html_e( 'the last 32 days in one block: daily means with the band, rain per day, dates', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
     </div>
@@ -420,8 +420,8 @@ $value_params = [
             <tr><td><code>animate</code></td><td><?php esc_html_e( 'Enable animation (true/false)', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">true</span></td></tr>
         </table>
         <div class="naws-inline-examples">
-            <div class="naws-inline-ex"><code>[naws_current layout="list"]</code> &rarr; Listenansicht</div>
-            <div class="naws-inline-ex"><code>[naws_current parameters="Temperature,Humidity"]</code> &rarr; nur Temp. &amp; Feuchte</div>
+            <div class="naws-inline-ex"><code>[naws_current layout="list"]</code> &rarr; <?php esc_html_e( 'list view', 'xtx-integration-for-netatmo' ); ?></div>
+            <div class="naws-inline-ex"><code>[naws_current parameters="Temperature,Humidity"]</code> &rarr; <?php esc_html_e( 'only temperature and humidity', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
     </div>
 
@@ -439,8 +439,8 @@ $value_params = [
             <tr><td><code>title</code></td><td><?php esc_html_e( 'Optional table title', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">&ndash;</span></td></tr>
         </table>
         <div class="naws-inline-examples">
-            <div class="naws-inline-ex"><code>[naws_table period="7d" group_by="day"]</code> &rarr; 7 Tage, pro Tag</div>
-            <div class="naws-inline-ex"><code>[naws_table parameters="Temperature,Pressure" period="30d"]</code> &rarr; 30 Tage gefiltert</div>
+            <div class="naws-inline-ex"><code>[naws_table period="7d" group_by="day"]</code> &rarr; <?php esc_html_e( '7 days, one row per day', 'xtx-integration-for-netatmo' ); ?></div>
+            <div class="naws-inline-ex"><code>[naws_table parameters="Temperature,Pressure" period="30d"]</code> &rarr; <?php esc_html_e( '30 days, two readings only', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
     </div>
 

@@ -90,7 +90,7 @@ $base_url   = rest_url( 'naws/v1' );
 
 <hr style="margin:20px 0;border-color:#e2e8f0">
 
-<h3>🔑 API-Key</h3>
+<h3>🔑 <?php esc_html_e( 'API key', 'xtx-integration-for-netatmo' ); ?></h3>
 
 <?php if ( $api_key ): ?>
 <div class="naws-key-box">
@@ -130,7 +130,7 @@ $base_url   = rest_url( 'naws/v1' );
 
 <!-- ━━ Base URL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
 <div class="naws-api-panel">
-<h2>🌐 Base-URL</h2>
+<h2>🌐 <?php esc_html_e( 'Base URL', 'xtx-integration-for-netatmo' ); ?></h2>
 <div class="naws-code-block" id="naws-base-url"><?php echo esc_html( $base_url ); ?></div>
 <p class="naws-hint"><?php esc_html_e( 'All endpoints are relative to this base URL. Send your API key in the X-NAWS-Key header (see Authentication below).', 'xtx-integration-for-netatmo' ); ?></p>
 </div>
@@ -154,18 +154,18 @@ $base_url   = rest_url( 'naws/v1' );
 <h2>📖 <?php esc_html_e( 'Endpoint Reference', 'xtx-integration-for-netatmo' ); ?></h2>
 
 <div class="nav-tab-wrapper naws-tab-bar">
-    <button type="button" class="nav-tab naws-tab nav-tab-active active" data-tab="ep-overview">Übersicht</button>
-    <button type="button" class="nav-tab naws-tab" data-tab="ep-station">Station</button>
-    <button type="button" class="nav-tab naws-tab" data-tab="ep-modules">Module</button>
-    <button type="button" class="nav-tab naws-tab" data-tab="ep-current">Aktuell</button>
-    <button type="button" class="nav-tab naws-tab" data-tab="ep-readings">Messwerte</button>
-    <button type="button" class="nav-tab naws-tab" data-tab="ep-daily">Tagesdaten</button>
+    <button type="button" class="nav-tab naws-tab nav-tab-active active" data-tab="ep-overview"><?php esc_html_e( 'Overview', 'xtx-integration-for-netatmo' ); ?></button>
+    <button type="button" class="nav-tab naws-tab" data-tab="ep-station"><?php echo esc_html( _x( 'Station', 'rest_tab', 'xtx-integration-for-netatmo' ) ); ?></button>
+    <button type="button" class="nav-tab naws-tab" data-tab="ep-modules"><?php echo esc_html( _x( 'Modules', 'rest_tab', 'xtx-integration-for-netatmo' ) ); ?></button>
+    <button type="button" class="nav-tab naws-tab" data-tab="ep-current"><?php echo esc_html( _x( 'Current', 'rest_tab', 'xtx-integration-for-netatmo' ) ); ?></button>
+    <button type="button" class="nav-tab naws-tab" data-tab="ep-readings"><?php echo esc_html( _x( 'Readings', 'rest_tab', 'xtx-integration-for-netatmo' ) ); ?></button>
+    <button type="button" class="nav-tab naws-tab" data-tab="ep-daily"><?php echo esc_html( _x( 'Daily data', 'rest_tab', 'xtx-integration-for-netatmo' ) ); ?></button>
 </div>
 
 <!-- Tab: Overview -->
 <div class="naws-tab-content active" id="ep-overview">
 <table class="naws-ep-table">
-<thead><tr><th style="width:80px">Methode</th><th>Endpunkt</th><th>Beschreibung</th></tr></thead>
+<thead><tr><th style="width:80px"><?php esc_html_e( 'Method', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Endpoint', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th></tr></thead>
 <tbody>
 <tr><td><span class="naws-method">GET</span></td><td><code>/station</code></td><td><?php esc_html_e( 'Station metadata, location and unit settings', 'xtx-integration-for-netatmo' ); ?></td></tr>
 <tr><td><span class="naws-method">GET</span></td><td><code>/modules</code></td><td><?php esc_html_e( 'List of active modules with type and capabilities', 'xtx-integration-for-netatmo' ); ?></td></tr>
@@ -182,8 +182,8 @@ $base_url   = rest_url( 'naws/v1' );
 <div class="naws-tab-content" id="ep-station">
 <h3><span class="naws-method">GET</span> <code>/station</code></h3>
 <p style="color:#475569;font-size:13px"><?php esc_html_e( 'Returns station location, timezone, active module count and the unit configuration.', 'xtx-integration-for-netatmo' ); ?></p>
-<p style="color:#64748b;font-size:12.5px"><strong>Parameter:</strong> —</p>
-<h3>Beispiel-Antwort</h3>
+<p style="color:#64748b;font-size:12.5px"><strong><?php esc_html_e( 'Parameters:', 'xtx-integration-for-netatmo' ); ?></strong> —</p>
+<h3><?php esc_html_e( 'Example response', 'xtx-integration-for-netatmo' ); ?></h3>
 <div class="naws-code-block">{
   "<span class="s">station_id</span>":   "<span class="n">70:ee:50:xx:xx:xx</span>",
   "<span class="s">latitude</span>":     <span class="n">51.34</span>,
@@ -205,13 +205,13 @@ $base_url   = rest_url( 'naws/v1' );
 <div class="naws-tab-content" id="ep-modules">
 <h3><span class="naws-method">GET</span> <code>/modules</code></h3>
 <p style="color:#475569;font-size:13px"><?php esc_html_e( 'Returns all active modules with their Netatmo type, supported data types, firmware version and battery status.', 'xtx-integration-for-netatmo' ); ?></p>
-<h3>Beispiel-Antwort</h3>
+<h3><?php esc_html_e( 'Example response', 'xtx-integration-for-netatmo' ); ?></h3>
 <div class="naws-code-block">{
   "<span class="s">modules</span>": [
     {
       "<span class="s">module_id</span>":   "<span class="n">02:00:00:xx:xx:xx</span>",
-      "<span class="s">module_name</span>": "<span class="n">Außen</span>",
-      "<span class="s">display_name</span>": "<span class="n">Garten</span>",
+      "<span class="s">module_name</span>": "<span class="n">Outdoor</span>",
+      "<span class="s">display_name</span>": "<span class="n">Garden</span>",
       "<span class="s">module_type</span>": "<span class="n">NAModule1</span>",
       "<span class="s">data_types</span>":  ["<span class="n">Temperature</span>", "<span class="n">Humidity</span>"],
       "<span class="s">last_seen</span>":   <span class="n">1741420500</span>,
@@ -220,15 +220,15 @@ $base_url   = rest_url( 'naws/v1' );
     }
   ]
 }</div>
-<h3>Modul-Typen</h3>
+<h3><?php esc_html_e( 'Module types', 'xtx-integration-for-netatmo' ); ?></h3>
 <table class="naws-ep-table">
-<thead><tr><th>Typ</th><th>Beschreibung</th><th>Messwerte</th></tr></thead>
+<thead><tr><th><?php esc_html_e( 'Type', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Readings', 'xtx-integration-for-netatmo' ); ?></th></tr></thead>
 <tbody>
-<tr><td><code>NAMain</code></td><td>Basisstation (Innen)</td><td>Temperature, Humidity, CO2, Noise, Pressure</td></tr>
-<tr><td><code>NAModule1</code></td><td>Außenmodul</td><td>Temperature, Humidity</td></tr>
-<tr><td><code>NAModule2</code></td><td>Windmesser</td><td>WindStrength, WindAngle, GustStrength, GustAngle</td></tr>
-<tr><td><code>NAModule3</code></td><td>Regenmesser</td><td>Rain, sum_rain_1, sum_rain_24</td></tr>
-<tr><td><code>NAModule4</code></td><td>Zusatzmodul (Innen)</td><td>Temperature, Humidity, CO2</td></tr>
+<tr><td><code>NAMain</code></td><td><?php esc_html_e( 'Base station (indoor)', 'xtx-integration-for-netatmo' ); ?></td><td>Temperature, Humidity, CO2, Noise, Pressure</td></tr>
+<tr><td><code>NAModule1</code></td><td><?php esc_html_e( 'Outdoor module', 'xtx-integration-for-netatmo' ); ?></td><td>Temperature, Humidity</td></tr>
+<tr><td><code>NAModule2</code></td><td><?php esc_html_e( 'Wind gauge', 'xtx-integration-for-netatmo' ); ?></td><td>WindStrength, WindAngle, GustStrength, GustAngle</td></tr>
+<tr><td><code>NAModule3</code></td><td><?php esc_html_e( 'Rain gauge', 'xtx-integration-for-netatmo' ); ?></td><td>Rain, sum_rain_1, sum_rain_24</td></tr>
+<tr><td><code>NAModule4</code></td><td><?php esc_html_e( 'Additional indoor module', 'xtx-integration-for-netatmo' ); ?></td><td>Temperature, Humidity, CO2</td></tr>
 </tbody>
 </table>
 </div>
@@ -239,21 +239,21 @@ $base_url   = rest_url( 'naws/v1' );
 <p style="color:#475569;font-size:13px"><?php esc_html_e( 'Returns the most recent reading for every parameter of every active module. Optionally filter by module_id.', 'xtx-integration-for-netatmo' ); ?></p>
 
 <table class="naws-ep-table">
-<thead><tr><th>Parameter</th><th>Typ</th><th>Beschreibung</th></tr></thead>
+<thead><tr><th><?php esc_html_e( 'Parameter', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Type', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th></tr></thead>
 <tbody>
 <tr><td><span class="naws-param-tag naws-opt-tag">module_id</span></td><td>string</td><td><?php esc_html_e( 'Filter by specific module ID (optional)', 'xtx-integration-for-netatmo' ); ?></td></tr>
 </tbody>
 </table>
 
-<h3>Beispiel</h3>
+<h3><?php esc_html_e( 'Example', 'xtx-integration-for-netatmo' ); ?></h3>
 <div class="naws-code-block"><span class="k">GET</span> <?php echo esc_html( $base_url ); ?>/current</div>
 <div class="naws-code-block">{
   "<span class="s">count</span>": <span class="n">12</span>,
   "<span class="s">readings</span>": [
     {
       "<span class="s">module_id</span>":       "<span class="n">02:00:00:xx:xx:xx</span>",
-      "<span class="s">module_name</span>":     "<span class="n">Außen</span>",
-      "<span class="s">display_name</span>":    "<span class="n">Garten</span>",
+      "<span class="s">module_name</span>":     "<span class="n">Outdoor</span>",
+      "<span class="s">display_name</span>":    "<span class="n">Garden</span>",
       "<span class="s">module_type</span>":     "<span class="n">NAModule1</span>",
       "<span class="s">parameter</span>":       "<span class="n">Temperature</span>",
       "<span class="s">value</span>":           <span class="n">18.5</span>,
@@ -272,29 +272,29 @@ $base_url   = rest_url( 'naws/v1' );
 <p style="color:#475569;font-size:13px"><?php esc_html_e( 'Returns raw sensor readings from the rolling storage (typically last 90 days). Supports filtering by module, parameter and time range. Results can be grouped by hour, day, week or month.', 'xtx-integration-for-netatmo' ); ?></p>
 
 <table class="naws-ep-table">
-<thead><tr><th>Parameter</th><th>Typ</th><th>Standard</th><th>Beschreibung</th></tr></thead>
+<thead><tr><th><?php esc_html_e( 'Parameter', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Type', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th></tr></thead>
 <tbody>
 <tr><td><span class="naws-param-tag naws-opt-tag">module_id</span></td><td>string</td><td>—</td><td><?php esc_html_e( 'Filter by specific module ID (optional)', 'xtx-integration-for-netatmo' ); ?></td></tr>
 <tr><td><span class="naws-param-tag naws-opt-tag">parameter</span></td><td>string</td><td>—</td><td><?php esc_html_e( 'Filter by parameter(s), comma-separated: Temperature, Humidity, CO2, Pressure, Rain, etc.', 'xtx-integration-for-netatmo' ); ?></td></tr>
 <tr><td><span class="naws-param-tag naws-opt-tag">from</span></td><td>string</td><td>-24h</td><td><?php esc_html_e( 'Start time – ISO 8601 (2025-03-01T00:00:00Z) or Unix timestamp', 'xtx-integration-for-netatmo' ); ?></td></tr>
-<tr><td><span class="naws-param-tag naws-opt-tag">to</span></td><td>string</td><td>jetzt</td><td><?php esc_html_e( 'End time – ISO 8601 or Unix timestamp', 'xtx-integration-for-netatmo' ); ?></td></tr>
+<tr><td><span class="naws-param-tag naws-opt-tag">to</span></td><td>string</td><td><?php esc_html_e( 'now', 'xtx-integration-for-netatmo' ); ?></td><td><?php esc_html_e( 'End time – ISO 8601 or Unix timestamp', 'xtx-integration-for-netatmo' ); ?></td></tr>
 <tr><td><span class="naws-param-tag naws-opt-tag">group_by</span></td><td>string</td><td>raw</td><td><?php esc_html_e( 'Grouping: raw (no grouping), hour, day, week, month', 'xtx-integration-for-netatmo' ); ?></td></tr>
 <tr><td><span class="naws-param-tag naws-opt-tag">limit</span></td><td>integer</td><td>1000</td><td><?php esc_html_e( 'Max results (1–5000)', 'xtx-integration-for-netatmo' ); ?></td></tr>
 <tr><td><span class="naws-param-tag naws-opt-tag">convert</span></td><td>boolean</td><td>true</td><td><?php esc_html_e( 'true = convert to user units (°F, inHg etc.), false = raw metric values', 'xtx-integration-for-netatmo' ); ?></td></tr>
 </tbody>
 </table>
 
-<h3>Beispiele</h3>
-<div class="naws-code-block"><span class="c">// Außentemperatur der letzten 7 Tage, stündlich gruppiert</span>
+<h3><?php esc_html_e( 'Examples', 'xtx-integration-for-netatmo' ); ?></h3>
+<div class="naws-code-block"><span class="c">// Outdoor temperature since 1 March, grouped by hour</span>
 <span class="k">GET</span> /readings?parameter=Temperature&amp;from=2025-03-01T00:00:00Z&amp;group_by=hour
 
-<span class="c">// Alle Sensordaten eines Moduls (letzte 24h)</span>
+<span class="c">// All readings of one module (last 24 h)</span>
 <span class="k">GET</span> /readings?module_id=02:00:00:xx:xx:xx
 
-<span class="c">// Rohdaten in Originaleinheiten (ohne Umrechnung)</span>
+<span class="c">// Raw values in metric units (no conversion)</span>
 <span class="k">GET</span> /readings?parameter=Temperature&amp;convert=false</div>
 
-<h3>Gruppierte Antwort</h3>
+<h3><?php esc_html_e( 'Grouped response', 'xtx-integration-for-netatmo' ); ?></h3>
 <p class="naws-hint"><?php esc_html_e( 'When grouping is active, each entry additionally contains min_value, max_value and data_points.', 'xtx-integration-for-netatmo' ); ?></p>
 <div class="naws-code-block">{
   "<span class="s">count</span>": <span class="n">168</span>,
@@ -323,17 +323,17 @@ $base_url   = rest_url( 'naws/v1' );
 <p style="color:#475569;font-size:13px"><?php esc_html_e( 'Returns aggregated daily summary data from permanent storage. Supports grouping by day, week, month or year. Ideal for long-term charts and analysis.', 'xtx-integration-for-netatmo' ); ?></p>
 
 <table class="naws-ep-table">
-<thead><tr><th>Parameter</th><th>Typ</th><th>Standard</th><th>Beschreibung</th></tr></thead>
+<thead><tr><th><?php esc_html_e( 'Parameter', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Type', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th></tr></thead>
 <tbody>
-<tr><td><span class="naws-param-tag naws-opt-tag">from</span></td><td>string</td><td>-30 Tage</td><td>Startdatum (YYYY-MM-DD)</td></tr>
-<tr><td><span class="naws-param-tag naws-opt-tag">to</span></td><td>string</td><td>heute</td><td>Enddatum (YYYY-MM-DD)</td></tr>
+<tr><td><span class="naws-param-tag naws-opt-tag">from</span></td><td>string</td><td><?php esc_html_e( '-30 days', 'xtx-integration-for-netatmo' ); ?></td><td><?php esc_html_e( 'Start date (YYYY-MM-DD)', 'xtx-integration-for-netatmo' ); ?></td></tr>
+<tr><td><span class="naws-param-tag naws-opt-tag">to</span></td><td>string</td><td><?php esc_html_e( 'today', 'xtx-integration-for-netatmo' ); ?></td><td><?php esc_html_e( 'End date (YYYY-MM-DD)', 'xtx-integration-for-netatmo' ); ?></td></tr>
 <tr><td><span class="naws-param-tag naws-opt-tag">fields</span></td><td>string</td><td>temp_min, temp_max, temp_avg, pressure_avg, rain_sum</td><td><?php esc_html_e( 'Comma-separated list of fields to return', 'xtx-integration-for-netatmo' ); ?></td></tr>
 <tr><td><span class="naws-param-tag naws-opt-tag">group_by</span></td><td>string</td><td>day</td><td>day, week, month, year</td></tr>
 <tr><td><span class="naws-param-tag naws-opt-tag">convert</span></td><td>boolean</td><td>true</td><td><?php esc_html_e( 'true = convert to user units (°F, inHg etc.), false = raw metric values', 'xtx-integration-for-netatmo' ); ?></td></tr>
 </tbody>
 </table>
 
-<h3>Verfügbare Felder</h3>
+<h3><?php esc_html_e( 'Available fields', 'xtx-integration-for-netatmo' ); ?></h3>
 <p>
 <span class="naws-param-tag naws-field-tag">temp_min</span>
 <span class="naws-param-tag naws-field-tag">temp_max</span>
@@ -347,7 +347,7 @@ $base_url   = rest_url( 'naws/v1' );
 <span class="naws-param-tag naws-field-tag">gust_max</span>
 </p>
 
-<h3>Beispiel: Monatliche Daten 2025</h3>
+<h3><?php esc_html_e( 'Example: monthly data for 2025', 'xtx-integration-for-netatmo' ); ?></h3>
 <div class="naws-code-block"><span class="k">GET</span> /daily?from=2025-01-01&amp;to=2025-12-31&amp;fields=temp_avg,rain_sum&amp;group_by=month</div>
 <div class="naws-code-block">{
   "<span class="s">count</span>": <span class="n">3</span>,
@@ -381,12 +381,12 @@ $base_url   = rest_url( 'naws/v1' );
 
 <!-- cURL -->
 <div class="naws-tab-content active" id="ex-curl">
-<div class="naws-code-block"><span class="c"># Aktuelle Messwerte abrufen</span>
-curl -H "<span class="s">X-NAWS-Key: <?php echo esc_html( $api_key ?: 'DEIN_API_KEY' ); ?></span>" \
+<div class="naws-code-block"><span class="c"># Fetch the current readings</span>
+curl -H "<span class="s">X-NAWS-Key: <?php echo esc_html( $api_key ?: 'YOUR_API_KEY' ); ?></span>" \
      "<span class="s"><?php echo esc_html( $base_url ); ?>/current</span>"
 
-<span class="c"># Tagesdaten für März 2025</span>
-curl -H "<span class="s">X-NAWS-Key: <?php echo esc_html( $api_key ?: 'DEIN_API_KEY' ); ?></span>" \
+<span class="c"># Daily data for March 2025</span>
+curl -H "<span class="s">X-NAWS-Key: <?php echo esc_html( $api_key ?: 'YOUR_API_KEY' ); ?></span>" \
      "<span class="s"><?php echo esc_html( $base_url ); ?>/daily?from=2025-03-01&amp;to=2025-03-31</span>"</div>
 </div>
 
@@ -394,7 +394,7 @@ curl -H "<span class="s">X-NAWS-Key: <?php echo esc_html( $api_key ?: 'DEIN_API_
 <div class="naws-tab-content" id="ex-js">
 <p class="naws-hint">⚠️ <?php esc_html_e( 'Only for pages that are not public, such as an intranet or a local dashboard: the key is visible in the page source. For a public page use the PHP example.', 'xtx-integration-for-netatmo' ); ?></p>
 <div class="naws-code-block"><span class="k">const</span> API_BASE = '<span class="s"><?php echo esc_js( $base_url ); ?></span>';
-<span class="k">const</span> API_KEY  = '<span class="s"><?php echo esc_js( $api_key ?: 'DEIN_API_KEY' ); ?></span>';
+<span class="k">const</span> API_KEY  = '<span class="s"><?php echo esc_js( $api_key ?: 'YOUR_API_KEY' ); ?></span>';
 
 <span class="k">async function</span> <span class="n">fetchWeather</span>(endpoint, params = {}) {
   <span class="k">const</span> url = <span class="k">new</span> URL(API_BASE + endpoint);
@@ -408,11 +408,11 @@ curl -H "<span class="s">X-NAWS-Key: <?php echo esc_html( $api_key ?: 'DEIN_API_
   <span class="k">return</span> res.json();
 }
 
-<span class="c">// Aktuelle Werte</span>
+<span class="c">// Current readings</span>
 <span class="k">const</span> current = <span class="k">await</span> <span class="n">fetchWeather</span>('<span class="s">/current</span>');
 console.log(current.readings);
 
-<span class="c">// Temperaturverlauf letzte 7 Tage</span>
+<span class="c">// Temperature since 1 March, by hour</span>
 <span class="k">const</span> temps = <span class="k">await</span> <span class="n">fetchWeather</span>('<span class="s">/readings</span>', {
   parameter: '<span class="s">Temperature</span>',
   from: '<span class="s">2025-03-01</span>',
@@ -422,17 +422,17 @@ console.log(current.readings);
 
 <!-- PHP -->
 <div class="naws-tab-content" id="ex-php">
-<p class="naws-hint"><?php esc_html_e( 'Shows the current readings on another WordPress site. Paste the code into a snippet plugin (for example Code Snippets or WPCode) without the opening <?php line and let it run everywhere, or put it into the functions.php of a child theme. Then place [wetter_aktuell] on a page – in Elementor with the Shortcode widget, not the HTML widget. [wetter_aktuell modul="Outdoor"] shows one module only.', 'xtx-integration-for-netatmo' ); ?></p>
+<p class="naws-hint"><?php esc_html_e( 'Shows the current readings on another WordPress site. Paste the code into a snippet plugin (for example Code Snippets or WPCode) without the opening <?php line and let it run everywhere, or put it into the functions.php of a child theme. Then place [weather_now] on a page – in Elementor with the Shortcode widget, not the HTML widget. [weather_now module="Outdoor"] shows one module only.', 'xtx-integration-for-netatmo' ); ?></p>
 <p style="margin:8px 0"><button type="button" class="button" id="naws-copy-snippet"><?php echo esc_html( _x( 'Copy code', 'rest_copy', 'xtx-integration-for-netatmo' ) ); ?></button></p>
-<div class="naws-code-block" id="naws-snippet-code"><span class="c">// NAWS REST API – Shortcode [wetter_aktuell]</span>
-add_shortcode( '<span class="s">wetter_aktuell</span>', <span class="k">function</span> ( <span class="k">$atts</span> ) {
-    <span class="k">$atts</span> = shortcode_atts( [ '<span class="s">modul</span>' =&gt; '' ], <span class="k">$atts</span> );
+<div class="naws-code-block" id="naws-snippet-code"><span class="c">// NAWS REST API – shortcode [weather_now]</span>
+add_shortcode( '<span class="s">weather_now</span>', <span class="k">function</span> ( <span class="k">$atts</span> ) {
+    <span class="k">$atts</span> = shortcode_atts( [ '<span class="s">module</span>' =&gt; '' ], <span class="k">$atts</span> );
 
     <span class="k">$base</span> = '<span class="s"><?php echo esc_html( $base_url ); ?></span>';
-    <span class="k">$key</span>  = '<span class="s"><?php echo esc_html( $api_key ?: 'DEIN_API_KEY' ); ?></span>';
+    <span class="k">$key</span>  = '<span class="s"><?php echo esc_html( $api_key ?: 'YOUR_API_KEY' ); ?></span>';
 
-    <span class="c">// 5 Minuten zwischenspeichern: schont das Rate Limit und macht die Seite schnell</span>
-    <span class="k">$cache</span> = '<span class="s">wetter_aktuell_</span>' . md5( <span class="k">$atts</span>['<span class="s">modul</span>'] );
+    <span class="c">// Cache for 5 minutes: spares the rate limit and keeps the page fast</span>
+    <span class="k">$cache</span> = '<span class="s">weather_now_</span>' . md5( <span class="k">$atts</span>['<span class="s">module</span>'] );
     <span class="k">$data</span>  = get_transient( <span class="k">$cache</span> );
 
     <span class="k">if</span> ( <span class="k">false</span> === <span class="k">$data</span> ) {
@@ -441,15 +441,15 @@ add_shortcode( '<span class="s">wetter_aktuell</span>', <span class="k">function
             '<span class="s">timeout</span>' =&gt; <span class="n">10</span>,
         ] );
         <span class="k">if</span> ( is_wp_error( <span class="k">$res</span> ) || <span class="n">200</span> !== wp_remote_retrieve_response_code( <span class="k">$res</span> ) ) {
-            <span class="k">return</span> '<span class="s">&lt;p&gt;Wetterdaten sind gerade nicht verfügbar.&lt;/p&gt;</span>';
+            <span class="k">return</span> '<span class="s">&lt;p&gt;Weather data is not available right now.&lt;/p&gt;</span>';
         }
         <span class="k">$data</span> = json_decode( wp_remote_retrieve_body( <span class="k">$res</span> ), <span class="k">true</span> );
         set_transient( <span class="k">$cache</span>, <span class="k">$data</span>, <span class="n">5</span> * MINUTE_IN_SECONDS );
     }
 
-    <span class="k">$out</span> = '<span class="s">&lt;ul class="wetter-aktuell"&gt;</span>';
+    <span class="k">$out</span> = '<span class="s">&lt;ul class="weather-now"&gt;</span>';
     <span class="k">foreach</span> ( <span class="k">$data</span>['<span class="s">readings</span>'] ?? [] <span class="k">as $r</span> ) {
-        <span class="k">if</span> ( <span class="k">$atts</span>['<span class="s">modul</span>'] &amp;&amp; <span class="k">$r</span>['<span class="s">module_name</span>'] !== <span class="k">$atts</span>['<span class="s">modul</span>'] ) {
+        <span class="k">if</span> ( <span class="k">$atts</span>['<span class="s">module</span>'] &amp;&amp; <span class="k">$r</span>['<span class="s">module_name</span>'] !== <span class="k">$atts</span>['<span class="s">module</span>'] ) {
             <span class="k">continue</span>;
         }
         <span class="k">$out</span> .= sprintf(
@@ -467,12 +467,12 @@ add_shortcode( '<span class="s">wetter_aktuell</span>', <span class="k">function
 <!-- Chart.js (vanilla) -->
 <div class="naws-tab-content" id="ex-google">
 <p class="naws-hint">⚠️ <?php esc_html_e( 'Only for pages that are not public, such as an intranet or a local dashboard: the key is visible in the page source. For a public page use the PHP example.', 'xtx-integration-for-netatmo' ); ?></p>
-<div class="naws-code-block"><span class="c">&lt;!-- Chart.js: Temperaturverlauf (kein externes CDN) --&gt;</span>
+<div class="naws-code-block"><span class="c">&lt;!-- Chart.js: temperature curve (no external CDN) --&gt;</span>
 &lt;canvas id="<span class="s">myChart</span>" width="<span class="s">800</span>" height="<span class="s">300</span>"&gt;&lt;/canvas&gt;
 
 &lt;script&gt;
 <span class="k">const</span> API = '<span class="s"><?php echo esc_js( $base_url ); ?></span>';
-<span class="k">const</span> KEY = '<span class="s"><?php echo esc_js( $api_key ?: 'DEIN_API_KEY' ); ?></span>';
+<span class="k">const</span> KEY = '<span class="s"><?php echo esc_js( $api_key ?: 'YOUR_API_KEY' ); ?></span>';
 
 fetch(API + '<span class="s">/daily?fields=temp_min,temp_max&amp;from=2025-02-01&amp;to=2025-03-01</span>',
   { headers: { '<span class="s">X-NAWS-Key</span>': KEY } }
@@ -502,15 +502,15 @@ fetch(API + '<span class="s">/daily?fields=temp_min,temp_max&amp;from=2025-02-01
 <div class="naws-code-block"><span class="k">import</span> requests
 
 API_BASE = '<span class="s"><?php echo esc_html( $base_url ); ?></span>'
-API_KEY  = '<span class="s"><?php echo esc_html( $api_key ?: 'DEIN_API_KEY' ); ?></span>'
+API_KEY  = '<span class="s"><?php echo esc_html( $api_key ?: 'YOUR_API_KEY' ); ?></span>'
 HEADERS  = { '<span class="s">X-NAWS-Key</span>': API_KEY }
 
-<span class="c"># Aktuelle Messwerte</span>
+<span class="c"># Current readings</span>
 r = requests.get(f'<span class="s">{API_BASE}/current</span>', headers=HEADERS)
 <span class="k">for</span> reading <span class="k">in</span> r.json()['readings']:
     <span class="k">print</span>(f"<span class="s">{reading['parameter']}: {reading['value']} {reading['unit']}</span>")
 
-<span class="c"># Tagesdaten als DataFrame (pandas)</span>
+<span class="c"># Daily data as a DataFrame (pandas)</span>
 <span class="k">import</span> pandas <span class="k">as</span> pd
 
 r = requests.get(f'<span class="s">{API_BASE}/daily</span>', headers=HEADERS, params={
@@ -530,7 +530,7 @@ df['date'] = pd.to_datetime(df['date'])
 <div class="naws-api-panel">
 <h2>⚠️ <?php esc_html_e( 'Error Codes', 'xtx-integration-for-netatmo' ); ?></h2>
 <table class="naws-ep-table">
-<thead><tr><th style="width:80px">Code</th><th style="width:200px">Fehler</th><th>Beschreibung</th></tr></thead>
+<thead><tr><th style="width:80px"><?php esc_html_e( 'Code', 'xtx-integration-for-netatmo' ); ?></th><th style="width:200px"><?php esc_html_e( 'Error', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th></tr></thead>
 <tbody>
 <tr><td><code>401</code></td><td><code>naws_unauthorized</code></td><td><?php esc_html_e( 'Invalid or missing API key.', 'xtx-integration-for-netatmo' ); ?></td></tr>
 <tr><td><code>400</code></td><td><code>naws_invalid_date</code></td><td><?php esc_html_e( 'Invalid date format or parameters.', 'xtx-integration-for-netatmo' ); ?></td></tr>

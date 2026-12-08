@@ -192,17 +192,49 @@ $_naws_overwrite_js    = wp_json_encode(
 
 $_naws_export_script  = "(function(\$){\n'use strict';\n\n";
 $_naws_export_script .= 'const IMPORT_READY = ' . $_naws_import_ready_js . ";\n";
-$_naws_export_script .= 'const IMPORT_META  = ' . $_naws_import_meta_js . ";\n\n";
+$_naws_export_script .= 'const IMPORT_META  = ' . $_naws_import_meta_js . ";\n";
+$_naws_export_script .= 'const T = ' . wp_json_encode( [
+    /* translators: 1: export type, 2: number of rows. */
+    'started'   => __( 'Import started: %1$s (%2$s rows)', 'xtx-integration-for-netatmo' ),
+    /* translators: 1: date of the export, 2: address of the site it came from. */
+    'exported'  => __( 'Exported on %1$s from %2$s', 'xtx-integration-for-netatmo' ),
+    'meta'      => __( 'Importing modules and settings…', 'xtx-integration-for-netatmo' ),
+    /* translators: %s: number of modules. */
+    'modules'   => __( 'Modules imported: %s', 'xtx-integration-for-netatmo' ),
+    'settings'  => __( 'Settings imported', 'xtx-integration-for-netatmo' ),
+    /* translators: %s: error message. */
+    'error'     => __( 'Error: %s', 'xtx-integration-for-netatmo' ),
+    'unknown'   => __( 'unknown', 'xtx-integration-for-netatmo' ),
+    /* translators: %d: HTTP status code. */
+    'http'      => __( 'HTTP error %d', 'xtx-integration-for-netatmo' ),
+    /* translators: 1: current row, 2: rows in total. */
+    'row'       => __( 'Importing row %1$s/%2$s…', 'xtx-integration-for-netatmo' ),
+    /* translators: 1: rows imported, 2: rows skipped, 3: first row, 4: last row. */
+    'batch'     => __( 'Batch: %1$d imported, %2$d skipped (rows %3$d–%4$d)', 'xtx-integration-for-netatmo' ),
+    'done'      => __( 'Done!', 'xtx-integration-for-netatmo' ),
+    /* translators: 1: rows imported, 2: rows skipped. */
+    'finished'  => __( 'Import finished: %1$d imported, %2$d skipped.', 'xtx-integration-for-netatmo' ),
+] ) . ";\n\n";
 $_naws_export_script .= <<<'EOJS'
 const logEl = document.getElementById('naws-ei-log');
 
 function log(msg, type) {
     type = type || 'info';
     const colors = {ok:'#10b981', error:'#ef4444', info:'#94a3b8', warn:'#f59e0b'};
-    const ts = new Date().toLocaleTimeString('de-DE');
+    const ts = new Date().toLocaleTimeString();
     logEl.insertAdjacentHTML('beforeend',
         '<div style="color:' + (colors[type]||'#94a3b8') + '"><span style="color:#334155">' + ts + '</span>  ' + msg + '</div>');
     logEl.scrollTop = logEl.scrollHeight;
+}
+
+// printf-style: %s / %d in order, or %1$s / %2$d by position.
+function fmt(str) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    let i = 0;
+    return String(str).replace(/%(?:(\d+)\$)?([sd])/g, function (_, pos, type) {
+        const v = pos ? args[pos - 1] : args[i++];
+        return type === 'd' ? String(parseInt(v, 10) || 0) : String(v === undefined ? '' : v);
+    });
 }
 
 function progress(label, pct) {
@@ -221,12 +253,12 @@ if (IMPORT_READY && IMPORT_META) {
     var exportType    = IMPORT_META.export_type || 'weather_data';
     var metaDone      = false;
 
-    log('Import gestartet: ' + exportType + ' (' + (IMPORT_META.row_count||'?') + ' Zeilen)', 'info');
-    log('Exportiert am: ' + (IMPORT_META.export_date||'?') + ' von ' + (IMPORT_META.site_url||'?'), 'info');
+    log(fmt(T.started, exportType, IMPORT_META.row_count || '?'), 'info');
+    log(fmt(T.exported, IMPORT_META.export_date || '?', IMPORT_META.site_url || '?'), 'info');
 
     // Step 1: If full_backup, import modules + settings first
     if (exportType === 'full_backup') {
-        log('Importiere Module und Einstellungen...', 'info');
+        log(T.meta, 'info');
         $.post(nawsAdmin.ajax_url, {
             action: 'naws_import_meta',
             nonce:  nawsAdmin.nonce,
@@ -234,17 +266,17 @@ if (IMPORT_READY && IMPORT_META) {
         }).done(function(resp) {
             if (resp.success) {
                 var d = resp.data;
-                log('Module importiert: ' + d.modules_imported, 'ok');
+                log(fmt(T.modules, d.modules_imported), 'ok');
                 if (d.settings_imported) {
-                    log('Einstellungen importiert', 'ok');
+                    log(T.settings, 'ok');
                 }
             } else {
-                log('Fehler: ' + (resp.data?.message || 'Unbekannt'), 'error');
+                log(fmt(T.error, resp.data?.message || T.unknown), 'error');
             }
             // Now import daily_summary data
             runImportChunk(0);
         }).fail(function(xhr) {
-            log('HTTP Fehler: ' + xhr.status, 'error');
+            log(fmt(T.http, xhr.status), 'error');
             runImportChunk(0);
         });
     } else {
@@ -254,7 +286,7 @@ if (IMPORT_READY && IMPORT_META) {
     function runImportChunk(offset) {
         var total = IMPORT_META.row_count || 0;
         var pct   = total > 0 ? Math.min(99, Math.round(offset / total * 100)) : 0;
-        progress('Importiere Zeile ' + offset + '/' + total + '...', pct);
+        progress(fmt(T.row, offset, total), pct);
 
         $.post(nawsAdmin.ajax_url, {
             action: 'naws_import_process_chunk',
@@ -262,7 +294,7 @@ if (IMPORT_READY && IMPORT_META) {
             offset: offset
         }).done(function(resp) {
             if (!resp.success) {
-                log('Fehler: ' + (resp.data?.message || 'Unbekannt'), 'error');
+                log(fmt(T.error, resp.data?.message || T.unknown), 'error');
                 cleanupImport();
                 return;
             }
@@ -272,18 +304,18 @@ if (IMPORT_READY && IMPORT_META) {
             totalSkipped  += d.skipped;
 
             if (d.imported > 0 || d.skipped > 0) {
-                log('Batch: ' + d.imported + ' importiert, ' + d.skipped + ' übersprungen (Zeile ' + offset + '-' + d.offset + ')', d.skipped > 0 ? 'warn' : 'ok');
+                log(fmt(T.batch, d.imported, d.skipped, offset, d.offset), d.skipped > 0 ? 'warn' : 'ok');
             }
 
             if (d.done) {
-                progress('Fertig!', 100);
-                log('Import abgeschlossen: ' + totalImported + ' importiert, ' + totalSkipped + ' übersprungen.', 'ok');
+                progress(T.done, 100);
+                log(fmt(T.finished, totalImported, totalSkipped), 'ok');
                 cleanupImport();
             } else {
                 setTimeout(function() { runImportChunk(d.offset); }, 200);
             }
         }).fail(function(xhr) {
-            log('HTTP Fehler: ' + xhr.status, 'error');
+            log(fmt(T.http, xhr.status), 'error');
             cleanupImport();
         });
     }

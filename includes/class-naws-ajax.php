@@ -253,8 +253,8 @@ class NAWS_Ajax {
             'token_present'     => ! empty( $access_token ),
             'token_expired'     => $token_expired,
             'token_expires_in'  => $token_age_min !== null
-                ? ( $token_expired ? "ABGELAUFEN vor " . abs($token_age_min) . " min" : "gültig noch {$token_age_min} min" ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-                : 'unbekannt',
+                ? ( $token_expired ? "expired " . abs($token_age_min) . " min ago" : "valid for {$token_age_min} more min" ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+                : 'unknown',
             'date_begin_human'  => wp_date(  'd.m.Y H:i', $date_begin ),
             'date_end_human'    => wp_date(  'd.m.Y H:i', $date_end ),
         ] );
@@ -403,7 +403,7 @@ class NAWS_Ajax {
         if ( ! $date_from || ! $date_to ) {
             $range = NAWS_Database::get_data_range();
             if ( empty( $range['date_begin'] ) ) {
-                wp_send_json_error( [ 'message' => 'Keine Daten in naws_readings gefunden.' ] );
+                wp_send_json_error( [ 'message' => __( 'No data found in naws_readings.', 'xtx-integration-for-netatmo' ) ] );
                 return;
             }
             $date_from = gmdate(  'Y-m-d', $range['date_begin'] );
@@ -421,7 +421,7 @@ class NAWS_Ajax {
                 'processed' => 0,
                 'saved'     => 0,
                 'next_from' => null,
-                'message'   => 'Alle vergangenen Tage bereits migriert. Heutiger Tag wird um 00:01 Uhr automatisch verarbeitet.',
+                'message'   => __( 'All past days are already migrated. Today is processed automatically at 00:01.', 'xtx-integration-for-netatmo' ),
             ] );
             return;
         }
@@ -447,7 +447,7 @@ class NAWS_Ajax {
                 'processed' => 0,
                 'saved'     => 0,
                 'next_from' => null,
-                'message'   => 'Alle Tage migriert.',
+                'message'   => __( 'All days migrated.', 'xtx-integration-for-netatmo' ),
             ] );
             return;
         }
@@ -837,11 +837,11 @@ class NAWS_Ajax {
         update_option( 'naws_last_daily_summary', $date, false );
 
         wp_send_json_success( [
-            'message' => sprintf(
-                '%d Modul(e) verarbeitet%s',
-                $ok,
-                ! empty( $errors ) ? ' — Fehler: ' . implode( '; ', $errors ) : '.' // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-            ),
+            'message' => empty( $errors )
+                /* translators: %d: number of modules. */
+                ? sprintf( _n( '%d module processed.', '%d modules processed.', $ok, 'xtx-integration-for-netatmo' ), $ok )
+                /* translators: 1: number of modules, 2: error messages. */
+                : sprintf( _n( '%1$d module processed — errors: %2$s', '%1$d modules processed — errors: %2$s', $ok, 'xtx-integration-for-netatmo' ), $ok, implode( '; ', $errors ) ),
             'date' => $date,
             'ok'   => $ok,
         ] );
