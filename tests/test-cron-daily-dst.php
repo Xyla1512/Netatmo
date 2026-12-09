@@ -103,5 +103,22 @@ $GLOBALS['naws_test_events'] = [ NAWS_Cron::HOOK_FETCH => [ 'ts' => time(), 'rec
 NAWS_Cron::schedule();
 check( 'schedule(): naechstes 00:01', wp_next_scheduled( NAWS_Cron::HOOK_DAILY ), NAWS_Cron::next_daily_run( time(), $tz ) );
 
+// ── local_yesterday(): "gestern" in Ortszeit, nicht in UTC ──────────────
+// Gefunden am 2026-12-09 auf dev: der Lauf um 00:01 MEZ (= 23:01 UTC am
+// 08.12.) meldete "Daily summary for 2026-12-07" — strtotime('yesterday')
+// rechnet in UTC, wo noch der 08. ist. Der 08. kam erst per Nachholer.
+check( 'Winter 00:01 MEZ: gestern = 08.12.',
+    NAWS_Cron::local_yesterday( utc( '2026-12-08 23:01:13' ), $tz ), '2026-12-08' );
+check( 'Sommer 00:01 MESZ: gestern = 01.07.',
+    NAWS_Cron::local_yesterday( utc( '2027-07-01 22:01:00' ), $tz ), '2027-07-01' );
+check( 'Nachmittags: gestern = Vortag',
+    NAWS_Cron::local_yesterday( utc( '2026-12-09 15:00:00' ), $tz ), '2026-12-08' );
+check( 'Tag der Umstellung (25 h): gestern = 25.10.',
+    NAWS_Cron::local_yesterday( berlin( '2026-10-26 00:01:00' ), $tz ), '2026-10-25' );
+check( 'Tag der Umstellung (23 h): gestern = 28.03.',
+    NAWS_Cron::local_yesterday( berlin( '2027-03-29 00:01:00' ), $tz ), '2027-03-28' );
+check( 'Westlich von UTC (New York, 20:00): gestern = 07.12.',
+    NAWS_Cron::local_yesterday( utc( '2026-12-09 01:00:00' ), new DateTimeZone( 'America/New_York' ) ), '2026-12-07' );
+
 printf( "\n%d bestanden, %d fehlgeschlagen\n", $passed, $failed );
 exit( $failed > 0 ? 1 : 0 );

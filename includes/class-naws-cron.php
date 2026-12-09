@@ -200,6 +200,19 @@ class NAWS_Cron {
     const CRON_TICK_FRESH = 1200;
 
     /**
+     * Yesterday's date (Y-m-d) in the given zone.
+     *
+     * wp_date( 'Y-m-d', strtotime( 'yesterday' ) ) took midnight in PHP's
+     * zone, which WordPress keeps on UTC: at 00:01 Berlin (23:01 UTC) that is
+     * still the day before, so the nightly run fetched the day before
+     * yesterday and the real day only came in through the catch-up an hour
+     * later (found on dev 2026-12-09).
+     */
+    public static function local_yesterday( int $now, DateTimeZone $tz ): string {
+        return ( new DateTimeImmutable( '@' . $now ) )->setTimezone( $tz )->modify( '-1 day' )->format( 'Y-m-d' );
+    }
+
+    /**
      * Unix bounds of the nightly fetch: the day before yesterday 00:00:00 to
      * yesterday 23:59:59. Netatmo's daily value for yesterday may still be
      * incomplete at 00:01 (modules upload late); fetching two days in the one
@@ -531,7 +544,7 @@ class NAWS_Cron {
         }
 
         $today     = wp_date( 'Y-m-d' );
-        $yesterday = wp_date( 'Y-m-d', strtotime( 'yesterday' ) );
+        $yesterday = self::local_yesterday( time(), naws_timezone() );
 
         // ── Running summary for today (updated on every fetch) ────────────────
         try {
@@ -573,7 +586,7 @@ class NAWS_Cron {
 
     public function run_daily_summary() {
         self::record_tick();
-        $yesterday = wp_date( 'Y-m-d', strtotime( 'yesterday' ) );
+        $yesterday = self::local_yesterday( time(), naws_timezone() );
 
         [ $day_start, $day_end ] = self::daily_window( $yesterday, naws_timezone() );
 
