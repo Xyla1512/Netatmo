@@ -178,6 +178,25 @@ class NAWS_Cron {
         return true;
     }
 
+    /** How long an overdue nightly run is still waited for (seconds). */
+    const DAILY_PENDING_GRACE = 3600;
+
+    /**
+     * Is the nightly run due but not run yet?
+     *
+     * The fetch (every 10 min, on xx:x1) and the nightly run (00:01) land in
+     * the same WP-Cron pass every night. The fetch went first, found yesterday
+     * not closed yet and fetched it as a catch-up; a second later the nightly
+     * run fetched the same day again (found on dev 2026-12-10). While the
+     * nightly run is due, the catch-up leaves the day to it. Overdue by more
+     * than DAILY_PENDING_GRACE or not scheduled at all: the catch-up steps in.
+     */
+    public static function daily_run_pending( ?int $now = null ): bool {
+        $now  = $now ?? time();
+        $next = wp_next_scheduled( self::HOOK_DAILY );
+        return $next && $next <= $now && ( $now - $next ) < self::DAILY_PENDING_GRACE;
+    }
+
     /**
      * @param bool $just_synced  true right after a manual sync: the next fetch
      *                           is one interval away. Due "now" it ran again on
@@ -555,7 +574,7 @@ class NAWS_Cron {
 
         // ── Catchup: ensure yesterday's final summary exists ──────────────────
         $last_run = get_option( 'naws_last_daily_summary', '' );
-        if ( $last_run !== $yesterday ) {
+        if ( $last_run !== $yesterday && ! self::daily_run_pending() ) {
             try {
                 [ $day_start, $day_end ] = self::daily_window( $yesterday, naws_timezone() );
                 $jobs      = NAWS_Importer::build_job_list( $day_start, $day_end );

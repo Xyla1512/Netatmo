@@ -120,5 +120,24 @@ check( 'Tag der Umstellung (23 h): gestern = 28.03.',
 check( 'Westlich von UTC (New York, 20:00): gestern = 07.12.',
     NAWS_Cron::local_yesterday( utc( '2026-12-09 01:00:00' ), new DateTimeZone( 'America/New_York' ) ), '2026-12-07' );
 
+// ── daily_run_pending(): Nachholer wartet auf den faelligen Tageslauf ─────
+// Gefunden am 2026-12-10 auf dev: Abruf (alle 10 min, auf xx:x1) und
+// Tageslauf (00:01) landen jede Nacht im selben WP-Cron-Lauf. Der Abruf kam
+// zuerst, sah den Vortag noch nicht abgeschlossen und holte ihn per
+// Nachholer — eine Sekunde spaeter holte der Tageslauf ihn noch einmal
+// (6 Aufrufe doppelt).
+$night = utc( '2026-12-09 23:01:09' );
+$GLOBALS['naws_test_events'] = [ NAWS_Cron::HOOK_DAILY => [ 'ts' => utc( '2026-12-09 23:01:00' ), 'rec' => 'naws_daily' ] ];
+check( 'Tageslauf im selben Cron-Lauf faellig: Nachholer wartet', NAWS_Cron::daily_run_pending( $night ), true );
+
+$GLOBALS['naws_test_events'] = [ NAWS_Cron::HOOK_DAILY => [ 'ts' => utc( '2026-12-10 23:01:00' ), 'rec' => 'naws_daily' ] ];
+check( 'Tageslauf schon gelaufen (naechster morgen): Nachholer darf', NAWS_Cron::daily_run_pending( $night ), false );
+
+$GLOBALS['naws_test_events'] = [ NAWS_Cron::HOOK_DAILY => [ 'ts' => utc( '2026-12-09 21:00:00' ), 'rec' => 'naws_daily' ] ];
+check( 'Tageslauf seit ueber 1 h ueberfaellig: Nachholer springt ein', NAWS_Cron::daily_run_pending( $night ), false );
+
+$GLOBALS['naws_test_events'] = [];
+check( 'Kein Tageslauf eingeplant: Nachholer springt ein', NAWS_Cron::daily_run_pending( $night ), false );
+
 printf( "\n%d bestanden, %d fehlgeschlagen\n", $passed, $failed );
 exit( $failed > 0 ? 1 : 0 );
