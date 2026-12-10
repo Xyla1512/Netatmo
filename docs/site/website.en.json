@@ -1,6 +1,41 @@
 {
-    "aktualisiert": "2026-11-26",
+    "aktualisiert": "2026-12-10",
     "vorhaben": [
+        {
+            "id": "import-hintergrund",
+            "titel": "History import in the background, within Netatmo’s new limit",
+            "satz": "From March 2027 Netatmo allows only 100 requests per hour for all apps of an account. The import therefore fetches the history in the background as daily values – a whole history in a handful of requests instead of hundreds –, counts every request, pauses at Netatmo’s limit and carries on by itself. The page may be closed meanwhile; progress, an estimate and a guide to setting up a server cron job are included.",
+            "ab": null,
+            "bild": null
+        },
+        {
+            "id": "import-fehler",
+            "titel": "Import stops on errors instead of leaving gaps",
+            "satz": "When a section fails, the import tries again a few times and then stops with module and date, instead of silently moving on to the next module – an admin notice says where to resume. It also fetches the base station’s indoor temperature, which the history used to lack.",
+            "ab": null,
+            "bild": null
+        },
+        {
+            "id": "tagesabschluss",
+            "titel": "Nightly summary on time, for the right day, and only once",
+            "satz": "The nightly summary runs at 00:01 local time again, also after the clocks change, fetches the day that just ended instead of the one before, and no longer twice. That saves needless Netatmo requests every night.",
+            "ab": null,
+            "bild": null
+        },
+        {
+            "id": "admin-uebersetzt",
+            "titel": "Admin fully translated",
+            "satz": "Some admin screens were written in German only. They are English now and translated into German and Norwegian like the rest of the plugin.",
+            "ab": null,
+            "bild": null
+        },
+        {
+            "id": "regenradar-brightsky",
+            "titel": "Rain radar via Bright Sky",
+            "satz": "The rain radar will fetch the German Weather Service’s radar data through Bright Sky: one request in under a second instead of up to 13 single images from the often overloaded DWD map server. The plugin paints the images itself in the familiar DWD colours; if Bright Sky fails, the DWD map server steps in.",
+            "ab": null,
+            "bild": null
+        },
         {
             "id": "webhooks",
             "titel": "Readings by webhook",
