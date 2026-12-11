@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - XTX Integration for Netatmo - Stable Readme (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-26 16:03:31+0000\n"
+"PO-Revision-Date: 2026-12-11 15:03:32+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -20,6 +20,26 @@ msgstr "Verbindet sich mit der Netatmo-API, speichert alle Sensordaten lokal und
 #, gp-priority: high
 msgid "XTX Integration for Netatmo"
 msgstr "XTX Integration for Netatmo"
+
+#. Found in faq paragraph.
+msgid "It is recommended for every site with this plugin, not only for the import. WordPress has no clock of its own: scheduled tasks (fetching the readings, the daily summary, the history import) only run when someone opens the site, so a quiet site gets gaps. A cron job at your host calls WordPress every few minutes. Netatmo → Settings, the Cron Log and the History Import page each have a help box \"Set up a cron job at your host\" with the exact command and address for your site, ready to copy, and a status line that shows whether a real cron job is running."
+msgstr "Er ist für jede Website mit diesem Plugin empfohlen, nicht nur für den Import. WordPress hat keine eigene Uhr: Geplante Aufgaben (Messwerte abrufen, Tagesabschluss, Historien-Import) laufen nur, wenn jemand die Website aufruft, deshalb bekommt eine wenig besuchte Website Lücken. Ein Cronjob beim Hoster ruft WordPress alle paar Minuten auf. Netatmo → Einstellungen, das Cron-Log und die Seite Historien Import haben je einen Hilfekasten „Cronjob beim Hoster einrichten“ mit dem genauen Befehl und der Adresse deiner Website zum Kopieren und einer Statuszeile, die zeigt, ob ein echter Cronjob läuft."
+
+#. Found in faq paragraph.
+msgid "On purpose. From March 2027 Netatmo allows 100 calls per hour and user, shared by every app and website that uses the same Netatmo account, and the import counts towards it. The import therefore fetches one piece about every 3 minutes (one piece covers up to 1024 days, or 40 days for the wind gauge), waits while this site has already made many calls in the last hour, and pauses for an hour when Netatmo reports too many calls. If a piece keeps failing, the import stops after three new attempts (3, 10 and 30 minutes later), names the module and the date, and shows a notice in the admin area; days already stored are kept, and \"Resume import\" carries on from there. If the import waits for a long time without progress, WP-Cron is not running – see the next question."
+msgstr "Mit Absicht. Ab März 2027 erlaubt Netatmo 100 Abfragen pro Stunde und Nutzer, gemeinsam für alle Apps und Websites, die dasselbe Netatmo-Konto nutzen, und der Import zählt mit. Er holt deshalb etwa alle 3 Minuten ein Stück (ein Stück umfasst bis zu 1024 Tage, beim Windmesser 40 Tage), wartet, solange diese Website in der letzten Stunde schon viele Abfragen gemacht hat, und pausiert eine Stunde, wenn Netatmo zu viele Abfragen meldet. Scheitert ein Stück immer wieder, hält der Import nach drei neuen Versuchen (3, 10 und 30 Minuten später) an, nennt Modul und Datum und zeigt einen Hinweis im Adminbereich; bereits gespeicherte Tage bleiben erhalten, und „Import fortsetzen“ macht dort weiter. Wartet der Import lange ohne Fortschritt, läuft WP-Cron nicht – siehe die nächste Frage."
+
+#. Found in faq paragraph.
+msgid "Yes. Under Netatmo → History Import, choose a period and start the import. It runs in the background on the Netatmo getmeasure API and stores one value per day; the page shows the progress and an estimate before you start. You can close the page while it runs."
+msgstr "Ja. Wähle unter Netatmo → Historien Import einen Zeitraum und starte den Import. Er läuft im Hintergrund über die Netatmo-getmeasure-API und speichert einen Wert pro Tag; die Seite zeigt den Fortschritt und vor dem Start eine Schätzung der Dauer. Du kannst die Seite schließen, während er läuft."
+
+#. Found in faq header.
+msgid "Do I need a server cron job?"
+msgstr "Brauche ich einen Cronjob beim Hoster?"
+
+#. Found in faq header.
+msgid "The history import is slow or stops – why?"
+msgstr "Der Historien-Import ist langsam oder hält an – warum?"
 
 #. Found in description list item.
 msgid "<code>[naws_heatmap]</code> – One year of outdoor daily average temperature, or with <code>type=\"rain\"</code> daily precipitation, as a calendar grid, one tile per day, with a year selector (<code>type</code>, <code>year</code>, <code>title</code>, <code>legend</code>)"
@@ -192,10 +212,6 @@ msgstr "Ja. Die Darstellungsseite bietet über 130 einstellbare Farben mit Live-
 #. Found in faq paragraph.
 msgid "All sensitive data (OAuth tokens, client ID, client secret, API keys) is encrypted with AES-256-GCM before being stored in the database."
 msgstr "Alle sensiblen Daten (OAuth-Token, Client-ID, Client-Secret, API-Schlüssel) werden vor dem Speichern in der Datenbank mit AES-256-GCM verschlüsselt."
-
-#. Found in faq paragraph.
-msgid "Yes. The plugin includes a chunk-based historical importer that fetches data from the Netatmo getmeasure API without hitting rate limits."
-msgstr "Ja. Das Plugin bringt einen abschnittsweise arbeitenden Importer für historische Daten mit, der die getmeasure-API von Netatmo abfragt, ohne an die Ratenbegrenzung zu stoßen."
 
 #. Found in faq paragraph.
 msgid "Netatmo sensors transmit every 5 minutes. The plugin sync interval is configurable (5–1440 minutes). Night mode reduces polling between 23:00–06:00."
@@ -555,6 +571,41 @@ msgstr "Live-Dashboard mit Sensorkacheln und 24-Stunden-Verläufen"
 
 #. Found in changelog list item.
 #, gp-priority: low
+msgid "Fix: parts of the admin (REST API page, import tools, restore log, some labels) were German whatever the language. They are English now and translated into German and Norwegian Bokmål."
+msgstr "Fix: Teile der Verwaltung (REST-API-Seite, Import-Werkzeuge, Wiederherstellungsprotokoll, einige Beschriftungen) waren unabhängig von der Sprache deutsch. Sie sind jetzt englisch und ins Deutsche und Norwegische (Bokmål) übersetzt."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fix: the nightly run fired at 23:01 in winter, fetched the wrong day and fetched it twice. It runs at 00:01 local time again, takes yesterday in the site's time zone, and only once."
+msgstr "Fix: Der nächtliche Lauf startete im Winter um 23:01, holte den falschen Tag und holte ihn doppelt. Er läuft wieder um 00:01 Ortszeit, nimmt „gestern“ in der Zeitzone der Website und läuft nur einmal."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fix: the import now fills in the base station's indoor temperature, which stayed empty for imported days since 1.6.4."
+msgstr "Fix: Der Import füllt jetzt die Innentemperatur der Basisstation, die bei importierten Tagen seit 1.6.4 leer blieb."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fix: a failed import section no longer skips the rest of a module silently. The import tries again three times, then stops with module and date and shows an admin notice until it is resumed."
+msgstr "Fix: Ein gescheiterter Import-Abschnitt überspringt den Rest eines Moduls nicht mehr stillschweigend. Der Import versucht es dreimal erneut, hält dann mit Modul und Datum an und zeigt einen Hinweis im Adminbereich, bis er fortgesetzt wird."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Added: progress, pace and an estimate on the import page, and a help box \"Set up a cron job at your host\" with the command for your site on the import page, in the settings and in the Cron Log."
+msgstr "Added: Fortschritt, Takt und Schätzung auf der Importseite sowie ein Hilfekasten „Cronjob beim Hoster einrichten“ mit dem Befehl für deine Website – auf der Importseite, in den Einstellungen und im Cron-Log."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Changed: the import fetches daily values (Netatmo <code>scale=1day</code>), so a whole history takes a handful of calls instead of hundreds; the wind gauge stays hourly. The nightly run fetches yesterday as daily values as well."
+msgstr "Changed: Der Import holt Tageswerte (Netatmo <code>scale=1day</code>), ein ganzer Verlauf braucht dadurch eine Handvoll Abfragen statt Hunderte; der Windmesser bleibt stündlich. Auch der nächtliche Lauf holt gestern als Tageswerte."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Changed: the history import runs in the background via WP-Cron, one section about every 3 minutes, so it leaves room for Netatmo's limit of 100 calls per hour from March 2027. It counts every Netatmo call of the site, waits while the last hour is busy and pauses for an hour when Netatmo reports too many calls. The page may be closed."
+msgstr "Changed: Der Historien-Import läuft im Hintergrund über WP-Cron, etwa alle 3 Minuten ein Abschnitt, und lässt so Luft für Netatmos Grenze von 100 Abfragen pro Stunde ab März 2027. Er zählt jede Netatmo-Abfrage der Website, wartet, solange die letzte Stunde ausgelastet ist, und pausiert eine Stunde, wenn Netatmo zu viele Abfragen meldet. Die Seite darf geschlossen werden."
+
+#. Found in changelog list item.
+#, gp-priority: low
 msgid "Fix: the error log filled up with \"All NAWS caches flushed.\" after every sync and pushed out real errors within a day and a half. The line is no longer written; stored ones are removed."
 msgstr "Fix: Das Fehlerprotokoll füllte sich nach jedem Abruf mit „All NAWS caches flushed.“ und verdrängte binnen anderthalb Tagen die echten Fehler. Die Zeile wird nicht mehr geschrieben; gespeicherte werden entfernt."
 
@@ -617,16 +668,6 @@ msgstr "Fix: <code>GET /naws/v1/modules</code> endete bei jedem Aufruf mit HTTP 
 #, gp-priority: low
 msgid "Added: display names for modules. Type a name under a module on the Modules page and it replaces the Netatmo name everywhere — the cards, badges and chart titles of <code>[naws_live]</code>, <code>[naws_current]</code>, <code>[naws_table]</code>, the admin pages and the e-mail notifications; <code>[naws_current]</code> then shows only that name, without the type badge. An empty field keeps the Netatmo name. The REST API adds <code>display_name</code> beside <code>module_name</code>."
 msgstr "Added: Anzeigenamen für Module. Ein Name, der auf der Modulseite unter einem Modul eingetragen wird, ersetzt den Netatmo-Namen überall – auf den Kacheln, Abzeichen und Diagrammtiteln von <code>[naws_live]</code>, in <code>[naws_current]</code>, <code>[naws_table]</code>, auf den Admin-Seiten und in den E-Mail-Benachrichtigungen; <code>[naws_current]</code> zeigt dann nur noch diesen Namen, ohne das Typ-Abzeichen. Ein leeres Feld lässt den Netatmo-Namen stehen. Die REST-API liefert <code>display_name</code> neben <code>module_name</code>."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Fix: the legend of <code>[naws_radar]</code> showed RainViewer's colours on the DWD map. With DWD as the source it now runs from cyan through green, yellow and orange to red, like the map."
-msgstr "Fix: Die Legende von <code>[naws_radar]</code> zeigte auf der DWD-Karte die Farben von RainViewer. Mit dem DWD als Quelle läuft sie jetzt wie die Karte von Türkis über Grün, Gelb und Orange bis Rot."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Changed: the charts of <code>[naws_live]</code> and <code>[naws_history]</code> and the cards of <code>[naws_current]</code> and <code>[naws_live]</code> build up when the visitor scrolls to them, not while the page loads out of sight. The curve rises from the floor as a soft wave and the chart fades in; the cards ease in. With reduced motion switched on in the system, everything is there at once."
-msgstr "Changed: Die Diagramme von <code>[naws_live]</code> und <code>[naws_history]</code> und die Kacheln von <code>[naws_current]</code> und <code>[naws_live]</code> bauen sich auf, wenn der Besucher zu ihnen scrollt, nicht schon außer Sicht beim Laden der Seite. Die Kurve steigt als weiche Welle vom Boden auf, und das Diagramm blendet ein; die Kacheln gleiten herein. Ist im System „Bewegung reduzieren“ eingeschaltet, steht alles sofort da."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
