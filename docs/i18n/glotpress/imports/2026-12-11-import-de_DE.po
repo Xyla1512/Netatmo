@@ -1,0 +1,467 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XTX Integration for Netatmo\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "%1$d days processed, %2$d entries saved (%3$s → %4$s)"
+msgstr "%1$d Tage verarbeitet, %2$d Einträge gespeichert (%3$s → %4$s)"
+
+msgid "%1$d module processed — errors: %2$s"
+msgid_plural "%1$d modules processed — errors: %2$s"
+msgstr[0] "%1$d Modul verarbeitet — Fehler: %2$s"
+msgstr[1] "%1$d Module verarbeitet — Fehler: %2$s"
+
+msgid "%1$s from %2$s"
+msgstr "%1$s ab %2$s"
+
+msgid "%1$s from %2$s · section %3$d of %4$d"
+msgstr "%1$s ab %2$s · Abschnitt %3$d von %4$d"
+
+msgid "%1$s not loaded: %2$s. Days already saved stay. Resume to try again."
+msgstr "%1$s nicht geladen: %2$s. Bereits gespeicherte Tage bleiben. Fortsetzen versucht es erneut."
+
+msgid "%1$s not loaded: the connection to Netatmo needs attention (%2$s). Check it under Settings, then resume."
+msgstr "%1$s nicht geladen: Die Verbindung zu Netatmo braucht Aufmerksamkeit (%2$s). Prüfe sie unter Einstellungen und setze den Import dann fort."
+
+msgid "%1$s: %2$d days saved."
+msgstr "%1$s: %2$d Tage gespeichert."
+
+msgid "%1$s: %2$s – new attempt in %3$d minutes."
+msgstr "%1$s: %2$s – neuer Versuch in %3$d Minuten."
+
+msgid "%1$s: Netatmo limit reached (%2$s) – pausing for one hour."
+msgstr "%1$s: Netatmo-Limit erreicht (%2$s) – Pause für eine Stunde."
+
+msgid "%d daily entries migrated"
+msgstr "%d Tageswerte migriert"
+
+msgid "%d entries deleted. The page reloads…"
+msgstr "%d Einträge gelöscht. Die Seite wird neu geladen…"
+
+msgid "%d module processed."
+msgid_plural "%d modules processed."
+msgstr[0] "%d Modul verarbeitet."
+msgstr[1] "%d Module verarbeitet."
+
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s Eintrag"
+msgstr[1] "%s Einträge"
+
+msgid "%s h"
+msgstr "%s Std."
+
+msgid "-30 days"
+msgstr "-30 Tage"
+
+msgid "30 days, two readings only"
+msgstr "30 Tage, nur zwei Messwerte"
+
+msgid "7 days, one row per day"
+msgstr "7 Tage, eine Zeile pro Tag"
+
+msgid "<code>naws_daily_summary</code> is empty – ready for the import."
+msgstr "<code>naws_daily_summary</code> ist leer – bereit für den Import."
+
+msgid "A stopped import is waiting. Resume it or cancel it first."
+msgstr "Ein angehaltener Import wartet. Setze ihn fort oder brich ihn zuerst ab."
+
+msgid "API key"
+msgstr "API-Schlüssel"
+
+msgid "Add this line to <code>wp-config.php</code>, above the line “That’s all, stop editing!”:"
+msgstr "Füge diese Zeile in die <code>wp-config.php</code> ein, über der Zeile „That’s all, stop editing!“:"
+
+msgid "Additional indoor module"
+msgstr "Zusatzmodul (innen)"
+
+msgid "All days migrated."
+msgstr "Alle Tage migriert."
+
+msgid "All past days are already migrated. Today is processed automatically at 00:01."
+msgstr "Alle vergangenen Tage sind bereits migriert. Der heutige Tag wird um 00:01 Uhr automatisch verarbeitet."
+
+msgid "Already imported days do not need to be imported again. A new import of an old period is voluntary: it replaces the stored daily values of that period with the values Netatmo delivers today."
+msgstr "Schon importierte Tage musst du nicht noch einmal importieren. Ein neuer Import eines alten Zeitraums ist freiwillig: Er ersetzt die gespeicherten Tageswerte dieses Zeitraums durch die Werte, die Netatmo heute liefert."
+
+msgid "An import is already running."
+msgstr "Es läuft bereits ein Import."
+
+msgid "As a command:"
+msgstr "Als Befehl:"
+
+msgid "Available fields"
+msgstr "Verfügbare Felder"
+
+msgid "Base URL"
+msgstr "Basis-URL"
+
+msgid "Base station (indoor)"
+msgstr "Basisstation (innen)"
+
+msgid "Batch: %1$d imported, %2$d skipped (rows %3$d–%4$d)"
+msgstr "Stapel: %1$d importiert, %2$d übersprungen (Zeilen %3$d–%4$d)"
+
+msgid "CO₂ concentration"
+msgstr "CO₂-Konzentration"
+
+msgid "Cancel import"
+msgstr "Import abbrechen"
+
+msgid "Check database"
+msgstr "Datenbank prüfen"
+
+msgid "Choose a module…"
+msgstr "Modul wählen…"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Copy"
+msgstr "Kopieren"
+
+msgid "DISABLE_WP_CRON is set, but no cron call has arrived for %s – check the cron job at your host."
+msgstr "DISABLE_WP_CRON ist gesetzt, aber seit %s kam kein Cron-Aufruf – prüfe den Cronjob bei deinem Hoster."
+
+msgid "DISABLE_WP_CRON is set, but no cron call has arrived yet – check the cron job at your host."
+msgstr "DISABLE_WP_CRON ist gesetzt, aber es kam noch kein Cron-Aufruf – prüfe den Cronjob bei deinem Hoster."
+
+msgid "Delete all entries"
+msgstr "Alle Einträge löschen"
+
+msgid "Deleting…"
+msgstr "Lösche…"
+
+msgid "Done!"
+msgstr "Fertig!"
+
+msgid "Done! %1$d days → %2$d entries in the daily summary"
+msgstr "Fertig! %1$d Tage → %2$d Einträge in der Tagesübersicht"
+
+msgid "End date (YYYY-MM-DD)"
+msgstr "Enddatum (JJJJ-MM-TT)"
+
+msgid "Endpoint"
+msgstr "Endpunkt"
+
+msgid "Error"
+msgstr "Fehler"
+
+msgid "Example"
+msgstr "Beispiel"
+
+msgid "Example response"
+msgstr "Beispiel-Antwort"
+
+msgid "Example: monthly data for 2025"
+msgstr "Beispiel: Monatsdaten 2025"
+
+msgid "Examples"
+msgstr "Beispiele"
+
+msgid "Expected duration for the chosen period: %2$s (%1$d Netatmo calls)."
+msgstr "Voraussichtliche Dauer für den gewählten Zeitraum: %2$s (%1$d Netatmo-Aufrufe)."
+
+msgid "Exported on %1$s from %2$s"
+msgstr "Exportiert am %1$s von %2$s"
+
+msgid "Grouped response"
+msgstr "Gruppierte Antwort"
+
+msgid "HTTP error %d"
+msgstr "HTTP-Fehler %d"
+
+msgid "Hide this notice"
+msgstr "Hinweis ausblenden"
+
+msgid "How the import works"
+msgstr "So funktioniert der Import"
+
+msgid "If your host only asks for an address:"
+msgstr "Wenn dein Hoster nur eine Adresse haben will:"
+
+msgid "Import %1$s to %2$s started: %3$d modules, %4$d calls."
+msgstr "Import %1$s bis %2$s gestartet: %3$d Module, %4$d Aufrufe."
+
+msgid "Import Log"
+msgstr "Import-Protokoll"
+
+msgid "Import cancelled. %d days already saved stay."
+msgstr "Import abgebrochen. %d bereits gespeicherte Tage bleiben."
+
+msgid "Import finished: %1$d imported, %2$d skipped."
+msgstr "Import abgeschlossen: %1$d importiert, %2$d übersprungen."
+
+msgid "Import finished: %d days saved."
+msgstr "Import fertig: %d Tage gespeichert."
+
+msgid "Import resumed."
+msgstr "Import fortgesetzt."
+
+msgid "Import started: %1$s (%2$s rows)"
+msgstr "Import gestartet: %1$s (%2$s Zeilen)"
+
+msgid "Importing modules and settings…"
+msgstr "Importiere Module und Einstellungen…"
+
+msgid "Importing row %1$s/%2$s…"
+msgstr "Importiere Zeile %1$s/%2$s…"
+
+msgid "In your host’s customer area, usually under “Cron Jobs”, “Scheduled Tasks” or “Timed Tasks”: in cPanel under “Cron Jobs”, in Plesk under “Scheduled Tasks”. If your host offers no cron jobs, an external cron service can call the address above every 5 minutes."
+msgstr "Im Kundenmenü deines Hosters, meist unter „Cronjobs“, „Geplante Aufgaben“ oder „Zeitgesteuerte Aufgaben“: in cPanel unter „Cron Jobs“, in Plesk unter „Geplante Aufgaben“. Bietet dein Hoster keine Cronjobs an, kann ein externer Cron-Dienst die Adresse oben alle 5 Minuten aufrufen."
+
+msgid "Indoor modules"
+msgstr "Innenmodule"
+
+msgid "Max. temperature (day)"
+msgstr "Max-Temperatur (Tag)"
+
+msgid "Method"
+msgstr "Methode"
+
+msgid "Migrate again"
+msgstr "Nochmals migrieren"
+
+msgid "Migrate now"
+msgstr "Jetzt migrieren"
+
+msgid "Migrate readings → daily summary"
+msgstr "Rohwerte → Tagesübersicht migrieren"
+
+msgid "Min. temperature (day)"
+msgstr "Min-Temperatur (Tag)"
+
+msgid "Module types"
+msgstr "Modul-Typen"
+
+msgid "Modules imported: %s"
+msgstr "Module importiert: %s"
+
+msgid "Netatmo calls of this site, last hour: %d"
+msgstr "Netatmo-Aufrufe dieser Website in der letzten Stunde: %d"
+
+msgid "Netatmo history import finished: %d days saved."
+msgstr "Netatmo-Verlaufsimport fertig: %d Tage gespeichert."
+
+msgid "Netatmo history import stopped: %s"
+msgstr "Netatmo-Verlaufsimport angehalten: %s"
+
+msgid "Netatmo reports too many calls. The import continues at %s."
+msgstr "Netatmo meldet zu viele Aufrufe. Der Import macht um %s weiter."
+
+msgid "Netatmo reports too many calls. The import continues in one hour."
+msgstr "Netatmo meldet zu viele Aufrufe. Der Import macht in einer Stunde weiter."
+
+msgid "Next section in %1$d min · done around %2$s"
+msgstr "Nächster Abschnitt in %1$d Min. · fertig etwa %2$s"
+
+msgid "No data found in naws_readings."
+msgstr "Keine Daten in naws_readings gefunden."
+
+msgid "No modules to debug."
+msgstr "Keine Module für Debug."
+
+msgid "No modules to import."
+msgstr "Keine Module zum Importieren."
+
+msgid "No server cron job yet – WP-Cron runs when visitors open the site."
+msgstr "Noch kein Cronjob beim Hoster – WP-Cron läuft, wenn Besucher die Website aufrufen."
+
+msgid "Open the import page"
+msgstr "Zur Import-Seite"
+
+msgid "Or, if curl is missing:"
+msgstr "Oder, falls curl fehlt:"
+
+msgid "Outdoor module"
+msgstr "Außenmodul"
+
+msgid "Overview"
+msgstr "Übersicht"
+
+msgid "Parameters:"
+msgstr "Parameter:"
+
+msgid "Please choose a valid period."
+msgstr "Bitte wähle einen gültigen Zeitraum."
+
+msgid "Processing from %s…"
+msgstr "Verarbeite ab %s…"
+
+msgid "Rain gauge"
+msgstr "Regenmesser"
+
+msgid "Readings"
+msgstr "Messwerte"
+
+msgid "Real cron job detected – last run %s ago."
+msgstr "Echter Cronjob erkannt – letzter Lauf vor %s."
+
+msgid "Really delete all %s? This cannot be undone."
+msgstr "Wirklich alle %s löschen? Das lässt sich nicht rückgängig machen."
+
+msgid "Reset table"
+msgstr "Tabelle zurücksetzen"
+
+msgid "Resume import"
+msgstr "Import fortsetzen"
+
+msgid "Running…"
+msgstr "Läuft…"
+
+msgid "Set up a cron job at your host (recommended)"
+msgstr "Cronjob beim Hoster einrichten (empfohlen)"
+
+msgid "Set up step 2 first."
+msgstr "Richte zuerst Schritt 2 ein."
+
+msgid "Settings imported"
+msgstr "Einstellungen importiert"
+
+msgid "Show the raw API response for the chosen module"
+msgstr "Rohdaten der API-Anfrage für das gewählte Modul anzeigen"
+
+msgid "Show the stored days for the import period"
+msgstr "Gespeicherte Tage für den Importzeitraum anzeigen"
+
+msgid "Shows the current readings on another WordPress site. Paste the code into a snippet plugin (for example Code Snippets or WPCode) without the opening <?php line and let it run everywhere, or put it into the functions.php of a child theme. Then place [weather_now] on a page – in Elementor with the Shortcode widget, not the HTML widget. [weather_now module=\"Outdoor\"] shows one module only."
+msgstr "Zeigt die aktuellen Messwerte auf einer anderen WordPress-Seite an. Füge den Code in ein Snippet-Plugin ein (zum Beispiel Code Snippets oder WPCode), ohne die Zeile <?php am Anfang, und lass ihn überall ausführen – oder setz ihn in die functions.php eines Child-Themes. Dann [weather_now] auf eine Seite setzen – in Elementor mit dem Shortcode-Widget, nicht mit dem HTML-Widget. [weather_now module=\"Außen\"] zeigt nur ein Modul."
+
+msgid "Start date (YYYY-MM-DD)"
+msgstr "Startdatum (JJJJ-MM-TT)"
+
+msgid "Start import"
+msgstr "Import starten"
+
+msgid "Step 1: switch off the visitor trigger"
+msgstr "Schritt 1: Auslösung durch Besucher abschalten"
+
+msgid "Step 2: create a cron job every 5 minutes"
+msgstr "Schritt 2: Cronjob alle 5 Minuten anlegen"
+
+msgid "That did not work: %s"
+msgstr "Das hat nicht geklappt: %s"
+
+msgid "The import has been waiting for WP-Cron for %d minutes."
+msgstr "Der Import wartet seit %d Minuten auf WP-Cron."
+
+msgid "The import has stopped."
+msgstr "Der Import ist angehalten."
+
+msgid "The import runs in the background and fetches one piece about every 3 minutes, so that your Netatmo limit (100 calls per hour from March 2027) stays free for the regular readings. You can close this page; the import goes on."
+msgstr "Der Import läuft im Hintergrund und holt etwa alle 3 Minuten ein Stück, damit dein Netatmo-Limit (100 Aufrufe pro Stunde ab März 2027) für die laufenden Messwerte frei bleibt. Du kannst diese Seite schließen, der Import läuft weiter."
+
+msgid "The limit counts every app and website that uses your Netatmo account together. If other apps use the same account, keep that in mind."
+msgstr "Das Limit zählt alle Apps und Websites zusammen, die dein Netatmo-Konto nutzen. Denk daran, wenn weitere Apps dasselbe Konto verwenden."
+
+msgid "The period must end yesterday at the latest, and \"From\" must not be after \"To\"."
+msgstr "Der Zeitraum muss spätestens gestern enden, und „Von“ darf nicht nach „Bis“ liegen."
+
+msgid "The time zone of your station differs from the time zone of this website (Settings → General). Daily values are dated in the station’s time zone. Set the website to the station’s time zone so that the days match."
+msgstr "Die Zeitzone deiner Station weicht von der Zeitzone dieser Website ab (Einstellungen → Allgemein). Tageswerte werden in der Zeitzone der Station datiert. Stell die Website auf die Zeitzone der Station, damit die Tage zusammenpassen."
+
+msgid "This site already made %d Netatmo calls in the last hour – the import waits a little."
+msgstr "Diese Website hat in der letzten Stunde schon %d Netatmo-Aufrufe gemacht – der Import wartet kurz."
+
+msgid "This site already made many Netatmo calls in the last hour – the import waits."
+msgstr "Diese Website hat in der letzten Stunde schon viele Netatmo-Aufrufe gemacht – der Import wartet."
+
+msgid "WP-Cron only runs when someone opens the site, so quiet sites get gaps. A cron job at your host fixes that:"
+msgstr "WP-Cron läuft nur, wenn jemand die Website aufruft – wenig besuchte Websites bekommen deshalb Lücken. Ein Cronjob beim Hoster behebt das:"
+
+msgid "Where do I find this?"
+msgstr "Wo finde ich das?"
+
+msgid "Why?"
+msgstr "Warum?"
+
+msgid "Wind gauge"
+msgstr "Windmesser"
+
+msgid "Wind module"
+msgstr "Wind-Modul"
+
+msgid "Without the cron job at your host, no scheduled task runs at all once this line is in place."
+msgstr "Ohne den Cronjob beim Hoster läuft mit dieser Zeile gar keine geplante Aufgabe mehr."
+
+msgid "WordPress has no clock. Scheduled tasks – fetching the readings, the daily summary, the history import – only run when someone opens the site. On a quiet site this leaves gaps. A cron job at your host calls WordPress at regular intervals. This is recommended for every site that uses this plugin, not only for the import."
+msgstr "WordPress hat keine Uhr. Geplante Aufgaben – der Abruf der Messwerte, die Tageszusammenfassung, der Verlaufsimport – laufen nur, wenn jemand die Website aufruft. Auf einer wenig besuchten Website entstehen so Lücken. Ein Cronjob beim Hoster ruft WordPress regelmäßig auf. Das empfehlen wir für jede Website mit diesem Plugin, nicht nur für den Import."
+
+msgid "You have <strong>%1$s raw readings</strong> in <code>naws_readings</code> (%2$s – %3$s). All <strong>completed days up to yesterday</strong> are transferred to the daily data table. Today is processed automatically by the cron job at 00:01."
+msgstr "Du hast <strong>%1$s Rohwerte</strong> in <code>naws_readings</code> (%2$s – %3$s). Alle <strong>abgeschlossenen Tage bis gestern</strong> werden in die Tagesdaten-Tabelle übertragen. Der heutige Tag wird um 00:01 Uhr automatisch vom Cron-Job verarbeitet."
+
+msgid "Your site has few visitors right now – WordPress only works when someone opens a page. Keep this page open and the import goes on, or set up a cron job once (see the help below)."
+msgstr "Deine Website hat gerade wenig Besucher – WordPress arbeitet nur, wenn jemand eine Seite aufruft. Lass diese Seite offen, dann läuft der Import weiter, oder richte einmalig einen Cronjob ein (siehe Hilfe unten)."
+
+msgid "daily rain total"
+msgstr "Regensumme pro Tag"
+
+msgid "in <code>naws_daily_summary</code>. A new import overwrites the days of its period – emptying the table is not needed for that and deletes all daily values."
+msgstr "in <code>naws_daily_summary</code> vorhanden. Ein Neuimport überschreibt die Tage seines Zeitraums – leeren ist dafür nicht nötig und löscht alle Tageswerte."
+
+msgid "indoor temperature, air pressure, indoor humidity"
+msgstr "Temperatur innen, Luftdruck, Luftfeuchte innen"
+
+msgid "list view"
+msgstr "Listenansicht"
+
+msgid "now"
+msgstr "jetzt"
+
+msgid "only %s"
+msgstr "nur %s"
+
+msgid "only temperature and humidity"
+msgstr "nur Temperatur und Feuchte"
+
+msgid "opens with %s"
+msgstr "startet mit %s"
+
+msgid "precipitation per day"
+msgstr "Niederschlag pro Tag"
+
+msgid "precipitation per month"
+msgstr "Niederschlag pro Monat"
+
+msgid "temperature (minimum, maximum, average), humidity"
+msgstr "Temperatur (Minimum, Maximum, Mittel), Luftfeuchte"
+
+msgid "temperature, humidity, CO₂, noise"
+msgstr "Temperatur, Luftfeuchte, CO₂, Lautstärke"
+
+msgid "unknown"
+msgstr "unbekannt"
+
+msgid "wind speed, gusts, wind direction (from hourly values)"
+msgstr "Windgeschwindigkeit, Böen, Windrichtung (aus Stundenwerten)"
+
+msgid "without the colour scale"
+msgstr "ohne Farbskala"
+
+msgctxt "import_debug_log"
+msgid "Clear"
+msgstr "Leeren"
+
+msgctxt "rest_tab"
+msgid "Current"
+msgstr "Aktuell"
+
+msgctxt "rest_tab"
+msgid "Daily data"
+msgstr "Tagesdaten"
+
+msgctxt "rest_tab"
+msgid "Modules"
+msgstr "Module"
+
+msgctxt "rest_tab"
+msgid "Readings"
+msgstr "Messwerte"
+
+msgctxt "rest_tab"
+msgid "Station"
+msgstr "Station"

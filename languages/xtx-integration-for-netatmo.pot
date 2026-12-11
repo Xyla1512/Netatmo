@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: XTX Integration for Netatmo\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/xtx-integration-for-netatmo\n"
-"POT-Creation-Date: 2026-12-08 15:40+0000\n"
+"POT-Creation-Date: 2026-12-11 14:38+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -1496,7 +1496,7 @@ msgid "Error Log"
 msgstr ""
 
 #. translators: 1: number of consecutive errors, 2: minutes since the last sync.
-#: includes/class-naws-cron.php:657
+#: includes/class-naws-cron.php:689
 msgid "Error backoff: %1$d consecutive errors, last sync %2$d min ago"
 msgstr ""
 
@@ -2617,7 +2617,7 @@ msgstr ""
 msgid "Night Mode"
 msgstr ""
 
-#: includes/class-naws-cron.php:679
+#: includes/class-naws-cron.php:711
 msgid "Night mode active (reduced polling)"
 msgstr ""
 
@@ -2721,7 +2721,7 @@ msgstr ""
 msgid "No state determinable right now — neither station readings nor forecast are available. Nothing would be output."
 msgstr ""
 
-#: includes/class-naws-cron.php:646
+#: includes/class-naws-cron.php:678
 msgid "No successful sync yet"
 msgstr ""
 
@@ -3691,7 +3691,7 @@ msgid "Sync Now"
 msgstr ""
 
 #. translators: %d: minutes since the last sync.
-#: includes/class-naws-cron.php:685
+#: includes/class-naws-cron.php:717
 msgid "Sync OK (%d min ago)"
 msgstr ""
 
@@ -4226,7 +4226,7 @@ msgid "Warning since %s"
 msgstr ""
 
 #. translators: %d: minutes since the last sync.
-#: includes/class-naws-cron.php:671
+#: includes/class-naws-cron.php:703
 msgid "Warning: last sync %d minutes ago"
 msgstr ""
 

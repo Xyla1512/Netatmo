@@ -1,32 +1,32 @@
 {
-    "aktualisiert": "2026-12-10",
+    "aktualisiert": "2026-12-11",
     "vorhaben": [
         {
             "id": "import-hintergrund",
             "titel": "Verlauf-Import im Hintergrund, passend zu Netatmos neuer Grenze",
             "satz": "Ab März 2027 erlaubt Netatmo nur noch 100 Abfragen pro Stunde für alle Apps eines Kontos. Der Import holt den Verlauf deshalb im Hintergrund als Tageswerte – ein ganzer Verlauf in wenigen Abfragen statt in Hunderten –, zählt jede Abfrage mit, macht an Netatmos Grenze Pause und läuft danach von selbst weiter. Die Seite darf dabei geschlossen sein; Fortschritt, Schätzung und eine Anleitung für den Server-Cronjob sind dabei.",
-            "ab": null,
+            "ab": "2.3.0",
             "bild": null
         },
         {
             "id": "import-fehler",
             "titel": "Import hält bei Fehlern an, statt Lücken zu lassen",
             "satz": "Scheitert ein Abschnitt, versucht der Import es mehrmals und hält dann mit Modul und Datum an, statt still zum nächsten Modul zu springen – ein Hinweis im Admin sagt, wo es weitergeht. Außerdem holt er die Innentemperatur der Basisstation mit, die im Verlauf bisher fehlte.",
-            "ab": null,
+            "ab": "2.3.0",
             "bild": null
         },
         {
             "id": "tagesabschluss",
             "titel": "Tagesabschluss pünktlich, für den richtigen Tag und nur einmal",
             "satz": "Der nächtliche Abschluss läuft wieder um 00:01 Ortszeit, auch nach der Zeitumstellung, holt den gerade beendeten Tag statt des Vortags und nicht mehr doppelt. Das spart jede Nacht unnötige Netatmo-Abfragen.",
-            "ab": null,
+            "ab": "2.3.0",
             "bild": null
         },
         {
             "id": "admin-uebersetzt",
             "titel": "Verwaltung vollständig übersetzt",
             "satz": "Einige Admin-Seiten waren fest auf Deutsch geschrieben. Sie sind jetzt englisch und wie der Rest des Plugins ins Deutsche und Norwegische übersetzt.",
-            "ab": null,
+            "ab": "2.3.0",
             "bild": null
         },
         {

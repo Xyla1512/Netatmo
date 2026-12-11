@@ -1,0 +1,467 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XTX Integration for Netatmo\n"
+"Language: nb_NO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "%1$d days processed, %2$d entries saved (%3$s → %4$s)"
+msgstr "%1$d dager behandlet, %2$d oppføringer lagret (%3$s → %4$s)"
+
+msgid "%1$d module processed — errors: %2$s"
+msgid_plural "%1$d modules processed — errors: %2$s"
+msgstr[0] "%1$d modul behandlet — feil: %2$s"
+msgstr[1] "%1$d moduler behandlet — feil: %2$s"
+
+msgid "%1$s from %2$s"
+msgstr "%1$s fra %2$s"
+
+msgid "%1$s from %2$s · section %3$d of %4$d"
+msgstr "%1$s fra %2$s · del %3$d av %4$d"
+
+msgid "%1$s not loaded: %2$s. Days already saved stay. Resume to try again."
+msgstr "%1$s ikke lastet: %2$s. Dager som allerede er lagret, blir værende. Fortsett for å prøve igjen."
+
+msgid "%1$s not loaded: the connection to Netatmo needs attention (%2$s). Check it under Settings, then resume."
+msgstr "%1$s ikke lastet: tilkoblingen til Netatmo trenger tilsyn (%2$s). Kontroller den under Innstillinger, og fortsett deretter."
+
+msgid "%1$s: %2$d days saved."
+msgstr "%1$s: %2$d dager lagret."
+
+msgid "%1$s: %2$s – new attempt in %3$d minutes."
+msgstr "%1$s: %2$s – nytt forsøk om %3$d minutter."
+
+msgid "%1$s: Netatmo limit reached (%2$s) – pausing for one hour."
+msgstr "%1$s: Netatmo-grensen er nådd (%2$s) – pause i én time."
+
+msgid "%d daily entries migrated"
+msgstr "%d dagsverdier migrert"
+
+msgid "%d entries deleted. The page reloads…"
+msgstr "%d oppføringer slettet. Siden lastes inn på nytt…"
+
+msgid "%d module processed."
+msgid_plural "%d modules processed."
+msgstr[0] "%d modul behandlet."
+msgstr[1] "%d moduler behandlet."
+
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s oppføring"
+msgstr[1] "%s oppføringer"
+
+msgid "%s h"
+msgstr "%s t"
+
+msgid "-30 days"
+msgstr "-30 dager"
+
+msgid "30 days, two readings only"
+msgstr "30 dager, bare to måleverdier"
+
+msgid "7 days, one row per day"
+msgstr "7 dager, én rad per dag"
+
+msgid "<code>naws_daily_summary</code> is empty – ready for the import."
+msgstr "<code>naws_daily_summary</code> er tom – klar for import."
+
+msgid "A stopped import is waiting. Resume it or cancel it first."
+msgstr "En stoppet import venter. Fortsett eller avbryt den først."
+
+msgid "API key"
+msgstr "API-nøkkel"
+
+msgid "Add this line to <code>wp-config.php</code>, above the line “That’s all, stop editing!”:"
+msgstr "Legg til denne linjen i <code>wp-config.php</code>, over linjen «That’s all, stop editing!»:"
+
+msgid "Additional indoor module"
+msgstr "Tilleggsmodul (innendørs)"
+
+msgid "All days migrated."
+msgstr "Alle dager migrert."
+
+msgid "All past days are already migrated. Today is processed automatically at 00:01."
+msgstr "Alle tidligere dager er allerede migrert. I dag behandles automatisk kl. 00:01."
+
+msgid "Already imported days do not need to be imported again. A new import of an old period is voluntary: it replaces the stored daily values of that period with the values Netatmo delivers today."
+msgstr "Dager som allerede er importert, trenger ikke importeres på nytt. En ny import av en gammel periode er frivillig: den erstatter de lagrede dagsverdiene for perioden med verdiene Netatmo leverer i dag."
+
+msgid "An import is already running."
+msgstr "En import kjører allerede."
+
+msgid "As a command:"
+msgstr "Som kommando:"
+
+msgid "Available fields"
+msgstr "Tilgjengelige felt"
+
+msgid "Base URL"
+msgstr "Basis-URL"
+
+msgid "Base station (indoor)"
+msgstr "Basestasjon (innendørs)"
+
+msgid "Batch: %1$d imported, %2$d skipped (rows %3$d–%4$d)"
+msgstr "Parti: %1$d importert, %2$d hoppet over (rader %3$d–%4$d)"
+
+msgid "CO₂ concentration"
+msgstr "CO₂-konsentrasjon"
+
+msgid "Cancel import"
+msgstr "Avbryt import"
+
+msgid "Check database"
+msgstr "Sjekk databasen"
+
+msgid "Choose a module…"
+msgstr "Velg en modul…"
+
+msgid "Code"
+msgstr "Kode"
+
+msgid "Copy"
+msgstr "Kopier"
+
+msgid "DISABLE_WP_CRON is set, but no cron call has arrived for %s – check the cron job at your host."
+msgstr "DISABLE_WP_CRON er satt, men ingen cron-kall har kommet på %s – sjekk cron-jobben hos verten din."
+
+msgid "DISABLE_WP_CRON is set, but no cron call has arrived yet – check the cron job at your host."
+msgstr "DISABLE_WP_CRON er satt, men ingen cron-kall har kommet ennå – sjekk cron-jobben hos verten din."
+
+msgid "Delete all entries"
+msgstr "Slett alle oppføringer"
+
+msgid "Deleting…"
+msgstr "Sletter…"
+
+msgid "Done!"
+msgstr "Ferdig!"
+
+msgid "Done! %1$d days → %2$d entries in the daily summary"
+msgstr "Ferdig! %1$d dager → %2$d oppføringer i dagsoversikten"
+
+msgid "End date (YYYY-MM-DD)"
+msgstr "Sluttdato (ÅÅÅÅ-MM-DD)"
+
+msgid "Endpoint"
+msgstr "Endepunkt"
+
+msgid "Error"
+msgstr "Feil"
+
+msgid "Example"
+msgstr "Eksempel"
+
+msgid "Example response"
+msgstr "Eksempelsvar"
+
+msgid "Example: monthly data for 2025"
+msgstr "Eksempel: månedsdata for 2025"
+
+msgid "Examples"
+msgstr "Eksempler"
+
+msgid "Expected duration for the chosen period: %2$s (%1$d Netatmo calls)."
+msgstr "Forventet varighet for valgt periode: %2$s (%1$d Netatmo-kall)."
+
+msgid "Exported on %1$s from %2$s"
+msgstr "Eksportert %1$s fra %2$s"
+
+msgid "Grouped response"
+msgstr "Gruppert svar"
+
+msgid "HTTP error %d"
+msgstr "HTTP-feil %d"
+
+msgid "Hide this notice"
+msgstr "Skjul denne meldingen"
+
+msgid "How the import works"
+msgstr "Slik fungerer importen"
+
+msgid "If your host only asks for an address:"
+msgstr "Hvis verten din bare vil ha en adresse:"
+
+msgid "Import %1$s to %2$s started: %3$d modules, %4$d calls."
+msgstr "Import %1$s til %2$s startet: %3$d moduler, %4$d kall."
+
+msgid "Import Log"
+msgstr "Importlogg"
+
+msgid "Import cancelled. %d days already saved stay."
+msgstr "Import avbrutt. %d dager som allerede er lagret, blir værende."
+
+msgid "Import finished: %1$d imported, %2$d skipped."
+msgstr "Import ferdig: %1$d importert, %2$d hoppet over."
+
+msgid "Import finished: %d days saved."
+msgstr "Import ferdig: %d dager lagret."
+
+msgid "Import resumed."
+msgstr "Import gjenopptatt."
+
+msgid "Import started: %1$s (%2$s rows)"
+msgstr "Import startet: %1$s (%2$s rader)"
+
+msgid "Importing modules and settings…"
+msgstr "Importerer moduler og innstillinger…"
+
+msgid "Importing row %1$s/%2$s…"
+msgstr "Importerer rad %1$s/%2$s…"
+
+msgid "In your host’s customer area, usually under “Cron Jobs”, “Scheduled Tasks” or “Timed Tasks”: in cPanel under “Cron Jobs”, in Plesk under “Scheduled Tasks”. If your host offers no cron jobs, an external cron service can call the address above every 5 minutes."
+msgstr "I kundeområdet hos verten din, vanligvis under «Cron Jobs», «Planlagte oppgaver» eller «Tidsstyrte oppgaver»: i cPanel under «Cron Jobs», i Plesk under «Scheduled Tasks». Tilbyr ikke verten cron-jobber, kan en ekstern cron-tjeneste kalle adressen over hvert 5. minutt."
+
+msgid "Indoor modules"
+msgstr "Innendørsmoduler"
+
+msgid "Max. temperature (day)"
+msgstr "Maks. temperatur (dag)"
+
+msgid "Method"
+msgstr "Metode"
+
+msgid "Migrate again"
+msgstr "Migrer på nytt"
+
+msgid "Migrate now"
+msgstr "Migrer nå"
+
+msgid "Migrate readings → daily summary"
+msgstr "Migrer rådata → dagsoversikt"
+
+msgid "Min. temperature (day)"
+msgstr "Min. temperatur (dag)"
+
+msgid "Module types"
+msgstr "Modultyper"
+
+msgid "Modules imported: %s"
+msgstr "Moduler importert: %s"
+
+msgid "Netatmo calls of this site, last hour: %d"
+msgstr "Netatmo-kall fra dette nettstedet siste time: %d"
+
+msgid "Netatmo history import finished: %d days saved."
+msgstr "Netatmo-historikkimport ferdig: %d dager lagret."
+
+msgid "Netatmo history import stopped: %s"
+msgstr "Netatmo-historikkimport stoppet: %s"
+
+msgid "Netatmo reports too many calls. The import continues at %s."
+msgstr "Netatmo melder for mange kall. Importen fortsetter kl. %s."
+
+msgid "Netatmo reports too many calls. The import continues in one hour."
+msgstr "Netatmo melder for mange kall. Importen fortsetter om én time."
+
+msgid "Next section in %1$d min · done around %2$s"
+msgstr "Neste del om %1$d min · ferdig rundt %2$s"
+
+msgid "No data found in naws_readings."
+msgstr "Fant ingen data i naws_readings."
+
+msgid "No modules to debug."
+msgstr "Ingen moduler å feilsøke."
+
+msgid "No modules to import."
+msgstr "Ingen moduler å importere."
+
+msgid "No server cron job yet – WP-Cron runs when visitors open the site."
+msgstr "Ingen cron-jobb hos verten ennå – WP-Cron kjører når besøkende åpner nettstedet."
+
+msgid "Open the import page"
+msgstr "Åpne importsiden"
+
+msgid "Or, if curl is missing:"
+msgstr "Eller, hvis curl mangler:"
+
+msgid "Outdoor module"
+msgstr "Utendørsmodul"
+
+msgid "Overview"
+msgstr "Oversikt"
+
+msgid "Parameters:"
+msgstr "Parametere:"
+
+msgid "Please choose a valid period."
+msgstr "Velg en gyldig periode."
+
+msgid "Processing from %s…"
+msgstr "Behandler fra %s…"
+
+msgid "Rain gauge"
+msgstr "Regnmåler"
+
+msgid "Readings"
+msgstr "Måleverdier"
+
+msgid "Real cron job detected – last run %s ago."
+msgstr "Ekte cron-jobb oppdaget – siste kjøring for %s siden."
+
+msgid "Really delete all %s? This cannot be undone."
+msgstr "Vil du virkelig slette alle %s? Dette kan ikke angres."
+
+msgid "Reset table"
+msgstr "Tilbakestill tabellen"
+
+msgid "Resume import"
+msgstr "Fortsett import"
+
+msgid "Running…"
+msgstr "Kjører…"
+
+msgid "Set up a cron job at your host (recommended)"
+msgstr "Sett opp en cron-jobb hos verten din (anbefalt)"
+
+msgid "Set up step 2 first."
+msgstr "Sett opp trinn 2 først."
+
+msgid "Settings imported"
+msgstr "Innstillinger importert"
+
+msgid "Show the raw API response for the chosen module"
+msgstr "Vis rådata fra API-forespørselen for valgt modul"
+
+msgid "Show the stored days for the import period"
+msgstr "Vis lagrede dager for importperioden"
+
+msgid "Shows the current readings on another WordPress site. Paste the code into a snippet plugin (for example Code Snippets or WPCode) without the opening <?php line and let it run everywhere, or put it into the functions.php of a child theme. Then place [weather_now] on a page – in Elementor with the Shortcode widget, not the HTML widget. [weather_now module=\"Outdoor\"] shows one module only."
+msgstr "Viser de nåværende måleverdiene på et annet WordPress-nettsted. Lim inn koden i et snippet-tillegg (for eksempel Code Snippets eller WPCode) uten linjen <?php i begynnelsen, og la den kjøre overalt – eller legg den i functions.php i et barnetema. Sett deretter [weather_now] på en side – i Elementor med Shortcode-widgeten, ikke HTML-widgeten. [weather_now module=\"Ute\"] viser bare én modul."
+
+msgid "Start date (YYYY-MM-DD)"
+msgstr "Startdato (ÅÅÅÅ-MM-DD)"
+
+msgid "Start import"
+msgstr "Start import"
+
+msgid "Step 1: switch off the visitor trigger"
+msgstr "Trinn 1: slå av utløsning via besøkende"
+
+msgid "Step 2: create a cron job every 5 minutes"
+msgstr "Trinn 2: opprett en cron-jobb hvert 5. minutt"
+
+msgid "That did not work: %s"
+msgstr "Det fungerte ikke: %s"
+
+msgid "The import has been waiting for WP-Cron for %d minutes."
+msgstr "Importen har ventet på WP-Cron i %d minutter."
+
+msgid "The import has stopped."
+msgstr "Importen har stoppet."
+
+msgid "The import runs in the background and fetches one piece about every 3 minutes, so that your Netatmo limit (100 calls per hour from March 2027) stays free for the regular readings. You can close this page; the import goes on."
+msgstr "Importen kjører i bakgrunnen og henter én del omtrent hvert 3. minutt, slik at Netatmo-grensen din (100 kall per time fra mars 2027) holdes ledig for de løpende målingene. Du kan lukke denne siden; importen fortsetter."
+
+msgid "The limit counts every app and website that uses your Netatmo account together. If other apps use the same account, keep that in mind."
+msgstr "Grensen teller alle apper og nettsteder som bruker Netatmo-kontoen din, samlet. Ha det i tankene hvis andre apper bruker samme konto."
+
+msgid "The period must end yesterday at the latest, and \"From\" must not be after \"To\"."
+msgstr "Perioden må slutte senest i går, og «Fra» kan ikke være etter «Til»."
+
+msgid "The time zone of your station differs from the time zone of this website (Settings → General). Daily values are dated in the station’s time zone. Set the website to the station’s time zone so that the days match."
+msgstr "Tidssonen til stasjonen din er forskjellig fra tidssonen til dette nettstedet (Innstillinger → Generelt). Dagsverdier dateres i stasjonens tidssone. Sett nettstedet til stasjonens tidssone slik at dagene stemmer."
+
+msgid "This site already made %d Netatmo calls in the last hour – the import waits a little."
+msgstr "Dette nettstedet har allerede gjort %d Netatmo-kall siste time – importen venter litt."
+
+msgid "This site already made many Netatmo calls in the last hour – the import waits."
+msgstr "Dette nettstedet har allerede gjort mange Netatmo-kall siste time – importen venter."
+
+msgid "WP-Cron only runs when someone opens the site, so quiet sites get gaps. A cron job at your host fixes that:"
+msgstr "WP-Cron kjører bare når noen åpner nettstedet, så nettsteder med lite trafikk får hull. En cron-jobb hos verten løser det:"
+
+msgid "Where do I find this?"
+msgstr "Hvor finner jeg dette?"
+
+msgid "Why?"
+msgstr "Hvorfor?"
+
+msgid "Wind gauge"
+msgstr "Vindmåler"
+
+msgid "Wind module"
+msgstr "Vindmodul"
+
+msgid "Without the cron job at your host, no scheduled task runs at all once this line is in place."
+msgstr "Uten cron-jobben hos verten kjører ingen planlagte oppgaver i det hele tatt når denne linjen er på plass."
+
+msgid "WordPress has no clock. Scheduled tasks – fetching the readings, the daily summary, the history import – only run when someone opens the site. On a quiet site this leaves gaps. A cron job at your host calls WordPress at regular intervals. This is recommended for every site that uses this plugin, not only for the import."
+msgstr "WordPress har ingen klokke. Planlagte oppgaver – henting av målinger, dagsoppsummeringen, historikkimporten – kjører bare når noen åpner nettstedet. På et nettsted med lite trafikk gir det hull. En cron-jobb hos verten kaller WordPress med jevne mellomrom. Det anbefales for alle nettsteder med denne utvidelsen, ikke bare for importen."
+
+msgid "You have <strong>%1$s raw readings</strong> in <code>naws_readings</code> (%2$s – %3$s). All <strong>completed days up to yesterday</strong> are transferred to the daily data table. Today is processed automatically by the cron job at 00:01."
+msgstr "Du har <strong>%1$s råverdier</strong> i <code>naws_readings</code> (%2$s – %3$s). Alle <strong>fullførte dager til og med i går</strong> overføres til tabellen med dagsdata. I dag behandles automatisk av cron-jobben kl. 00:01."
+
+msgid "Your site has few visitors right now – WordPress only works when someone opens a page. Keep this page open and the import goes on, or set up a cron job once (see the help below)."
+msgstr "Nettstedet ditt har få besøkende akkurat nå – WordPress arbeider bare når noen åpner en side. La denne siden stå åpen, så fortsetter importen, eller sett opp en cron-jobb én gang (se hjelpen nedenfor)."
+
+msgid "daily rain total"
+msgstr "nedbørsum per dag"
+
+msgid "in <code>naws_daily_summary</code>. A new import overwrites the days of its period – emptying the table is not needed for that and deletes all daily values."
+msgstr "i <code>naws_daily_summary</code>. En ny import overskriver dagene i sin periode – det er ikke nødvendig å tømme tabellen, og det sletter alle dagsverdier."
+
+msgid "indoor temperature, air pressure, indoor humidity"
+msgstr "temperatur inne, lufttrykk, luftfuktighet inne"
+
+msgid "list view"
+msgstr "listevisning"
+
+msgid "now"
+msgstr "nå"
+
+msgid "only %s"
+msgstr "bare %s"
+
+msgid "only temperature and humidity"
+msgstr "bare temperatur og luftfuktighet"
+
+msgid "opens with %s"
+msgstr "starter med %s"
+
+msgid "precipitation per day"
+msgstr "nedbør per dag"
+
+msgid "precipitation per month"
+msgstr "nedbør per måned"
+
+msgid "temperature (minimum, maximum, average), humidity"
+msgstr "temperatur (minimum, maksimum, gjennomsnitt), luftfuktighet"
+
+msgid "temperature, humidity, CO₂, noise"
+msgstr "temperatur, luftfuktighet, CO₂, støy"
+
+msgid "unknown"
+msgstr "ukjent"
+
+msgid "wind speed, gusts, wind direction (from hourly values)"
+msgstr "vindhastighet, vindkast, vindretning (fra timeverdier)"
+
+msgid "without the colour scale"
+msgstr "uten fargeskala"
+
+msgctxt "import_debug_log"
+msgid "Clear"
+msgstr "Tøm"
+
+msgctxt "rest_tab"
+msgid "Current"
+msgstr "Nåværende"
+
+msgctxt "rest_tab"
+msgid "Daily data"
+msgstr "Dagsdata"
+
+msgctxt "rest_tab"
+msgid "Modules"
+msgstr "Moduler"
+
+msgctxt "rest_tab"
+msgid "Readings"
+msgstr "Måleverdier"
+
+msgctxt "rest_tab"
+msgid "Station"
+msgstr "Stasjon"

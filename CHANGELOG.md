@@ -2,7 +2,7 @@
 
 All notable changes to the XTX Netatmo plugin are documented here.
 
-## [Unreleased]
+## [2.3.0]
 
 ### Changed
 - **History import runs in the background, at a pace that leaves room for Netatmo's new limit.** From 1 March 2027 Netatmo allows 100 calls per hour and user, shared by every app and website of the account, and the import counts in full (there is no bulk export). The import used to run in the open admin page, as fast as the answers came. Now "Start import" stores a job and WP-Cron fetches one section about every 3 minutes — the page can be closed. While the site has already made 50 Netatmo calls in the last hour the import waits; when Netatmo reports too many calls (HTTP 429, or error 26) it pauses for an hour without using up an attempt. Any other failure is tried again after 3, 10 and 30 minutes; after that the import stops, names the module and the date from which history is missing, keeps the days already stored, and shows a notice on every admin screen until it is resumed or cancelled. Nothing is skipped silently any more: before, a failed 40-day section made the import jump to the next module and still end with "Fertig". A finished import is announced once.

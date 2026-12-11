@@ -2,8 +2,8 @@
 Contributors: xylaender
 Tags: netatmo, weather, weather station, temperature, chart
 Requires at least: 6.2
-Tested up to: 7.1
-Stable tag: 2.2.2
+Tested up to: 7.2
+Stable tag: 2.3.0
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -134,6 +134,15 @@ Open XTX Netatmo → Notifications and press "Send test mail". If the page repor
 
 == Changelog ==
 
+= 2.3.0 =
+* Changed: the history import runs in the background via WP-Cron, one section about every 3 minutes, so it leaves room for Netatmo's limit of 100 calls per hour from March 2027. It counts every Netatmo call of the site, waits while the last hour is busy and pauses for an hour when Netatmo reports too many calls. The page may be closed.
+* Changed: the import fetches daily values (Netatmo `scale=1day`), so a whole history takes a handful of calls instead of hundreds; the wind gauge stays hourly. The nightly run fetches yesterday as daily values as well.
+* Added: progress, pace and an estimate on the import page, and a help box "Set up a cron job at your host" with the command for your site on the import page, in the settings and in the Cron Log.
+* Fix: a failed import section no longer skips the rest of a module silently. The import tries again three times, then stops with module and date and shows an admin notice until it is resumed.
+* Fix: the import now fills in the base station's indoor temperature, which stayed empty for imported days since 1.6.4.
+* Fix: the nightly run fired at 23:01 in winter, fetched the wrong day and fetched it twice. It runs at 00:01 local time again, takes yesterday in the site's time zone, and only once.
+* Fix: parts of the admin (REST API page, import tools, restore log, some labels) were German whatever the language. They are English now and translated into German and Norwegian Bokmål.
+
 = 2.2.2 =
 * Fix: the tiles of `[naws_month_review]` ignored the colour settings. The month review now follows the base theme and the colours of the "Records" tab on the Appearance page.
 * Fix: the error log filled up with "All NAWS caches flushed." after every sync and pushed out real errors within a day and a half. The line is no longer written; stored ones are removed.
@@ -155,22 +164,18 @@ Open XTX Netatmo → Notifications and press "Send test mail". If the page repor
 * Fix: `GET /naws/v1/modules` failed with HTTP 500 on every call.
 * Fix: switching a module off on the Modules page did not grey out its row until the page was reloaded.
 
-= 2.1.7 =
-* Changed: the charts of `[naws_live]` and `[naws_history]` and the cards of `[naws_current]` and `[naws_live]` build up when the visitor scrolls to them, not while the page loads out of sight. The curve rises from the floor as a soft wave and the chart fades in; the cards ease in. With reduced motion switched on in the system, everything is there at once.
-* Fix: the legend of `[naws_radar]` showed RainViewer's colours on the DWD map. With DWD as the source it now runs from cyan through green, yellow and orange to red, like the map.
-
 Older versions: the complete changelog since 1.0.0 is kept in [CHANGELOG.md](https://github.com/Xyla1512/Netatmo/blob/main/CHANGELOG.md) on GitHub.
 
 == Upgrade Notice ==
+
+= 2.3.0 =
+The history import now runs in the background with daily values and stays within Netatmo's new limit of 100 calls per hour (from March 2027). A server cron job is recommended; the import page shows how. The nightly run is on time again.
 
 = 2.2.2 =
 Fix: the month review follows your colour settings, and the error log keeps real errors instead of a line after every sync. Nothing to reconfigure.
 
 = 2.2.1 =
 New: a heatmap of daily precipitation with [naws_heatmap type="rain"]. Fix: the rain radar no longer reports "no response" when the German weather service is slow. Nothing to reconfigure.
-
-= 2.2.0 =
-New: month review and module comparison shortcodes. Own symbols instead of emoji, so no emoji images from s.w.org. Fixes the Yr.no rain amounts and the moon dates. Nothing to reconfigure.
 
 == Privacy & External Services ==
 
