@@ -59,6 +59,20 @@ foreach ( [ 'purge_min_days', 'purge_confirm', 'purge_done', 'show', 'hide' ] as
     check( "strings.$key wird im Skript gebraucht",     in_array( $key, $benutzt, true ), true );
 }
 
+echo "\nReiter der Einstellungsseite\n" . str_repeat( '-', 74 ) . "\n";
+$css_all = file_get_contents( $PLUGIN . 'assets/css/admin.css' );
+check( 'JS schaltet die Reiter ein (naws-settings-tabs-on)', str_contains( $js, 'naws-settings-tabs-on' ), true );
+check( 'JS reagiert auf .naws-settings-tab',                 str_contains( $js, '.naws-settings-tab' ), true );
+check( 'JS setzt das Reiterfeld',                            str_contains( $js, 'naws-settings-tab-field' ), true );
+check( 'JS kennt den Radar-Anker',                           str_contains( $js, 'naws-radar-settings' ), true );
+check( 'JS oeffnet den Reiter eines ungueltigen Feldes',     (bool) preg_match( "/addEventListener\(\s*'invalid'.*?\},\s*true\s*\)/s", $js ), true );
+check( 'CSS: Fenster nur mit Reitern versteckt',             (bool) preg_match( '/\.naws-settings-tabs-on\s+\.naws-settings-pane\s*\{[^}]*display\s*:\s*none/', $css_all ), true );
+check( 'CSS: aktives Fenster sichtbar',                      (bool) preg_match( '/\.naws-settings-tabs-on\s+\.naws-settings-pane\.active\s*\{[^}]*display\s*:\s*block/', $css_all ), true );
+check( 'CSS: Leiste ohne JS versteckt',                      (bool) preg_match( '/\.naws-settings-tabbed:not\(\.naws-settings-tabs-on\)\s+\.naws-settings-tabs\s*\{[^}]*display\s*:\s*none/', $css_all ), true );
+check( 'CSS: eigene Hover-Regel, zwei Klassen',              (bool) preg_match( '/\.naws-settings-tabs\s+\.naws-settings-tab:hover/', $css_all ), true );
+check( 'CSS: eigene Fokus-Regel, zwei Klassen',              (bool) preg_match( '/\.naws-settings-tabs\s+\.naws-settings-tab:focus/', $css_all ), true );
+check( 'CSS: altes Zweispalten-Raster entfernt',             str_contains( $css_all, '.naws-settings-grid' ), false );
+
 echo "\nnode --check\n" . str_repeat( '-', 74 ) . "\n";
 
 $node = trim( (string) @shell_exec( 'node --version 2>&1' ) );

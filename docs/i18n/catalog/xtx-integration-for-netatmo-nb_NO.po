@@ -40,7 +40,7 @@ msgid "%1$d days processed, %2$d entries saved (%3$s → %4$s)"
 msgstr "%1$d dager behandlet, %2$d oppføringer lagret (%3$s → %4$s)"
 
 #. translators: 1: width of the map section in km, 2: Bright Sky, DWD or RainViewer, 3: date and time last shown, 4: size on disk
-#: admin/views/settings.php:580
+#: admin/views/settings.php:589
 msgid "%1$d km, %2$s, last shown %3$s, %4$s"
 msgstr "%1$d km, %2$s, sist vist %3$s, %4$s"
 
@@ -444,7 +444,7 @@ msgstr "<strong>Sensorbryter (høyre):</strong> Skjuler individuelle målinger."
 msgid "<strong>Wind gauge:</strong> Wind, gusts and compass are always displayed as a unit."
 msgstr "<strong>Vindmåler:</strong> Vind, vindkast og kompass vises alltid som en enhet."
 
-#: admin/views/settings.php:235
+#: admin/views/settings.php:247
 msgid "A backoff kicks in automatically on trouble: after 3 consecutive errors the interval doubles (up to 120 minutes) and resets on the first success. This applies whether or not night mode is on."
 msgstr "Ved feil trer en backoff inn automatisk: etter 3 feil på rad dobles intervallet (høyst 120 minutter), og det tilbakestilles ved første vellykkede henting. Dette gjelder uavhengig av nattmodus."
 
@@ -452,11 +452,11 @@ msgstr "Ved feil trer en backoff inn automatisk: etter 3 feil på rad dobles int
 msgid "A curve the size of a word: how a reading got to where it is, drawn next to the number in running text. The raw readings of the last hours, or a column of the daily summary with the band between daily low and high; rain as bars. Rendered on the server as SVG; hovering shows time and value. Colours on the Appearance page, tab Sparkline."
 msgstr "En kurve på størrelse med et ord: hvordan en måling kom dit den er, tegnet ved siden av tallet i løpende tekst. Råmålingene fra de siste timene, eller en kolonne i døgnoversikten med båndet mellom døgnets laveste og høyeste; nedbør som søyler. Tegnet på serveren som SVG; når musen er over, vises tid og verdi. Farger på siden Utseende, fanen Sparkline."
 
-#: admin/views/settings.php:273
+#: admin/views/settings.php:285
 msgid "A day counts as a cooling day when its mean rises above this. There is no single standard here — 18 °C and 21 °C are both in common use."
 msgstr "En dag regnes som kjøledag når døgnmiddelet stiger over denne. Her finnes ingen enhetlig standard — både 18 °C og 21 °C er i vanlig bruk."
 
-#: admin/views/settings.php:261
+#: admin/views/settings.php:273
 msgid "A day counts as a heating day when its mean falls below this. Germany 15 °C (VDI 2067), Austria and Switzerland 12 °C."
 msgstr "En dag regnes som fyringsdag når døgnmiddelet faller under denne. Tyskland 15 °C (VDI 2067), Østerrike og Sveits 12 °C."
 
@@ -516,7 +516,7 @@ msgstr "API-tokens og nøkler inkluderes aldri i eksporter av sikkerhetshensyn."
 msgid "AUTH_KEY in wp-config.php is the sample value or too short. Your credentials are encrypted, but with a key anyone can reconstruct."
 msgstr "AUTH_KEY i wp-config.php er eksempelverdien eller for kort. Tilgangsdataene er kryptert, men med en nøkkel hvem som helst kan regne ut."
 
-#: admin/views/settings.php:481
+#: admin/views/settings.php:490
 msgid "Above the dashboard"
 msgstr "Over dashbordet"
 
@@ -605,7 +605,7 @@ msgstr "Alle endepunkter er relative til denne basis-URL-en. Send API-nøkkelen 
 msgid "All past days are already migrated. Today is processed automatically at 00:01."
 msgstr "Alle tidligere dager er allerede migrert. I dag behandles automatisk kl. 00:01."
 
-#: admin/views/settings.php:543
+#: admin/views/settings.php:552
 msgid "Allow rain radar"
 msgstr "Tillat nedbørsradar"
 
@@ -682,7 +682,7 @@ msgstr "Som kommando:"
 msgid "As of %s"
 msgstr "Per %s"
 
-#: admin/views/settings.php:500
+#: admin/views/settings.php:509
 msgid "At or above this rain rate the icon shows heavy rain instead of rain."
 msgstr "Fra denne regnmengden viser ikonet kraftig regn i stedet for regn."
 
@@ -706,15 +706,15 @@ msgstr "Autentisering"
 msgid "Auto-refresh in seconds (0 = disabled)"
 msgstr "Automatisk oppdatering i sekunder (0 = av)"
 
-#: admin/views/settings.php:423
+#: admin/views/settings.php:432
 msgid "Automatic (from Netatmo station coordinates)"
 msgstr "Automatisk (fra Netatmo-stasjonskoordinater)"
 
-#: admin/views/settings.php:560
+#: admin/views/settings.php:569
 msgid "Automatic (recommended): Bright Sky in Germany, DWD map server as fallback, RainViewer elsewhere"
 msgstr "Automatisk (anbefalt): Bright Sky i Tyskland, DWD-kartserveren som reserve, ellers RainViewer"
 
-#: admin/views/settings.php:290
+#: admin/views/settings.php:302
 msgid "Automatic deletion"
 msgstr "Automatisk sletting"
 
@@ -828,11 +828,11 @@ msgstr "Bakgrunn for blokken"
 msgid "Border"
 msgstr "Ramme"
 
-#: admin/views/settings.php:522
+#: admin/views/settings.php:531
 msgid "Both conditions must hold. The dew-point spread is the difference between air temperature and dew point — the smaller it is, the closer the air is to saturation."
 msgstr "Begge vilkår må være oppfylt. Duggpunktavstanden er forskjellen mellom lufttemperatur og duggpunkt — jo mindre, desto nærmere metning er lufta."
 
-#: admin/views/settings.php:561
+#: admin/views/settings.php:570
 msgid "Bright Sky"
 msgstr "Bright Sky"
 
@@ -927,7 +927,7 @@ msgstr "Velg et ikonsett for frontend og tilpass fargene per sensor."
 msgid "Christmas Eve in earlier years"
 msgstr "Julaften i tidligere år"
 
-#: admin/views/settings.php:435
+#: admin/views/settings.php:444
 msgid "City / Postal code"
 msgstr "By / postnummer"
 
@@ -951,7 +951,7 @@ msgstr "Klar natt"
 msgid "Clear sky"
 msgstr "Klar himmel"
 
-#: admin/views/settings.php:590
+#: admin/views/settings.php:599
 msgid "Clear storage"
 msgstr "Tøm mellomlager"
 
@@ -1103,7 +1103,7 @@ msgstr "Kjøledager"
 msgid "Cooling degree days"
 msgstr "Kjølegraddager"
 
-#: admin/views/settings.php:269
+#: admin/views/settings.php:281
 msgid "Cooling limit (°C)"
 msgstr "Kjølegrense (°C)"
 
@@ -1124,7 +1124,7 @@ msgstr "Kunne ikke laste data (HTTP %s)"
 msgid "Could not save the display name."
 msgstr "Kunne ikke lagre visningsnavnet."
 
-#: admin/views/settings.php:445
+#: admin/views/settings.php:454
 msgid "Country code"
 msgstr "Landskode"
 
@@ -1136,7 +1136,7 @@ msgstr "Tilgangsdata"
 msgid "Credentials expired"
 msgstr "Påloggingen er utløpt"
 
-#: admin/views/dashboard.php:390 admin/views/settings.php:224
+#: admin/views/dashboard.php:390 admin/views/settings.php:236
 msgid "Cron Interval (minutes)"
 msgstr "Cron-intervall (minutter)"
 
@@ -1169,7 +1169,7 @@ msgstr "DISABLE_WP_CRON er satt, men ingen cron-kall har kommet på %s – sjekk
 msgid "DISABLE_WP_CRON is set, but no cron call has arrived yet – check the cron job at your host."
 msgstr "DISABLE_WP_CRON er satt, men ingen cron-kall har kommet ennå – sjekk cron-jobben hos verten din."
 
-#: admin/views/settings.php:562
+#: admin/views/settings.php:571
 msgid "DWD map server only"
 msgstr "Bare DWD-kartserveren"
 
@@ -1246,7 +1246,7 @@ msgstr "Oversikt"
 msgid "Dashboard — Live Overview & System Status"
 msgstr "Oversikt — Live-data og systemstatus"
 
-#: admin/views/dashboard.php:404 admin/views/settings.php:281
+#: admin/views/dashboard.php:404 admin/views/settings.php:293 includes/class-naws-admin.php:585
 msgid "Data Retention"
 msgstr "Datalagring"
 
@@ -1271,7 +1271,7 @@ msgstr "Dato"
 msgid "Date Range"
 msgstr "Tidsrom"
 
-#: admin/views/settings.php:409
+#: admin/views/settings.php:418
 msgid "Day"
 msgstr "Dag"
 
@@ -1284,7 +1284,7 @@ msgstr "Daglengde %s"
 msgid "Day without a reading"
 msgstr "Dag uten måling"
 
-#: admin/views/settings.php:325 admin/views/settings.php:409
+#: admin/views/settings.php:337 admin/views/settings.php:418
 msgid "Days"
 msgstr "Dager"
 
@@ -1320,7 +1320,7 @@ msgstr "Slett alle oppføringer"
 msgid "Delete all stored rain radar images and map tiles? They are fetched again the next time a page shows the radar."
 msgstr "Slette alle lagrede nedbørsradarbilder og kartfliser? De hentes på nytt neste gang en side viser radaren."
 
-#: admin/views/settings.php:324
+#: admin/views/settings.php:336
 msgid "Delete entries older than:"
 msgstr "Slett oppføringer eldre enn:"
 
@@ -1329,7 +1329,7 @@ msgstr "Slett oppføringer eldre enn:"
 msgid "Delete every reading older than %d days? This is permanent and cannot be undone. Afterwards [naws_table], [naws_chart], the wind rose and the REST readings endpoint can only reach back that far. History, heatmap, records and climate indices are not affected."
 msgstr "Slette alle målinger eldre enn %d dager? Dette er endelig og kan ikke angres. Etterpå rekker [naws_table], [naws_chart], vindrosen og REST-endepunktet «readings» bare så langt tilbake. Historikk, heatmap, rekorder og klimaindekser berøres ikke."
 
-#: admin/views/settings.php:297
+#: admin/views/settings.php:309
 msgid "Delete raw readings automatically once they are older than"
 msgstr "Slett råmålinger automatisk når de er eldre enn"
 
@@ -1396,7 +1396,7 @@ msgstr "Netatmo-tilkobling frakoblet."
 msgid "Display name for %s"
 msgstr "Visningsnavn for %s"
 
-#: admin/views/settings.php:212
+#: admin/views/settings.php:224
 msgid "Displayed as default title in the live dashboard and shortcodes. Leave empty to use the WordPress site title."
 msgstr "Vises som standardtittel i live-dashbordet og kortkoder. La stå tomt for å bruke WordPress-sidetittelen."
 
@@ -1433,7 +1433,7 @@ msgstr "Yr"
 msgid "Dry day (0 mm)"
 msgstr "Tørr dag (0 mm)"
 
-#: admin/views/settings.php:250
+#: admin/views/settings.php:262
 msgid "During night hours every second fetch is skipped, doubling the interval. The window follows the timezone configured in WordPress."
 msgstr "I nattetimene hoppes annenhver henting over, slik at intervallet dobles. Tidsvinduet følger tidssonen som er satt i WordPress."
 
@@ -1457,7 +1457,7 @@ msgstr "Aktiver REST API"
 msgid "Enable animation (true/false)"
 msgstr "Aktiver animasjon (true/false)"
 
-#: admin/views/settings.php:248
+#: admin/views/settings.php:260
 msgid "Enable reduced polling between 23:00 and 06:00"
 msgstr "Aktiver redusert polling mellom 23:00 og 06:00"
 
@@ -1489,7 +1489,7 @@ msgstr "Forstørr diagrammet"
 msgid "Enter Client ID and Secret and click \"Connect to Netatmo\"."
 msgstr "Skriv inn Client ID og Secret, og klikk på \"Koble til Netatmo\"."
 
-#: admin/views/settings.php:441
+#: admin/views/settings.php:450
 msgid "Enter a city name, optionally with postal code for better accuracy."
 msgstr "Skriv inn et bynavn, eventuelt med postnummer for bedre nøyaktighet."
 
@@ -1533,11 +1533,11 @@ msgid "Errors in a row"
 msgstr "Feil på rad"
 
 #. translators: %d: polling interval in minutes.
-#: admin/views/settings.php:230
+#: admin/views/settings.php:242
 msgid "Every %d minutes"
 msgstr "Hvert %d. minutt"
 
-#: admin/views/settings.php:592
+#: admin/views/settings.php:601
 msgid "Every renewal deletes the old images; a radar no page has shown for 7 days is deleted with its map."
 msgstr "Hver fornyelse sletter de gamle bildene; en radar som ingen side har vist på 7 dager, slettes sammen med kartet."
 
@@ -1635,7 +1635,7 @@ msgstr "Henting feiler"
 msgid "Fifteen records from the daily summary — hottest day, coldest night, wettest month, longest dry spell, strongest gust and more — each with its date, as tiles or as a table."
 msgstr "Femten rekorder fra dagssammendraget — varmeste dag, kaldeste natt, våteste måned, lengste tørkeperiode, sterkeste vindkast og mer — hver med sin dato, som fliser eller som tabell."
 
-#: includes/class-naws-admin.php:951
+#: includes/class-naws-admin.php:1002
 msgid "File too large. Maximum size: 100 MB."
 msgstr "Filen er for stor. Maksimal størrelse: 100 MB."
 
@@ -1659,7 +1659,7 @@ msgstr "Første kvarter"
 msgid "Fog"
 msgstr "Tåke"
 
-#: admin/views/settings.php:513
+#: admin/views/settings.php:522
 msgid "Fog from humidity"
 msgstr "Tåke fra luftfuktighet"
 
@@ -1675,7 +1675,7 @@ msgstr "Skriftfamilie"
 msgid "Forecast"
 msgstr "Varsel"
 
-#: admin/views/settings.php:394
+#: admin/views/settings.php:403
 msgid "Forecast Provider"
 msgstr "Værvarslingstjeneste"
 
@@ -1850,7 +1850,7 @@ msgstr "Fyringsdager"
 msgid "Heating degree days"
 msgstr "Fyringsgraddager"
 
-#: admin/views/settings.php:257
+#: admin/views/settings.php:269
 msgid "Heating limit (°C)"
 msgstr "Fyringsgrense (°C)"
 
@@ -1870,7 +1870,7 @@ msgstr "Kraftig underkjølt regn"
 msgid "Heavy rain"
 msgstr "Kraftig regn"
 
-#: admin/views/settings.php:495
+#: admin/views/settings.php:504
 msgid "Heavy rain from"
 msgstr "Kraftig regn fra"
 
@@ -1902,7 +1902,7 @@ msgstr "Høyde i px (200–1200)"
 msgid "Hide"
 msgstr "Skjul"
 
-#: includes/class-naws-admin.php:531 includes/class-naws-admin.php:552
+#: includes/class-naws-admin.php:539 includes/class-naws-admin.php:560
 msgid "Hide this notice"
 msgstr "Skjul denne meldingen"
 
@@ -1948,7 +1948,7 @@ msgstr "Boble – tekst"
 msgid "How day classes are counted."
 msgstr "Hvordan dagsklasser telles."
 
-#: admin/views/settings.php:413
+#: admin/views/settings.php:422
 msgid "How many days the forecast should display (1–7). This is the default for the [naws_forecast] shortcode."
 msgstr "Hvor mange dager varselet skal vise (1–7). Dette er standard for kortkoden [naws_forecast]."
 
@@ -1968,7 +1968,7 @@ msgstr "Nav (vindstille)"
 msgid "Humidity Outdoor"
 msgstr "Luftfuktighet ute"
 
-#: admin/views/settings.php:451
+#: admin/views/settings.php:460
 msgid "ISO 3166 code (e.g. DE, AT, CH, US, GB)"
 msgstr "ISO 3166-kode (f.eks. NO, SE, DK, DE, GB)"
 
@@ -1988,7 +1988,7 @@ msgstr "Ikon og utetemperatur, under det regn og vind, deretter varselet. Bredde
 msgid "Icons"
 msgstr "Ikoner"
 
-#: includes/class-naws-radar.php:751
+#: includes/class-naws-radar.php:752
 msgid "If the rain radar is switched on, this website fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev), or from the DWD map server (maps.dwd.de) or RainViewer (rainviewer.com), and map tiles from OpenStreetMap (tile.openstreetmap.org) and stores them on its own server. Only the map section around the weather station (the centre rounded to 0.01 degrees, the radius) and the time are sent, together with a User-Agent header that names the plugin, its version and the address of this website. Visitors' browsers load the images from this website only; no visitor data, IP address or cookie reaches these services."
 msgstr "Når nedbørsradaren er slått på, henter dette nettstedet radardata fra Deutscher Wetterdienst via Bright Sky (api.brightsky.dev), eller fra DWD-kartserveren (maps.dwd.de) eller RainViewer (rainviewer.com), og kartfliser fra OpenStreetMap (tile.openstreetmap.org) og lagrer dem på sin egen server. Bare kartutsnittet rundt værstasjonen (midtpunktet avrundet til 0,01 grad, radiusen) og tidspunktet sendes, sammen med en User-Agent-header som oppgir utvidelsen, versjonen og adressen til dette nettstedet. De besøkendes nettlesere laster bildene bare fra dette nettstedet; ingen besøksdata, IP-adresse eller informasjonskapsler når disse tjenestene."
 
@@ -2106,7 +2106,7 @@ msgstr "Interaktive årssammenligningsdiagrammer for temperatur, lufttrykk og ne
 msgid "Invalid date format or parameters."
 msgstr "Ugyldig datoformat eller parametere."
 
-#: includes/class-naws-admin.php:930 includes/class-naws-admin.php:945
+#: includes/class-naws-admin.php:981 includes/class-naws-admin.php:996
 msgid "Invalid file. Please select a valid NAWS export file (.json)."
 msgstr "Ugyldig fil. Velg en gyldig NAWS-eksportfil (.json)."
 
@@ -2130,7 +2130,7 @@ msgstr "Jun"
 msgid "Keep this key secret! Anyone with the key can read your weather data."
 msgstr "Hold denne nøkkelen hemmelig! Alle som har den, kan lese værdataene dine."
 
-#: admin/views/settings.php:356
+#: admin/views/settings.php:368
 msgid "Knots"
 msgstr "Knop"
 
@@ -2138,7 +2138,7 @@ msgstr "Knop"
 msgid "Labels and dates"
 msgstr "Etiketter og datoer"
 
-#: admin/views/settings.php:202
+#: admin/views/settings.php:214 includes/class-naws-admin.php:583
 msgid "Language & station"
 msgstr "Språk og stasjon"
 
@@ -2163,7 +2163,7 @@ msgid "Last report"
 msgstr "Siste rapport"
 
 #. translators: 1: date and time of the last run, 2: number of readings deleted.
-#: admin/views/settings.php:312
+#: admin/views/settings.php:324
 msgid "Last run %1$s: %2$s readings deleted."
 msgstr "Siste kjøring %1$s: %2$s målinger slettet."
 
@@ -2215,7 +2215,7 @@ msgstr "Lette regnbyger"
 msgid "Light snow"
 msgstr "Lett snø"
 
-#: admin/views/settings.php:254
+#: admin/views/settings.php:266
 msgid "Limit temperatures"
 msgstr "Grensetemperaturer"
 
@@ -2291,7 +2291,7 @@ msgstr "Lastet av Elementor"
 msgid "Location not found. Please check city name and country code."
 msgstr "Stedet ble ikke funnet. Kontroller bynavn og landkode."
 
-#: admin/views/settings.php:417
+#: admin/views/settings.php:426
 msgid "Location source"
 msgstr "Posisjonskilden"
 
@@ -2349,11 +2349,11 @@ msgstr "Stort sett klart"
 msgid "Make sure the sync function is active."
 msgstr "Kontroller at synkroniseringen er aktiv."
 
-#: admin/views/settings.php:428
+#: admin/views/settings.php:437
 msgid "Manual (enter city / postal code)"
 msgstr "Manuelt (by / postnummer)"
 
-#: admin/views/settings.php:319
+#: admin/views/settings.php:331
 msgid "Manual purge"
 msgstr "Manuell opprydding"
 
@@ -2408,7 +2408,7 @@ msgstr "Mai"
 msgid "Meaning"
 msgstr "Betydning"
 
-#: admin/views/settings.php:531
+#: admin/views/settings.php:540
 msgid "Measured on the wind gauge gust peak. Without a wind module the rule is skipped, with no substitute."
 msgstr "Målt på vindmålerens kastvind. Uten vindmodul faller regelen bort uten erstatning."
 
@@ -2449,7 +2449,7 @@ msgstr "Min. temperatur (dag)"
 msgid "Minimal"
 msgstr "Minimal"
 
-#: admin/views/settings.php:234
+#: admin/views/settings.php:246
 msgid "Minimum: 5 minutes. Note: Netatmo updates sensors every 5 minutes."
 msgstr "Minimum: 5 minutter. Merk: Netatmo oppdaterer sensorene hvert 5. minutt."
 
@@ -2562,12 +2562,12 @@ msgid "Netatmo calls of this site, last hour: %d"
 msgstr "Netatmo-kall fra dette nettstedet siste time: %d"
 
 #. translators: %d: number of days saved.
-#: includes/class-naws-admin.php:616
+#: includes/class-naws-admin.php:667
 msgid "Netatmo history import finished: %d days saved."
 msgstr "Netatmo-historikkimport ferdig: %d dager lagret."
 
 #. translators: %s: what stopped, with module name and date.
-#: includes/class-naws-admin.php:608
+#: includes/class-naws-admin.php:659
 msgid "Netatmo history import stopped: %s"
 msgstr "Netatmo-historikkimport stoppet: %s"
 
@@ -2623,7 +2623,7 @@ msgstr "Neste del om %1$d min · ferdig rundt %2$s"
 msgid "Next supermoon"
 msgstr "Neste supermåne"
 
-#: admin/views/settings.php:241
+#: admin/views/settings.php:253
 msgid "Night Mode"
 msgstr "Nattmodus"
 
@@ -2747,7 +2747,7 @@ msgstr "Støy basis"
 msgid "Noise Level"
 msgstr "Støynivå"
 
-#: admin/views/settings.php:573
+#: admin/views/settings.php:582
 msgid "None yet."
 msgstr "Ingen ennå."
 
@@ -2836,15 +2836,15 @@ msgstr "Bare synlig for innloggede redaktører."
 msgid "Only with layout=\"tile\": the name at the top of the card instead of the name of the quantity."
 msgstr "Bare med layout=\"tile\": navnet øverst på kortet i stedet for navnet på måleverdien."
 
-#: includes/class-naws-admin.php:532
+#: includes/class-naws-admin.php:540
 msgid "Open the import page"
 msgstr "Åpne importsiden"
 
-#: admin/views/settings.php:397
+#: admin/views/settings.php:406
 msgid "Open-Meteo (global, open-source)"
 msgstr "Open-Meteo (global, åpen kildekode)"
 
-#: admin/views/settings.php:220
+#: admin/views/settings.php:232 includes/class-naws-admin.php:584
 msgid "Operation"
 msgstr "Drift"
 
@@ -2904,7 +2904,7 @@ msgstr "Utendørssensor"
 msgid "Outline"
 msgstr "Outline"
 
-#: admin/views/settings.php:565
+#: admin/views/settings.php:574
 msgid "Outside Germany RainViewer is always used. A [naws_radar] with its own source attribute overrides this setting."
 msgstr "Utenfor Tyskland brukes alltid RainViewer. En [naws_radar] med eget source-attributt overstyrer denne innstillingen."
 
@@ -3014,7 +3014,7 @@ msgstr "Nedbørsmodul"
 msgid "Precipitation probability"
 msgstr "Nedbørsannsynlighet"
 
-#: admin/views/appearance.php:36 admin/views/appearance.php:146 admin/views/settings.php:361 templates/live.php:68
+#: admin/views/appearance.php:36 admin/views/appearance.php:146 admin/views/settings.php:373 templates/live.php:68
 msgid "Pressure"
 msgstr "Lufttrykk"
 
@@ -3052,7 +3052,7 @@ msgstr "Behandler fra %s…"
 msgid "Processing import..."
 msgstr "Behandler import..."
 
-#: admin/views/settings.php:326
+#: admin/views/settings.php:338
 msgid "Purge now"
 msgstr "Rydd opp nå"
 
@@ -3064,11 +3064,11 @@ msgstr "Størrelse"
 msgid "REST API"
 msgstr "REST API"
 
-#: includes/class-naws-admin.php:550
+#: includes/class-naws-admin.php:558
 msgid "Radar settings"
 msgstr "Radarinnstillinger"
 
-#: admin/views/settings.php:556
+#: admin/views/settings.php:565
 msgid "Radar source"
 msgstr "Radarkilde"
 
@@ -3141,7 +3141,7 @@ msgstr "Regn på 24 timer"
 msgid "Rain per day"
 msgstr "Nedbør per døgn"
 
-#: admin/views/settings.php:539 includes/class-naws-colors.php:859 includes/class-naws-labels.php:502
+#: admin/views/settings.php:548 includes/class-naws-admin.php:589 includes/class-naws-colors.php:859 includes/class-naws-labels.php:502
 msgid "Rain radar"
 msgstr "Nedbørsradar"
 
@@ -3166,7 +3166,7 @@ msgstr "Regnbyger"
 msgid "Rain starting"
 msgstr "Regn begynner"
 
-#: admin/views/settings.php:563
+#: admin/views/settings.php:572
 msgid "RainViewer"
 msgstr "RainViewer"
 
@@ -3237,7 +3237,7 @@ msgstr "Rekorder for bare ett år. Tomt betyr siden den første dagen med målin
 msgid "Redirect URI to add in your Netatmo App:"
 msgstr "Redirect URI (legg inn i Netatmo-appen din):"
 
-#: admin/views/settings.php:267
+#: admin/views/settings.php:279
 msgid "Reference temperature for heating degree days. 20 °C in every standard named here."
 msgstr "Referansetemperatur for fyringsgraddager. 20 °C i alle standardene som er nevnt her."
 
@@ -3269,7 +3269,7 @@ msgstr "Tilbakestill alle farger til standardverdier?"
 msgid "Reset table"
 msgstr "Tilbakestill tabellen"
 
-#: admin/views/settings.php:462
+#: admin/views/settings.php:471
 msgid "Resolved location"
 msgstr "Oppløst posisjon:"
 
@@ -3317,7 +3317,7 @@ msgstr "Akkurat nå"
 msgid "Rings"
 msgstr "Ringer"
 
-#: admin/views/settings.php:263
+#: admin/views/settings.php:275
 msgid "Room temperature (°C)"
 msgstr "Romtemperatur (°C)"
 
@@ -3333,7 +3333,7 @@ msgstr "Regler som er slått på:"
 msgid "Running…"
 msgstr "Kjører…"
 
-#: admin/views/settings.php:305
+#: admin/views/settings.php:317
 msgid "Runs once a night, after the daily summary. Only the raw readings go: the ten-minute values behind the live dashboard, [naws_table], [naws_chart], the wind rose and the REST readings endpoint. The daily table is never touched, so history, heatmap, records and climate indices keep their full range. At least 30 days."
 msgstr "Kjøres én gang per natt, etter dagssammendraget. Bare råmålingene forsvinner: timinuttersverdiene bak live-dashbordet, [naws_table], [naws_chart], vindrosen og REST-endepunktet «readings». Dagstabellen røres aldri, så historikk, heatmap, rekorder og klimaindekser beholder hele tidsrommet sitt. Minst 30 dager."
 
@@ -3370,7 +3370,7 @@ msgstr "Lagre påloggingsopplysninger"
 msgid "Save Notifications"
 msgstr "Lagre varsler"
 
-#: admin/views/appearance.php:966 admin/views/appearance.php:1082 admin/views/rest-api-docs.php:88 admin/views/settings.php:602
+#: admin/views/appearance.php:966 admin/views/appearance.php:1082 admin/views/rest-api-docs.php:88 admin/views/settings.php:610
 msgid "Save Settings"
 msgstr "Lagre innstillinger"
 
@@ -3398,7 +3398,7 @@ msgstr "Se tabellen under"
 msgid "Select JSON file"
 msgstr "Velg JSON-fil"
 
-#: admin/views/settings.php:400
+#: admin/views/settings.php:409
 msgid "Select the weather API for the forecast. All providers are free and do not require an API key."
 msgstr "Velg vær-API for varselet. Alle leverandører er gratis og krever ingen API-nøkkel."
 
@@ -3450,6 +3450,10 @@ msgstr "Innstillinger importert"
 msgid "Settings saved."
 msgstr "Innstillinger lagret."
 
+#: admin/views/settings.php:206
+msgid "Settings sections"
+msgstr "Innstillingsdeler"
+
 #: admin/views/appearance.php:22
 msgid "Shadow"
 msgstr "Skygge"
@@ -3466,7 +3470,7 @@ msgstr "Shortcode-referanse"
 msgid "Show"
 msgstr "Vis"
 
-#: admin/views/settings.php:547
+#: admin/views/settings.php:556
 msgid "Show [naws_radar] and fetch its images"
 msgstr "Vis [naws_radar] og hent bildene"
 
@@ -3478,7 +3482,7 @@ msgstr "Vis tidsromvelger (true/false)"
 msgid "Show the colour scale below the grid (yes/no)"
 msgstr "Vis fargeskalaen under rutenettet (yes/no)"
 
-#: admin/views/settings.php:490
+#: admin/views/settings.php:499
 msgid "Show the icon above the live dashboard. The [naws_weather_icon] shortcode is unaffected by this."
 msgstr "Vis ikonet over live-dashbordet. Kortkoden [naws_weather_icon] berøres ikke av dette."
 
@@ -3540,7 +3544,7 @@ msgstr "Sludd eller hagl"
 msgid "Snow"
 msgstr "Snø"
 
-#: admin/views/settings.php:504
+#: admin/views/settings.php:513
 msgid "Snow below"
 msgstr "Snø under"
 
@@ -3604,7 +3608,7 @@ msgstr "Stasjon"
 msgid "Station Location"
 msgstr "Stasjonens plassering"
 
-#: admin/views/settings.php:206
+#: admin/views/settings.php:218
 msgid "Station Name"
 msgstr "Stasjonsnavn"
 
@@ -3648,7 +3652,7 @@ msgstr "Trinn 2: opprett en cron-jobb hvert 5. minutt"
 msgid "Stored encrypted"
 msgstr "Lagret kryptert"
 
-#: admin/views/settings.php:569
+#: admin/views/settings.php:578
 msgid "Stored radars"
 msgstr "Lagrede radarer"
 
@@ -3656,7 +3660,7 @@ msgstr "Lagrede radarer"
 msgid "Storm"
 msgstr "Storm"
 
-#: admin/views/settings.php:526
+#: admin/views/settings.php:535
 msgid "Storm from"
 msgstr "Storm fra"
 
@@ -3762,7 +3766,7 @@ msgstr "Temp. min"
 msgid "Temp. Outdoor"
 msgstr "Temp. ute"
 
-#: admin/views/appearance.php:144 admin/views/live-settings.php:67 admin/views/settings.php:341 includes/class-naws-helpers.php:90
+#: admin/views/appearance.php:144 admin/views/live-settings.php:67 admin/views/settings.php:353 includes/class-naws-helpers.php:90
 #: includes/class-naws-helpers.php:332 includes/class-naws-helpers.php:339 includes/class-naws-helpers.php:886 includes/class-naws-labels.php:82
 #: includes/class-naws-labels.php:395 templates/live.php:265
 msgid "Temperature"
@@ -3809,7 +3813,7 @@ msgstr "Tekst når ingen verdi finnes"
 msgid "That did not work: %s"
 msgstr "Det fungerte ikke: %s"
 
-#: admin/views/settings.php:390
+#: admin/views/settings.php:399
 msgid "The 5-day forecast uses the free Open-Meteo API. Choose whether the location is determined automatically from your Netatmo station or entered manually."
 msgstr "5-dagers værvarselet bruker et gratis vær-API. Velg om posisjonen skal hentes automatisk fra Netatmo-stasjonen eller legges inn manuelt."
 
@@ -3885,7 +3889,7 @@ msgstr "Den tørreste %1$s siden målingene startet"
 msgid "The forecast is temporarily unavailable. Please try again later."
 msgstr "Værvarselet er midlertidig utilgjengelig. Prøv igjen senere."
 
-#: admin/views/settings.php:477
+#: admin/views/settings.php:486
 msgid "The icon shows current weather. Station readings take precedence over the forecast; the forecast only fills in where the station cannot measure — cloud cover, thunderstorms, and precipitation when no rain gauge is present."
 msgstr "Ikonet viser været akkurat nå. Målingene fra stasjonen går foran varselet; varselet fyller bare inn der stasjonen ikke kan måle — skydekke, torden og nedbør uten regnmåler."
 
@@ -3959,7 +3963,7 @@ msgstr "Nedbørsradaren er midlertidig utilgjengelig."
 msgid "The rain radar needs the station coordinates or a forecast location. Only you see this note."
 msgstr "Nedbørsradaren trenger stasjonens koordinater eller et varselsted. Bare du ser dette notatet."
 
-#: includes/class-naws-admin.php:580
+#: includes/class-naws-admin.php:631
 msgid "The rain radar now fetches its data through Bright Sky (api.brightsky.dev), a free service that passes on data of the Deutscher Wetterdienst. Please check your privacy policy."
 msgstr "Nedbørsradaren henter nå dataene sine via Bright Sky (api.brightsky.dev), en gratis tjeneste som videreformidler data fra Deutscher Wetterdienst. Kontroller personvernerklæringen din."
 
@@ -3999,7 +4003,7 @@ msgstr "Tidssonen til stasjonen din er forskjellig fra tidssonen til dette netts
 msgid "The two series as module:quantity. b=\"\" draws one series only."
 msgstr "De to seriene som modul:størrelse. b=\"\" tegner bare én serie."
 
-#: admin/views/settings.php:551
+#: admin/views/settings.php:560
 msgid "The uploads folder is not writable, so the rain radar cannot store images."
 msgstr "Opplastingsmappen er ikke skrivbar, så nedbørsradaren kan ikke lagre bilder."
 
@@ -4201,7 +4205,7 @@ msgstr "Usunt"
 msgid "Unit"
 msgstr "Enhet"
 
-#: admin/views/settings.php:337
+#: admin/views/settings.php:349 includes/class-naws-admin.php:586
 msgid "Units"
 msgstr "Enheter"
 
@@ -4235,7 +4239,7 @@ msgstr "Kodeeksempler"
 msgid "Value"
 msgstr "Verdi"
 
-#: admin/views/cron-log.php:43 admin/views/settings.php:236
+#: admin/views/cron-log.php:43 admin/views/settings.php:248
 msgid "WP-Cron only runs when someone opens the site, so quiet sites get gaps. A cron job at your host fixes that:"
 msgstr "WP-Cron kjører bare når noen åpner nettstedet, så nettsteder med lite trafikk får hull. En cron-jobb hos verten løser det:"
 
@@ -4281,11 +4285,11 @@ msgstr "Svakt radiosignal til basestasjonen"
 msgid "Weather"
 msgstr "Vær"
 
-#: admin/views/settings.php:388
+#: admin/views/settings.php:397 includes/class-naws-admin.php:587
 msgid "Weather Forecast"
 msgstr "Værvarsel"
 
-#: admin/views/settings.php:475
+#: admin/views/settings.php:484 includes/class-naws-admin.php:588
 msgid "Weather icon"
 msgstr "Værikon"
 
@@ -4301,7 +4305,7 @@ msgstr "onsdag"
 msgid "Wet-bulb temperature"
 msgstr "Våtkuletemperatur"
 
-#: admin/views/settings.php:509
+#: admin/views/settings.php:518
 msgid "Wet-bulb temperature, not air temperature. It decides whether precipitation arrives as rain or snow: in dry air it still snows at 3–4 °C air temperature, while in saturated air it already rains at 1 °C. Computed from outdoor temperature and outdoor humidity."
 msgstr "Våtkuletemperatur, ikke lufttemperatur. Den avgjør om nedbøren når bakken som regn eller snø: i tørr luft snør det fortsatt ved 3–4 °C lufttemperatur, mens det i mettet luft regner allerede ved 1 °C. Beregnes fra utetemperatur og uteluftfuktighet."
 
@@ -4325,7 +4329,7 @@ msgstr "Hva flisene viser: temp (døgnmiddeltemperatur) eller rain (nedbør per 
 msgid "When grouping is active, each entry additionally contains min_value, max_value and data_points."
 msgstr "Når gruppering er aktiv, inneholder hver oppføring i tillegg min_value, max_value og data_points."
 
-#: admin/views/settings.php:548
+#: admin/views/settings.php:557
 msgid "When on, this server fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev; in Germany, with the DWD map server as fallback) or radar images from RainViewer (elsewhere) at most every 15 minutes, and map tiles from OpenStreetMap once per map section – only after a page showed the radar. Visitors load the images from this site only. Switching off deletes the stored images."
 msgstr "Når det er slått på, henter denne serveren radardata fra Deutscher Wetterdienst via Bright Sky (api.brightsky.dev; i Tyskland, med DWD-kartserveren som reserve) eller radarbilder fra RainViewer (ellers) høyst hvert 15. minutt, og kartfliser fra OpenStreetMap én gang per kartutsnitt – og bare etter at en side har vist radaren. Besøkende laster bildene bare fra dette nettstedet. Når det slås av, slettes de lagrede bildene."
 
@@ -4398,7 +4402,7 @@ msgstr "Vindmåler"
 msgid "Wind Rose"
 msgstr "Vindrose"
 
-#: admin/views/live-settings.php:108 admin/views/settings.php:350 includes/class-naws-helpers.php:99 includes/class-naws-helpers.php:897
+#: admin/views/live-settings.php:108 admin/views/settings.php:362 includes/class-naws-helpers.php:99 includes/class-naws-helpers.php:897
 #: includes/class-naws-labels.php:75
 msgid "Wind Speed"
 msgstr "Vindhastighet"
@@ -4494,7 +4498,7 @@ msgstr "Din Netatmo Client ID"
 msgid "Your site has few visitors right now – WordPress only works when someone opens a page. Keep this page open and the import goes on, or set up a cron job once (see the help below)."
 msgstr "Nettstedet ditt har få besøkende akkurat nå – WordPress arbeider bare når noen åpner en side. La denne siden stå åpen, så fortsetter importen, eller sett opp en cron-jobb én gang (se hjelpen nedenfor)."
 
-#: admin/views/settings.php:398
+#: admin/views/settings.php:407
 msgid "Yr.no / MET Norway (accurate for Northern Europe)"
 msgstr "Yr.no / MET Norge (nøyaktig for Nord-Europa)"
 
@@ -4534,7 +4538,7 @@ msgstr "alle"
 msgid "and copy the Client ID and Secret below."
 msgstr "og kopier Client ID og Secret hit."
 
-#: admin/views/settings.php:518
+#: admin/views/settings.php:527
 msgid "and dew-point spread up to"
 msgstr "og duggpunktavstand opptil"
 
@@ -4587,15 +4591,15 @@ msgstr "kun dagsklasser"
 msgid "day classes, sums, index"
 msgstr "dagsklasser, summer, indeks"
 
-#: admin/views/settings.php:302
+#: admin/views/settings.php:314
 msgid "days"
 msgstr "dager"
 
-#: admin/views/settings.php:440
+#: admin/views/settings.php:449
 msgid "e.g. Leipzig"
 msgstr "e.g. Berlin or 10115 Berlin"
 
-#: admin/views/settings.php:210
+#: admin/views/settings.php:222
 msgid "e.g. My Weather Station Leipzig"
 msgstr "f.eks. Værstasjon Oslo"
 
@@ -5002,7 +5006,7 @@ msgstr "−10 °C og under"
 msgid "−5 °C"
 msgstr "−5 °C"
 
-#: admin/views/settings.php:322
+#: admin/views/settings.php:334
 msgid "⚠️ Manual Data Purge (Caution!)"
 msgstr "⚠️ Manuell sletting av data (vær forsiktig!)"
 
@@ -5010,12 +5014,12 @@ msgstr "⚠️ Manuell sletting av data (vær forsiktig!)"
 msgid "⚡ [naws_value] — Single Inline Value"
 msgstr "⚡ [naws_value] — enkeltverdi i tekst"
 
-#: admin/views/settings.php:308
+#: admin/views/settings.php:320
 msgid "✅ Off — every raw reading is kept."
 msgstr "✅ Av — alle råmålinger beholdes."
 
 #. translators: %d: number of days.
-#: admin/views/settings.php:310
+#: admin/views/settings.php:322
 msgid "✅ On — raw readings older than %d days are deleted every night."
 msgstr "✅ På — råmålinger eldre enn %d dager slettes hver natt."
 
@@ -5299,7 +5303,7 @@ msgctxt "date format for the month review"
 msgid "F j"
 msgstr "j. F"
 
-#: admin/views/settings.php:404
+#: admin/views/settings.php:413
 msgctxt "forecast_days_label"
 msgid "Forecast days"
 msgstr "Varseldager"
@@ -5652,7 +5656,7 @@ msgctxt "time"
 msgid "Time"
 msgstr "Tid"
 
-#: admin/views/settings.php:371
+#: admin/views/settings.php:383
 msgctxt "unit_rain"
 msgid "Rain"
 msgstr "Nedbør"

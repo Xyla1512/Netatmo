@@ -279,4 +279,45 @@
         document.body.removeChild(ta);
     });
 
+
+    // Tabs of the settings page, below the API connection. Without this
+    // script every panel stays visible; with it, one tab shows at a time and
+    // the hidden field tells the save which tab to come back to.
+    (function () {
+        var wrap = document.querySelector('.naws-settings-tabbed');
+        if (!wrap) { return; }
+        var field = document.getElementById('naws-settings-tab-field');
+        var show = function (id) {
+            var pane = wrap.querySelector('.naws-settings-pane[data-pane="' + id + '"]');
+            if (!pane) { return false; }
+            $(wrap).find('.naws-settings-tab').each(function () {
+                var on = this.getAttribute('data-tab') === id;
+                $(this).toggleClass('active nav-tab-active', on).attr('aria-pressed', on ? 'true' : 'false');
+            });
+            $(wrap).find('.naws-settings-pane').removeClass('active');
+            pane.classList.add('active');
+            if (field) { field.value = id; }
+            return true;
+        };
+        wrap.classList.add('naws-settings-tabs-on');
+        $(wrap).on('click', '.naws-settings-tab', function () {
+            show(this.getAttribute('data-tab'));
+        });
+        // A link to a panel wins over ?tab= - the Bright Sky notice links
+        // #naws-radar-settings, other panels answer to #naws-tab-<id>.
+        var hash = window.location.hash.replace(/^#/, '');
+        var target = hash ? document.getElementById(hash) : null;
+        var linked = target && target.closest ? target.closest('.naws-settings-pane') : null;
+        if (linked && show(linked.getAttribute('data-pane'))) {
+            linked.scrollIntoView();
+        }
+        // The browser refuses to submit while a field is invalid and points
+        // at it - useless when the field sits in a hidden tab. Open that tab.
+        wrap.addEventListener('invalid', function (e) {
+            var pane = e.target && e.target.closest ? e.target.closest('.naws-settings-pane') : null;
+            if (pane && !pane.classList.contains('active')) {
+                show(pane.getAttribute('data-pane'));
+            }
+        }, true);
+    })();
 })(jQuery);
