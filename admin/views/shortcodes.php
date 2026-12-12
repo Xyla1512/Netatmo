@@ -210,6 +210,7 @@ $value_params = [
 <?php /* ── Layout Shortcodes ── */ ?>
 <div class="naws-admin-panel naws-ref-section">
     <div class="naws-panel-header"><h2><?php esc_html_e( '🧩 Layout Shortcodes', 'xtx-integration-for-netatmo' ); ?></h2></div>
+    <div class="naws-panel-body">
     <p class="naws-section-intro"><?php esc_html_e( 'Ready-made, complete widgets with Chart.js visualizations and automatic data refresh.', 'xtx-integration-for-netatmo' ); ?></p>
 
     <div class="naws-sc-card naws-sc-item">

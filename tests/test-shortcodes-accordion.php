@@ -36,6 +36,15 @@ check( 'Compare-Klasse an einer Huelle',    (bool) preg_match( '/class="naws-sc-
 $mods = strpos( $view, 'Available Modules' );
 check( 'Modul-Liste ohne <details>',        false !== $mods && false === strpos( substr( $view, $mods ), '<details' ), true );
 check( 'Seiten-Wrapper naws-sc-page',       substr_count( $view, 'naws-sc-page' ), 1 );
+$naws_html = preg_replace( '/<\?php.*?\?>/s', '', $view );
+check( '<div> und </div> gleich oft',     substr_count( $naws_html, '<div' ), substr_count( $naws_html, '</div>' ) );
+$naws_depth = 0; $naws_min = 0;
+preg_match_all( '#<div\b|</div>#', $naws_html, $naws_m );
+foreach ( $naws_m[0] as $naws_tag ) { $naws_depth += ( '</div>' === $naws_tag ) ? -1 : 1; $naws_min = min( $naws_min, $naws_depth ); }
+check( 'nie mehr </div> als offen',       $naws_min, 0 );
+$naws_mods = strpos( $view, 'Available Modules' );
+$naws_before = preg_replace( '/<\?php.*?\?>/s', '', substr( $view, 0, (int) $naws_mods ) );
+check( 'Modul-Liste liegt in .wrap (wrap, Panel, Kopf offen)', substr_count( $naws_before, '<div' ) - substr_count( $naws_before, '</div>' ), 3 );
 check( 'keine alten offenen Karten',        substr_count( $view, '<div class="naws-sc-card">' ), 0 );
 
 echo "\nCSS\n" . str_repeat( '-', 74 ) . "\n";
