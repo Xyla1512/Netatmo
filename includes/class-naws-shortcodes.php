@@ -779,7 +779,7 @@ class NAWS_Shortcodes {
                 'width'  => '100%',
                 'height' => '420',
                 'km'     => '150',
-                'source' => 'auto',
+                'source' => '', // empty: the setting decides
             ],
             $atts,
             'naws_radar'

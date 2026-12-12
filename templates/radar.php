@@ -40,6 +40,18 @@ $naws_rd_credit = static function ( string $label, string $url, string $text ): 
     echo '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $text ) . '</a>';
     echo esc_html( $naws_rd_parts[1] );
 };
+/** Same, for a label with two links (%1$s, %2$s). */
+$naws_rd_credit2 = static function ( string $label, array $one, array $two ): void {
+    $naws_rd_parts = preg_split( '/(%1\$s|%2\$s)/', $label, -1, PREG_SPLIT_DELIM_CAPTURE );
+    foreach ( $naws_rd_parts as $naws_rd_part ) {
+        if ( '%1$s' === $naws_rd_part || '%2$s' === $naws_rd_part ) {
+            $naws_rd_link = '%1$s' === $naws_rd_part ? $one : $two;
+            echo '<a href="' . esc_url( $naws_rd_link[0] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $naws_rd_link[1] ) . '</a>';
+        } else {
+            echo esc_html( $naws_rd_part );
+        }
+    }
+};
 ?>
 <div class="naws-radar naws-radar--<?php echo esc_attr( $naws_rd_state ); ?>" data-naws-radar
      role="group" aria-label="<?php echo esc_attr( $naws_rd_aria ); ?>"
@@ -99,7 +111,9 @@ $naws_rd_credit = static function ( string $label, string $url, string $text ): 
     </div>
     <p class="naws-radar-attr">
         <?php
-        if ( 'dwd' === $naws_rd['source'] ) {
+        if ( 'brightsky' === $naws_rd['deliveredBy'] ) {
+            $naws_rd_credit2( naws_label( 'rd_src_dwd_via' ), [ 'https://www.dwd.de', 'Deutscher Wetterdienst' ], [ 'https://brightsky.dev', 'Bright Sky' ] );
+        } elseif ( 'dwd' === $naws_rd['source'] ) {
             $naws_rd_credit( naws_label( 'rd_src_dwd' ), 'https://www.dwd.de', 'Deutscher Wetterdienst' );
         } else {
             $naws_rd_credit( 'Weather data by %s', 'https://www.rainviewer.com', 'RainViewer' );

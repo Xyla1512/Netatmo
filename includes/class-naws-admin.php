@@ -202,6 +202,10 @@ class NAWS_Admin {
         if ( $sent( 'radar_enabled' ) ) {
             $clean['radar_enabled'] = empty( $input['radar_enabled'] ) ? 0 : 1;
         }
+        // Radar source (since Bright Sky): anything unknown is automatic.
+        if ( $sent( 'radar_source' ) ) {
+            $clean['radar_source'] = is_string( $input['radar_source'] ) && in_array( $input['radar_source'], [ 'auto', 'brightsky', 'dwd', 'rainviewer' ], true ) ? $input['radar_source'] : 'auto';
+        }
 
         // Auto-resolved location name is written by NAWS_Forecast, never by
         // a form, so it is carried over untouched.

@@ -38,7 +38,7 @@ function privacy( string $html, string $label ): void {
     preg_match_all( '#https?:[^"]*#', stripslashes( $pj[1] ?? '' ), $mm );
     $loads = array_merge( $loads, $mm[0] );
     check( "$label: alles Geladene von der eigenen Site", array_values( array_filter( $loads, fn( $u ) => ! preg_match( $own, $u ) ) ), [] );
-    $allowed = [ 'https://www.dwd.de', 'https://www.rainviewer.com', 'https://www.openstreetmap.org/copyright' ];
+    $allowed = [ 'https://www.dwd.de', 'https://brightsky.dev', 'https://www.rainviewer.com', 'https://www.openstreetmap.org/copyright' ];
     preg_match_all( '#https?://[^"\s<>\\\\]+#', $html, $all );
     $foreign = array_values( array_filter( $all[0], fn( $u ) => ! preg_match( $own, $u ) ) );
     check( "$label: fremd nur die drei Quellen-Links", array_values( array_diff( $foreign, $allowed ) ), [] );
@@ -180,5 +180,53 @@ check( 'render() ohne source: brightsky-Set angelegt', [ NAWS_Radar_Store::sets(
 check( '... mit eigenem Schluessel',        $new_key !== $old_key, true );
 NAWS_Radar::daily_cleanup( $now + 8 * DAY_IN_SECONDS );
 check( 'nach 8 Tagen: altes dwd-Set weg, neues bleibt', [ isset( NAWS_Radar_Store::sets()[ $old_key ] ), NAWS_Radar_Store::manifest( $old_key ), isset( NAWS_Radar_Store::sets()[ $new_key ] ) ], [ false, null, true ] );
+
+echo "\nBright Sky: Quellenangabe, Legende, Nutzlast, Einstellung\n" . str_repeat( '-', 74 ) . "\n";
+$GLOBALS['loc'] = [ 'lat' => 51.35, 'lon' => 12.37, 'name' => 'Leipzig' ];
+$bk = NAWS_Radar_Store::key( 51.35, 12.37, 150, 'brightsky' );
+$bm = [ 'v' => 1, 'source' => 'brightsky', 'delivered_by' => 'brightsky', 'updated' => $now - 60, 'map' => $m['map'],
+        'frames' => $m['frames'], 'retired' => [] ];
+NAWS_Radar_Store::save_manifest( $bk, $bm );
+$html = NAWS_Radar::render( [ 'source' => 'brightsky' ], $now );
+preg_match( '#<script type="application/json" data-naws="radar">(.*?)</script>#s', $html, $j );
+$pl = json_decode( $j[1] ?? '', true );
+check( 'Bright Sky: Set brightsky',          $pl['key'] ?? '', $bk );
+check( 'Bright Sky: Nutzlast source dwd (Player unveraendert)', $pl['source'] ?? '', 'dwd' );
+check( 'Bright Sky: Nutzlast deliveredBy',   $pl['deliveredBy'] ?? '', 'brightsky' );
+check( 'Bright Sky: Legende in DWD-Farben',  str_contains( $html, 'naws-radar-legend naws-radar-legend--dwd"' ), true );
+check( 'Bright Sky: Quellenangabe mit beiden Links', str_contains( $html, 'Radar: <a href="https://www.dwd.de" target="_blank" rel="noopener noreferrer">Deutscher Wetterdienst</a> via <a href="https://brightsky.dev" target="_blank" rel="noopener noreferrer">Bright Sky</a>' ), true );
+check( 'Bright Sky: kein RainViewer',        str_contains( $html, 'rainviewer' ), false );
+privacy( $html, 'Bright Sky' );
+NAWS_Radar_Store::save_manifest( $bk, [ 'delivered_by' => 'dwd' ] + $bm );
+$html = NAWS_Radar::render( [ 'source' => 'brightsky' ], $now );
+preg_match( '#<script type="application/json" data-naws="radar">(.*?)</script>#s', $html, $j );
+$pl = json_decode( $j[1] ?? '', true );
+check( 'Rueckfall DWD: kein Bright-Sky-Link', str_contains( $html, 'brightsky.dev' ), false );
+check( 'Rueckfall DWD: Quellenangabe wie bisher', str_contains( $html, 'Radar: <a href="https://www.dwd.de" target="_blank" rel="noopener noreferrer">Deutscher Wetterdienst</a>' ) && ! str_contains( $html, ' via ' ), true );
+check( 'Rueckfall DWD: Legende dwd, deliveredBy dwd', [ str_contains( $html, 'naws-radar-legend--dwd' ), $pl['deliveredBy'] ?? '', $pl['source'] ?? '' ], [ true, 'dwd', 'dwd' ] );
+NAWS_Radar_Store::save_manifest( $bk, array_diff_key( $bm, [ 'delivered_by' => 1 ] ) );
+$html = NAWS_Radar::render( [ 'source' => 'brightsky' ], $now );
+check( 'altes Manifest ohne delivered_by: DWD-Angabe, kein Bright Sky', [ str_contains( $html, 'brightsky.dev' ), str_contains( $html, 'Deutscher Wetterdienst' ) ], [ false, true ] );
+
+echo "\nEinstellung und Shortcode-Attribut\n" . str_repeat( '-', 74 ) . "\n";
+check( 'normalise_atts: brightsky erlaubt', NAWS_Radar::normalise_atts( [ 'source' => 'brightsky' ] )['source'], 'brightsky' );
+$GLOBALS['opts']['naws_settings']['radar_source'] = 'dwd';
+check( 'Einstellung dwd, ohne Attribut',    NAWS_Radar::normalise_atts( [] )['source'], 'dwd' );
+check( 'Einstellung dwd, Attribut leer',    NAWS_Radar::normalise_atts( [ 'source' => '' ] )['source'], 'dwd' );
+check( 'Einstellung dwd, Attribut Unsinn',  NAWS_Radar::normalise_atts( [ 'source' => 'x' ] )['source'], 'dwd' );
+check( 'Einstellung dwd, Attribut auto: auto gewinnt', NAWS_Radar::normalise_atts( [ 'source' => 'auto' ] )['source'], 'auto' );
+$GLOBALS['opts']['naws_settings']['radar_source'] = 'foo';
+check( 'Einstellung Unsinn: auto',          NAWS_Radar::normalise_atts( [] )['source'], 'auto' );
+unset( $GLOBALS['opts']['naws_settings']['radar_source'] );
+check( 'ohne Einstellung: auto',            NAWS_Radar::normalise_atts( [] )['source'], 'auto' );
+$GLOBALS['opts']['naws_settings']['radar_source'] = 'dwd';
+NAWS_Radar::render( [], $now );
+check( 'Einstellung dwd + Shortcode ohne source: Set dwd', NAWS_Radar_Store::sets()[ $key ]['source'] ?? null, 'dwd' );
+NAWS_Radar::render( [ 'source' => 'auto' ], $now );
+check( 'Einstellung dwd + source="auto": eigenes Set brightsky', [ NAWS_Radar_Store::sets()[ $bk ]['source'] ?? null, $bk !== $key ], [ 'brightsky', true ] );
+$GLOBALS['opts']['naws_settings']['radar_source'] = 'rainviewer';
+NAWS_Radar::render( [], $now );
+check( 'Einstellung rainviewer in Leipzig: Set rainviewer', isset( NAWS_Radar_Store::sets()[ NAWS_Radar_Store::key( 51.35, 12.37, 150, 'rainviewer' ) ] ), true );
+unset( $GLOBALS['opts']['naws_settings']['radar_source'] );
 
 done();

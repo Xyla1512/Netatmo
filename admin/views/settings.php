@@ -545,11 +545,24 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                     <input type="hidden" name="naws_settings[radar_enabled]" value="0">
                                     <label><input type="checkbox" name="naws_settings[radar_enabled]" value="1" <?php checked( ! empty( $options['radar_enabled'] ) ); ?>>
                                         <?php esc_html_e( 'Show [naws_radar] and fetch its images', 'xtx-integration-for-netatmo' ); ?></label>
-                                    <p class="description"><?php esc_html_e( 'When on, this server fetches radar images from the Deutscher Wetterdienst (in Germany) or RainViewer (elsewhere) at most every 15 minutes, and map tiles from OpenStreetMap once per map section – only after a page showed the radar. Visitors load the images from this site only. Switching off deletes the stored images.', 'xtx-integration-for-netatmo' ); ?></p>
+                                    <p class="description"><?php esc_html_e( 'When on, this server fetches radar images from the Deutscher Wetterdienst via Bright Sky (in Germany) or from RainViewer (elsewhere) at most every 15 minutes, and map tiles from OpenStreetMap once per map section – only after a page showed the radar. Visitors load the images from this site only. Switching off deletes the stored images.', 'xtx-integration-for-netatmo' ); ?></p>
                                     <?php $naws_rd_up = wp_upload_dir( null, false ); ?>
                                     <?php if ( ! wp_is_writable( $naws_rd_up['basedir'] ) ) : ?>
                                         <p class="naws-radar-unwritable"><strong><?php esc_html_e( 'The uploads folder is not writable, so the rain radar cannot store images.', 'xtx-integration-for-netatmo' ); ?></strong></p>
                                     <?php endif; ?>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th><label for="naws-radar-source"><?php esc_html_e( 'Radar source', 'xtx-integration-for-netatmo' ); ?></label></th>
+                                <td>
+                                    <?php $naws_rd_src = in_array( $options['radar_source'] ?? 'auto', [ 'auto', 'brightsky', 'dwd', 'rainviewer' ], true ) ? $options['radar_source'] : 'auto'; ?>
+                                    <select name="naws_settings[radar_source]" id="naws-radar-source">
+                                        <option value="auto" <?php selected( $naws_rd_src, 'auto' ); ?>><?php esc_html_e( 'Automatic (recommended): Bright Sky in Germany, DWD map server as fallback, RainViewer elsewhere', 'xtx-integration-for-netatmo' ); ?></option>
+                                        <option value="brightsky" <?php selected( $naws_rd_src, 'brightsky' ); ?>><?php esc_html_e( 'Bright Sky', 'xtx-integration-for-netatmo' ); ?></option>
+                                        <option value="dwd" <?php selected( $naws_rd_src, 'dwd' ); ?>><?php esc_html_e( 'DWD map server only', 'xtx-integration-for-netatmo' ); ?></option>
+                                        <option value="rainviewer" <?php selected( $naws_rd_src, 'rainviewer' ); ?>><?php esc_html_e( 'RainViewer', 'xtx-integration-for-netatmo' ); ?></option>
+                                    </select>
+                                    <p class="description"><?php esc_html_e( 'Outside Germany RainViewer is always used. A [naws_radar] with its own source attribute overrides this setting.', 'xtx-integration-for-netatmo' ); ?></p>
                                 </td>
                             </tr>
                             <tr>
@@ -563,10 +576,10 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                         <?php foreach ( $naws_rd_sets as $naws_rd_key => $naws_rd_set ) : ?>
                                             <li><?php
                                                 echo esc_html( sprintf(
-                                                    /* translators: 1: width of the map section in km, 2: DWD or RainViewer, 3: date and time last shown, 4: size on disk */
+                                                    /* translators: 1: width of the map section in km, 2: Bright Sky, DWD or RainViewer, 3: date and time last shown, 4: size on disk */
                                                     __( '%1$d km, %2$s, last shown %3$s, %4$s', 'xtx-integration-for-netatmo' ),
                                                     (int) $naws_rd_set['km'],
-                                                    'dwd' === $naws_rd_set['source'] ? 'DWD' : 'RainViewer',
+                                                    [ 'brightsky' => 'Bright Sky', 'dwd' => 'DWD' ][ $naws_rd_set['source'] ] ?? 'RainViewer',
                                                     wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $naws_rd_set['last_seen'] ),
                                                     size_format( NAWS_Radar_Store::usage( (string) $naws_rd_key ) )
                                                 ) );

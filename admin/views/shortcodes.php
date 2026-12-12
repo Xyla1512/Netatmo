@@ -478,7 +478,7 @@ $value_params = [
             <tr><td><code>width</code></td><td><?php esc_html_e( 'Width on the page, in px or %', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">100%</span></td></tr>
             <tr><td><code>height</code></td><td><?php esc_html_e( 'Height in px (200–1200)', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">420</span></td></tr>
             <tr><td><code>km</code></td><td><?php esc_html_e( 'Width of the map section in km (DWD 50–600, RainViewer 150–1500). Applies to the longer side of the frame.', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">150</span></td></tr>
-            <tr><td><code>source</code></td><td><?php esc_html_e( 'auto (DWD in Germany, RainViewer elsewhere), dwd or rainviewer', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">auto</span></td></tr>
+            <tr><td><code>source</code></td><td><?php esc_html_e( 'auto (Bright Sky in Germany, RainViewer elsewhere), brightsky, dwd or rainviewer', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">auto</span></td></tr>
         </table>
         <div class="naws-inline-examples">
             <div class="naws-inline-ex"><code>[naws_radar height="320" km="80"]</code> &rarr; <?php esc_html_e( 'a lower frame, closer around the station', 'xtx-integration-for-netatmo' ); ?></div>

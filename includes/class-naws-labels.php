@@ -503,6 +503,9 @@ function naws_label( string $key ): string {
         case 'rd_src_dwd':
             /* translators: %s: "Deutscher Wetterdienst", linked to dwd.de */
             return __( 'Radar: %s', 'xtx-integration-for-netatmo' );
+        case 'rd_src_dwd_via':
+            /* translators: 1: "Deutscher Wetterdienst", linked to dwd.de; 2: "Bright Sky", linked to brightsky.dev */
+            return __( 'Radar: %1$s via %2$s', 'xtx-integration-for-netatmo' );
         case 'rd_src_osm':
             /* translators: %s: "OpenStreetMap", linked to its copyright page */
             return __( 'Map: © %s contributors', 'xtx-integration-for-netatmo' );

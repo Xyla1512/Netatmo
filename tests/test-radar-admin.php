@@ -39,6 +39,37 @@ $sc = (string) file_get_contents( $R . 'includes/class-naws-shortcodes.php' );
 check( 'sc_radar: Stile auch fuer den Admin-Hinweis', (bool) preg_match( "/function sc_radar\(.*?if \( '' !== \\\$html \) \{\s*\\\$this->enqueue_frontend_styles\(\);.*?if \( false !== strpos\( \\\$html, 'data-naws-radar' \) \) \{\s*wp_enqueue_script\( 'naws-radar' \);/s", $sc ), true );
 check( 'JS-Strings vorhanden',                  str_contains( $admin, "'radar_clear_confirm'" ) && str_contains( $admin, "'radar_cleared'" ), true );
 
+echo "\nQuellen-Einstellung (seit Bright Sky)\n" . str_repeat( '-', 74 ) . "\n";
+define( 'ABSPATH', __DIR__ );
+$GLOBALS['naws_stored'] = [];
+function get_option( $key, $default = false ) { return 'naws_settings' === $key ? $GLOBALS['naws_stored'] : $default; }
+function sanitize_text_field( $s ) { return trim( strip_tags( (string) $s ) ); }
+function do_action( ...$a ) {}
+function add_action( ...$a ) {}
+function add_filter( ...$a ) {}
+require_once __DIR__ . '/i18n-stubs.php';
+class NAWS_Crypto { public static function is_encrypted( $s ) { return false; } public static function encrypt( $s ) { return $s; } public static function migrate() {} }
+class NAWS_Forecast { public static function flush_cache() {} }
+require_once $R . 'includes/class-naws-widget-data.php';
+require_once $R . 'includes/class-naws-cron.php';
+require_once $R . 'includes/class-naws-admin.php';
+$adm = ( new ReflectionClass( 'NAWS_Admin' ) )->newInstanceWithoutConstructor();
+foreach ( [ 'auto', 'brightsky', 'dwd', 'rainviewer' ] as $v ) {
+    check( "Sanitizer: radar_source=$v bleibt", $adm->sanitize_settings( [ 'radar_source' => $v ] )['radar_source'] ?? null, $v );
+}
+foreach ( [ 'foo', '', 'DWD', [ 'dwd' ] ] as $v ) {
+    check( 'Sanitizer: ' . json_encode( $v ) . ' wird auto', $adm->sanitize_settings( [ 'radar_source' => $v ] )['radar_source'] ?? null, 'auto' );
+}
+check( 'Sanitizer: nicht gesendet, nicht angefasst', array_key_exists( 'radar_source', $adm->sanitize_settings( [ 'forecast_days' => 3 ] ) ), false );
+check( 'Auswahlliste im Formular',        str_contains( $view, '<select name="naws_settings[radar_source]"' ), true );
+check( 'vier Optionen',                   preg_match_all( '/<option value="(auto|brightsky|dwd|rainviewer)"/', $view ), 4 );
+check( 'gewaehlte Option markiert (selected())', (bool) preg_match( '/<option value="dwd"[^>]*<\?php selected\( \$naws_rd_src, \'dwd\' \); \?>/', $view ), true );
+check( 'Optionstext Automatic',           str_contains( $view, 'Automatic (recommended): Bright Sky in Germany, DWD map server as fallback, RainViewer elsewhere' ), true );
+check( 'Optionstexte: DWD map server only, RainViewer', str_contains( $view, "'DWD map server only'" ) && str_contains( $view, "'RainViewer'" ), true );
+$scv = (string) file_get_contents( $R . 'admin/views/shortcodes.php' );
+check( 'Shortcode-Tabelle: brightsky',    str_contains( $scv, 'auto (Bright Sky in Germany, RainViewer elsewhere), brightsky, dwd or rainviewer' ), true );
+check( 'sc_radar: source ohne Vorgabe (Einstellung greift)', (bool) preg_match( "/function sc_radar\(.*?'source' => '',/s", $sc ), true );
+
 echo "\nCron und Deinstallation\n" . str_repeat( '-', 74 ) . "\n";
 check( 'Tagesaufraeumen nach der Aufbewahrung',   (bool) preg_match( '/\$this->run_retention\(\);.*?NAWS_Radar::daily_cleanup\(\)/s', $cron ), true );
 check( 'deactivate raeumt geplante Laeufe',      str_contains( $cron, "wp_unschedule_hook( 'naws_radar_refresh' )" ), true );

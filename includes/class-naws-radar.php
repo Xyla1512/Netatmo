@@ -559,12 +559,20 @@ class NAWS_Radar {
             $w .= 'px';
         }
         $h = is_numeric( $atts['height'] ?? null ) ? (int) $atts['height'] : 420;
-        $s = (string) ( $atts['source'] ?? 'auto' );
+        // The attribute wins when it names a source (so source="auto" can
+        // override the setting); otherwise the setting decides.
+        $valid = [ 'auto', 'brightsky', 'dwd', 'rainviewer' ];
+        $s     = $atts['source'] ?? '';
+        if ( ! is_string( $s ) || ! in_array( $s, $valid, true ) ) {
+            $o = get_option( 'naws_settings', [] );
+            $s = is_array( $o ) ? (string) ( $o['radar_source'] ?? '' ) : '';
+            $s = in_array( $s, $valid, true ) ? $s : 'auto';
+        }
         return [
             'width'  => $w,
             'height' => max( 200, min( 1200, $h ) ),
             'km'     => $atts['km'] ?? (string) NAWS_Radar_Geo::KM_DEFAULT,
-            'source' => in_array( $s, [ 'auto', 'dwd', 'rainviewer' ], true ) ? $s : 'auto',
+            'source' => $s,
         ];
     }
 
@@ -608,7 +616,10 @@ class NAWS_Radar {
         }
         return [
             'key'          => $key,
-            'source'       => $source,
+            // The player knows two palettes: both German sets use the DWD one.
+            'source'       => in_array( $source, [ 'brightsky', 'dwd' ], true ) ? 'dwd' : 'rainviewer',
+            // Who really delivered the frames (the credit line names it).
+            'deliveredBy'  => (string) ( $m['delivered_by'] ?? '' ),
             'updated'      => $updated,
             'updatedLabel' => $updated ? wp_date( $fmt, $updated ) : '',
             'stale'        => $stale,
