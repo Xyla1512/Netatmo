@@ -12,6 +12,7 @@ $P = dirname( __DIR__ ) . '/includes/';
 require_once $P . 'class-naws-radar-geo.php';
 require_once $P . 'class-naws-radar-source.php';
 require_once $P . 'class-naws-radar-store.php';
+require_once $P . 'class-naws-radar-paint.php';
 require_once $P . 'class-naws-radar.php';
 
 function reset_http(): void { $GLOBALS['calls'] = []; }
@@ -357,5 +358,173 @@ foreach ( [ 3, 4, 5 ] as $i ) {
     NAWS_Radar::refresh( $kt, $now + $i * 900 );
 }
 check( 'drei Laeufe in Folge: eine Meldung', $GLOBALS['logged'], [ 'dwd request timed out 3 times in a row, next attempt in 5 minute(s)' ] );
+
+echo "\nBright Sky\n" . str_repeat( '-', 74 ) . "\n";
+$BS    = 'https://api.brightsky.dev/';
+$bbox  = [ 550, 710, 559, 719 ];                        // 10 x 10 Zellen
+$grid  = str_repeat( "\x00\x00\x10\x00", 50 );          // 200 Bytes, jede zweite Zelle Regen
+$q     = fn( int $h, int $m ) => gmmktime( $h, $m, 0, 10, 13, 2026 );
+/** 5-min-Datensaetze von $from bis $to; gemessen bis $last, danach Vorschau aus $last. */
+function bs_series( int $from, int $to, int $last, string $grid ): array {
+    $out = [];
+    for ( $t = $from; $t <= $to; $t += 300 ) { $out[] = bs_record( $t, min( $t, $last ), $grid ); }
+    return $out;
+}
+/** Neuer Bright-Sky-Satz ohne Dateien, Sperrfristen, Protokoll und Zeitplan leer. */
+function fresh_bs( float $lat ): string {
+    $GLOBALS['transients'] = [];
+    $GLOBALS['scheduled']  = [];
+    $GLOBALS['logged']     = [];
+    $GLOBALS['call_args']  = [];
+    $k = NAWS_Radar_Store::key( $lat, 12.37, 150, 'brightsky' );
+    NAWS_Radar_Store::remember( $k, [ 'lat' => $lat, 'lon' => 12.37, 'km' => 150, 'source' => 'brightsky' ], $GLOBALS['now'] );
+    reset_http();
+    return $k;
+}
+$frame_files = fn( string $k ) => array_values( array_filter( array_keys( fs()->files ), fn( $p ) => str_contains( $p, "/$k/frames/" ) ) );
+// Raster-Basis aus dwd_times( 15:26 ) = 15:15, Fenster 14:15 bis 17:30; letzte Messung 15:20.
+$bs_ok = bs_body( bs_series( $q( 14, 15 ), $q( 17, 30 ), $q( 15, 20 ), $grid ), $bbox );
+$GLOBALS['http_routes'] = [ $BS => $bs_ok, 'https://maps.dwd.de/' => png( 'dwd' ), 'https://tile.openstreetmap.org/' => png( 'osm' ) ];
+
+$bk = fresh_bs( 51.35 );
+set_transient( 'naws_radar_fails_brightsky', 2, DAY_IN_SECONDS );
+check( 'Lauf klappt',                       NAWS_Radar::refresh( $bk, $now ), true );
+$bm = NAWS_Radar_Store::manifest( $bk );
+check( 'genau 1 Bright-Sky-Abruf, kein DWD', [ calls_to( $BS ), calls_to( 'https://maps.dwd.de/' ) ], [ 1, 0 ] );
+check( '13 Bilder, 8 davon Vorschau',       [ count( $bm['frames'] ?? [] ), count( array_filter( $bm['frames'] ?? [], fn( $f ) => $f['forecast'] ) ) ], [ 13, 8 ] );
+check( 'delivered_by = brightsky',          $bm['delivered_by'] ?? null, 'brightsky' );
+check( 'Set-Quelle bleibt brightsky',       $bm['source'] ?? null, 'brightsky' );
+check( 'gemessenes Bild frames/<15:15>.png', $bm['frames'][4]['file'] ?? '', 'frames/' . $q( 15, 15 ) . '.png' );
+check( '... ist ein PNG',                   substr( fs()->files[ NAWS_Radar_Store::dir( $bk ) . '/frames/' . $q( 15, 15 ) . '.png' ] ?? '', 0, 8 ), "\x89PNG\r\n\x1a\n" );
+check( 'Vorschau frames/f<t>-<basis>.png',  $bm['frames'][5]['file'] ?? '', 'frames/f' . $q( 15, 30 ) . '-' . $q( 15, 15 ) . '.png' );
+check( 'Zeiten 14:15 bis 17:15',            [ $bm['frames'][0]['t'] ?? 0, array_slice( $bm['frames'] ?? [ [] ], -1 )[0]['t'] ?? 0 ], [ $q( 14, 15 ), $q( 17, 15 ) ] );
+$bu = $GLOBALS['calls'][0] ?? '';
+check( 'Abruf: gerundete Lage, Fenster, distance', [
+    str_contains( $bu, 'lat=51.35&lon=12.37&distance=' . NAWS_Radar_Source::bs_distance( 51.35, 150 ) ),
+    str_contains( $bu, 'date=2026-10-13T14%3A15%3A00Z' ),
+    str_contains( $bu, 'last_date=2026-10-13T17%3A30%3A00Z' ),
+], [ true, true, true ] );
+check( 'Abruf mit 15 s Zeitlimit',          $GLOBALS['call_args'][0]['timeout'] ?? 0, 15 );
+check( 'Fehlerserie beendet, keine Pause',  [ get_transient( 'naws_radar_fails_brightsky' ), NAWS_Radar_Store::in_backoff( 'brightsky' ) ], [ false, false ] );
+check( 'Karte geholt',                      count( $bm['map']['tiles'] ?? [] ), 16 );
+check( 'nichts im Protokoll',               $GLOBALS['logged'], [] );
+
+echo "\nBright Sky: 15 Minuten spaeter\n" . str_repeat( '-', 74 ) . "\n";
+// Raster-Basis 15:30, letzte Messung 15:35. Gemessene Bilder 14:30 bis 15:15 liegen schon.
+$GLOBALS['http_routes'][ $BS ] = bs_body( bs_series( $q( 14, 30 ), $q( 17, 45 ), $q( 15, 35 ), $grid ), $bbox );
+$dir = NAWS_Radar_Store::dir( $bk );
+foreach ( [ [ 14, 30 ], [ 14, 45 ], [ 15, 0 ], [ 15, 15 ] ] as [ $h, $mi ] ) { fs()->files[ "$dir/frames/" . $q( $h, $mi ) . '.png' ] = 'alt'; }
+delete_transient( NAWS_Radar_Store::LOCK . $bk );
+reset_http();
+check( 'Lauf klappt',                       NAWS_Radar::refresh( $bk, $now + 900 ), true );
+$bm2 = NAWS_Radar_Store::manifest( $bk );
+check( 'wieder genau 1 Bright-Sky-Abruf',   [ calls_to( $BS ), calls_to( 'https://maps.dwd.de/' ) ], [ 1, 0 ] );
+check( 'gemessene Bilder nicht neu gemalt', count( array_filter( $frame_files( $bk ), fn( $p ) => 'alt' === fs()->files[ $p ] ) ), 4 );
+check( 'neues gemessenes Bild 15:30 gemalt', substr( fs()->files[ "$dir/frames/" . $q( 15, 30 ) . '.png' ] ?? '', 0, 4 ), "\x89PNG" );
+check( '8 Vorschau neu (Basis 15:30)',      count( array_filter( $frame_files( $bk ), fn( $p ) => str_ends_with( $p, '-' . $q( 15, 30 ) . '.png' ) && "\x89PNG" === substr( fs()->files[ $p ], 0, 4 ) ) ), 8 );
+check( '13 Bilder, delivered_by brightsky', [ count( $bm2['frames'] ?? [] ), $bm2['delivered_by'] ?? null ], [ 13, 'brightsky' ] );
+
+echo "\nBright Sky scheitert: Rueckfall auf den Kartenserver im selben Lauf\n" . str_repeat( '-', 74 ) . "\n";
+$bad = [
+    '503'                 => resp( 503, 'down' ),
+    'kein Netz'           => null, // keine Route -> WP_Error
+    '200 ohne Datensatz'  => resp( 200, '{"radar":[]}' ),
+    'kaputtes JSON'       => resp( 200, '<html>' ),
+    'kaputtes base64'     => bs_body( array_map( fn( $r ) => [ 'precipitation_5' => '***kein base64***' ] + $r, bs_series( $q( 14, 15 ), $q( 17, 30 ), $q( 15, 20 ), $grid ) ), $bbox ),
+    'falsche Gitterlaenge' => bs_body( bs_series( $q( 14, 15 ), $q( 17, 30 ), $q( 15, 20 ), substr( $grid, 2 ) ), $bbox ),
+    'Gitter zu lang'      => bs_body( bs_series( $q( 14, 15 ), $q( 17, 30 ), $q( 15, 20 ), $grid . "\x01\x00" ), $bbox ),
+    'bbox verkehrt'       => bs_body( bs_series( $q( 14, 15 ), $q( 17, 30 ), $q( 15, 20 ), $grid ), [ 559, 710, 550, 719 ] ),
+    'bbox fehlt'          => resp( 200, json_encode( [ 'radar' => bs_series( $q( 14, 15 ), $q( 17, 30 ), $q( 15, 20 ), $grid ) ] ) ),
+];
+$i = 0;
+foreach ( $bad as $label => $r ) {
+    $kb = fresh_bs( 51.50 + ( $i++ ) / 100 );
+    $GLOBALS['http_routes'] = [ 'https://maps.dwd.de/' => png( 'dwd' ), 'https://tile.openstreetmap.org/' => png( 'osm' ) ];
+    if ( null !== $r ) { $GLOBALS['http_routes'] = [ $BS => $r ] + $GLOBALS['http_routes']; }
+    $ok = NAWS_Radar::refresh( $kb, $now );
+    $mb = NAWS_Radar_Store::manifest( $kb );
+    check( "$label: Lauf klappt mit DWD",   [ $ok, calls_to( $BS ), calls_to( 'https://maps.dwd.de/' ), count( $mb['frames'] ?? [] ), $mb['delivered_by'] ?? null ], [ true, 1, 13, 13, 'dwd' ] );
+    check( "$label: Bright Sky pausiert, DWD frei, still", [ isset( $GLOBALS['transients']['naws_radar_backoff_brightsky'] ), NAWS_Radar_Store::in_backoff( 'dwd' ), $GLOBALS['logged'] ], [ true, false, [] ] );
+}
+$kb = fresh_bs( 51.60 );
+$GLOBALS['http_routes'] = [ $BS => resp( 503, 'down' ), 'https://maps.dwd.de/' => png( 'dwd' ), 'https://tile.openstreetmap.org/' => png( 'osm' ) ];
+NAWS_Radar::refresh( $kb, $now );
+check( 'erster 503: keine Zeile im Protokoll (Serie)', $GLOBALS['logged'], [] );
+
+echo "\nBright Sky: einzelner Datensatz kaputt\n" . str_repeat( '-', 74 ) . "\n";
+$recs = bs_series( $q( 14, 15 ), $q( 17, 30 ), $q( 15, 20 ), $grid );
+foreach ( $recs as $n => $r ) {
+    if ( $r['timestamp'] === gmdate( 'c', $q( 16, 0 ) ) ) { $recs[ $n ]['precipitation_5'] = base64_encode( gzcompress( 'kurz' ) ); }
+}
+$kb = fresh_bs( 51.61 );
+$GLOBALS['http_routes'] = [ $BS => bs_body( $recs, $bbox ), 'https://maps.dwd.de/' => png( 'dwd' ), 'https://tile.openstreetmap.org/' => png( 'osm' ) ];
+check( 'Lauf klappt',                       NAWS_Radar::refresh( $kb, $now ), true );
+$mb = NAWS_Radar_Store::manifest( $kb ) ?? [ "frames" => [], "delivered_by" => null ];
+check( '16:00 weggelassen, Rest von Bright Sky, kein DWD', [ count( $mb['frames'] ), in_array( $q( 16, 0 ), array_column( $mb['frames'], 't' ), true ), $mb['delivered_by'], calls_to( 'https://maps.dwd.de/' ), NAWS_Radar_Store::in_backoff( 'brightsky' ) ], [ 12, false, 'brightsky', 0, false ] );
+
+echo "\nBright Sky: Pausen, Abrufgrenze, Set-Quelle dwd\n" . str_repeat( '-', 74 ) . "\n";
+$kb = fresh_bs( 51.62 );
+$GLOBALS['http_routes'] = [ $BS => $bs_ok, 'https://maps.dwd.de/' => png( 'dwd' ), 'https://tile.openstreetmap.org/' => png( 'osm' ) ];
+NAWS_Radar_Store::pause( 'brightsky', 300, 'test', false );
+check( 'Bright Sky in Pause: Lauf mit DWD', NAWS_Radar::refresh( $kb, $now ), true );
+check( '... 0 Bright-Sky-, 13 DWD-Abrufe, delivered_by dwd', [ calls_to( $BS ), calls_to( 'https://maps.dwd.de/' ), NAWS_Radar_Store::manifest( $kb )['delivered_by'] ?? null ], [ 0, 13, 'dwd' ] );
+
+$kb = fresh_bs( 51.63 );
+NAWS_Radar_Store::pause( 'brightsky', 300, 'test', false );
+NAWS_Radar_Store::pause( 'dwd', 300, 'test', false );
+check( 'beide in Pause: kein Lauf, kein Abruf', [ NAWS_Radar::refresh( $kb, $now ), count( $GLOBALS['calls'] ) ], [ false, 0 ] );
+
+$kb = fresh_bs( 51.64 );
+NAWS_Radar_Store::pause( 'dwd', 300, 'test', false );
+check( 'nur DWD in Pause: Bright Sky liefert', [ NAWS_Radar::refresh( $kb, $now ), calls_to( $BS ), NAWS_Radar_Store::manifest( $kb )['delivered_by'] ?? null ], [ true, 1, 'brightsky' ] );
+
+$kb = fresh_bs( 51.65 );
+$GLOBALS['http_routes'][ $BS ] = resp( 503, 'down' );
+NAWS_Radar_Store::pause( 'dwd', 300, 'test', false );
+check( 'Bright Sky 503, DWD in Pause: kein Manifest, kein DWD-Abruf', [ NAWS_Radar::refresh( $kb, $now ), calls_to( $BS ), calls_to( 'https://maps.dwd.de/' ), NAWS_Radar_Store::manifest( $kb ) ], [ false, 1, 0, null ] );
+
+$kb = fresh_bs( 51.66 );
+$GLOBALS['http_routes'][ $BS ] = $bs_ok;
+check( 'Abrufgrenze 0: kein Abruf, kein Rueckfall, keine Pause', [ NAWS_Radar::refresh( $kb, $now, 0 ), count( $GLOBALS['calls'] ), NAWS_Radar_Store::in_backoff( 'brightsky' ), NAWS_Radar_Store::in_backoff( 'dwd' ) ], [ false, 0, false, false ] );
+$kb = fresh_bs( 51.67 );
+check( 'Abrufgrenze 1: Bright Sky zaehlt als ein Abruf', [ NAWS_Radar::refresh( $kb, $now, 1 ), count( $GLOBALS['calls'] ), count( NAWS_Radar_Store::manifest( $kb )['frames'] ?? [] ) ], [ true, 1, 13 ] );
+
+// Der gekuerzte Abruf laeuft am Ende des Laufs ab: Zeitgrenze, kein Rueckfall, keine Pause.
+// Erste Uhrabfrage beim Start des Laufs, danach sind nur noch 8 s uebrig.
+$GLOBALS['ticks']  = 0;
+$GLOBALS['fake_t'] = 1000.0 + NAWS_Radar::RUN_SECONDS - 8;
+NAWS_Radar::$clock = function () { return 0 === $GLOBALS['ticks']++ ? 1000.0 : $GLOBALS['fake_t']; };
+$kb = fresh_bs( 51.68 );
+$GLOBALS['http_routes'][ $BS ] = function () { $GLOBALS['fake_t'] += 8; return new WP_Error( 'http_request_failed', 'cURL error 28: Operation timed out after 8001 milliseconds' ); };
+check( 'gekuerzter Abruf laeuft ab: kein Rueckfall, keine Pause', [ NAWS_Radar::refresh( $kb, $now ), calls_to( $BS ), calls_to( 'https://maps.dwd.de/' ), NAWS_Radar_Store::in_backoff( 'brightsky' ) ], [ false, 1, 0, false ] );
+NAWS_Radar::$clock = null;
+
+$GLOBALS['transients'] = [];
+$kd = NAWS_Radar_Store::key( 51.69, 12.37, 150, 'dwd' );
+NAWS_Radar_Store::remember( $kd, [ 'lat' => 51.69, 'lon' => 12.37, 'km' => 150, 'source' => 'dwd' ], $now );
+$GLOBALS['http_routes'] = [ $BS => $bs_ok, 'https://maps.dwd.de/' => png( 'dwd' ), 'https://tile.openstreetmap.org/' => png( 'osm' ) ];
+reset_http();
+check( 'Set-Quelle dwd: nur Kartenserver',  [ NAWS_Radar::refresh( $kd, $now ), calls_to( $BS ), calls_to( 'https://maps.dwd.de/' ), NAWS_Radar_Store::manifest( $kd )['delivered_by'] ?? null ], [ true, 0, 13, 'dwd' ] );
+$GLOBALS['http_routes'] = [
+    'https://api.rainviewer.com/'       => resp( 200, json_encode( [ 'host' => 'https://tilecache.rainviewer.com', 'radar' => [ 'past' => $past ] ] ) ),
+    'https://tilecache.rainviewer.com/' => png( 'rv' ),
+    'https://tile.openstreetmap.org/'   => png( 'osm' ),
+    $BS                                 => $bs_ok,
+];
+reset_http();
+check( 'RainViewer-Satz: Lauf klappt, kein Bright Sky', [ NAWS_Radar::refresh( $rk, $rnow + 1800 ), calls_to( $BS ), NAWS_Radar_Store::manifest( $rk )['delivered_by'] ?? null ], [ true, 0, 'rainviewer' ] );
+
+echo "\nBright Sky: neueste Messung aelter als die Raster-Basis\n" . str_repeat( '-', 74 ) . "\n";
+// Raster-Basis 15:15, Bright Sky hat erst bis 15:05 gemessen: Basis 15:00.
+$kb = fresh_bs( 51.70 );
+$GLOBALS['http_routes'] = [ $BS => bs_body( bs_series( $q( 14, 15 ), $q( 17, 30 ), $q( 15, 5 ), $grid ), $bbox ), 'https://maps.dwd.de/' => png( 'dwd' ), 'https://tile.openstreetmap.org/' => png( 'osm' ) ];
+check( 'Lauf klappt',                       NAWS_Radar::refresh( $kb, $now ), true );
+$mb = NAWS_Radar_Store::manifest( $kb ) ?? [ "frames" => [], "delivered_by" => null ];
+check( '1 Abruf, kein DWD',                 [ calls_to( $BS ), calls_to( 'https://maps.dwd.de/' ) ], [ 1, 0 ] );
+check( 'jüngstes gemessenes Bild 15:00',    max( [ 0, ...array_column( array_filter( $mb['frames'], fn( $f ) => ! $f['forecast'] ), 't' ) ] ), $q( 15, 0 ) );
+check( '14:00 liegt vor dem Fenster: weggelassen (12 Bilder)', count( $mb['frames'] ), 12 );
+check( 'alle Zeiten auf dem Raster',        count( array_filter( $mb['frames'], fn( $f ) => 0 !== $f['t'] % 900 ) ), 0 );
+check( 'Vorschau frames/f<t>-<15:00>.png',  array_values( array_filter( $mb['frames'], fn( $f ) => $f['forecast'] ) )[0]['file'] ?? '', 'frames/f' . $q( 15, 15 ) . '-' . $q( 15, 0 ) . '.png' );
+check( 'letzte Vorschau 17:00',             array_slice( $mb['frames'] ?? [ [] ], -1 )[0]['t'] ?? 0, $q( 17, 0 ) );
 
 done();

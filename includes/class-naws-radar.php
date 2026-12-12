@@ -143,8 +143,12 @@ class NAWS_Radar {
         if ( ! self::enabled() || ! is_array( $set ) ) {
             return false;
         }
-        $source = 'dwd' === ( $set['source'] ?? '' ) ? 'dwd' : 'rainviewer';
-        if ( NAWS_Radar_Store::in_backoff( $source ) || ! NAWS_Radar_Store::lock( $key ) ) {
+        $source = in_array( $set['source'] ?? '', [ 'brightsky', 'dwd' ], true ) ? $set['source'] : 'rainviewer';
+        // Bright Sky falls back to the DWD map server: only both paused stops the run.
+        $paused = 'brightsky' === $source
+            ? NAWS_Radar_Store::in_backoff( 'brightsky' ) && NAWS_Radar_Store::in_backoff( 'dwd' )
+            : NAWS_Radar_Store::in_backoff( $source );
+        if ( $paused || ! NAWS_Radar_Store::lock( $key ) ) {
             return false;
         }
         NAWS_Radar_Store::touch_try( $key, $now );
@@ -158,22 +162,35 @@ class NAWS_Radar {
         self::$cut_short  = false;
         self::$put_failed = false;
         self::$delivered  = [];
+        $by               = $source; // who delivers this run
         try {
-            $old    = NAWS_Radar_Store::manifest( $key );
-            $box    = NAWS_Radar_Geo::box( (float) $set['lat'], (float) $set['lon'], (int) $set['km'] );
-            $frames = 'dwd' === $source ? self::fetch_dwd( $key, $box, $now ) : self::fetch_rainviewer( $key, $box, $now );
+            $old = NAWS_Radar_Store::manifest( $key );
+            $box = NAWS_Radar_Geo::box( (float) $set['lat'], (float) $set['lon'], (int) $set['km'] );
+            if ( 'brightsky' === $source ) {
+                $frames = NAWS_Radar_Store::in_backoff( 'brightsky' ) ? [] : self::fetch_brightsky( $key, $set, $box, $now );
+                // Bright Sky did not deliver: the map server, in the same run.
+                // Never on top of a Bright Sky run, never when the run is out
+                // of requests or time, never when the uploads are not writable.
+                if ( ! $frames && ! self::$capped && ! self::$put_failed && ! NAWS_Radar_Store::in_backoff( 'dwd' ) ) {
+                    $by     = 'dwd';
+                    $frames = self::fetch_dwd( $key, $box, $now );
+                }
+            } else {
+                $frames = 'dwd' === $source ? self::fetch_dwd( $key, $box, $now ) : self::fetch_rainviewer( $key, $box, $now );
+            }
             if ( ! $frames ) {
-                if ( ! self::$put_failed && ! self::$capped && ! NAWS_Radar_Store::in_backoff( $source ) ) {
-                    NAWS_Radar_Store::pause( $source, self::PAUSE, 'returned no radar image' );
+                if ( ! self::$put_failed && ! self::$capped && ! NAWS_Radar_Store::in_backoff( $by ) ) {
+                    NAWS_Radar_Store::pause( $by, self::PAUSE, 'returned no radar image' );
                 }
                 return false;
             }
             $new            = [
-                'v'       => 1,
-                'source'  => $source,
-                'updated' => $now,
-                'map'     => self::fetch_maps( $key, $box ),
-                'frames'  => $frames,
+                'v'            => 1,
+                'source'       => $source,
+                'delivered_by' => $by,
+                'updated'      => $now,
+                'map'          => self::fetch_maps( $key, $box ),
+                'frames'       => $frames,
             ];
             $new['retired'] = NAWS_Radar_Store::prune( $key, $old, $new, $now );
             if ( ! NAWS_Radar_Store::save_manifest( $key, $new ) ) {
@@ -192,7 +209,7 @@ class NAWS_Radar {
             }
             if ( self::$put_failed ) {
                 NAWS_Logger::error( 'radar', 'The uploads folder is not writable, so the rain radar cannot store images.' );
-                NAWS_Radar_Store::pause( $source, self::PAUSE, 'could not store images' );
+                NAWS_Radar_Store::pause( $by, self::PAUSE, 'could not store images' );
             }
             NAWS_Radar_Store::unlock( $key );
         }
@@ -255,6 +272,162 @@ class NAWS_Radar {
             }
         }
         return $out;
+    }
+
+    /**
+     * Bright Sky: every frame of the run from one request, painted here.
+     * Times on the DWD quarter-hour grid, so the files are the same as the
+     * map server's: a measured frame already on disk is reused, whoever
+     * painted it; nowcast frames are always painted anew. A time missing
+     * from the answer is left out - never a second request.
+     *
+     * @return array Frames like fetch_dwd(); [] when Bright Sky did not
+     *               deliver (then start_backoff() has run, unless the run
+     *               was out of requests or time, or could not store).
+     */
+    private static function fetch_brightsky( string $key, array $set, array $box, int $now ): array {
+        $step = NAWS_Radar_Source::STEP;
+        $grid = NAWS_Radar_Source::dwd_times( $now )[ NAWS_Radar_Source::PAST ]['t'];
+        $r    = self::get(
+            NAWS_Radar_Source::bs_url(
+                (float) $set['lat'],
+                (float) $set['lon'],
+                (int) $set['km'],
+                $grid - NAWS_Radar_Source::PAST * $step,
+                $grid + ( NAWS_Radar_Source::AHEAD + 1 ) * $step
+            )
+        );
+        if ( null === $r ) {
+            return []; // capped
+        }
+        if ( is_wp_error( $r ) && self::$cut_short && NAWS_Radar_Store::timed_out( $r ) ) {
+            self::$capped = true; // the run's time ran out, not Bright Sky
+            return [];
+        }
+        if ( is_wp_error( $r ) || 200 !== (int) wp_remote_retrieve_response_code( $r ) ) {
+            NAWS_Radar_Store::start_backoff( 'brightsky', $r );
+            return [];
+        }
+        // An answer we cannot use counts like no answer: quiet until it repeats.
+        $unusable = new WP_Error( 'naws_radar_brightsky', 'unusable answer' );
+        $data     = json_decode( (string) wp_remote_retrieve_body( $r ), true );
+        unset( $r );
+        $bbox    = is_array( $data ) ? self::bs_bbox( $data['bbox'] ?? null ) : null;
+        $records = is_array( $data['radar'] ?? null ) ? $data['radar'] : [];
+        unset( $data );
+
+        // Record number per time; the newest measurement is named in "source"
+        // (nowcast records name the measurement they start from).
+        $at     = [];
+        $newest = 0;
+        foreach ( $records as $n => $rec ) {
+            if ( ! is_array( $rec ) ) {
+                continue;
+            }
+            $t = self::bs_time( $rec['timestamp'] ?? null );
+            $m = is_string( $rec['source'] ?? null ) && preg_match( '/^RADARCOMP::RV::(.+)\z/', $rec['source'], $mm ) ? self::bs_time( $mm[1] ) : 0;
+            $newest = max( $newest, $m );
+            if ( $t && ( ! isset( $at[ $t ] ) || $m === $t ) ) {
+                $at[ $t ] = $n; // a measurement wins over a nowcast of the same time
+            }
+        }
+        if ( null === $bbox || ! $at || ! $newest ) {
+            NAWS_Radar_Store::start_backoff( 'brightsky', $unusable );
+            return [];
+        }
+
+        $base    = (int) ( floor( $newest / $step ) * $step );
+        $bytes   = ( $bbox[2] - $bbox[0] + 1 ) * ( $bbox[3] - $bbox[1] + 1 ) * 2;
+        $out     = [];
+        $tried   = false;
+        $painted = 0;
+        for ( $i = -NAWS_Radar_Source::PAST; $i <= NAWS_Radar_Source::AHEAD; $i++ ) {
+            $t        = $base + $i * $step;
+            $forecast = $i > 0;
+            $file     = $forecast ? sprintf( 'frames/f%d-%d.png', $t, $base ) : sprintf( 'frames/%d.png', $t );
+            if ( $forecast || ! NAWS_Radar_Store::has( $key, $file ) ) {
+                if ( ! isset( $at[ $t ] ) ) {
+                    continue;
+                }
+                $cells = self::bs_grid( $records[ $at[ $t ] ], $bytes );
+                $first = ! $tried;
+                $tried = true;
+                if ( null === $cells ) {
+                    if ( $first ) {
+                        // The first grid does not fit the bbox: the whole answer is suspect.
+                        NAWS_Radar_Store::start_backoff( 'brightsky', $unusable );
+                        return [];
+                    }
+                    continue;
+                }
+                $png = NAWS_Radar_Paint::frame( $box, $bbox, $cells );
+                unset( $cells );
+                $stored = self::put( $key, $file, $png );
+                unset( $png );
+                if ( ! $stored ) {
+                    break;
+                }
+                ++$painted;
+            }
+            $out[] = [
+                't'        => $t,
+                'forecast' => $forecast,
+                'file'     => $file,
+            ];
+        }
+        if ( ! $painted ) {
+            if ( ! self::$put_failed ) {
+                NAWS_Radar_Store::start_backoff( 'brightsky', $unusable );
+            }
+            return [];
+        }
+        self::delivered( 'brightsky' );
+        return $out;
+    }
+
+    /**
+     * Bright Sky's bbox [ top, left, bottom, right ]: grid rows and columns,
+     * inclusive, inside the RADOLAN grid (1200 x 1100). Null if not that.
+     *
+     * @param mixed $b
+     * @return int[]|null
+     */
+    private static function bs_bbox( $b ): ?array {
+        if ( ! is_array( $b ) || 4 !== count( $b ) ) {
+            return null;
+        }
+        $b = array_values( $b );
+        foreach ( $b as $v ) {
+            if ( ! is_int( $v ) || $v < 0 ) {
+                return null;
+            }
+        }
+        [ $top, $left, $bottom, $right ] = $b;
+        return $bottom >= $top && $right >= $left && $bottom < 1200 && $right < 1100 ? $b : null;
+    }
+
+    /** Unix time of an ISO 8601 string from Bright Sky; 0 if none. */
+    private static function bs_time( $s ): int {
+        $t = is_string( $s ) ? strtotime( $s ) : false;
+        return false === $t ? 0 : (int) $t;
+    }
+
+    /**
+     * One record's grid (uint16 little-endian), exactly $bytes long; null
+     * if broken. Never unpacks more than $bytes.
+     *
+     * @param mixed $rec
+     */
+    private static function bs_grid( $rec, int $bytes ): ?string {
+        $packed = is_array( $rec ) && is_string( $rec['precipitation_5'] ?? null ) ? $rec['precipitation_5'] : '';
+        // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Bright Sky's "compressed" format is zlib + base64
+        $raw = '' === $packed ? false : base64_decode( $packed, true );
+        if ( false === $raw || '' === $raw ) {
+            return null;
+        }
+        // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- broken or oversized data only warns; the result is checked
+        $grid = @gzuncompress( $raw, $bytes );
+        return is_string( $grid ) && strlen( $grid ) === $bytes ? $grid : null;
     }
 
     /** DWD: measured frames are reused, nowcast frames belong to their run. */

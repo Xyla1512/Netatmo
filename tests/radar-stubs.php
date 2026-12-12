@@ -63,6 +63,14 @@ function wp_remote_retrieve_body( $r ) { return is_array( $r ) ? $r['body'] : ''
 function wp_remote_retrieve_header( $r, $h ) { return is_array( $r ) ? ( $r['headers'][ strtolower( $h ) ] ?? '' ) : ''; }
 function resp( int $code, string $body, array $headers = [] ): array { return [ 'code' => $code, 'body' => $body, 'headers' => $headers ]; }
 function png( string $tag = '' ): array { return resp( 200, "\x89PNG\r\n\x1a\n" . $tag, [ 'content-type' => 'image/png' ] ); }
+/** Bright Sky: ein Datensatz zur Zeit $t, abgeleitet aus der Messung $m (bei Messungen $m = $t), Gitter roh. */
+function bs_record( int $t, int $m, string $grid ): array {
+    return [ 'timestamp' => gmdate( 'c', $t ), 'source' => 'RADARCOMP::RV::' . gmdate( 'c', $m ), 'precipitation_5' => base64_encode( gzcompress( $grid ) ) ];
+}
+/** Bright-Sky-Antwort wie gemessen: bbox einmal oben, nicht je Datensatz. */
+function bs_body( array $records, array $bbox ): array {
+    return resp( 200, json_encode( [ 'radar' => $records, 'bbox' => $bbox, 'geometry' => [ 'type' => 'Polygon' ], 'latlon_position' => [ 'x' => 5.5, 'y' => 5.5 ] ] ), [ 'content-type' => 'application/json' ] );
+}
 function calls_to( string $prefix ): int { return count( array_filter( $GLOBALS['calls'], fn( $u ) => 0 === strpos( $u, $prefix ) ) ); }
 
 class NAWS_Logger {

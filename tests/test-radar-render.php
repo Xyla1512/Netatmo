@@ -169,4 +169,16 @@ fs()->put_contents( '/up/naws-radar/fremd/x.png', 'x' );
 check( 'aus und keine Saetze: nichts zu tun', [ NAWS_Radar::daily_cleanup( $now ), fs()->exists( '/up/naws-radar/fremd/x.png' ) ], [ 0, true ] );
 $GLOBALS['opts']['naws_settings']['radar_enabled'] = 1;
 
+echo "\nAltes dwd-Set nach dem Update (Shortcode ohne source)\n" . str_repeat( '-', 74 ) . "\n";
+$old_key = NAWS_Radar_Store::key( 51.35, 12.37, 150, 'dwd' );
+NAWS_Radar_Store::remember( $old_key, [ 'lat' => 51.35, 'lon' => 12.37, 'km' => 150, 'source' => 'dwd' ], $now );
+NAWS_Radar_Store::save_manifest( $old_key, $m );
+$html    = NAWS_Radar::render( [], $now + 2 * DAY_IN_SECONDS );
+$new_key = NAWS_Radar_Store::key( 51.35, 12.37, 150, 'brightsky' );
+preg_match( '#<script type="application/json" data-naws="radar">(.*?)</script>#s', $html, $j );
+check( 'render() ohne source: brightsky-Set angelegt', [ NAWS_Radar_Store::sets()[ $new_key ]['source'] ?? null, json_decode( $j[1] ?? '', true )['key'] ?? '' ], [ 'brightsky', $new_key ] );
+check( '... mit eigenem Schluessel',        $new_key !== $old_key, true );
+NAWS_Radar::daily_cleanup( $now + 8 * DAY_IN_SECONDS );
+check( 'nach 8 Tagen: altes dwd-Set weg, neues bleibt', [ isset( NAWS_Radar_Store::sets()[ $old_key ] ), NAWS_Radar_Store::manifest( $old_key ), isset( NAWS_Radar_Store::sets()[ $new_key ] ) ], [ false, null, true ] );
+
 done();
