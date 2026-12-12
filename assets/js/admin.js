@@ -305,15 +305,27 @@
         });
         // A link to a panel wins over ?tab= - the Bright Sky notice links
         // #naws-radar-settings, other panels answer to #naws-tab-<id>.
-        var hash = window.location.hash.replace(/^#/, '');
-        var target = hash ? document.getElementById(hash) : null;
-        var linked = target && target.closest ? target.closest('.naws-settings-pane') : null;
-        if (linked && show(linked.getAttribute('data-pane'))) {
-            linked.scrollIntoView();
-        }
+        // Runs on load and on hashchange: the notice is shown on this page
+        // too, and clicking its link there only changes the hash.
+        var openFromHash = function () {
+            var hash = window.location.hash.replace(/^#/, '');
+            var target = hash ? document.getElementById(hash) : null;
+            var linked = target && target.closest ? target.closest('.naws-settings-pane') : null;
+            if (linked && show(linked.getAttribute('data-pane'))) {
+                linked.scrollIntoView();
+            }
+        };
+        openFromHash();
+        window.addEventListener('hashchange', openFromHash);
         // The browser refuses to submit while a field is invalid and points
         // at it - useless when the field sits in a hidden tab. Open that tab.
+        // 'invalid' fires for every invalid field in turn; the browser then
+        // reports the first one, so only the first may pick the tab.
+        var invalidSeen = false;
         wrap.addEventListener('invalid', function (e) {
+            if (invalidSeen) { return; }
+            invalidSeen = true;
+            setTimeout(function () { invalidSeen = false; }, 0);
             var pane = e.target && e.target.closest ? e.target.closest('.naws-settings-pane') : null;
             if (pane && !pane.classList.contains('active')) {
                 show(pane.getAttribute('data-pane'));

@@ -71,6 +71,8 @@ check( 'CSS: aktives Fenster sichtbar',                      (bool) preg_match( 
 check( 'CSS: Leiste ohne JS versteckt',                      (bool) preg_match( '/\.naws-settings-tabbed:not\(\.naws-settings-tabs-on\)\s+\.naws-settings-tabs\s*\{[^}]*display\s*:\s*none/', $css_all ), true );
 check( 'CSS: eigene Hover-Regel, zwei Klassen',              (bool) preg_match( '/\.naws-settings-tabs\s+\.naws-settings-tab:hover/', $css_all ), true );
 check( 'CSS: eigene Fokus-Regel, zwei Klassen',              (bool) preg_match( '/\.naws-settings-tabs\s+\.naws-settings-tab:focus/', $css_all ), true );
+check( 'JS: Hash-Wechsel auf derselben Seite oeffnet den Reiter', (bool) preg_match( "/addEventListener\\(\\s*'hashchange'/", $js ), true );
+check( 'JS: nur das erste ungueltige Feld je Absenden zaehlt', (bool) preg_match( "/'invalid'.*?if\\s*\\(\\s*invalidSeen\\s*\\)\\s*\\{?\\s*return/s", $js ), true );
 check( 'CSS: altes Zweispalten-Raster entfernt',             str_contains( $css_all, '.naws-settings-grid' ), false );
 
 echo "\nnode --check\n" . str_repeat( '-', 74 ) . "\n";
