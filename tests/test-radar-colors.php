@@ -78,6 +78,7 @@ check( 'Skript kennt radar',        (bool) preg_match( "/group === 'radar'/", $v
 foreach ( array_keys( $KEYS ) as $k ) { check( "Beschriftung $k", (bool) preg_match( "/'{$k}'\s*=>\s*__\(/", $view ), true ); }
 
 echo "\n" . str_repeat( '-', 74 ) . "\n";
+check( 'Quellenangabe: Unterstreichung schlaegt Elementor-!important', (bool) preg_match( '/\.naws-radar \.naws-radar-attr a[^{]*\{[^}]*text-decoration: underline !important/', $css ), true );
 check( 'Quellenangabe: Links erben Schrift (gegen Theme-Linkstile)', (bool) preg_match( '/\.naws-radar \.naws-radar-attr a[^{]*\{[^}]*font: inherit/', $css ), true );
 
 printf( "%d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );
