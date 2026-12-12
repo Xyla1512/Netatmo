@@ -48,5 +48,12 @@ check( 'Hover-Regel, zwei Klassen',         (bool) preg_match( '/\.naws-sc-fold\
 check( 'Fokus-Regel, zwei Klassen',         (bool) preg_match( '/\.naws-sc-fold\s+\.naws-sc-fold-head:focus-visible/', $css ), true );
 check( 'Koerper nie per display:none',      (bool) preg_match( '/\.naws-sc-fold-body[^{]*\{[^}]*display\s*:\s*none/', $css ), false );
 
+echo "\nAlle oeffnen / schliessen\n" . str_repeat( '-', 74 ) . "\n";
+check( 'ein Knopf naws-sc-toggle-all',      substr_count( $view, 'naws-sc-toggle-all' ), 1 );
+check( 'Knopf mit data-open und data-close', (bool) preg_match( "/naws-sc-toggle-all\" data-open=\"<\?php esc_attr_e\( 'Expand all'.*?data-close=\"<\?php esc_attr_e\( 'Collapse all'/", $view ), true );
+check( 'Knopf ohne JS versteckt',           (bool) preg_match( '/\.naws-sc-page:not\(\.naws-sc-js\)\s+\.naws-sc-toggle-all\s*\{[^}]*display\s*:\s*none/', $css ), true );
+check( 'Knopf: Hover-Regel, zwei Klassen',  (bool) preg_match( '/\.naws-sc-page\s+\.naws-sc-toggle-all:hover/', $css ), true );
+check( 'Knopf: Fokus-Regel, zwei Klassen',  (bool) preg_match( '/\.naws-sc-page\s+\.naws-sc-toggle-all:focus/', $css ), true );
+
 printf( "\n  %d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );
 exit( $failed > 0 ? 1 : 0 );

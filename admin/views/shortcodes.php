@@ -49,6 +49,7 @@ $value_params = [
 
 <div class="wrap naws-admin-wrap naws-sc-page">
 <h1 class="naws-admin-page-title"><span class="naws-title-icon">&#x1F4DD;</span> <?php esc_html_e( 'Shortcode Reference', 'xtx-integration-for-netatmo' ); ?></h1>
+<p class="naws-sc-toolbar"><button type="button" class="button naws-sc-toggle-all" data-open="<?php esc_attr_e( 'Expand all', 'xtx-integration-for-netatmo' ); ?>" data-close="<?php esc_attr_e( 'Collapse all', 'xtx-integration-for-netatmo' ); ?>"><?php esc_html_e( 'Expand all', 'xtx-integration-for-netatmo' ); ?></button></p>
 
 <?php /* ── naws_value ── */ ?>
 <div class="naws-admin-panel naws-ref-section">

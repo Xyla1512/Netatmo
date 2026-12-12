@@ -75,6 +75,11 @@ check( 'JS: Hash-Wechsel auf derselben Seite oeffnet den Reiter', (bool) preg_ma
 check( 'JS: nur das erste ungueltige Feld je Absenden zaehlt', (bool) preg_match( "/'invalid'.*?if\\s*\\(\\s*invalidSeen\\s*\\)\\s*\\{?\\s*return/s", $js ), true );
 check( 'CSS: altes Zweispalten-Raster entfernt',             str_contains( $css_all, '.naws-settings-grid' ), false );
 
+echo "\nShortcode-Seite: alle oeffnen/schliessen\n" . str_repeat( '-', 74 ) . "\n";
+check( 'JS kennt naws-sc-toggle-all', str_contains( $js, 'naws-sc-toggle-all' ), true );
+check( 'JS setzt naws-sc-js',          str_contains( $js, 'naws-sc-js' ), true );
+check( 'JS hoert auf toggle',          (bool) preg_match( "/addEventListener\(\s*'toggle'/", $js ), true );
+
 echo "\nnode --check\n" . str_repeat( '-', 74 ) . "\n";
 
 $node = trim( (string) @shell_exec( 'node --version 2>&1' ) );

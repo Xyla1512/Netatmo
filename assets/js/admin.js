@@ -332,4 +332,29 @@
             }
         }, true);
     })();
+
+    // Shortcode reference: one button opens or closes every card. Without
+    // this script the button stays hidden and each card still folds by itself.
+    (function () {
+        var page = document.querySelector('.naws-sc-page');
+        var btn = page ? page.querySelector('.naws-sc-toggle-all') : null;
+        if (!btn) { return; }
+        var folds = page.querySelectorAll('details.naws-sc-fold');
+        var anyClosed = function () {
+            for (var i = 0; i < folds.length; i++) { if (!folds[i].open) { return true; } }
+            return false;
+        };
+        var label = function () {
+            btn.textContent = anyClosed() ? btn.getAttribute('data-open') : btn.getAttribute('data-close');
+        };
+        page.classList.add('naws-sc-js');
+        btn.addEventListener('click', function () {
+            var open = anyClosed();
+            for (var i = 0; i < folds.length; i++) { folds[i].open = open; }
+            label();
+        });
+        // 'toggle' does not bubble: listen on each card.
+        for (var i = 0; i < folds.length; i++) { folds[i].addEventListener('toggle', label); }
+        label();
+    })();
 })(jQuery);

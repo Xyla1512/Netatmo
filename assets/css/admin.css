@@ -989,6 +989,10 @@
 .naws-sc-fold:not([open]) .naws-sc-fold-desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .naws-sc-fold-body{padding-top:12px}
 .naws-sc-item > .naws-copy-wrap{margin-top:10px}
+.naws-sc-page:not(.naws-sc-js) .naws-sc-toggle-all{display:none}
+.naws-sc-toolbar{margin:4px 0 16px}
+.naws-sc-page .naws-sc-toggle-all:hover{background:#f6f7f7;border-color:#0a4b78;color:#0a4b78}
+.naws-sc-page .naws-sc-toggle-all:focus{outline:2px solid #2271b1;outline-offset:1px;box-shadow:none;color:#0a4b78}
 .naws-sc-fold-section{margin-top:8px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 16px}
 .naws-attr-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
 .naws-attr-table th{background:#f8fafc;padding:6px 10px;text-align:left;color:#64748b;border:1px solid #e2e8f0;font-weight:600}
