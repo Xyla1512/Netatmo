@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: XTX Integration for Netatmo\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/xtx-integration-for-netatmo\n"
-"POT-Creation-Date: 2026-12-12 07:35+0000\n"
+"POT-Creation-Date: 2026-12-12 07:44+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -624,7 +624,7 @@ msgid "An import is already running."
 msgstr ""
 
 #: admin/views/shortcodes.php:474
-msgid "Animated rain radar around the station: in Germany the Deutscher Wetterdienst with the last hour and a two-hour nowcast, elsewhere RainViewer with the last two hours. Your server fetches the images and your site serves them — visitors never contact a weather service. Switch it on under Settings → Rain radar."
+msgid "Animated rain radar around the station: in Germany the Deutscher Wetterdienst (through Bright Sky, or from its map server) with the last hour and a two-hour nowcast, elsewhere RainViewer with the last two hours. Your server fetches the images and your site serves them — visitors never contact a weather service. Switch it on under Settings → Rain radar."
 msgstr ""
 
 #: includes/class-naws-helpers.php:250 templates/history.php:139
@@ -1637,7 +1637,7 @@ msgstr ""
 msgid "Fifteen records from the daily summary — hottest day, coldest night, wettest month, longest dry spell, strongest gust and more — each with its date, as tiles or as a table."
 msgstr ""
 
-#: includes/class-naws-admin.php:940
+#: includes/class-naws-admin.php:951
 msgid "File too large. Maximum size: 100 MB."
 msgstr ""
 
@@ -1990,8 +1990,8 @@ msgstr ""
 msgid "Icons"
 msgstr ""
 
-#: includes/class-naws-radar.php:747
-msgid "If the rain radar is switched on, this website fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev), or from the DWD map server (maps.dwd.de) or RainViewer (rainviewer.com), and map tiles from OpenStreetMap (tile.openstreetmap.org) and stores them on its own server. Only the map section around the weather station (the centre rounded to 0.01 degrees, the radius) and the time are sent. Visitors' browsers load the images from this website only; no visitor data, IP address or cookie reaches these services."
+#: includes/class-naws-radar.php:751
+msgid "If the rain radar is switched on, this website fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev), or from the DWD map server (maps.dwd.de) or RainViewer (rainviewer.com), and map tiles from OpenStreetMap (tile.openstreetmap.org) and stores them on its own server. Only the map section around the weather station (the centre rounded to 0.01 degrees, the radius) and the time are sent, together with a User-Agent header that names the plugin, its version and the address of this website. Visitors' browsers load the images from this website only; no visitor data, IP address or cookie reaches these services."
 msgstr ""
 
 #: admin/views/cron-log.php:99
@@ -2108,7 +2108,7 @@ msgstr ""
 msgid "Invalid date format or parameters."
 msgstr ""
 
-#: includes/class-naws-admin.php:919 includes/class-naws-admin.php:934
+#: includes/class-naws-admin.php:930 includes/class-naws-admin.php:945
 msgid "Invalid file. Please select a valid NAWS export file (.json)."
 msgstr ""
 
@@ -2564,12 +2564,12 @@ msgid "Netatmo calls of this site, last hour: %d"
 msgstr ""
 
 #. translators: %d: number of days saved.
-#: includes/class-naws-admin.php:605
+#: includes/class-naws-admin.php:616
 msgid "Netatmo history import finished: %d days saved."
 msgstr ""
 
 #. translators: %s: what stopped, with module name and date.
-#: includes/class-naws-admin.php:597
+#: includes/class-naws-admin.php:608
 msgid "Netatmo history import stopped: %s"
 msgstr ""
 
@@ -3961,7 +3961,7 @@ msgstr ""
 msgid "The rain radar needs the station coordinates or a forecast location. Only you see this note."
 msgstr ""
 
-#: includes/class-naws-admin.php:569
+#: includes/class-naws-admin.php:580
 msgid "The rain radar now fetches its data through Bright Sky (api.brightsky.dev), a free service that passes on data of the Deutscher Wetterdienst. Please check your privacy policy."
 msgstr ""
 
@@ -4368,7 +4368,7 @@ msgid "Width in pixels, 250 to 500. Values outside that range are pulled to the 
 msgstr ""
 
 #: admin/views/shortcodes.php:480
-msgid "Width of the map section in km (DWD 50–600, RainViewer 150–1500). Applies to the longer side of the frame."
+msgid "Width of the map section in km (Bright Sky / DWD 50–600, RainViewer 150–1500). Applies to the longer side of the frame."
 msgstr ""
 
 #: admin/views/shortcodes.php:478

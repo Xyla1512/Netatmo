@@ -555,7 +555,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                             <tr>
                                 <th><label for="naws-radar-source"><?php esc_html_e( 'Radar source', 'xtx-integration-for-netatmo' ); ?></label></th>
                                 <td>
-                                    <?php $naws_rd_src = in_array( $options['radar_source'] ?? 'auto', [ 'auto', 'brightsky', 'dwd', 'rainviewer' ], true ) ? $options['radar_source'] : 'auto'; ?>
+                                    <?php $naws_rd_src = $options['radar_source'] ?? 'auto'; if ( ! in_array( $naws_rd_src, [ 'auto', 'brightsky', 'dwd', 'rainviewer' ], true ) ) { $naws_rd_src = 'auto'; } ?>
                                     <select name="naws_settings[radar_source]" id="naws-radar-source">
                                         <option value="auto" <?php selected( $naws_rd_src, 'auto' ); ?>><?php esc_html_e( 'Automatic (recommended): Bright Sky in Germany, DWD map server as fallback, RainViewer elsewhere', 'xtx-integration-for-netatmo' ); ?></option>
                                         <option value="brightsky" <?php selected( $naws_rd_src, 'brightsky' ); ?>><?php esc_html_e( 'Bright Sky', 'xtx-integration-for-netatmo' ); ?></option>

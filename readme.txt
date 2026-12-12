@@ -194,7 +194,7 @@ Only your server talks to the services below, without any visitor data:
 = Open-Meteo API (api.open-meteo.com) =
 
 * **Purpose:** Fetch weather forecast data based on station coordinates (default provider)
-* **Data sent:** Latitude and longitude of your weather station
+* **Data sent:** Latitude and longitude of your weather station, plus a User-Agent header with the plugin name and version and the address of your site
 * **When:** When the forecast shortcode is displayed (cached for 3 hours)
 * **Terms and privacy:** [https://open-meteo.com/en/terms](https://open-meteo.com/en/terms)
 * **Note:** Open-Meteo is a free, open-source weather API. No API key or registration required.
@@ -202,7 +202,7 @@ Only your server talks to the services below, without any visitor data:
 = Open-Meteo Geocoding API (geocoding-api.open-meteo.com) =
 
 * **Purpose:** Turn a place into coordinates, and coordinates into a place name for the forecast heading
-* **Data sent:** In "manual" location mode, the city name or postal code entered in the plugin settings. In "automatic" mode, the latitude and longitude of your weather station, rounded to two decimal places, in order to look up the name of the nearest place.
+* **Data sent:** In "manual" location mode, the city name or postal code entered in the plugin settings. In "automatic" mode, the latitude and longitude of your weather station, rounded to two decimal places, in order to look up the name of the nearest place. In both modes also a User-Agent header with the plugin name and version and the address of your site.
 * **When:** In manual mode whenever no cached result exists (cached for 7 days). In automatic mode exactly once — the resolved name is stored in the plugin settings and never looked up again.
 * **Terms and privacy:** [https://open-meteo.com/en/terms](https://open-meteo.com/en/terms)
 * **Documentation:** [https://open-meteo.com/en/docs/geocoding-api](https://open-meteo.com/en/docs/geocoding-api)
@@ -210,37 +210,37 @@ Only your server talks to the services below, without any visitor data:
 = Yr.no / MET Norway API (api.met.no) =
 
 * **Purpose:** Fetch weather forecast data (optional provider, selectable in settings)
-* **Data sent:** Latitude and longitude of your weather station
+* **Data sent:** Latitude and longitude of your weather station, plus a User-Agent header with the plugin name and version and the address of your site (MET Norway's terms require it)
 * **When:** When the forecast shortcode is displayed and Yr.no is selected as provider (cached for 3 hours)
 * **Privacy policy:** [https://www.met.no/en/About-us/privacy](https://www.met.no/en/About-us/privacy)
 * **Terms:** [https://developer.yr.no/doc/TermsOfService/](https://developer.yr.no/doc/TermsOfService/)
-* **Note:** Free API, no API key needed. MET Norway's terms require every client to identify itself, so requests to this service carry a User-Agent naming the plugin, its version and your site address — that address is how MET Norway would reach you before restricting a misbehaving client. This is sent to api.met.no only, and only while Yr.no is the selected provider.
+* **Note:** Free API, no API key needed. MET Norway's terms require every client to identify itself, so requests to this service carry a User-Agent naming the plugin, its version and your site address — that address is how MET Norway would reach you before restricting a misbehaving client. The plugin sends the same header to the other weather, radar and map services listed here, and each of them lists it under "Data sent".
 
 = Bright Sky (api.brightsky.dev) =
 
 * **Purpose:** Radar data of the Deutscher Wetterdienst (measured and two-hour nowcast) for the rain radar `[naws_radar]` when the station is in Germany. Bright Sky is a free, open-source service that passes on DWD open data.
-* **Data sent:** The centre of the map section around your station (latitude and longitude rounded to 0.01 degrees), the radius in metres and the time window of the images. No visitor data: your server fetches the data, draws the images and your site serves them.
+* **Data sent:** The centre of the map section around your station (latitude and longitude rounded to 0.01 degrees), the radius in metres and the time window of the images, plus a User-Agent header with the plugin name and version and the address of your site. No visitor data: your server fetches the data, draws the images and your site serves them.
 * **When:** Only if "Allow rain radar" is on and the radar source is Automatic or Bright Sky, after a page showed the radar, at most every 15 minutes
-* **Terms and privacy:** Bright Sky publishes no terms of use or privacy policy of its own; it states that the DWD Terms of Use apply to all data retrieved through it ("DWD terms apply to the data"): [https://www.dwd.de/EN/service/legal_notice/legal_notice.html](https://www.dwd.de/EN/service/legal_notice/legal_notice.html), [https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html](https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html). About the service: [https://brightsky.dev/](https://brightsky.dev/), source code [https://github.com/jdemaeyer/brightsky/](https://github.com/jdemaeyer/brightsky/)
+* **Terms and privacy:** Bright Sky publishes no terms of use or privacy policy of its own; it states that the DWD's Terms of Use apply to all data retrieved through the API: [https://www.dwd.de/EN/service/legal_notice/legal_notice.html](https://www.dwd.de/EN/service/legal_notice/legal_notice.html), [https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html](https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html). About the service: [https://brightsky.dev/](https://brightsky.dev/), source code [https://github.com/jdemaeyer/brightsky/](https://github.com/jdemaeyer/brightsky/)
 
 = Deutscher Wetterdienst (maps.dwd.de) =
 
 * **Purpose:** Radar images (measured and two-hour nowcast) for the rain radar `[naws_radar]` when the station is in Germany: the fallback if Bright Sky does not deliver, or the source if "DWD map server only" is chosen
-* **Data sent:** The map section around your station (as a bounding box) and the time of each image. No visitor data: your server fetches the images and your site serves them.
+* **Data sent:** The map section around your station (as a bounding box) and the time of each image, plus a User-Agent header with the plugin name and version and the address of your site. No visitor data: your server fetches the images and your site serves them.
 * **When:** Only if "Allow rain radar" is on, after a page showed the radar, at most every 15 minutes
 * **Terms and privacy:** [https://www.dwd.de/EN/service/copyright/copyright_node.html](https://www.dwd.de/EN/service/copyright/copyright_node.html), [https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html](https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html)
 
 = RainViewer (api.rainviewer.com, tilecache.rainviewer.com) =
 
 * **Purpose:** Radar images for the rain radar `[naws_radar]` outside Germany
-* **Data sent:** The tile numbers of the map section around your station and the time of each image. No visitor data: your server fetches the images and your site serves them.
+* **Data sent:** The tile numbers of the map section around your station and the time of each image, plus a User-Agent header with the plugin name and version and the address of your site. No visitor data: your server fetches the images and your site serves them.
 * **When:** Only if "Allow rain radar" is on, after a page showed the radar, at most every 15 minutes
 * **Terms and privacy:** [https://www.rainviewer.com/terms.html](https://www.rainviewer.com/terms.html), [https://www.rainviewer.com/privacy.html](https://www.rainviewer.com/privacy.html)
 
 = OpenStreetMap tiles (tile.openstreetmap.org) =
 
 * **Purpose:** The background map of the rain radar `[naws_radar]`
-* **Data sent:** The tile numbers of the map section around your station. Fetched once per map section and kept on your server.
+* **Data sent:** The tile numbers of the map section around your station, plus a User-Agent header with the plugin name and version and the address of your site. Fetched once per map section and kept on your server.
 * **When:** Only if "Allow rain radar" is on, the first time a page shows a radar with that map section
 * **Terms and privacy:** [https://operations.osmfoundation.org/policies/tiles/](https://operations.osmfoundation.org/policies/tiles/), [https://osmfoundation.org/wiki/Privacy_Policy](https://osmfoundation.org/wiki/Privacy_Policy)
 

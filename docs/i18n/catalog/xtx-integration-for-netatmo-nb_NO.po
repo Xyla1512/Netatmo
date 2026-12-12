@@ -622,8 +622,8 @@ msgid "An import is already running."
 msgstr "En import kjører allerede."
 
 #: admin/views/shortcodes.php:474
-msgid "Animated rain radar around the station: in Germany the Deutscher Wetterdienst with the last hour and a two-hour nowcast, elsewhere RainViewer with the last two hours. Your server fetches the images and your site serves them — visitors never contact a weather service. Switch it on under Settings → Rain radar."
-msgstr "Animert nedbørsradar rundt stasjonen: i Tyskland fra Deutscher Wetterdienst med den siste timen og en totimers prognose, ellers fra RainViewer med de to siste timene. Serveren din henter bildene og nettstedet ditt leverer dem – besøkende kontakter aldri en værtjeneste. Slå det på under Innstillinger → Nedbørsradar."
+msgid "Animated rain radar around the station: in Germany the Deutscher Wetterdienst (through Bright Sky, or from its map server) with the last hour and a two-hour nowcast, elsewhere RainViewer with the last two hours. Your server fetches the images and your site serves them — visitors never contact a weather service. Switch it on under Settings → Rain radar."
+msgstr "Animert nedbørsradar rundt stasjonen: i Tyskland fra Deutscher Wetterdienst (via Bright Sky, eller fra dens kartserver) med den siste timen og en totimers prognose, ellers fra RainViewer med de to siste timene. Serveren din henter bildene og nettstedet ditt leverer dem – besøkende kontakter aldri en værtjeneste. Slå det på under Innstillinger → Nedbørsradar."
 
 #: includes/class-naws-helpers.php:250 templates/history.php:139
 msgid "Annual Average Temperature"
@@ -1635,7 +1635,7 @@ msgstr "Henting feiler"
 msgid "Fifteen records from the daily summary — hottest day, coldest night, wettest month, longest dry spell, strongest gust and more — each with its date, as tiles or as a table."
 msgstr "Femten rekorder fra dagssammendraget — varmeste dag, kaldeste natt, våteste måned, lengste tørkeperiode, sterkeste vindkast og mer — hver med sin dato, som fliser eller som tabell."
 
-#: includes/class-naws-admin.php:940
+#: includes/class-naws-admin.php:951
 msgid "File too large. Maximum size: 100 MB."
 msgstr "Filen er for stor. Maksimal størrelse: 100 MB."
 
@@ -1988,9 +1988,9 @@ msgstr "Ikon og utetemperatur, under det regn og vind, deretter varselet. Bredde
 msgid "Icons"
 msgstr "Ikoner"
 
-#: includes/class-naws-radar.php:747
-msgid "If the rain radar is switched on, this website fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev), or from the DWD map server (maps.dwd.de) or RainViewer (rainviewer.com), and map tiles from OpenStreetMap (tile.openstreetmap.org) and stores them on its own server. Only the map section around the weather station (the centre rounded to 0.01 degrees, the radius) and the time are sent. Visitors' browsers load the images from this website only; no visitor data, IP address or cookie reaches these services."
-msgstr "Når nedbørsradaren er slått på, henter dette nettstedet radardata fra Deutscher Wetterdienst via Bright Sky (api.brightsky.dev), eller fra DWD-kartserveren (maps.dwd.de) eller RainViewer (rainviewer.com), og kartfliser fra OpenStreetMap (tile.openstreetmap.org) og lagrer dem på sin egen server. Bare kartutsnittet rundt værstasjonen (midtpunktet avrundet til 0,01 grad, radiusen) og tidspunktet sendes. De besøkendes nettlesere laster bildene bare fra dette nettstedet; ingen besøksdata, IP-adresse eller informasjonskapsler når disse tjenestene."
+#: includes/class-naws-radar.php:751
+msgid "If the rain radar is switched on, this website fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev), or from the DWD map server (maps.dwd.de) or RainViewer (rainviewer.com), and map tiles from OpenStreetMap (tile.openstreetmap.org) and stores them on its own server. Only the map section around the weather station (the centre rounded to 0.01 degrees, the radius) and the time are sent, together with a User-Agent header that names the plugin, its version and the address of this website. Visitors' browsers load the images from this website only; no visitor data, IP address or cookie reaches these services."
+msgstr "Når nedbørsradaren er slått på, henter dette nettstedet radardata fra Deutscher Wetterdienst via Bright Sky (api.brightsky.dev), eller fra DWD-kartserveren (maps.dwd.de) eller RainViewer (rainviewer.com), og kartfliser fra OpenStreetMap (tile.openstreetmap.org) og lagrer dem på sin egen server. Bare kartutsnittet rundt værstasjonen (midtpunktet avrundet til 0,01 grad, radiusen) og tidspunktet sendes, sammen med en User-Agent-header som oppgir utvidelsen, versjonen og adressen til dette nettstedet. De besøkendes nettlesere laster bildene bare fra dette nettstedet; ingen besøksdata, IP-adresse eller informasjonskapsler når disse tjenestene."
 
 #: admin/views/cron-log.php:99
 msgid "If you ask for help, copy this report and paste it into your support request. It lists the plugin, WordPress, PHP and database versions, whether the plugin tables exist, the cron state and the newest log entries. It contains no passwords, tokens or API keys."
@@ -2106,7 +2106,7 @@ msgstr "Interaktive årssammenligningsdiagrammer for temperatur, lufttrykk og ne
 msgid "Invalid date format or parameters."
 msgstr "Ugyldig datoformat eller parametere."
 
-#: includes/class-naws-admin.php:919 includes/class-naws-admin.php:934
+#: includes/class-naws-admin.php:930 includes/class-naws-admin.php:945
 msgid "Invalid file. Please select a valid NAWS export file (.json)."
 msgstr "Ugyldig fil. Velg en gyldig NAWS-eksportfil (.json)."
 
@@ -2562,12 +2562,12 @@ msgid "Netatmo calls of this site, last hour: %d"
 msgstr "Netatmo-kall fra dette nettstedet siste time: %d"
 
 #. translators: %d: number of days saved.
-#: includes/class-naws-admin.php:605
+#: includes/class-naws-admin.php:616
 msgid "Netatmo history import finished: %d days saved."
 msgstr "Netatmo-historikkimport ferdig: %d dager lagret."
 
 #. translators: %s: what stopped, with module name and date.
-#: includes/class-naws-admin.php:597
+#: includes/class-naws-admin.php:608
 msgid "Netatmo history import stopped: %s"
 msgstr "Netatmo-historikkimport stoppet: %s"
 
@@ -3959,7 +3959,7 @@ msgstr "Nedbørsradaren er midlertidig utilgjengelig."
 msgid "The rain radar needs the station coordinates or a forecast location. Only you see this note."
 msgstr "Nedbørsradaren trenger stasjonens koordinater eller et varselsted. Bare du ser dette notatet."
 
-#: includes/class-naws-admin.php:569
+#: includes/class-naws-admin.php:580
 msgid "The rain radar now fetches its data through Bright Sky (api.brightsky.dev), a free service that passes on data of the Deutscher Wetterdienst. Please check your privacy policy."
 msgstr "Nedbørsradaren henter nå dataene sine via Bright Sky (api.brightsky.dev), en gratis tjeneste som videreformidler data fra Deutscher Wetterdienst. Kontroller personvernerklæringen din."
 
@@ -4366,8 +4366,8 @@ msgid "Width in pixels, 250 to 500. Values outside that range are pulled to the 
 msgstr "Bredde i piksler, 250 til 500. Verdier utenfor trekkes til nærmeste grense."
 
 #: admin/views/shortcodes.php:480
-msgid "Width of the map section in km (DWD 50–600, RainViewer 150–1500). Applies to the longer side of the frame."
-msgstr "Bredden på kartutsnittet i km (DWD 50–600, RainViewer 150–1500). Gjelder rammens lengste side."
+msgid "Width of the map section in km (Bright Sky / DWD 50–600, RainViewer 150–1500). Applies to the longer side of the frame."
+msgstr "Bredden på kartutsnittet i km (Bright Sky / DWD 50–600, RainViewer 150–1500). Gjelder rammens lengste side."
 
 #: admin/views/shortcodes.php:478
 msgid "Width on the page, in px or %"

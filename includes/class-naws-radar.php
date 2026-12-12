@@ -293,7 +293,9 @@ class NAWS_Radar {
                 (float) $set['lat'],
                 (float) $set['lon'],
                 (int) $set['km'],
-                $grid - NAWS_Radar_Source::PAST * $step,
+                // One step before the oldest frame of the grid, so that when the newest
+                // measurement is behind the grid, base - PAST steps is still inside.
+                $grid - ( NAWS_Radar_Source::PAST + 1 ) * $step,
                 $grid + ( NAWS_Radar_Source::AHEAD + 1 ) * $step
             )
         );
@@ -331,7 +333,9 @@ class NAWS_Radar {
                 $at[ $t ] = $n; // a measurement wins over a nowcast of the same time
             }
         }
-        if ( null === $bbox || ! $at || ! $newest ) {
+        // Stale data (newest measurement more than two steps behind the grid
+        // base) is no answer: the map server gets the run.
+        if ( null === $bbox || ! $at || ! $newest || $newest < $grid - 2 * $step ) {
             NAWS_Radar_Store::start_backoff( 'brightsky', $unusable );
             return [];
         }
@@ -744,7 +748,7 @@ class NAWS_Radar {
         }
         wp_add_privacy_policy_content(
             'XTX Integration for Netatmo',
-            '<p>' . esc_html__( 'If the rain radar is switched on, this website fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev), or from the DWD map server (maps.dwd.de) or RainViewer (rainviewer.com), and map tiles from OpenStreetMap (tile.openstreetmap.org) and stores them on its own server. Only the map section around the weather station (the centre rounded to 0.01 degrees, the radius) and the time are sent. Visitors\' browsers load the images from this website only; no visitor data, IP address or cookie reaches these services.', 'xtx-integration-for-netatmo' ) . '</p>'
+            '<p>' . esc_html__( 'If the rain radar is switched on, this website fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev), or from the DWD map server (maps.dwd.de) or RainViewer (rainviewer.com), and map tiles from OpenStreetMap (tile.openstreetmap.org) and stores them on its own server. Only the map section around the weather station (the centre rounded to 0.01 degrees, the radius) and the time are sent, together with a User-Agent header that names the plugin, its version and the address of this website. Visitors\' browsers load the images from this website only; no visitor data, IP address or cookie reaches these services.', 'xtx-integration-for-netatmo' ) . '</p>'
         );
     }
 }

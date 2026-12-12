@@ -62,6 +62,19 @@ foreach ( [ 'foo', '', 'DWD', [ 'dwd' ] ] as $v ) {
 }
 check( 'Sanitizer: nicht gesendet, nicht angefasst', array_key_exists( 'radar_source', $adm->sanitize_settings( [ 'forecast_days' => 3 ] ) ), false );
 check( 'Auswahlliste im Formular',        str_contains( $view, '<select name="naws_settings[radar_source]"' ), true );
+// Die Zeile der Ansicht, die die Quelle liest, mit einer Option OHNE den Schluessel:
+// kein "Undefined array key", und "auto" ist gewaehlt.
+preg_match( '/<\?php (\$naws_rd_src = .*?) \?>/s', $view, $mm );
+$snippet = $mm[1] ?? '';
+$warned  = [];
+set_error_handler( function ( $no, $str ) use ( &$warned ) { $warned[] = $str; return true; } );
+foreach ( [ [ [], 'auto' ], [ [ 'radar_source' => 'dwd' ], 'dwd' ], [ [ 'radar_source' => 'bogus' ], 'auto' ] ] as [ $options, $want ] ) {
+    $naws_rd_src = null;
+    eval( $snippet );
+    check( 'Ansicht: ' . json_encode( $options ) . ' waehlt ' . $want, $naws_rd_src, $want );
+}
+restore_error_handler();
+check( 'Ansicht: keine Warnung bei fehlendem Schluessel', $warned, [] );
 check( 'vier Optionen',                   preg_match_all( '/<option value="(auto|brightsky|dwd|rainviewer)"/', $view ), 4 );
 check( 'gewaehlte Option markiert (selected())', (bool) preg_match( '/<option value="dwd"[^>]*<\?php selected\( \$naws_rd_src, \'dwd\' \); \?>/', $view ), true );
 check( 'Optionstext Automatic',           str_contains( $view, 'Automatic (recommended): Bright Sky in Germany, DWD map server as fallback, RainViewer elsewhere' ), true );

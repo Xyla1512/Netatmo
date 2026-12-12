@@ -382,7 +382,7 @@ function fresh_bs( float $lat ): string {
     return $k;
 }
 $frame_files = fn( string $k ) => array_values( array_filter( array_keys( fs()->files ), fn( $p ) => str_contains( $p, "/$k/frames/" ) ) );
-// Raster-Basis aus dwd_times( 15:26 ) = 15:15, Fenster 14:15 bis 17:30; letzte Messung 15:20.
+// Raster-Basis aus dwd_times( 15:26 ) = 15:15, Fenster 14:00 bis 17:30; letzte Messung 15:20.
 $bs_ok = bs_body( bs_series( $q( 14, 15 ), $q( 17, 30 ), $q( 15, 20 ), $grid ), $bbox );
 $GLOBALS['http_routes'] = [ $BS => $bs_ok, 'https://maps.dwd.de/' => png( 'dwd' ), 'https://tile.openstreetmap.org/' => png( 'osm' ) ];
 
@@ -401,7 +401,7 @@ check( 'Zeiten 14:15 bis 17:15',            [ $bm['frames'][0]['t'] ?? 0, array_
 $bu = $GLOBALS['calls'][0] ?? '';
 check( 'Abruf: gerundete Lage, Fenster, distance', [
     str_contains( $bu, 'lat=51.35&lon=12.37&distance=' . NAWS_Radar_Source::bs_distance( 51.35, 150 ) ),
-    str_contains( $bu, 'date=2026-10-13T14%3A15%3A00Z' ),
+    str_contains( $bu, 'date=2026-10-13T14%3A00%3A00Z' ),
     str_contains( $bu, 'last_date=2026-10-13T17%3A30%3A00Z' ),
 ], [ true, true, true ] );
 check( 'Abruf mit 15 s Zeitlimit',          $GLOBALS['call_args'][0]['timeout'] ?? 0, 15 );
@@ -517,14 +517,23 @@ check( 'RainViewer-Satz: Lauf klappt, kein Bright Sky', [ NAWS_Radar::refresh( $
 echo "\nBright Sky: neueste Messung aelter als die Raster-Basis\n" . str_repeat( '-', 74 ) . "\n";
 // Raster-Basis 15:15, Bright Sky hat erst bis 15:05 gemessen: Basis 15:00.
 $kb = fresh_bs( 51.70 );
-$GLOBALS['http_routes'] = [ $BS => bs_body( bs_series( $q( 14, 15 ), $q( 17, 30 ), $q( 15, 5 ), $grid ), $bbox ), 'https://maps.dwd.de/' => png( 'dwd' ), 'https://tile.openstreetmap.org/' => png( 'osm' ) ];
+$GLOBALS['http_routes'] = [ $BS => bs_body( bs_series( $q( 14, 0 ), $q( 17, 30 ), $q( 15, 5 ), $grid ), $bbox ), 'https://maps.dwd.de/' => png( 'dwd' ), 'https://tile.openstreetmap.org/' => png( 'osm' ) ];
 check( 'Lauf klappt',                       NAWS_Radar::refresh( $kb, $now ), true );
 $mb = NAWS_Radar_Store::manifest( $kb ) ?? [ "frames" => [], "delivered_by" => null ];
 check( '1 Abruf, kein DWD',                 [ calls_to( $BS ), calls_to( 'https://maps.dwd.de/' ) ], [ 1, 0 ] );
 check( 'jüngstes gemessenes Bild 15:00',    max( [ 0, ...array_column( array_filter( $mb['frames'], fn( $f ) => ! $f['forecast'] ), 't' ) ] ), $q( 15, 0 ) );
-check( '14:00 liegt vor dem Fenster: weggelassen (12 Bilder)', count( $mb['frames'] ), 12 );
+check( '14:00 liegt im Fenster (Start eine Stufe frueher): 13 Bilder', count( $mb['frames'] ), 13 );
 check( 'alle Zeiten auf dem Raster',        count( array_filter( $mb['frames'], fn( $f ) => 0 !== $f['t'] % 900 ) ), 0 );
 check( 'Vorschau frames/f<t>-<15:00>.png',  array_values( array_filter( $mb['frames'], fn( $f ) => $f['forecast'] ) )[0]['file'] ?? '', 'frames/f' . $q( 15, 15 ) . '-' . $q( 15, 0 ) . '.png' );
 check( 'letzte Vorschau 17:00',             array_slice( $mb['frames'] ?? [ [] ], -1 )[0]['t'] ?? 0, $q( 17, 0 ) );
+
+echo "\nBright Sky: Daten veraltet (neueste Messung 2 h alt)\n" . str_repeat( '-', 74 ) . "\n";
+// Raster-Basis 15:15, neueste Messung 13:20: mehr als 30 Minuten dahinter, die ganze Antwort taugt nicht.
+$kb = fresh_bs( 51.71 );
+$GLOBALS['http_routes'] = [ $BS => bs_body( bs_series( $q( 13, 0 ), $q( 17, 30 ), $q( 13, 20 ), $grid ), $bbox ), 'https://maps.dwd.de/' => png( 'dwd' ), 'https://tile.openstreetmap.org/' => png( 'osm' ) ];
+check( 'Lauf klappt mit DWD',               NAWS_Radar::refresh( $kb, $now ), true );
+$mb = NAWS_Radar_Store::manifest( $kb ) ?? [ 'frames' => [], 'delivered_by' => null ];
+check( '1 Bright-Sky-Abruf, 13 DWD-Abrufe, delivered_by dwd', [ calls_to( $BS ), calls_to( 'https://maps.dwd.de/' ), $mb['delivered_by'] ?? null ], [ 1, 13, 'dwd' ] );
+check( 'Bright Sky pausiert, DWD frei, still', [ isset( $GLOBALS['transients']['naws_radar_backoff_brightsky'] ), NAWS_Radar_Store::in_backoff( 'dwd' ), $GLOBALS['logged'] ], [ true, false, [] ] );
 
 done();

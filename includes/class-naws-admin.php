@@ -539,7 +539,7 @@ class NAWS_Admin {
             );
         }
         $radar = class_exists( 'NAWS_Radar' )
-            ? self::radar_notice( NAWS_Radar::enabled(), (bool) get_user_meta( get_current_user_id(), 'naws_radar_brightsky_seen', true ) )
+            ? self::radar_notice( NAWS_Radar::enabled(), (bool) get_user_meta( get_current_user_id(), 'naws_radar_brightsky_seen', true ), self::uses_brightsky() )
             : null;
         if ( $radar ) {
             printf(
@@ -554,14 +554,25 @@ class NAWS_Admin {
         }
     }
 
+    /** True if any stored radar set takes its data from Bright Sky. */
+    private static function uses_brightsky(): bool {
+        foreach ( NAWS_Radar_Store::sets() as $set ) {
+            if ( is_array( $set ) && 'brightsky' === ( $set['source'] ?? '' ) ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * One-time notice that the rain radar now fetches through Bright Sky.
-     * Pure: shown while the radar is on and the user has not hidden it.
+     * Pure: shown while the radar is on, Bright Sky is in use and the user
+     * has not hidden it.
      *
      * @return array|null [ type => info, text, dismissible ]
      */
-    public static function radar_notice( bool $radar_on, bool $seen ): ?array {
-        if ( ! $radar_on || $seen ) {
+    public static function radar_notice( bool $radar_on, bool $seen, bool $uses_brightsky ): ?array {
+        if ( ! $radar_on || $seen || ! $uses_brightsky ) {
             return null;
         }
         return [

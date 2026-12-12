@@ -21,15 +21,16 @@ function check( string $name, $got, $want ): void {
 }
 
 echo "\nBright-Sky-Hinweis\n" . str_repeat( '-', 74 ) . "\n";
-$n = NAWS_Admin::radar_notice( true, false );
+$n = NAWS_Admin::radar_notice( true, false, true );
 check( 'Radar an, nicht gesehen: Hinweis', is_array( $n ), true );
 check( 'Typ info',            $n['type'] ?? null, 'info' );
 check( 'wegklickbar',         $n['dismissible'] ?? null, true );
 check( 'nennt api.brightsky.dev', strpos( $n['text'] ?? '', 'api.brightsky.dev' ) !== false, true );
 check( 'nennt Datenschutz',   stripos( $n['text'] ?? '', 'privacy policy' ) !== false, true );
-check( 'Radar aus: nichts',   NAWS_Admin::radar_notice( false, false ), null );
-check( 'gesehen: nichts',     NAWS_Admin::radar_notice( true, true ), null );
-check( 'aus und gesehen: nichts', NAWS_Admin::radar_notice( false, true ), null );
+check( 'Radar aus: nichts',   NAWS_Admin::radar_notice( false, false, true ), null );
+check( 'gesehen: nichts',     NAWS_Admin::radar_notice( true, true, true ), null );
+check( 'aus und gesehen: nichts', NAWS_Admin::radar_notice( false, true, true ), null );
+check( 'Radar an, nicht gesehen, kein Bright-Sky-Satz: nichts', NAWS_Admin::radar_notice( true, false, false ), null );
 
 printf( "\n  %d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );
 exit( $failed > 0 ? 1 : 0 );
