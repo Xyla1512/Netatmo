@@ -95,6 +95,13 @@ foreach ( $sensor_chart_configs as $c ) {
     if ( in_array( $c['key'], $hidden_charts, true ) ) continue; // chart explicitly hidden
     $chart_configs[] = $c;
 }
+// The owner's order from the live settings screen (naws_live_chart_order);
+// charts it does not know stay in their default order at the end.
+$chart_by_key  = array_column( $chart_configs, null, 'key' );
+$chart_configs = array_map(
+    static fn( $k ) => $chart_by_key[ $k ],
+    NAWS_Helpers::live_chart_order( array_keys( $chart_by_key ) )
+);
 
 // ── Pressure trend: value 3 hours ago vs current live reading ──
 if ( ! function_exists( 'naws_calc_pressure_trend' ) ) :

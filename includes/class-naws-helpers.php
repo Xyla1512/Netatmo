@@ -301,6 +301,67 @@ class NAWS_Helpers {
     }
 
     /**
+     * Every 24h chart the live dashboard can draw for this station, in the
+     * saved order (default: the order templates/live.php builds them in).
+     *
+     * Ids are the chart keys of templates/live.php, the same values
+     * naws_live_hidden_charts stores; `module` is the value of the module
+     * switch on the live settings screen, as in live_card_defs(). Only
+     * modules the station has are listed: a chart for a module that does
+     * not exist has no place to be sorted to.
+     *
+     * @return array<int,array<string,string>> id, module, label, group.
+     */
+    public static function live_chart_defs(): array {
+        $outdoor = self::type_display_name( 'NAModule1' ) ?: __( 'Outdoor', 'xtx-integration-for-netatmo' );
+        $base    = self::type_display_name( 'NAMain' ) ?: __( 'Base', 'xtx-integration-for-netatmo' );
+        $types   = array_column( NAWS_Database::get_modules( true ), 'module_type' );
+
+        $defs = [];
+        if ( in_array( 'NAModule1', $types, true ) ) {
+            $defs[] = [ 'id' => 'Temperature', 'module' => 'NAModule1', 'label' => __( 'Temperature', 'xtx-integration-for-netatmo' ), 'group' => $outdoor ];
+            $defs[] = [ 'id' => 'Humidity',    'module' => 'NAModule1', 'label' => _x( 'Humidity', 'card_humidity', 'xtx-integration-for-netatmo' ), 'group' => $outdoor ];
+        }
+        if ( in_array( 'NAMain', $types, true ) ) {
+            $defs[] = [ 'id' => 'Temperature_indoor', 'module' => 'NAMain', 'label' => __( 'Temperature', 'xtx-integration-for-netatmo' ), 'group' => $base ];
+            $defs[] = [ 'id' => 'Pressure',           'module' => 'NAMain', 'label' => __( 'Air Pressure', 'xtx-integration-for-netatmo' ), 'group' => $base ];
+            $defs[] = [ 'id' => 'CO2',                'module' => 'NAMain', 'label' => __( 'CO₂', 'xtx-integration-for-netatmo' ), 'group' => $base ];
+            $defs[] = [ 'id' => 'Noise',              'module' => 'NAMain', 'label' => _x( 'Noise', 'card_noise', 'xtx-integration-for-netatmo' ), 'group' => $base ];
+        }
+        if ( in_array( 'NAModule2', $types, true ) ) {
+            $defs[] = [ 'id' => 'WindStrength', 'module' => 'NAModule2', 'label' => __( 'Wind', 'xtx-integration-for-netatmo' ), 'group' => '' ];
+            $defs[] = [ 'id' => 'GustStrength', 'module' => 'NAModule2', 'label' => __( 'Gusts', 'xtx-integration-for-netatmo' ), 'group' => '' ];
+        }
+        if ( in_array( 'NAModule3', $types, true ) ) {
+            $defs[] = [ 'id' => 'Rain', 'module' => 'NAModule3', 'label' => __( 'Rain (hourly)', 'xtx-integration-for-netatmo' ), 'group' => '' ];
+        }
+        foreach ( self::indoor_module_slugs() as $module ) {
+            [ 'slug' => $slug, 'name' => $name ] = $module;
+            foreach ( [ [ 'Temperature_', 'card_temperature' ], [ 'Humidity_', 'card_humidity' ], [ 'CO2_', 'card_co2' ] ] as [ $prefix, $lang_key ] ) {
+                $defs[] = [ 'id' => $prefix . $slug, 'module' => 'NAModule4_' . $slug, 'label' => naws_label( $lang_key ), 'group' => $name ];
+            }
+        }
+        foreach ( $defs as &$def ) {
+            $def['label'] = html_entity_decode( $def['label'], ENT_QUOTES, 'UTF-8' );
+        }
+        unset( $def );
+
+        return self::ordered_by_option( $defs, 'naws_live_chart_order' );
+    }
+
+    /**
+     * Chart keys in the saved order of naws_live_chart_order; keys the
+     * order does not know keep their default order at the end.
+     *
+     * @param array<int,string> $keys Chart keys in their default order.
+     * @return array<int,string>
+     */
+    public static function live_chart_order( array $keys ): array {
+        $order = get_option( 'naws_live_chart_order', [] );
+        return self::apply_order( $keys, is_array( $order ) ? $order : [] );
+    }
+
+    /**
      * Every card the live dashboard draws, in the order it draws them.
      *
      * A card is not the same thing as a reading. The absolute pressure only

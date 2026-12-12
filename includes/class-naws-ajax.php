@@ -313,6 +313,7 @@ class NAWS_Ajax {
         foreach ( [
             'history_chart_order' => 'naws_history_chart_order',
             'live_card_order'     => 'naws_live_card_order',
+            'live_chart_order'    => 'naws_live_chart_order',
         ] as $field => $option ) {
             if ( ! isset( $_POST[ $field ] ) ) {
                 continue;
