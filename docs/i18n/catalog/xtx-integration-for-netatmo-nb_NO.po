@@ -45,7 +45,7 @@ msgid "%1$d km, %2$s, last shown %3$s, %4$s"
 msgstr "%1$d km, %2$s, sist vist %3$s, %4$s"
 
 #. translators: 1: number of modules, 2: error messages.
-#: includes/class-naws-ajax.php:844
+#: includes/class-naws-ajax.php:845
 msgid "%1$d module processed — errors: %2$s"
 msgid_plural "%1$d modules processed — errors: %2$s"
 msgstr[0] "%1$d modul behandlet — feil: %2$s"
@@ -223,7 +223,7 @@ msgid "%d min"
 msgstr "%d min"
 
 #. translators: %d: number of modules.
-#: includes/class-naws-ajax.php:842
+#: includes/class-naws-ajax.php:843
 msgid "%d module processed."
 msgid_plural "%d modules processed."
 msgstr[0] "%d modul behandlet."
@@ -260,7 +260,7 @@ msgstr[0] "%d varsel"
 msgstr[1] "%d varsler"
 
 #. translators: %d: number of forecast days.
-#: admin/views/shortcodes.php:520 includes/class-naws-shortcodes.php:763 templates/forecast.php:14
+#: admin/views/shortcodes.php:521 includes/class-naws-shortcodes.php:763 templates/forecast.php:14
 msgid "%d-Day Forecast"
 msgstr "%d-dagers varsel"
 
@@ -302,7 +302,7 @@ msgid "%s shorter than yesterday"
 msgstr "%s kortere enn i går"
 
 #. translators: %s is a temperature that already carries its unit, e.g. "6 °C".
-#: includes/class-naws-helpers.php:800
+#: includes/class-naws-helpers.php:873
 msgid "%s · computed from min and max"
 msgstr "%s · beregnet fra min og maks"
 
@@ -360,7 +360,7 @@ msgstr "15 farger for årslinjene i historikkdiagrammet."
 msgid "15 °C"
 msgstr "15 °C"
 
-#: admin/views/shortcodes.php:393
+#: admin/views/shortcodes.php:394
 msgid "16 directions (N, NNE, NE …) or 8 (N, NE, E …)."
 msgstr "16 retninger (N, NNØ, NØ …) eller 8 (N, NØ, Ø …)."
 
@@ -388,7 +388,7 @@ msgstr "25 °C"
 msgid "3 days"
 msgstr "3 dager"
 
-#: admin/views/shortcodes.php:493
+#: admin/views/shortcodes.php:494
 msgid "30 days, two readings only"
 msgstr "30 dager, bare to måleverdier"
 
@@ -416,15 +416,15 @@ msgstr "5 mm"
 msgid "5 °C"
 msgstr "5 °C"
 
-#: admin/views/shortcodes.php:492
+#: admin/views/shortcodes.php:493
 msgid "7 days, one row per day"
 msgstr "7 dager, én rad per dag"
 
-#: admin/views/shortcodes.php:390
+#: admin/views/shortcodes.php:391
 msgid "7d, 30d, 90d or any number of days with a d; year for the running calendar year; all for everything recorded. Ignored when from or to is set."
 msgstr "7d, 30d, 90d eller et vilkårlig antall dager med d; year for inneværende kalenderår; all for alt som er registrert. Ignoreres når from eller to er satt."
 
-#: admin/views/shortcodes.php:563
+#: admin/views/shortcodes.php:564
 msgid "96 px, centred"
 msgstr "96 px, sentrert"
 
@@ -432,15 +432,15 @@ msgstr "96 px, sentrert"
 msgid "<code>naws_daily_summary</code> is empty – ready for the import."
 msgstr "<code>naws_daily_summary</code> er tom – klar for import."
 
-#: admin/views/live-settings.php:371
+#: admin/views/live-settings.php:416
 msgid "<strong>Module toggle (left):</strong> Hides the entire module. Individual settings are preserved."
 msgstr "<strong>Modulbryter (venstre):</strong> Skjuler hele modulen. Individuelle innstillinger beholdes."
 
-#: admin/views/live-settings.php:372
+#: admin/views/live-settings.php:417
 msgid "<strong>Sensor toggle (right):</strong> Hides individual readings."
 msgstr "<strong>Sensorbryter (høyre):</strong> Skjuler individuelle målinger."
 
-#: admin/views/live-settings.php:373
+#: admin/views/live-settings.php:418
 msgid "<strong>Wind gauge:</strong> Wind, gusts and compass are always displayed as a unit."
 msgstr "<strong>Vindmåler:</strong> Vind, vindkast og kompass vises alltid som en enhet."
 
@@ -448,7 +448,7 @@ msgstr "<strong>Vindmåler:</strong> Vind, vindkast og kompass vises alltid som 
 msgid "A backoff kicks in automatically on trouble: after 3 consecutive errors the interval doubles (up to 120 minutes) and resets on the first success. This applies whether or not night mode is on."
 msgstr "Ved feil trer en backoff inn automatisk: etter 3 feil på rad dobles intervallet (høyst 120 minutter), og det tilbakestilles ved første vellykkede henting. Dette gjelder uavhengig av nattmodus."
 
-#: admin/views/shortcodes.php:411
+#: admin/views/shortcodes.php:412
 msgid "A curve the size of a word: how a reading got to where it is, drawn next to the number in running text. The raw readings of the last hours, or a column of the daily summary with the band between daily low and high; rain as bars. Rendered on the server as SVG; hovering shows time and value. Colours on the Appearance page, tab Sparkline."
 msgstr "En kurve på størrelse med et ord: hvordan en måling kom dit den er, tegnet ved siden av tallet i løpende tekst. Råmålingene fra de siste timene, eller en kolonne i døgnoversikten med båndet mellom døgnets laveste og høyeste; nedbør som søyler. Tegnet på serveren som SVG; når musen er over, vises tid og verdi. Farger på siden Utseende, fanen Sparkline."
 
@@ -464,11 +464,11 @@ msgstr "En dag regnes som fyringsdag når døgnmiddelet faller under denne. Tysk
 msgid "A display name replaces the Netatmo name everywhere on the site and in the admin; leave it empty to keep the Netatmo name."
 msgstr "Et visningsnavn erstatter Netatmo-navnet overalt på nettstedet og i administrasjonen; la feltet stå tomt for å beholde Netatmo-navnet."
 
-#: admin/views/shortcodes.php:317
+#: admin/views/shortcodes.php:318
 msgid "A fixed month as YYYY-MM. A fixed month shows no paging bar."
 msgstr "En fast måned som ÅÅÅÅ-MM. En fast måned har ingen bla-linje."
 
-#: admin/views/shortcodes.php:391
+#: admin/views/shortcodes.php:392
 msgid "A fixed range as YYYY-MM-DD, both days included. Only from runs to today, only to starts at the first reading. Turns the switcher off."
 msgstr "Et fast tidsrom som ÅÅÅÅ-MM-DD, begge dager inkludert. Bare from går til i dag, bare to starter ved første måling. Slår av velgeren."
 
@@ -484,7 +484,7 @@ msgstr "En nøkkel i spørringsstrengen godtas ikke lenger: den ville havnet i t
 msgid "A module is unreachable or has not reported to the base station for longer than the set minutes."
 msgstr "En modul er utilgjengelig eller har ikke rapportert til basestasjonen på lengre tid enn de angitte minuttene."
 
-#: admin/views/shortcodes.php:313
+#: admin/views/shortcodes.php:314
 msgid "A month in review: mean, highest and lowest temperature, rain and the strongest gust, each set against the same month in earlier years, with a headline for what stands out. Visitors page through the months with the arrows, without reloading; the address then carries ?naws_month=YYYY-MM."
 msgstr "En måned i tilbakeblikk: middeltemperatur, høyeste og laveste temperatur, regn og sterkeste vindkast, hver sammenlignet med samme måned i tidligere år, med en overskrift for det som skiller seg ut. Besøkende blar gjennom månedene med pilene uten at siden lastes på nytt; adressen får da ?naws_month=ÅÅÅÅ-MM."
 
@@ -529,11 +529,11 @@ msgstr "Access-token er utløpt – fornyes automatisk ved neste synkronisering.
 msgid "Access Token valid until: %s"
 msgstr "Token present. Access Token gyldig til: %s"
 
-#: admin/views/live-settings.php:175 includes/class-naws-admin.php:331
+#: admin/views/live-settings.php:179 includes/class-naws-admin.php:331
 msgid "Activate module"
 msgstr "Aktiver modul"
 
-#: admin/views/modules.php:32 admin/views/rest-api-docs.php:75 admin/views/shortcodes.php:645
+#: admin/views/modules.php:32 admin/views/rest-api-docs.php:75 admin/views/shortcodes.php:646
 msgid "Active"
 msgstr "Aktiv"
 
@@ -561,11 +561,11 @@ msgstr "Etter hver henting sjekker utvidelsen reglene som er slått på nedenfor
 msgid "After saving your Client ID and Secret, click the button below to authorize:"
 msgstr "Lagre Client ID og Secret, og klikk deretter på knappen under for å autorisere:"
 
-#: includes/class-naws-helpers.php:336 includes/class-naws-labels.php:397 templates/live.php:267
+#: includes/class-naws-helpers.php:327 includes/class-naws-helpers.php:409 includes/class-naws-labels.php:397 templates/live.php:274
 msgid "Air Pressure"
 msgstr "Lufttrykk"
 
-#: admin/views/shortcodes.php:643
+#: admin/views/shortcodes.php:644
 msgid "Alias"
 msgstr "Alias"
 
@@ -589,7 +589,7 @@ msgstr "Friskmelding"
 msgid "All colors have been reset to defaults."
 msgstr "Alle farger er tilbakestilt til standardverdier."
 
-#: includes/class-naws-ajax.php:450
+#: includes/class-naws-ajax.php:451
 msgid "All days migrated."
 msgstr "Alle dager migrert."
 
@@ -601,7 +601,7 @@ msgstr "Alle endepunkter er skrivebeskyttet (GET). Ingen data kan endres via API
 msgid "All endpoints are relative to this base URL. Send your API key in the X-NAWS-Key header (see Authentication below)."
 msgstr "Alle endepunkter er relative til denne basis-URL-en. Send API-nøkkelen i headeren X-NAWS-Key (se Autentisering nedenfor)."
 
-#: includes/class-naws-ajax.php:424
+#: includes/class-naws-ajax.php:425
 msgid "All past days are already migrated. Today is processed automatically at 00:01."
 msgstr "Alle tidligere dager er allerede migrert. I dag behandles automatisk kl. 00:01."
 
@@ -621,7 +621,7 @@ msgstr "Alternativ bakgrunn"
 msgid "An import is already running."
 msgstr "En import kjører allerede."
 
-#: admin/views/shortcodes.php:533
+#: admin/views/shortcodes.php:534
 msgid "Animated rain radar around the station: in Germany the Deutscher Wetterdienst (through Bright Sky, or from its map server) with the last hour and a two-hour nowcast, elsewhere RainViewer with the last two hours. Your server fetches the images and your site serves them — visitors never contact a weather service. Switch it on under Settings → Rain radar."
 msgstr "Animert nedbørsradar rundt stasjonen: i Tyskland fra Deutscher Wetterdienst (via Bright Sky, eller fra dens kartserver) med den siste timen og en totimers prognose, ellers fra RainViewer med de to siste timene. Serveren din henter bildene og nettstedet ditt leverer dem – besøkende kontakter aldri en værtjeneste. Slå det på under Innstillinger → Nedbørsradar."
 
@@ -686,11 +686,11 @@ msgstr "Per %s"
 msgid "At or above this rain rate the icon shows heavy rain instead of rain."
 msgstr "Fra denne regnmengden viser ikonet kraftig regn i stedet for regn."
 
-#: admin/views/shortcodes.php:68 admin/views/shortcodes.php:154 admin/views/shortcodes.php:220 admin/views/shortcodes.php:234
-#: admin/views/shortcodes.php:258 admin/views/shortcodes.php:279 admin/views/shortcodes.php:299 admin/views/shortcodes.php:316
-#: admin/views/shortcodes.php:360 admin/views/shortcodes.php:376 admin/views/shortcodes.php:389 admin/views/shortcodes.php:414
-#: admin/views/shortcodes.php:444 admin/views/shortcodes.php:462 admin/views/shortcodes.php:483 admin/views/shortcodes.php:515
-#: admin/views/shortcodes.php:536 admin/views/shortcodes.php:556 admin/views/shortcodes.php:610
+#: admin/views/shortcodes.php:68 admin/views/shortcodes.php:154 admin/views/shortcodes.php:221 admin/views/shortcodes.php:235
+#: admin/views/shortcodes.php:259 admin/views/shortcodes.php:280 admin/views/shortcodes.php:300 admin/views/shortcodes.php:317
+#: admin/views/shortcodes.php:361 admin/views/shortcodes.php:377 admin/views/shortcodes.php:390 admin/views/shortcodes.php:415
+#: admin/views/shortcodes.php:445 admin/views/shortcodes.php:463 admin/views/shortcodes.php:484 admin/views/shortcodes.php:516
+#: admin/views/shortcodes.php:537 admin/views/shortcodes.php:557 admin/views/shortcodes.php:611
 msgid "Attribute"
 msgstr "Attributt"
 
@@ -706,7 +706,7 @@ msgstr "Aug"
 msgid "Authentication"
 msgstr "Autentisering"
 
-#: admin/views/shortcodes.php:222
+#: admin/views/shortcodes.php:223
 msgid "Auto-refresh in seconds (0 = disabled)"
 msgstr "Automatisk oppdatering i sekunder (0 = av)"
 
@@ -754,7 +754,7 @@ msgstr "Bånd (døgnets laveste til høyeste)"
 msgid "Bar above each day"
 msgstr "Stolpe over hver dag"
 
-#: admin/views/live-settings.php:78 includes/class-naws-helpers.php:329 templates/live.php:264
+#: admin/views/live-settings.php:82 includes/class-naws-helpers.php:317 includes/class-naws-helpers.php:402 templates/live.php:271
 msgid "Base"
 msgstr "Basis"
 
@@ -770,7 +770,7 @@ msgstr "Basis-URL"
 msgid "Base colors for background, surfaces, text and borders. Applied to all shortcodes."
 msgstr "Grunnfarger for bakgrunn, overflater, tekst og rammer. Gjelder alle shortcodes."
 
-#: admin/views/import.php:33 admin/views/live-settings.php:79 includes/class-naws-helpers.php:907
+#: admin/views/import.php:33 admin/views/live-settings.php:83 includes/class-naws-helpers.php:980
 msgid "Base station (Indoor)"
 msgstr "Basestasjon (innendørs)"
 
@@ -844,8 +844,8 @@ msgstr "Bright Sky"
 msgid "CO2"
 msgstr "CO2"
 
-#: includes/class-naws-helpers.php:337 includes/class-naws-labels.php:398 templates/live.php:69 templates/live.php:88
-#: templates/live.php:268
+#: includes/class-naws-helpers.php:328 includes/class-naws-helpers.php:410 includes/class-naws-labels.php:398 templates/live.php:69
+#: templates/live.php:88 templates/live.php:275
 msgid "CO₂"
 msgstr "CO₂"
 
@@ -853,12 +853,12 @@ msgstr "CO₂"
 msgid "CO₂ Base"
 msgstr "CO₂ basis"
 
-#: admin/views/live-settings.php:69 includes/class-naws-helpers.php:91 includes/class-naws-helpers.php:887 includes/class-naws-labels.php:67
+#: admin/views/live-settings.php:73 includes/class-naws-helpers.php:91 includes/class-naws-helpers.php:960 includes/class-naws-labels.php:67
 #: includes/class-naws-labels.php:83
 msgid "CO₂ Concentration"
 msgstr "CO₂-konsentrasjon"
 
-#: admin/views/live-settings.php:86
+#: admin/views/live-settings.php:90
 msgid "CO₂ concentration"
 msgstr "CO₂-konsentrasjon"
 
@@ -903,11 +903,11 @@ msgstr "Diagramtema"
 msgid "Chart could not be rendered."
 msgstr "Diagrammet kunne ikke vises."
 
-#: admin/views/shortcodes.php:365
+#: admin/views/shortcodes.php:366
 msgid "Chart height in pixels, 200 to 900"
 msgstr "Diagrammets høyde i piksler, 200 til 900"
 
-#: admin/views/shortcodes.php:240
+#: admin/views/shortcodes.php:241
 msgid "Chart height in px"
 msgstr "Diagramhøyde i px"
 
@@ -927,7 +927,7 @@ msgstr "Velg en modul…"
 msgid "Choose an icon set for the frontend and customize colors per sensor."
 msgstr "Velg et ikonsett for frontend og tilpass fargene per sensor."
 
-#: admin/views/shortcodes.php:304
+#: admin/views/shortcodes.php:305
 msgid "Christmas Eve in earlier years"
 msgstr "Julaften i tidligere år"
 
@@ -967,7 +967,7 @@ msgstr "Client ID"
 msgid "Client Secret"
 msgstr "Client Secret"
 
-#: includes/class-naws-labels.php:242 templates/live.php:234
+#: includes/class-naws-labels.php:242 templates/live.php:241
 msgid "Close"
 msgstr "Lukk"
 
@@ -1003,7 +1003,7 @@ msgstr "Fargeskala for [naws_heatmap]. Stoppunktene er grader Celsius; verdier i
 msgid "Colour scheme"
 msgstr "Fargeskjema"
 
-#: admin/views/shortcodes.php:616
+#: admin/views/shortcodes.php:617
 msgid "Colour scheme: light, dark or transparent. Dark is the card in dark colours; transparent draws no card and takes the colours of whatever it is placed on. Anything else counts as light."
 msgstr "Fargeskjema: light, dark eller transparent. Mørk er kortet i mørke farger; gjennomsiktig tegner ikke noe kort og tar fargene fra det den står på. Alt annet regnes som lyst."
 
@@ -1035,11 +1035,11 @@ msgstr "Farger for [naws_windrose]: én klasse per Beaufort-trinn fra midten og 
 msgid "Colours of the two wind cards in [naws_live]: the compass with its rose and pointer, and the half-circle gauge for wind, gusts and the peak gust of the day. Rings, letters and ticks follow the base theme. The defaults are the colours the dashboard has always used."
 msgstr "Farger for de to vindkortene i [naws_live]: kompasset med rose og peker, og halvsirkelskalaen for vind, vindkast og dagens kraftigste vindkast. Ringer, bokstaver og streker følger grunntemaet. Standardverdiene er fargene dashbordet alltid har brukt."
 
-#: admin/views/shortcodes.php:237
+#: admin/views/shortcodes.php:238
 msgid "Comma-separated fields: temp_min, temp_max, temp_avg, pressure_avg, rain_sum"
 msgstr "Kommaseparerte felt: temp_min, temp_max, temp_avg, pressure_avg, rain_sum"
 
-#: admin/views/shortcodes.php:281
+#: admin/views/shortcodes.php:282
 msgid "Comma-separated keys to show, in that order: hottest_day, coldest_night, warmest_night, coldest_day, widest_range, warmest_month, coldest_month, wettest_day, wettest_month, longest_dry_spell, longest_wet_spell, strongest_gust, longest_frost, longest_heat_wave, longest_summer_run. Unknown keys are ignored."
 msgstr "Kommaseparerte nøkler i ønsket rekkefølge: hottest_day, coldest_night, warmest_night, coldest_day, widest_range, warmest_month, coldest_month, wettest_day, wettest_month, longest_dry_spell, longest_wet_spell, strongest_gust, longest_frost, longest_heat_wave, longest_summer_run. Ukjente nøkler blir oversett."
 
@@ -1047,19 +1047,19 @@ msgstr "Kommaseparerte nøkler i ønsket rekkefølge: hottest_day, coldest_night
 msgid "Comma-separated list of fields to return"
 msgstr "Kommaseparert liste over felt som skal returneres"
 
-#: admin/views/shortcodes.php:464 admin/views/shortcodes.php:485
+#: admin/views/shortcodes.php:465 admin/views/shortcodes.php:486
 msgid "Comma-separated parameters to filter"
 msgstr "Kommaseparerte parametere å filtrere på"
 
-#: admin/views/shortcodes.php:445
+#: admin/views/shortcodes.php:446
 msgid "Comma-separated, in the order of the tiles: Temperature, Humidity, Pressure, WindStrength, GustStrength, Rain, CO2, Noise."
 msgstr "Kommaseparert, i rekkefølgen til flisene: Temperature, Humidity, Pressure, WindStrength, GustStrength, Rain, CO2, Noise."
 
-#: admin/views/shortcodes.php:394
+#: admin/views/shortcodes.php:395
 msgid "Comma-separated: legend, summary, table. The table is always in the page for screen readers; naming it makes it visible."
 msgstr "Kommaseparert: legend, summary, table. Tabellen ligger alltid i siden for skjermlesere; nevner du den, blir den synlig."
 
-#: admin/views/shortcodes.php:502
+#: admin/views/shortcodes.php:503
 msgid "Compact info bar with calculated values (feels like, dew point) and astronomical data (rise/set, moon phase, supermoon, lunar eclipse)."
 msgstr "Kompakt infolinje med beregnede verdier (følt temperatur, duggpunkt) og astronomiske data (opp-/nedgang, månefase, supermåne, måneformørkelse)."
 
@@ -1067,7 +1067,7 @@ msgstr "Kompakt infolinje med beregnede verdier (følt temperatur, duggpunkt) og
 msgid "Compact weather widget for narrow columns. Shows the icon and outdoor temperature, rain and wind below that, then the forecast. Placed with the [naws_weather_widget] shortcode."
 msgstr "Kompakt værwidget for smale spalter. Viser ikon og utetemperatur, under det regn og vind, deretter varselet. Settes inn med kortkoden [naws_weather_widget]."
 
-#: admin/views/shortcodes.php:606
+#: admin/views/shortcodes.php:607
 msgid "Compact weather widget for sidebars"
 msgstr "Kompakt værwidget for sidefelt"
 
@@ -1160,11 +1160,11 @@ msgstr "Cron-status"
 msgid "Current Readings"
 msgstr "Nåværende målinger"
 
-#: admin/views/shortcodes.php:552
+#: admin/views/shortcodes.php:553
 msgid "Current weather as an animated icon"
 msgstr "Været akkurat nå som animert ikon"
 
-#: admin/views/shortcodes.php:520
+#: admin/views/shortcodes.php:521
 msgid "Custom title for the forecast header."
 msgstr "Egen tittel for varseloverskriften."
 
@@ -1181,7 +1181,7 @@ msgstr "DISABLE_WP_CRON er satt, men ingen cron-kall har kommet ennå – sjekk 
 msgid "DWD map server only"
 msgstr "Bare DWD-kartserveren"
 
-#: admin/views/shortcodes.php:261 includes/class-naws-shortcodes.php:332
+#: admin/views/shortcodes.php:262 includes/class-naws-shortcodes.php:332
 msgid "Daily Average Temperature"
 msgstr "Døgnmiddeltemperatur"
 
@@ -1189,7 +1189,7 @@ msgstr "Døgnmiddeltemperatur"
 msgid "Daily Evaluation"
 msgstr "Daglig oppsummering"
 
-#: admin/views/shortcodes.php:261 includes/class-naws-shortcodes.php:331
+#: admin/views/shortcodes.php:262 includes/class-naws-shortcodes.php:331
 msgid "Daily Precipitation"
 msgstr "Nedbør per døgn"
 
@@ -1242,7 +1242,7 @@ msgstr "Daglige sammendrag"
 msgid "Daily summary data (temperature, rain, pressure etc.)"
 msgstr "Daglige sammendragsdata (temperatur, nedbør, lufttrykk osv.)"
 
-#: templates/live.php:209
+#: templates/live.php:216
 msgid "Daily trend (last 24h)"
 msgstr "DAGLIG TREND (SISTE 24T)"
 
@@ -1263,7 +1263,7 @@ msgid "Data Types"
 msgstr "Datatyper"
 
 #. translators: %d: age of the data in minutes.
-#: templates/live.php:278
+#: templates/live.php:285
 msgid "Data outdated (%d min.)"
 msgstr "Data er utdaterte (%d min.)"
 
@@ -1296,7 +1296,7 @@ msgstr "Dag uten måling"
 msgid "Days"
 msgstr "Dager"
 
-#: admin/views/live-settings.php:175 includes/class-naws-admin.php:330
+#: admin/views/live-settings.php:179 includes/class-naws-admin.php:330
 msgid "Deactivate module"
 msgstr "Deaktiver modul"
 
@@ -1312,11 +1312,11 @@ msgstr "Des"
 msgid "Decimal places"
 msgstr "Desimaler"
 
-#: admin/views/rest-api-docs.php:275 admin/views/rest-api-docs.php:326 admin/views/shortcodes.php:71 admin/views/shortcodes.php:220
-#: admin/views/shortcodes.php:234 admin/views/shortcodes.php:258 admin/views/shortcodes.php:279 admin/views/shortcodes.php:299
-#: admin/views/shortcodes.php:316 admin/views/shortcodes.php:360 admin/views/shortcodes.php:376 admin/views/shortcodes.php:389
-#: admin/views/shortcodes.php:414 admin/views/shortcodes.php:444 admin/views/shortcodes.php:462 admin/views/shortcodes.php:483
-#: admin/views/shortcodes.php:517 admin/views/shortcodes.php:536 admin/views/shortcodes.php:558 admin/views/shortcodes.php:612
+#: admin/views/rest-api-docs.php:275 admin/views/rest-api-docs.php:326 admin/views/shortcodes.php:71 admin/views/shortcodes.php:221
+#: admin/views/shortcodes.php:235 admin/views/shortcodes.php:259 admin/views/shortcodes.php:280 admin/views/shortcodes.php:300
+#: admin/views/shortcodes.php:317 admin/views/shortcodes.php:361 admin/views/shortcodes.php:377 admin/views/shortcodes.php:390
+#: admin/views/shortcodes.php:415 admin/views/shortcodes.php:445 admin/views/shortcodes.php:463 admin/views/shortcodes.php:484
+#: admin/views/shortcodes.php:518 admin/views/shortcodes.php:537 admin/views/shortcodes.php:559 admin/views/shortcodes.php:613
 msgid "Default"
 msgstr "Standard"
 
@@ -1359,11 +1359,11 @@ msgstr "Rimtåke"
 
 #: admin/views/notifications.php:73 admin/views/rest-api-docs.php:168 admin/views/rest-api-docs.php:225 admin/views/rest-api-docs.php:242
 #: admin/views/rest-api-docs.php:275 admin/views/rest-api-docs.php:326 admin/views/rest-api-docs.php:533 admin/views/shortcodes.php:69
-#: admin/views/shortcodes.php:96 admin/views/shortcodes.php:155 admin/views/shortcodes.php:220 admin/views/shortcodes.php:234
-#: admin/views/shortcodes.php:258 admin/views/shortcodes.php:279 admin/views/shortcodes.php:299 admin/views/shortcodes.php:316
-#: admin/views/shortcodes.php:360 admin/views/shortcodes.php:376 admin/views/shortcodes.php:389 admin/views/shortcodes.php:414
-#: admin/views/shortcodes.php:444 admin/views/shortcodes.php:462 admin/views/shortcodes.php:483 admin/views/shortcodes.php:516
-#: admin/views/shortcodes.php:536 admin/views/shortcodes.php:557 admin/views/shortcodes.php:611
+#: admin/views/shortcodes.php:96 admin/views/shortcodes.php:155 admin/views/shortcodes.php:221 admin/views/shortcodes.php:235
+#: admin/views/shortcodes.php:259 admin/views/shortcodes.php:280 admin/views/shortcodes.php:300 admin/views/shortcodes.php:317
+#: admin/views/shortcodes.php:361 admin/views/shortcodes.php:377 admin/views/shortcodes.php:390 admin/views/shortcodes.php:415
+#: admin/views/shortcodes.php:445 admin/views/shortcodes.php:463 admin/views/shortcodes.php:484 admin/views/shortcodes.php:517
+#: admin/views/shortcodes.php:537 admin/views/shortcodes.php:558 admin/views/shortcodes.php:612
 msgid "Description"
 msgstr "Beskrivelse"
 
@@ -1379,7 +1379,7 @@ msgstr "Duggpunkt"
 msgid "Direction"
 msgstr "Retning"
 
-#: includes/class-naws-admin.php:333
+#: admin/views/live-settings.php:241 includes/class-naws-admin.php:333
 msgid "Disable 24h chart"
 msgstr "Deaktiver 24t-diagram"
 
@@ -1391,7 +1391,7 @@ msgstr "Koble fra"
 msgid "Disconnect from Netatmo?"
 msgstr "Er du sikker? Tokens vil bli slettet."
 
-#: templates/live.php:174
+#: templates/live.php:181
 msgid "Disconnected"
 msgstr "Frakoblet"
 
@@ -1408,7 +1408,7 @@ msgstr "Visningsnavn for %s"
 msgid "Displayed as default title in the live dashboard and shortcodes. Leave empty to use the WordPress site title."
 msgstr "Vises som standardtittel i live-dashbordet og kortkoder. La stå tomt for å bruke WordPress-sidetittelen."
 
-#: admin/views/shortcodes.php:511
+#: admin/views/shortcodes.php:512
 msgid "Displays a multi-day weather forecast with temperature, precipitation, wind and weather condition. The number of days and location are configurable in the plugin settings."
 msgstr "Viser et flerdagers værvarsel med temperatur, nedbør, vind og værtype. Antall dager og sted konfigureres i plugin-innstillingene."
 
@@ -1429,7 +1429,7 @@ msgstr "Last ned full sikkerhetskopi"
 msgid "Download Weather Data"
 msgstr "Last ned værdata"
 
-#: admin/views/live-settings.php:32 admin/views/live-settings.php:33
+#: admin/views/live-settings.php:36 admin/views/live-settings.php:37
 msgid "Drag to reorder, or move with the arrow keys"
 msgstr "Dra for å sortere, eller flytt med piltastene"
 
@@ -1445,7 +1445,7 @@ msgstr "Tørr dag (0 mm)"
 msgid "During night hours every second fetch is skipped, doubling the interval. The window follows the timezone configured in WordPress."
 msgstr "I nattetimene hoppes annenhver henting over, slik at intervallet dobles. Tidsvinduet følger tidssonen som er satt i WordPress."
 
-#: admin/views/shortcodes.php:560
+#: admin/views/shortcodes.php:561
 msgid "Edge length in pixels. Values below 64 are raised to 64; below that the states are no longer distinguishable."
 msgstr "Kantlengde i piksler. Verdier under 64 heves til 64; under det lar tilstandene seg ikke skille."
 
@@ -1453,7 +1453,7 @@ msgstr "Kantlengde i piksler. Verdier under 64 heves til 64; under det lar tilst
 msgid "Emoji"
 msgstr "Emoji"
 
-#: includes/class-naws-admin.php:334
+#: admin/views/live-settings.php:241 includes/class-naws-admin.php:334
 msgid "Enable 24h chart"
 msgstr "Aktiver 24t-diagram"
 
@@ -1461,7 +1461,7 @@ msgstr "Aktiver 24t-diagram"
 msgid "Enable REST API"
 msgstr "Aktiver REST API"
 
-#: admin/views/shortcodes.php:467
+#: admin/views/shortcodes.php:468
 msgid "Enable animation (true/false)"
 msgstr "Aktiver animasjon (true/false)"
 
@@ -1469,7 +1469,7 @@ msgstr "Aktiver animasjon (true/false)"
 msgid "Enable reduced polling between 23:00 and 06:00"
 msgstr "Aktiver redusert polling mellom 23:00 og 06:00"
 
-#: admin/views/live-settings.php:264
+#: admin/views/live-settings.php:361
 msgid "Enables/disables the individual charts in the <code>[naws_history]</code> widget. Pick a row up with the mouse and move it — that is the order the front end uses."
 msgstr "Aktiverer/deaktiverer de enkelte diagrammene i <code>[naws_history]</code>-widgeten. Radene kan tas tak i med musen og flyttes — det er rekkefølgen nettstedet bruker."
 
@@ -1573,7 +1573,7 @@ msgstr "Eksempel: månedsdata for 2025"
 msgid "Examples"
 msgstr "Eksempler"
 
-#: includes/class-naws-helpers.php:827
+#: includes/class-naws-helpers.php:900
 msgid "Excellent"
 msgstr "Utmerket"
 
@@ -1581,7 +1581,7 @@ msgstr "Utmerket"
 msgid "Existing Data"
 msgstr "Eksisterende data"
 
-#: templates/history.php:80 templates/live.php:217
+#: templates/history.php:80 templates/live.php:224
 msgid "Expand"
 msgstr "Utvid diagram"
 
@@ -1643,7 +1643,7 @@ msgstr "Feb"
 msgid "Fetch failing"
 msgstr "Henting feiler"
 
-#: admin/views/shortcodes.php:276
+#: admin/views/shortcodes.php:277
 msgid "Fifteen records from the daily summary — hottest day, coldest night, wettest month, longest dry spell, strongest gust and more — each with its date, as tiles or as a table."
 msgstr "Femten rekorder fra dagssammendraget — varmeste dag, kaldeste natt, våteste måned, lengste tørkeperiode, sterkeste vindkast og mer — hver med sin dato, som fliser eller som tabell."
 
@@ -1691,7 +1691,7 @@ msgstr "Varsel"
 msgid "Forecast Provider"
 msgstr "Værvarslingstjeneste"
 
-#: admin/views/shortcodes.php:614
+#: admin/views/shortcodes.php:615
 msgid "Forecast length. Only 3 or 5; other values are pulled to the nearer one."
 msgstr "Varselets lengde. Bare 3 eller 5; andre verdier trekkes til nærmeste."
 
@@ -1728,7 +1728,7 @@ msgstr "Full sikkerhetskopi"
 msgid "Full Moon"
 msgstr "Fullmåne"
 
-#: admin/views/shortcodes.php:217
+#: admin/views/shortcodes.php:218
 msgid "Full live dashboard with tiles, daily charts and wind rose. Automatic AJAX refresh."
 msgstr "Fullstendig live-dashbord med fliser, døgndiagrammer og vindrose. Automatisk oppdatering via AJAX."
 
@@ -1764,7 +1764,7 @@ msgstr "Gå til oversikt"
 msgid "Go to Settings"
 msgstr "Gå til innstillinger"
 
-#: includes/class-naws-helpers.php:828
+#: includes/class-naws-helpers.php:901
 msgid "Good"
 msgstr "God"
 
@@ -1784,11 +1784,11 @@ msgstr "Rutenett-, akse- og verktøytipsfarger for alle diagrammer."
 msgid "Grouped response"
 msgstr "Gruppert svar"
 
-#: admin/views/shortcodes.php:238
+#: admin/views/shortcodes.php:239
 msgid "Grouping: day, week, month, year"
 msgstr "Gruppering: day, week, month, year"
 
-#: admin/views/shortcodes.php:488
+#: admin/views/shortcodes.php:489
 msgid "Grouping: hour, day, week, month, year. Any other value lists single readings."
 msgstr "Gruppering: hour, day, week, month, year. Enhver annen verdi viser enkeltmålinger."
 
@@ -1800,16 +1800,16 @@ msgstr "Gruppering: raw (ingen), hour, day, week, month"
 msgid "Growing degree days"
 msgstr "Veksstgraddager"
 
-#: admin/views/live-settings.php:111 includes/class-naws-helpers.php:102 includes/class-naws-helpers.php:900 includes/class-naws-labels.php:78
+#: admin/views/live-settings.php:115 includes/class-naws-helpers.php:102 includes/class-naws-helpers.php:973 includes/class-naws-labels.php:78
 msgid "Gust Direction"
 msgstr "Vindkastretning"
 
-#: admin/views/live-settings.php:109 includes/class-naws-helpers.php:101 includes/class-naws-helpers.php:899 includes/class-naws-labels.php:76
+#: admin/views/live-settings.php:113 includes/class-naws-helpers.php:101 includes/class-naws-helpers.php:972 includes/class-naws-labels.php:76
 msgid "Gust Speed"
 msgstr "Vindkasthastighet"
 
-#: admin/views/appearance.php:40 admin/views/appearance.php:464 includes/class-naws-labels.php:403 templates/forecast.php:116
-#: templates/live.php:75 templates/live.php:273 templates/windrose.php:94
+#: admin/views/appearance.php:40 admin/views/appearance.php:464 includes/class-naws-helpers.php:333 includes/class-naws-labels.php:403
+#: templates/forecast.php:116 templates/live.php:75 templates/live.php:280 templates/windrose.php:94
 msgid "Gusts"
 msgstr "Vindkast"
 
@@ -1842,7 +1842,7 @@ msgstr "Topplinje – bakgrunn"
 msgid "Header Bar – Text"
 msgstr "Topplinje – tekst"
 
-#: admin/views/shortcodes.php:283 admin/views/shortcodes.php:301 admin/views/shortcodes.php:377 admin/views/shortcodes.php:397
+#: admin/views/shortcodes.php:284 admin/views/shortcodes.php:302 admin/views/shortcodes.php:378 admin/views/shortcodes.php:398
 msgid "Heading; an empty title=\"\" leaves it out"
 msgstr "Overskrift; en tom title=\"\" utelater den"
 
@@ -1902,11 +1902,11 @@ msgstr "Kraftige snøbyger"
 msgid "Heavy thunderstorm"
 msgstr "Kraftig tordenvær"
 
-#: admin/views/shortcodes.php:354
+#: admin/views/shortcodes.php:355
 msgid "Height"
 msgstr "Høyde"
 
-#: admin/views/shortcodes.php:538
+#: admin/views/shortcodes.php:539
 msgid "Height in px (200–1200)"
 msgstr "Høyde i px (200–1200)"
 
@@ -1923,7 +1923,7 @@ msgstr "Skjul denne meldingen"
 msgid "High %s"
 msgstr "Høyest %s"
 
-#: admin/views/shortcodes.php:239 includes/class-naws-shortcodes.php:300
+#: admin/views/shortcodes.php:240 includes/class-naws-shortcodes.php:300
 msgid "Historical Weather Data"
 msgstr "Historiske værdata"
 
@@ -1964,7 +1964,7 @@ msgstr "Hvordan dagsklasser telles."
 msgid "How many days the forecast should display (1–7). This is the default for the [naws_forecast] shortcode."
 msgstr "Hvor mange dager varselet skal vise (1–7). Dette er standard for kortkoden [naws_forecast]."
 
-#: admin/views/shortcodes.php:318
+#: admin/views/shortcodes.php:319
 msgid "How many earlier years each tile compares with, 0 to 10. 0 leaves the comparison out."
 msgstr "Hvor mange tidligere år hver flis sammenlignes med, 0 til 10. Ved 0 utelates sammenligningen."
 
@@ -1992,7 +1992,7 @@ msgstr "Isdager"
 msgid "Icon Colors"
 msgstr "Ikonfarger"
 
-#: admin/views/shortcodes.php:606
+#: admin/views/shortcodes.php:607
 msgid "Icon and outdoor temperature, rain and wind below that, then the forecast. Width adjustable between 250 and 500 pixels, with the contents scaling to match. A missing add-on module drops its value entirely. Rendered on page load and does not refresh by itself — the time in the footer shows its age."
 msgstr "Ikon og utetemperatur, under det regn og vind, deretter varselet. Bredden kan stilles mellom 250 og 500 piksler, og innholdet skalerer med. Mangler en tilleggsmodul, faller verdien bort uten erstatning. Bygges ved sidelasting og oppdateres ikke av seg selv — klokkeslettet i bunnlinjen viser alderen."
 
@@ -2090,11 +2090,11 @@ msgstr "Inaktiv"
 msgid "Individual colors for each sensor icon. These colors are also used for the tile accent bar."
 msgstr "Individuelle farger for hvert sensorikon. Disse fargene brukes også for aksentlinjen på flisene."
 
-#: admin/views/appearance.php:35 admin/views/live-settings.php:82 includes/class-naws-labels.php:64
+#: admin/views/appearance.php:35 admin/views/live-settings.php:86 includes/class-naws-labels.php:64
 msgid "Indoor Temperature"
 msgstr "Innetemperatur"
 
-#: admin/views/live-settings.php:63 includes/class-naws-helpers.php:911
+#: admin/views/live-settings.php:67 includes/class-naws-helpers.php:984
 msgid "Indoor module (NAModule4)"
 msgstr "Innendørsmodul (NAModule4)"
 
@@ -2106,11 +2106,11 @@ msgstr "Innendørsmoduler"
 msgid "Inherit the theme font"
 msgstr "Arv skriften fra temaet"
 
-#: admin/views/shortcodes.php:363
+#: admin/views/shortcodes.php:364
 msgid "Instead of from: the last 1 to 120 months"
 msgstr "I stedet for from: de siste 1 til 120 månedene"
 
-#: admin/views/shortcodes.php:231
+#: admin/views/shortcodes.php:232
 msgid "Interactive annual comparison charts for temperature, pressure and precipitation."
 msgstr "Interaktive årssammenligningsdiagrammer for temperatur, lufttrykk og nedbør."
 
@@ -2183,7 +2183,7 @@ msgstr "Siste kjøring %1$s: %2$s målinger slettet."
 msgid "Latest sensor reading per module/parameter"
 msgstr "Nyeste sensormåling per modul/parameter"
 
-#: admin/views/shortcodes.php:465
+#: admin/views/shortcodes.php:466
 msgid "Layout: grid or list"
 msgstr "Layout: grid eller list"
 
@@ -2247,13 +2247,17 @@ msgstr "Linje på mørk bakgrunn"
 msgid "List of active modules with type and capabilities"
 msgstr "Liste over aktive moduler med type og målemuligheter"
 
-#: templates/live.php:176
+#: templates/live.php:183
 msgid "Live"
 msgstr "Live"
 
-#: admin/views/live-settings.php:292
+#: admin/views/live-settings.php:267
 msgid "Live Dashboard — Card Order"
 msgstr "Live-dashbord — rekkefølge på kortene"
+
+#: admin/views/live-settings.php:318
+msgid "Live Dashboard — Chart Order"
+msgstr "Live-dashbord — rekkefølge på grafene"
 
 #: includes/class-naws-colors.php:850
 msgid "Live dashboard: wind"
@@ -2291,7 +2295,7 @@ msgstr "Forhåndsvisning — vindrose"
 msgid "Live value now"
 msgstr "Live-verdi nå"
 
-#: admin/views/live-settings.php:141
+#: admin/views/live-settings.php:145
 msgid "Live-Dashboard — Display Settings"
 msgstr "Live-dashbord — visningsinnstillinger"
 
@@ -2345,7 +2349,7 @@ msgstr "Punkter for laveste og høyeste"
 msgid "Lunar Eclipse"
 msgstr "Måneformørkelse"
 
-#: admin/views/shortcodes.php:300
+#: admin/views/shortcodes.php:301
 msgid "MM-DD or YYYY-MM-DD; the year only decides which years count as earlier. Anything else is today."
 msgstr "MM-DD eller ÅÅÅÅ-MM-DD; året avgjør bare hvilke år som regnes som tidligere. Alt annet er i dag."
 
@@ -2357,7 +2361,7 @@ msgstr "Hovedretning"
 msgid "Mainly clear"
 msgstr "Stort sett klart"
 
-#: templates/live.php:280
+#: templates/live.php:287
 msgid "Make sure the sync function is active."
 msgstr "Kontroller at synkroniseringen er aktiv."
 
@@ -2382,12 +2386,12 @@ msgstr "Mar"
 msgid "Master switch"
 msgstr "Hovedbryter"
 
-#: admin/views/appearance.php:465 templates/history.php:135 templates/live.php:274 templates/table.php:67
+#: admin/views/appearance.php:465 templates/history.php:135 templates/live.php:281 templates/table.php:67
 #: templates/windrose.php:73 templates/windrose.php:187
 msgid "Max"
 msgstr "Maks"
 
-#: includes/class-naws-database.php:1138 includes/class-naws-helpers.php:104 includes/class-naws-helpers.php:106 includes/class-naws-helpers.php:896
+#: includes/class-naws-database.php:1138 includes/class-naws-helpers.php:104 includes/class-naws-helpers.php:106 includes/class-naws-helpers.php:969
 #: includes/class-naws-labels.php:73
 msgid "Max Temperature (day)"
 msgstr "Maks. temperatur (døgn)"
@@ -2396,11 +2400,11 @@ msgstr "Maks. temperatur (døgn)"
 msgid "Max results (1–5000)"
 msgstr "Maks. antall resultater (1–5000)"
 
-#: admin/views/shortcodes.php:487
+#: admin/views/shortcodes.php:488
 msgid "Max. number of records"
 msgstr "Maks. antall poster"
 
-#: admin/views/live-settings.php:98
+#: admin/views/live-settings.php:102
 msgid "Max. temperature (day)"
 msgstr "Maks. temperatur (dag)"
 
@@ -2408,7 +2412,7 @@ msgstr "Maks. temperatur (dag)"
 msgid "Max. wind speed"
 msgstr "Maks. vindhastighet"
 
-#: admin/views/shortcodes.php:396
+#: admin/views/shortcodes.php:397
 msgid "Maximum width in pixels, 200–1200; empty fills the column up to 640 px."
 msgstr "Største bredde i piksler, 200–1200; tom fyller kolonnen opptil 640 px."
 
@@ -2448,12 +2452,12 @@ msgstr "Migrer rådata → dagsoversikt"
 msgid "Min"
 msgstr "Min"
 
-#: includes/class-naws-database.php:1137 includes/class-naws-helpers.php:103 includes/class-naws-helpers.php:105 includes/class-naws-helpers.php:895
+#: includes/class-naws-database.php:1137 includes/class-naws-helpers.php:103 includes/class-naws-helpers.php:105 includes/class-naws-helpers.php:968
 #: includes/class-naws-labels.php:70
 msgid "Min Temperature (day)"
 msgstr "Min. temperatur (døgn)"
 
-#: admin/views/live-settings.php:97
+#: admin/views/live-settings.php:101
 msgid "Min. temperature (day)"
 msgstr "Min. temperatur (dag)"
 
@@ -2465,7 +2469,7 @@ msgstr "Minimal"
 msgid "Minimum: 5 minutes. Note: Netatmo updates sensors every 5 minutes."
 msgstr "Minimum: 5 minutter. Merk: Netatmo oppdaterer sensorene hvert 5. minutt."
 
-#: admin/views/shortcodes.php:339 templates/table.php:60
+#: admin/views/shortcodes.php:340 templates/table.php:60
 msgid "Module"
 msgstr "Modul"
 
@@ -2473,7 +2477,7 @@ msgstr "Modul"
 msgid "Module ID (MAC)"
 msgstr "Modul-ID (MAC)"
 
-#: admin/views/shortcodes.php:463 admin/views/shortcodes.php:484
+#: admin/views/shortcodes.php:464 admin/views/shortcodes.php:485
 msgid "Module MAC (empty = all modules)"
 msgstr "Modul-MAC (tom = alle moduler)"
 
@@ -2497,12 +2501,12 @@ msgstr "Modul4 fuktighet"
 msgid "Module4 Temperature"
 msgstr "Modul4 temperatur"
 
-#: admin/views/dashboard.php:79 admin/views/export.php:83 admin/views/modules.php:9 admin/views/shortcodes.php:641
+#: admin/views/dashboard.php:79 admin/views/export.php:83 admin/views/modules.php:9 admin/views/shortcodes.php:642
 #: includes/class-naws-admin.php:57
 msgid "Modules"
 msgstr "Moduler"
 
-#: admin/views/live-settings.php:151
+#: admin/views/live-settings.php:155
 msgid "Modules & Sensors"
 msgstr "Moduler & sensorer"
 
@@ -2655,9 +2659,13 @@ msgstr "Ingen refresh-token – det er dette som forårsaker cron-feilen!"
 msgid "No active base station found. Under Netatmo → Modules the station (NAMain) must be active."
 msgstr "Fant ingen aktiv basestasjon. Under Netatmo → Moduler må stasjonen (NAMain) være aktiv."
 
-#: admin/views/live-settings.php:333
+#: admin/views/live-settings.php:308
 msgid "No card is switched on at the moment — turn one on above, with the modules."
 msgstr "Ingen kort er aktive nå — slå dem på øverst, sammen med modulene."
+
+#: admin/views/live-settings.php:348
+msgid "No chart is switched on at the moment — turn one on above, with the modules."
+msgstr "Ingen grafer er aktive nå — slå dem på øverst, sammen med modulene."
 
 #: includes/class-naws-forecast.php:777
 msgid "No city specified. Please enter a city in the forecast settings."
@@ -2671,7 +2679,7 @@ msgstr "Ingen data tilgjengelig ennå."
 msgid "No data for this period."
 msgstr "Ingen data for denne perioden."
 
-#: includes/class-naws-ajax.php:406
+#: includes/class-naws-ajax.php:407
 msgid "No data found in naws_readings."
 msgstr "Fant ingen data i naws_readings."
 
@@ -2683,7 +2691,7 @@ msgstr "Ingen data å eksportere. Importer historiske data først."
 msgid "No data yet"
 msgstr "Ingen data ennå"
 
-#: admin/views/live-settings.php:209
+#: admin/views/live-settings.php:213
 msgid "No data yet — module has not delivered any readings."
 msgstr "Ingen data ennå — modulen har ikke levert målinger."
 
@@ -2699,7 +2707,7 @@ msgstr "Ingen feil logget."
 msgid "No forecast data available."
 msgstr "Ingen værvarseldata tilgjengelig."
 
-#: templates/live.php:279
+#: templates/live.php:286
 msgid "No live data available."
 msgstr "Ingen live-data tilgjengelig."
 
@@ -2727,7 +2735,7 @@ msgstr "Ingen moduler å importere."
 msgid "No notifications sent yet."
 msgstr "Ingen varsler sendt ennå."
 
-#: includes/class-naws-helpers.php:793 includes/class-naws-helpers.php:818
+#: includes/class-naws-helpers.php:866 includes/class-naws-helpers.php:891
 msgid "No reading"
 msgstr "Ingen måling"
 
@@ -2739,7 +2747,7 @@ msgstr "Ingen rekord kan beregnes fra disse radene."
 msgid "No server cron job yet – WP-Cron runs when visitors open the site."
 msgstr "Ingen cron-jobb hos verten ennå – WP-Cron kjører når besøkende åpner nettstedet."
 
-#: admin/views/shortcodes.php:595
+#: admin/views/shortcodes.php:596
 msgid "No state determinable right now — neither station readings nor forecast are available. Nothing would be output."
 msgstr "Ingen tilstand kan fastslås nå — verken stasjonsmålinger eller varsel foreligger. Ingenting ville blitt vist."
 
@@ -2755,7 +2763,7 @@ msgstr "Ingen vindmålinger i denne perioden."
 msgid "Noise Base"
 msgstr "Støy basis"
 
-#: admin/views/live-settings.php:87 includes/class-naws-helpers.php:93 includes/class-naws-helpers.php:889 includes/class-naws-labels.php:68
+#: admin/views/live-settings.php:91 includes/class-naws-helpers.php:93 includes/class-naws-helpers.php:962 includes/class-naws-labels.php:68
 msgid "Noise Level"
 msgstr "Støynivå"
 
@@ -2780,7 +2788,7 @@ msgstr "Ikke planlagt"
 msgid "Not yet connected to Netatmo."
 msgstr "Ennå ikke koblet til Netatmo."
 
-#: admin/views/live-settings.php:367
+#: admin/views/live-settings.php:412
 msgid "Notes"
 msgstr "Merknader"
 
@@ -2800,11 +2808,11 @@ msgstr "Varsler er slått av. Ingen regel evalueres og ingen e-post sendes før 
 msgid "Nov"
 msgstr "Nov"
 
-#: admin/views/shortcodes.php:235
+#: admin/views/shortcodes.php:236
 msgid "Number of comparison years"
 msgstr "Antall sammenligningsår"
 
-#: admin/views/shortcodes.php:519
+#: admin/views/shortcodes.php:520
 msgid "Number of forecast days (1–7). Defaults to value from settings."
 msgstr "Antall varseldager (1–7). Standard hentes fra innstillingene."
 
@@ -2816,7 +2824,7 @@ msgstr "OAuth-feilsøking"
 msgid "Oct"
 msgstr "Okt"
 
-#: admin/views/shortcodes.php:322
+#: admin/views/shortcodes.php:323
 msgid "October 2026, fixed"
 msgstr "Oktober 2026, fast"
 
@@ -2828,7 +2836,7 @@ msgstr "Én adresse per linje. La stå tom for å bruke nettstedets administrato
 msgid "One shortcode for every computed value. The value goes in the <code>value</code> attribute — which of the other attributes apply depends on its kind (instant value, day class, sum or index); see the table below."
 msgstr "Én kortkode for alle beregnede verdier. Verdien står i attributtet <code>value</code> — hvilke av de øvrige attributtene som gjelder, avhenger av hvilken art den er (momentanverdi, dagsklasse, sum eller indeks); se tabellen under."
 
-#: admin/views/shortcodes.php:255
+#: admin/views/shortcodes.php:256
 msgid "One year of outdoor daily average temperature as a calendar grid: months down, days across, one coloured tile per day."
 msgstr "Ett år med døgnmiddeltemperatur ute som kalenderrutenett: måneder nedover, dager bortover, én farget flis per dag."
 
@@ -2844,7 +2852,7 @@ msgstr "Trengs bare når skriften din ikke står i listen over. Skriv den som i 
 msgid "Only visible to logged-in editors."
 msgstr "Bare synlig for innloggede redaktører."
 
-#: admin/views/shortcodes.php:424
+#: admin/views/shortcodes.php:425
 msgid "Only with layout=\"tile\": the name at the top of the card instead of the name of the quantity."
 msgstr "Bare med layout=\"tile\": navnet øverst på kortet i stedet for navnet på måleverdien."
 
@@ -2860,19 +2868,19 @@ msgstr "Open-Meteo (global, åpen kildekode)"
 msgid "Operation"
 msgstr "Drift"
 
-#: admin/views/shortcodes.php:364
+#: admin/views/shortcodes.php:365
 msgid "Optional heading above the chart"
 msgstr "Valgfri overskrift over diagrammet"
 
-#: admin/views/shortcodes.php:319
+#: admin/views/shortcodes.php:320
 msgid "Optional heading above the review"
 msgstr "Valgfri overskrift over tilbakeblikket"
 
-#: admin/views/shortcodes.php:489
+#: admin/views/shortcodes.php:490
 msgid "Optional table title"
 msgstr "Valgfri tabelltittel"
 
-#: admin/views/shortcodes.php:466
+#: admin/views/shortcodes.php:467
 msgid "Optional title"
 msgstr "Valgfri tittel"
 
@@ -2880,7 +2888,7 @@ msgstr "Valgfri tittel"
 msgid "Or, if curl is missing:"
 msgstr "Eller, hvis curl mangler:"
 
-#: includes/class-naws-helpers.php:328 templates/live.php:263
+#: includes/class-naws-helpers.php:316 includes/class-naws-helpers.php:401 templates/live.php:270
 msgid "Outdoor"
 msgstr "Ute"
 
@@ -2892,7 +2900,7 @@ msgstr "Utefuktighet"
 msgid "Outdoor Humidity (Annual Mean)"
 msgstr "Utendørs luftfuktighet (årsgjennomsnitt)"
 
-#: admin/views/import.php:32 admin/views/live-settings.php:92 includes/class-naws-helpers.php:908
+#: admin/views/import.php:32 admin/views/live-settings.php:96 includes/class-naws-helpers.php:981
 msgid "Outdoor Module"
 msgstr "Utendørsmodul"
 
@@ -2900,7 +2908,7 @@ msgstr "Utendørsmodul"
 msgid "Outdoor Temperature"
 msgstr "Utetemperatur"
 
-#: admin/views/live-settings.php:96 includes/class-naws-labels.php:69
+#: admin/views/live-settings.php:100 includes/class-naws-labels.php:69
 msgid "Outdoor Temperature (current)"
 msgstr "Utetemperatur (nå)"
 
@@ -2908,7 +2916,7 @@ msgstr "Utetemperatur (nå)"
 msgid "Outdoor module"
 msgstr "Utendørsmodul"
 
-#: admin/views/live-settings.php:93
+#: admin/views/live-settings.php:97
 msgid "Outdoor sensor"
 msgstr "Utendørssensor"
 
@@ -2961,11 +2969,11 @@ msgstr "Topp %s"
 msgid "Penumbral"
 msgstr "Halvskygge"
 
-#: admin/views/shortcodes.php:347
+#: admin/views/shortcodes.php:348
 msgid "Period"
 msgstr "Periode"
 
-#: admin/views/shortcodes.php:362
+#: admin/views/shortcodes.php:363
 msgid "Period as YYYY-MM or YYYY-MM-DD"
 msgstr "Periode som ÅÅÅÅ-MM eller ÅÅÅÅ-MM-DD"
 
@@ -3001,7 +3009,7 @@ msgstr "Koble til Netatmo på nytt under XTX Netatmo → Innstillinger."
 msgid "Please enter at least 30 days."
 msgstr "Skriv inn minst 30 dager."
 
-#: includes/class-naws-helpers.php:830
+#: includes/class-naws-helpers.php:903
 msgid "Poor"
 msgstr "Dårlig"
 
@@ -3013,12 +3021,12 @@ msgstr "Dårlig Wi-Fi ved basestasjonen"
 msgid "Possible values"
 msgstr "Verdier"
 
-#: includes/class-naws-helpers.php:96 includes/class-naws-helpers.php:341 includes/class-naws-helpers.php:892 includes/class-naws-labels.php:400
-#: templates/forecast.php:108 templates/live.php:270
+#: includes/class-naws-helpers.php:96 includes/class-naws-helpers.php:414 includes/class-naws-helpers.php:965 includes/class-naws-labels.php:400
+#: templates/forecast.php:108 templates/live.php:277
 msgid "Precipitation"
 msgstr "Nedbør"
 
-#: admin/views/live-settings.php:117
+#: admin/views/live-settings.php:121
 msgid "Precipitation module"
 msgstr "Nedbørsmodul"
 
@@ -3034,11 +3042,11 @@ msgstr "Lufttrykk"
 msgid "Pressure (Annual Mean)"
 msgstr "Lufttrykk"
 
-#: admin/views/live-settings.php:85 includes/class-naws-helpers.php:95 includes/class-naws-helpers.php:891 includes/class-naws-labels.php:66
+#: admin/views/live-settings.php:89 includes/class-naws-helpers.php:95 includes/class-naws-helpers.php:964 includes/class-naws-labels.php:66
 msgid "Pressure (absolute)"
 msgstr "Lufttrykk (abs.)"
 
-#: admin/views/live-settings.php:84 includes/class-naws-helpers.php:94 includes/class-naws-helpers.php:890 includes/class-naws-labels.php:65
+#: admin/views/live-settings.php:88 includes/class-naws-helpers.php:94 includes/class-naws-helpers.php:963 includes/class-naws-labels.php:65
 msgid "Pressure (relative)"
 msgstr "Lufttrykk (rel.)"
 
@@ -3068,7 +3076,7 @@ msgstr "Behandler import..."
 msgid "Purge now"
 msgstr "Rydd opp nå"
 
-#: admin/views/shortcodes.php:340
+#: admin/views/shortcodes.php:341
 msgid "Quantity"
 msgstr "Størrelse"
 
@@ -3106,11 +3114,11 @@ msgstr "Regn"
 msgid "Rain (24 h)"
 msgstr "Regn (24 t)"
 
-#: admin/views/live-settings.php:120 includes/class-naws-labels.php:79
+#: admin/views/live-settings.php:124 includes/class-naws-labels.php:79
 msgid "Rain (current)"
 msgstr "Nedbør (nå)"
 
-#: templates/live.php:79
+#: includes/class-naws-helpers.php:336 templates/live.php:79
 msgid "Rain (hourly)"
 msgstr "Nedbør (per time)"
 
@@ -3118,7 +3126,7 @@ msgstr "Nedbør (per time)"
 msgid "Rain (last hour)"
 msgstr "Regn (siste time)"
 
-#: admin/views/import.php:35 admin/views/live-settings.php:116 includes/class-naws-helpers.php:910
+#: admin/views/import.php:35 admin/views/live-settings.php:120 includes/class-naws-helpers.php:983
 msgid "Rain Gauge"
 msgstr "Regnmåler"
 
@@ -3190,7 +3198,7 @@ msgstr "Hastighetsgrense"
 msgid "Rate limit exceeded. Wait 60 seconds."
 msgstr "Hastighetsgrense overskredet. Vent 60 sekunder."
 
-#: admin/views/shortcodes.php:415
+#: admin/views/shortcodes.php:416
 msgid "Raw readings: Temperature, Humidity, Pressure, WindStrength, GustStrength, Rain, CO2, Noise. Daily summary: temp_avg, temp_min, temp_max, humidity_avg, pressure_avg, rain_sum, wind_avg, gust_max, co2_avg, noise_avg."
 msgstr "Råmålinger: Temperature, Humidity, Pressure, WindStrength, GustStrength, Rain, CO2, Noise. Døgnoversikt: temp_avg, temp_min, temp_max, humidity_avg, pressure_avg, rain_sum, wind_avg, gust_max, co2_avg, noise_avg."
 
@@ -3202,7 +3210,7 @@ msgstr "Rå sensordata med tidsrom, gruppering og filtrering"
 msgid "Readings"
 msgstr "Måleverdier"
 
-#: admin/views/shortcodes.php:213
+#: admin/views/shortcodes.php:214
 msgid "Ready-made, complete widgets with Chart.js visualizations and automatic data refresh."
 msgstr "Ferdige, komplette widgeter med Chart.js-visualiseringer og automatisk dataoppdatering."
 
@@ -3241,7 +3249,7 @@ msgstr "Rekorder"
 msgid "Records %d"
 msgstr "Rekorder %d"
 
-#: admin/views/shortcodes.php:280
+#: admin/views/shortcodes.php:281
 msgid "Records of one year only. Empty means since the first day with readings."
 msgstr "Rekorder for bare ett år. Tomt betyr siden den første dagen med målinger."
 
@@ -3398,7 +3406,7 @@ msgstr "Lagrer …"
 msgid "Second direction"
 msgstr "Nest vanligste retning"
 
-#: admin/views/live-settings.php:360
+#: admin/views/live-settings.php:405
 msgid "Seconds (default: 60)"
 msgstr "Sekunder (standard: 60)"
 
@@ -3426,11 +3434,11 @@ msgstr "Send test-e-post"
 msgid "Sep"
 msgstr "Sep"
 
-#: admin/views/shortcodes.php:336
+#: admin/views/shortcodes.php:337
 msgid "Series A"
 msgstr "Serie A"
 
-#: admin/views/shortcodes.php:336
+#: admin/views/shortcodes.php:337
 msgid "Series B"
 msgstr "Serie B"
 
@@ -3442,7 +3450,11 @@ msgstr "Sett opp en cron-jobb hos verten din (anbefalt)"
 msgid "Set up step 2 first."
 msgstr "Sett opp trinn 2 først."
 
-#: admin/views/live-settings.php:294
+#: admin/views/live-settings.php:320
+msgid "Sets the order of the 24h charts in the <code>[naws_live]</code> widget. Only charts that are switched on appear here; switch them on and off above, with the modules."
+msgstr "Bestemmer rekkefølgen 24-timersgrafene står i i <code>[naws_live]</code>-widgeten. Bare grafer som er slått på vises her; slå dem av og på øverst, sammen med modulene."
+
+#: admin/views/live-settings.php:269
 msgid "Sets the order the cards appear in within the <code>[naws_live]</code> widget. Showing and hiding them happens above, with the modules."
 msgstr "Bestemmer rekkefølgen kortene står i i <code>[naws_live]</code>-widgeten. Vis og skjul dem øverst, sammen med modulene."
 
@@ -3486,11 +3498,11 @@ msgstr "Vis"
 msgid "Show [naws_radar] and fetch its images"
 msgstr "Vis [naws_radar] og hent bildene"
 
-#: admin/views/shortcodes.php:241
+#: admin/views/shortcodes.php:242
 msgid "Show range picker (true/false)"
 msgstr "Vis tidsromvelger (true/false)"
 
-#: admin/views/shortcodes.php:262
+#: admin/views/shortcodes.php:263
 msgid "Show the colour scale below the grid (yes/no)"
 msgstr "Vis fargeskalaen under rutenettet (yes/no)"
 
@@ -3510,11 +3522,11 @@ msgstr "Vis rådata fra API-forespørselen for valgt modul"
 msgid "Show the stored days for the import period"
 msgstr "Vis lagrede dager for importperioden"
 
-#: admin/views/shortcodes.php:511
+#: admin/views/shortcodes.php:512
 msgid "Shows a weather forecast based on station location."
 msgstr "Viser et værvarsel basert på stasjonens plassering."
 
-#: admin/views/shortcodes.php:459
+#: admin/views/shortcodes.php:460
 msgid "Shows animated metric cards with the latest sensor values from all or specific modules."
 msgstr "Viser animerte målekort med de nyeste sensorverdiene fra alle eller enkelte moduler."
 
@@ -3522,7 +3534,7 @@ msgstr "Viser animerte målekort med de nyeste sensorverdiene fra alle eller enk
 msgid "Shows the current readings on another WordPress site. Paste the code into a snippet plugin (for example Code Snippets or WPCode) without the opening <?php line and let it run everywhere, or put it into the functions.php of a child theme. Then place [weather_now] on a page – in Elementor with the Shortcode widget, not the HTML widget. [weather_now module=\"Outdoor\"] shows one module only."
 msgstr "Viser de nåværende måleverdiene på et annet WordPress-nettsted. Lim inn koden i et snippet-tillegg (for eksempel Code Snippets eller WPCode) uten linjen <?php i begynnelsen, og la den kjøre overalt – eller legg den i functions.php i et barnetema. Sett deretter [weather_now] på en side – i Elementor med Shortcode-widgeten, ikke HTML-widgeten. [weather_now module=\"Ute\"] viser bare én modul."
 
-#: admin/views/shortcodes.php:552
+#: admin/views/shortcodes.php:553
 msgid "Shows the current weather state as an animated icon. Deliberately without a visible caption — the state is carried by the aria-label for screen readers. If the icon sits on the same page as the live dashboard it refreshes along with that page's polling cycle. When no state can be determined, nothing is output."
 msgstr "Viser gjeldende værtilstand som et animert ikon. Bevisst uten synlig tekst — tilstanden ligger i aria-label for skjermlesere. Står ikonet på samme side som live-dashbordet, oppdateres det sammen med dets hentesyklus. Kan ingen tilstand fastslås, vises ingenting."
 
@@ -3544,7 +3556,7 @@ msgstr "Siden %1$s · %2$s med målinger"
 msgid "Since: %s"
 msgstr "Siden: %s"
 
-#: admin/views/shortcodes.php:419
+#: admin/views/shortcodes.php:420
 msgid "Size in pixels, width 20–600 and height 10–200. Left out, the curve is 4.6 × 1.05 em and grows with the text."
 msgstr "Størrelse i piksler, bredde 20–600 og høyde 10–200. Utelatt er kurven 4,6 × 1,05 em og vokser med teksten."
 
@@ -3572,7 +3584,7 @@ msgstr "Snøbyger"
 msgid "Solid filled icons for a bolder, modern look."
 msgstr "Fylte ikoner for et dristigere, moderne utseende."
 
-#: admin/views/shortcodes.php:584 templates/forecast.php:127
+#: admin/views/shortcodes.php:585 templates/forecast.php:127
 msgid "Source"
 msgstr "Kilde: Open-Meteo.com"
 
@@ -3584,7 +3596,7 @@ msgstr "Sparkline"
 msgid "Sparklines"
 msgstr "Sparklines"
 
-#: admin/views/shortcodes.php:236
+#: admin/views/shortcodes.php:237
 msgid "Specific year(s), e.g. \"2025\" or \"2023,2025\". Empty = all available years."
 msgstr "Bestemt(e) år, f.eks. \"2025\" eller \"2023,2025\". Tom = alle tilgjengelige år."
 
@@ -3636,15 +3648,15 @@ msgstr "Stasjonspunkt"
 msgid "Station metadata, location and unit settings"
 msgstr "Stasjonsmetadata, plassering og enhetsinnstillinger"
 
-#: admin/views/live-settings.php:359
+#: admin/views/live-settings.php:404
 msgid "Station name"
 msgstr "Stasjonsnavn"
 
-#: admin/views/shortcodes.php:221
+#: admin/views/shortcodes.php:222
 msgid "Station name from Netatmo"
 msgstr "Stasjonsnavn fra Netatmo"
 
-#: admin/views/shortcodes.php:221
+#: admin/views/shortcodes.php:222
 msgid "Station title"
 msgstr "Tittel på stasjonen"
 
@@ -3750,7 +3762,7 @@ msgstr "Synkronisering fullført!"
 msgid "Syncing…"
 msgstr "Synkroniserer …"
 
-#: admin/views/shortcodes.php:480
+#: admin/views/shortcodes.php:481
 msgid "Tabular view of historical readings with configurable time period and grouping."
 msgstr "Tabellvisning av historiske målinger med konfigurerbart tidsrom og gruppering."
 
@@ -3766,11 +3778,11 @@ msgstr "Temp."
 msgid "Temp. Base"
 msgstr "Temp. basis"
 
-#: includes/class-naws-helpers.php:334 includes/class-naws-labels.php:406 templates/live.php:277
+#: includes/class-naws-helpers.php:407 includes/class-naws-labels.php:406 templates/live.php:284
 msgid "Temp. Max"
 msgstr "Temp. maks"
 
-#: includes/class-naws-helpers.php:333 includes/class-naws-labels.php:405 templates/live.php:276
+#: includes/class-naws-helpers.php:406 includes/class-naws-labels.php:405 templates/live.php:283
 msgid "Temp. Min"
 msgstr "Temp. min"
 
@@ -3778,9 +3790,9 @@ msgstr "Temp. min"
 msgid "Temp. Outdoor"
 msgstr "Temp. ute"
 
-#: admin/views/appearance.php:144 admin/views/live-settings.php:67 admin/views/settings.php:353 includes/class-naws-helpers.php:90
-#: includes/class-naws-helpers.php:332 includes/class-naws-helpers.php:339 includes/class-naws-helpers.php:886 includes/class-naws-labels.php:82
-#: includes/class-naws-labels.php:395 templates/live.php:265
+#: admin/views/appearance.php:144 admin/views/live-settings.php:71 admin/views/settings.php:353 includes/class-naws-helpers.php:90
+#: includes/class-naws-helpers.php:322 includes/class-naws-helpers.php:326 includes/class-naws-helpers.php:405 includes/class-naws-helpers.php:412
+#: includes/class-naws-helpers.php:959 includes/class-naws-labels.php:82 includes/class-naws-labels.php:395 templates/live.php:272
 msgid "Temperature"
 msgstr "Temperatur"
 
@@ -3829,7 +3841,7 @@ msgstr "Det fungerte ikke: %s"
 msgid "The 5-day forecast uses the free Open-Meteo API. Choose whether the location is determined automatically from your Netatmo station or entered manually."
 msgstr "5-dagers værvarselet bruker et gratis vær-API. Velg om posisjonen skal hentes automatisk fra Netatmo-stasjonen eller legges inn manuelt."
 
-#: admin/views/live-settings.php:153
+#: admin/views/live-settings.php:157
 msgid "The <strong>left toggle</strong> activates/deactivates the entire module. The <strong>middle toggle</strong> shows/hides the tile in the dashboard. The <strong>📈 icon</strong> toggles the 24h chart. Click the module name to expand/collapse."
 msgstr "Den <strong>venstre bryteren</strong> aktiverer/deaktiverer hele modulen. Den <strong>midtre bryteren</strong> viser/skjuler kachelen i dashbordet. <strong>📈-ikonet</strong> slår av/på 24t-diagrammet. Klikk på modulnavnet for å utvide/skjule."
 
@@ -3922,7 +3934,7 @@ msgstr "Importen kjører i bakgrunnen og henter én del omtrent hvert 3. minutt,
 msgid "The key belongs in the header so it never shows up in server logs or browser history."
 msgstr "Nøkkelen hører hjemme i hodet, slik at den aldri havner i tjenerlogger eller nettleserlogg."
 
-#: admin/views/shortcodes.php:617
+#: admin/views/shortcodes.php:618
 msgid "The last 24 hours as small curves: the temperature in the head, and tiles for humidity, pressure, wind, rain and CO2 with low and high. 1 shows them, 0 hides them."
 msgstr "De siste 24 timene som små kurver: temperaturen øverst, og fliser for luftfuktighet, lufttrykk, vind, nedbør og CO2 med laveste og høyeste. 1 viser dem, 0 skjuler dem."
 
@@ -3983,11 +3995,11 @@ msgstr "Nedbørsradaren henter nå dataene sine via Bright Sky (api.brightsky.de
 msgid "The refresh token has been revoked or expired. Cron sync is paused until reconnected. Please click \"Connect to Netatmo\" below."
 msgstr "Refresh-token er tilbakekalt eller utløpt. Cron-synkroniseringen er stanset til tilkoblingen er gjenopprettet. Klikk på \"Koble til Netatmo\" under."
 
-#: admin/views/shortcodes.php:441
+#: admin/views/shortcodes.php:442
 msgid "The sparkline tiles side by side: one card per quantity with its name, the current value, low and high of the last hours and a large curve. Without attributes, the six tiles temperature, humidity, pressure, wind, rain and CO2. The grid wraps by itself, one below the other on a phone. A quantity whose module is missing or silent is left out."
 msgstr "Sparkline-flisene side om side: ett kort per størrelse med navn, gjeldende verdi, laveste og høyeste de siste timene og en stor kurve. Uten attributter de seks flisene temperatur, luftfuktighet, lufttrykk, vind, nedbør og CO2. Rutenettet brytes av seg selv, på mobilen står flisene under hverandre. En størrelse der modulen mangler eller er stille, utelates."
 
-#: admin/views/shortcodes.php:373
+#: admin/views/shortcodes.php:374
 msgid "The sun on its arc over the station: sunrise, solar noon and sunset, the part of the day already travelled, and the sun where it stands. Below it the day length, the change since yesterday, and the year’s longest and shortest day. Computed from the station’s coordinates. No script: the sun stands where it stood when the page was built, so a page cache shows it until the cache is refreshed."
 msgstr "Solen på sin bane over stasjonen: soloppgang, middagshøyde og solnedgang, den delen av dagen som allerede er tilbakelagt, og solen der den akkurat nå står. Under det dagens lengde, endringen siden i går, og årets lengste og korteste dag. Beregnet ut fra stasjonens koordinater. Ingen skript: solen står der den sto da siden ble bygget, så en sidebuffer viser den slik helt til bufferen fornyes."
 
@@ -4011,7 +4023,7 @@ msgstr "Terskeltemperaturen summen måles mot."
 msgid "The time zone of your station differs from the time zone of this website (Settings → General). Daily values are dated in the station’s time zone. Set the website to the station’s time zone so that the days match."
 msgstr "Tidssonen til stasjonen din er forskjellig fra tidssonen til dette nettstedet (Innstillinger → Generelt). Dagsverdier dateres i stasjonens tidssone. Sett nettstedet til stasjonens tidssone slik at dagene stemmer."
 
-#: admin/views/shortcodes.php:361
+#: admin/views/shortcodes.php:362
 msgid "The two series as module:quantity. b=\"\" draws one series only."
 msgstr "De to seriene som modul:størrelse. b=\"\" tegner bare én serie."
 
@@ -4045,11 +4057,11 @@ msgstr "Skrifter fra temaet"
 msgid "Thermal sensation"
 msgstr "Termisk opplevelse"
 
-#: admin/views/shortcodes.php:637
+#: admin/views/shortcodes.php:638
 msgid "These module IDs can be used directly in shortcodes as module_id= or module=\"MAC-address\"."
 msgstr "Disse modul-ID-ene kan brukes direkte i shortcodes som module_id= eller module=\"MAC-adresse\"."
 
-#: admin/views/shortcodes.php:296
+#: admin/views/shortcodes.php:297
 msgid "This calendar day in every earlier year: low, high, mean and rain, with the day’s record marked in each column. The running year is left out."
 msgstr "Denne kalenderdagen i hvert tidligere år: laveste, høyeste, middel og nedbør, med dagens rekord markert i hver kolonne. Det pågående året er utelatt."
 
@@ -4119,19 +4131,19 @@ msgstr "Tidsmerke – tekst"
 msgid "Time of the radar image"
 msgstr "Tidspunkt for radarbildet"
 
-#: admin/views/shortcodes.php:486
+#: admin/views/shortcodes.php:487
 msgid "Time period, e.g. 24h, 7d, 30d"
 msgstr "Tidsrom, f.eks. 24h, 7d, 30d"
 
-#: admin/views/shortcodes.php:353
+#: admin/views/shortcodes.php:354
 msgid "Title"
 msgstr "Tittel"
 
-#: admin/views/shortcodes.php:239
+#: admin/views/shortcodes.php:240
 msgid "Title above the chart"
 msgstr "Tittel over diagrammet"
 
-#: admin/views/shortcodes.php:261
+#: admin/views/shortcodes.php:262
 msgid "Title above the grid"
 msgstr "Tittel over rutenettet"
 
@@ -4175,14 +4187,18 @@ msgstr "Verktøytips tittel"
 msgid "Total"
 msgstr "Total"
 
-#: admin/views/live-settings.php:122 includes/class-naws-database.php:1141 includes/class-naws-helpers.php:98 includes/class-naws-helpers.php:894
+#: admin/views/live-settings.php:126 includes/class-naws-database.php:1141 includes/class-naws-helpers.php:98 includes/class-naws-helpers.php:967
 #: includes/class-naws-labels.php:81
 msgid "Total last 24h"
 msgstr "Total siste 24t"
 
-#: admin/views/live-settings.php:121 includes/class-naws-helpers.php:97 includes/class-naws-helpers.php:893 includes/class-naws-labels.php:80
+#: admin/views/live-settings.php:125 includes/class-naws-helpers.php:97 includes/class-naws-helpers.php:966 includes/class-naws-labels.php:80
 msgid "Total last hour"
 msgstr "Total siste time"
+
+#: admin/views/live-settings.php:242
+msgid "Trend"
+msgstr "Graf"
 
 #: includes/class-naws-labels.php:104
 msgid "Tropical nights"
@@ -4196,12 +4212,12 @@ msgstr "tir"
 msgid "Tuesday"
 msgstr "tirsdag"
 
-#: admin/views/shortcodes.php:332
+#: admin/views/shortcodes.php:333
 msgid "Two daily series from any modules in one chart over months and years — indoor against outdoor humidity, one room against another, temperature against rain. Values come from the daily summary, one point per day; a gap stays a gap. Two units get an axis each. Pick the series below, copy the shortcode, and check the preview."
 msgstr "To døgnserier fra hvilke som helst moduler i ett diagram over måneder og år – luftfuktighet inne mot ute, ett rom mot et annet, temperatur mot nedbør. Verdiene kommer fra døgnoversikten, ett punkt per dag; et hull forblir et hull. To enheter får hver sin akse. Velg seriene nedenfor, kopier shortcoden og sjekk forhåndsvisningen."
 
 #: admin/views/modules.php:34 admin/views/rest-api-docs.php:225 admin/views/rest-api-docs.php:242 admin/views/rest-api-docs.php:275
-#: admin/views/rest-api-docs.php:326 admin/views/shortcodes.php:642
+#: admin/views/rest-api-docs.php:326 admin/views/shortcodes.php:643
 msgid "Type"
 msgstr "Type"
 
@@ -4209,7 +4225,7 @@ msgstr "Type"
 msgid "Ultra-thin, geometric icons for a reduced style."
 msgstr "Ultratynne, geometriske ikoner for en redusert stil."
 
-#: includes/class-naws-helpers.php:831
+#: includes/class-naws-helpers.php:904
 msgid "Unhealthy"
 msgstr "Usunt"
 
@@ -4333,7 +4349,7 @@ msgstr "Våteste måned"
 msgid "What is imported"
 msgstr "Hva importeres"
 
-#: admin/views/shortcodes.php:259
+#: admin/views/shortcodes.php:260
 msgid "What the tiles show: temp (daily average temperature) or rain (daily precipitation)"
 msgstr "Hva flisene viser: temp (døgnmiddeltemperatur) eller rain (nedbør per døgn)"
 
@@ -4349,7 +4365,7 @@ msgstr "Når det er slått på, henter denne serveren radardata fra Deutscher We
 msgid "Where do I find this?"
 msgstr "Hvor finner jeg dette?"
 
-#: admin/views/shortcodes.php:386
+#: admin/views/shortcodes.php:387
 msgid "Where the wind comes from, how often, and how hard: one ray per compass direction, its length the share of readings from there, stacked by Beaufort class from light (centre) to strong (edge). Calm sits in the hub. Below it the main directions, mean, peak and calm share, the legend, and a table for screen readers. Built from the raw ten-minute readings; the switcher offers 7, 30 and 90 days, this year and everything recorded, all rendered on the server."
 msgstr "Hvor vinden kommer fra, hvor ofte og hvor kraftig: én stråle per himmelretning, lengden er andelen målinger derfra, stablet etter Beaufort-klasse fra svak (midten) til sterk (kanten). Vindstille ligger i navet. Under: hovedretningene, middel, topp og andel vindstille, forklaringen og en tabell for skjermlesere. Bygget av ti-minutters råmålinger; velgeren tilbyr 7, 30 og 90 dager, i år og alt som er registrert, alt gjengitt på serveren."
 
@@ -4369,7 +4385,7 @@ msgstr "Hvilken stasjon som leses, med modul- eller stasjons-ID."
 msgid "Why?"
 msgstr "Hvorfor?"
 
-#: includes/class-naws-helpers.php:865 includes/class-naws-labels.php:437
+#: includes/class-naws-helpers.php:938 includes/class-naws-labels.php:437
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
@@ -4377,36 +4393,37 @@ msgstr "Wi-Fi"
 msgid "Width"
 msgstr "Bredde"
 
-#: admin/views/shortcodes.php:615
+#: admin/views/shortcodes.php:616
 msgid "Width in pixels, 250 to 500. Values outside that range are pulled to the nearer bound."
 msgstr "Bredde i piksler, 250 til 500. Verdier utenfor trekkes til nærmeste grense."
 
-#: admin/views/shortcodes.php:539
+#: admin/views/shortcodes.php:540
 msgid "Width of the map section in km (Bright Sky / DWD 50–600, RainViewer 150–1500). Applies to the longer side of the frame."
 msgstr "Bredden på kartutsnittet i km (Bright Sky / DWD 50–600, RainViewer 150–1500). Gjelder rammens lengste side."
 
-#: admin/views/shortcodes.php:537
+#: admin/views/shortcodes.php:538
 msgid "Width on the page, in px or %"
 msgstr "Bredde på siden, i px eller %"
 
-#: admin/views/appearance.php:39 admin/views/appearance.php:147 admin/views/appearance.php:463 includes/class-naws-labels.php:44
-#: includes/class-naws-labels.php:402 templates/live.php:74 templates/live.php:272 templates/windrose.php:94
+#: admin/views/appearance.php:39 admin/views/appearance.php:147 admin/views/appearance.php:463 includes/class-naws-helpers.php:332
+#: includes/class-naws-labels.php:44 includes/class-naws-labels.php:402 templates/live.php:74 templates/live.php:279
+#: templates/windrose.php:94
 msgid "Wind"
 msgstr "Vind og vindkast"
 
-#: admin/views/appearance.php:447 includes/class-naws-helpers.php:342 includes/class-naws-labels.php:401 templates/live.php:271
+#: admin/views/appearance.php:447 includes/class-naws-helpers.php:415 includes/class-naws-labels.php:401 templates/live.php:278
 msgid "Wind &amp; Gusts"
 msgstr "Vind &amp; vindkast"
 
-#: admin/views/appearance.php:414 includes/class-naws-helpers.php:343 includes/class-naws-labels.php:404 templates/live.php:275
+#: admin/views/appearance.php:414 includes/class-naws-helpers.php:416 includes/class-naws-labels.php:404 templates/live.php:282
 msgid "Wind Direction"
 msgstr "Vindretning"
 
-#: admin/views/live-settings.php:110 includes/class-naws-helpers.php:100 includes/class-naws-helpers.php:898 includes/class-naws-labels.php:77
+#: admin/views/live-settings.php:114 includes/class-naws-helpers.php:100 includes/class-naws-helpers.php:971 includes/class-naws-labels.php:77
 msgid "Wind Direction (compass)"
 msgstr "Vindretning (kompass)"
 
-#: admin/views/import.php:36 admin/views/live-settings.php:104 includes/class-naws-helpers.php:909
+#: admin/views/import.php:36 admin/views/live-settings.php:108 includes/class-naws-helpers.php:982
 msgid "Wind Gauge"
 msgstr "Vindmåler"
 
@@ -4414,7 +4431,7 @@ msgstr "Vindmåler"
 msgid "Wind Rose"
 msgstr "Vindrose"
 
-#: admin/views/live-settings.php:108 admin/views/settings.php:362 includes/class-naws-helpers.php:99 includes/class-naws-helpers.php:897
+#: admin/views/live-settings.php:112 admin/views/settings.php:362 includes/class-naws-helpers.php:99 includes/class-naws-helpers.php:970
 #: includes/class-naws-labels.php:75
 msgid "Wind Speed"
 msgstr "Vindhastighet"
@@ -4431,7 +4448,7 @@ msgstr "Vindstyrke (Beaufort)"
 msgid "Wind gauge"
 msgstr "Vindmåler"
 
-#: admin/views/live-settings.php:105
+#: admin/views/live-settings.php:109
 msgid "Wind module"
 msgstr "Vindmodul"
 
@@ -4448,15 +4465,15 @@ msgstr "Vindrose, %1$s: %2$s målinger, hovedretning %3$s (%4$s)."
 msgid "Wind, 10-minute mean"
 msgstr "Vind, 10-minutters middel"
 
-#: admin/views/shortcodes.php:417
+#: admin/views/shortcodes.php:418
 msgid "Window in days from the daily summary, 2–366. For the daily columns; 30 if left out. Not allowed with a raw reading."
 msgstr "Tidsvindu i dager fra døgnoversikten, 2–366. For døgnkolonnene; 30 hvis utelatt. Ikke tillatt med en råmåling."
 
-#: admin/views/shortcodes.php:416 admin/views/shortcodes.php:446
+#: admin/views/shortcodes.php:417 admin/views/shortcodes.php:447
 msgid "Window of raw readings in hours, 1–168."
 msgstr "Tidsvindu for råmålinger i timer, 1–168."
 
-#: admin/views/shortcodes.php:255
+#: admin/views/shortcodes.php:256
 msgid "With type=\"rain\" the same grid shows the daily precipitation, with its own colour scale and a colour of its own for dry days."
 msgstr "Med type=\"rain\" viser det samme rutenettet nedbøren per døgn, med egen fargeskala og egen farge for tørre dager."
 
@@ -4489,11 +4506,11 @@ msgstr "År %d"
 msgid "Year Comparison Palette"
 msgstr "Årssammenligningspalett"
 
-#: admin/views/live-settings.php:262
+#: admin/views/live-settings.php:359
 msgid "Year Comparison — Charts"
 msgstr "Årssammenligning — diagrammer"
 
-#: admin/views/shortcodes.php:260
+#: admin/views/shortcodes.php:261
 msgid "Year to open with. A year with no readings falls back to the current one."
 msgstr "Året kartet åpner med. Et år uten målinger faller tilbake til det inneværende."
 
@@ -4526,15 +4543,15 @@ msgstr "Zoom ut på nedbørsradaren"
 msgid "[naws_value] – Attributes"
 msgstr "[naws_value] – attributter"
 
-#: admin/views/shortcodes.php:431
+#: admin/views/shortcodes.php:432
 msgid "a card: name, current value, low and high, a large curve"
 msgstr "et kort: navn, gjeldende verdi, lavest og høyest, en stor kurve"
 
-#: admin/views/shortcodes.php:543
+#: admin/views/shortcodes.php:544
 msgid "a lower frame, closer around the station"
 msgstr "en lavere ramme, nærmere rundt stasjonen"
 
-#: admin/views/live-settings.php:195 includes/class-naws-admin.php:332
+#: admin/views/live-settings.php:199 includes/class-naws-admin.php:332
 msgid "active"
 msgstr "aktive"
 
@@ -4542,7 +4559,7 @@ msgstr "aktive"
 msgid "after 3 errors in a row"
 msgstr "etter 3 feil på rad"
 
-#: admin/views/shortcodes.php:281
+#: admin/views/shortcodes.php:282
 msgid "all"
 msgstr "alle"
 
@@ -4558,11 +4575,11 @@ msgstr "og duggpunktavstand opptil"
 msgid "as long as yesterday"
 msgstr "like lang som i går"
 
-#: admin/views/shortcodes.php:540
+#: admin/views/shortcodes.php:541
 msgid "auto (Bright Sky in Germany, RainViewer elsewhere), brightsky, dwd (DWD map server only) or rainviewer"
 msgstr "auto (Bright Sky i Tyskland, ellers RainViewer), brightsky, dwd (bare DWD-kartserveren) eller rainviewer"
 
-#: admin/views/shortcodes.php:421
+#: admin/views/shortcodes.php:422
 msgid "automatic"
 msgstr "automatisk"
 
@@ -4575,7 +4592,7 @@ msgstr "basestasjonen er stille"
 msgid "below %s"
 msgstr "under %s"
 
-#: admin/views/shortcodes.php:282
+#: admin/views/shortcodes.php:283
 msgid "cards or table"
 msgstr "fliser eller tabell"
 
@@ -4587,7 +4604,7 @@ msgstr "kaldt"
 msgid "cool"
 msgstr "kjølig"
 
-#: admin/views/shortcodes.php:260
+#: admin/views/shortcodes.php:261
 msgid "current year"
 msgstr "inneværende år"
 
@@ -4615,8 +4632,8 @@ msgstr "e.g. Berlin or 10115 Berlin"
 msgid "e.g. My Weather Station Leipzig"
 msgstr "f.eks. Værstasjon Oslo"
 
-#: admin/views/shortcodes.php:391 admin/views/shortcodes.php:396 admin/views/shortcodes.php:417 admin/views/shortcodes.php:422
-#: admin/views/shortcodes.php:424
+#: admin/views/shortcodes.php:392 admin/views/shortcodes.php:397 admin/views/shortcodes.php:418 admin/views/shortcodes.php:423
+#: admin/views/shortcodes.php:425
 msgid "empty"
 msgstr "tom"
 
@@ -4630,7 +4647,7 @@ msgstr "alt"
 msgid "everything kept (last %d days)"
 msgstr "alt som er beholdt (siste %d dager)"
 
-#: admin/views/shortcodes.php:348 admin/views/shortcodes.php:362 includes/class-naws-labels.php:302
+#: admin/views/shortcodes.php:349 admin/views/shortcodes.php:363 includes/class-naws-labels.php:302
 msgid "everything recorded"
 msgstr "alt som er registrert"
 
@@ -4642,27 +4659,27 @@ msgstr "ekstremt hett"
 msgid "failed"
 msgstr "mislyktes"
 
-#: templates/live.php:256
+#: templates/live.php:263
 msgid "falling"
 msgstr "synkende"
 
-#: admin/views/shortcodes.php:623
+#: admin/views/shortcodes.php:624
 msgid "for a dark sidebar"
 msgstr "for en mørk sidekolonne"
 
-#: admin/views/shortcodes.php:590
+#: admin/views/shortcodes.php:591
 msgid "forecast stale, last known value"
 msgstr "varselet er utdatert, siste kjente verdi"
 
-#: admin/views/shortcodes.php:349
+#: admin/views/shortcodes.php:350
 msgid "from"
 msgstr "fra"
 
-#: admin/views/shortcodes.php:418
+#: admin/views/shortcodes.php:419
 msgid "from param"
 msgstr "fra param"
 
-#: admin/views/shortcodes.php:540
+#: admin/views/shortcodes.php:541
 msgid "from the radar setting"
 msgstr "fra radarinnstillingen"
 
@@ -4692,7 +4709,7 @@ msgstr "kun indeks"
 msgid "indoor temperature, air pressure, indoor humidity"
 msgstr "temperatur inne, lufttrykk, luftfuktighet inne"
 
-#: admin/views/shortcodes.php:423
+#: admin/views/shortcodes.php:424
 msgid "inline (the curve in running text), tile (a card: name, current value, low and high, a large curve) or month (daily means with the band from low to high and rain per day, with a date axis; needs no param, days 7–366)."
 msgstr "inline (kurven i løpende tekst), tile (et kort: navn, gjeldende verdi, lavest og høyest, en stor kurve) eller month (døgnmiddel med båndet fra lavest til høyest og nedbør per døgn, med datoakse; trenger ikke param, days 7–366)."
 
@@ -4700,7 +4717,7 @@ msgstr "inline (kurven i løpende tekst), tile (et kort: navn, gjeldende verdi, 
 msgid "instant values"
 msgstr "momentanverdier"
 
-#: admin/views/shortcodes.php:564
+#: admin/views/shortcodes.php:565
 msgid "larger, e.g. as a header graphic"
 msgstr "større, f.eks. som toppgrafikk"
 
@@ -4711,15 +4728,15 @@ msgid_plural "last %d days"
 msgstr[0] "siste %d dag"
 msgstr[1] "siste %d dager"
 
-#: admin/views/shortcodes.php:317
+#: admin/views/shortcodes.php:318
 msgid "last completed month"
 msgstr "siste fullførte måned"
 
-#: admin/views/shortcodes.php:421
+#: admin/views/shortcodes.php:422
 msgid "line or bars. Bars are for rain only; left out, rain gets bars and everything else a line."
 msgstr "line eller bars. Søyler finnes bare for nedbør; utelatt får nedbør søyler og alt annet linje."
 
-#: admin/views/shortcodes.php:470
+#: admin/views/shortcodes.php:471
 msgid "list view"
 msgstr "listevisning"
 
@@ -4728,11 +4745,11 @@ msgstr "listevisning"
 msgid "longest day %1$s, shortest %2$s"
 msgstr "lengste dag %1$s, korteste %2$s"
 
-#: admin/views/shortcodes.php:422
+#: admin/views/shortcodes.php:423
 msgid "minmax: with days and temp_avg, the band between daily low and high under the line of daily means."
 msgstr "minmax: med days og temp_avg, båndet mellom døgnets laveste og høyeste under linjen for døgnmiddel."
 
-#: admin/views/shortcodes.php:350
+#: admin/views/shortcodes.php:351
 msgid "months"
 msgstr "måneder"
 
@@ -4744,7 +4761,7 @@ msgstr "ingen data"
 msgid "no fetch"
 msgstr "ingen henting"
 
-#: admin/views/shortcodes.php:342
+#: admin/views/shortcodes.php:343
 msgid "no second series"
 msgstr "ingen andre serie"
 
@@ -4752,11 +4769,11 @@ msgstr "ingen andre serie"
 msgid "no value yet"
 msgstr "ingen verdi ennå"
 
-#: admin/views/shortcodes.php:319 admin/views/shortcodes.php:364
+#: admin/views/shortcodes.php:320 admin/views/shortcodes.php:365
 msgid "none"
 msgstr "ingen"
 
-#: admin/views/shortcodes.php:420
+#: admin/views/shortcodes.php:421
 msgid "none, value (the latest value, or the rain total, after the curve) or minmax (dots on the lowest and the highest point)."
 msgstr "none, value (siste verdi eller nedbørssummen etter kurven) eller minmax (punkter på laveste og høyeste verdi)."
 
@@ -4773,29 +4790,29 @@ msgstr "nå"
 msgid "on %s"
 msgstr "den %s"
 
-#: admin/views/shortcodes.php:401
+#: admin/views/shortcodes.php:402
 msgid "one fixed summer, eight directions"
 msgstr "én fast sommer, åtte retninger"
 
-#: admin/views/shortcodes.php:402
+#: admin/views/shortcodes.php:403
 msgid "one period, the table visible, 420 px wide"
 msgstr "én periode, tabellen synlig, 420 px bred"
 
 #. translators: %s: year.
-#: admin/views/shortcodes.php:244
+#: admin/views/shortcodes.php:245
 msgid "only %s"
 msgstr "bare %s"
 
-#: admin/views/shortcodes.php:471
+#: admin/views/shortcodes.php:472
 msgid "only temperature and humidity"
 msgstr "bare temperatur og luftfuktighet"
 
 #. translators: %s: year.
-#: admin/views/shortcodes.php:266
+#: admin/views/shortcodes.php:267
 msgid "opens with %s"
 msgstr "starter med %s"
 
-#: admin/views/shortcodes.php:418
+#: admin/views/shortcodes.php:419
 msgid "outdoor, indoor, wind, rain, in-<name> or a MAC address. Left out, the module that measures the reading. Ignored with days."
 msgstr "outdoor, indoor, wind, rain, in-<name> eller en MAC-adresse. Utelatt: modulen som måler verdien. Ignoreres med days."
 
@@ -4816,19 +4833,19 @@ msgstr "behagelig"
 msgid "pleasantly cool"
 msgstr "behagelig kjølig"
 
-#: admin/views/shortcodes.php:265
+#: admin/views/shortcodes.php:266
 msgid "precipitation per day"
 msgstr "nedbør per dag"
 
-#: admin/views/shortcodes.php:246
+#: admin/views/shortcodes.php:247
 msgid "precipitation per month"
 msgstr "nedbør per måned"
 
-#: admin/views/shortcodes.php:428
+#: admin/views/shortcodes.php:429
 msgid "pressure over two days, the latest value after it"
 msgstr "lufttrykk over to dager, med siste verdi etter"
 
-#: admin/views/shortcodes.php:429
+#: admin/views/shortcodes.php:430
 msgid "rain of the last day as bars, 120 × 24 pixels"
 msgstr "nedbør det siste døgnet som søyler, 120 × 24 piksler"
 
@@ -4845,7 +4862,7 @@ msgstr "målinger fra %s"
 msgid "record for this day"
 msgstr "rekord for denne dagen"
 
-#: templates/live.php:256
+#: templates/live.php:263
 msgid "rising"
 msgstr "stigende"
 
@@ -4861,11 +4878,11 @@ msgstr "regel av"
 msgid "sent"
 msgstr "sendt"
 
-#: admin/views/shortcodes.php:621
+#: admin/views/shortcodes.php:622
 msgid "shorter, for very narrow columns"
 msgstr "kortere, for svært smale spalter"
 
-#: templates/live.php:256
+#: templates/live.php:263
 msgid "stable"
 msgstr "stabil"
 
@@ -4885,7 +4902,7 @@ msgstr "satt på vent"
 msgid "temperature (minimum, maximum, average), humidity"
 msgstr "temperatur (minimum, maksimum, gjennomsnitt), luftfuktighet"
 
-#: admin/views/shortcodes.php:427
+#: admin/views/shortcodes.php:428
 msgid "temperature of the last 24 hours, the size of a word"
 msgstr "temperatur de siste 24 timene, på størrelse med et ord"
 
@@ -4897,39 +4914,39 @@ msgstr "temperatur, luftfuktighet, CO₂, støy"
 msgid "the first reading"
 msgstr "første måling"
 
-#: admin/views/shortcodes.php:350
+#: admin/views/shortcodes.php:351
 msgid "the last"
 msgstr "de siste"
 
-#: admin/views/shortcodes.php:430
+#: admin/views/shortcodes.php:431
 msgid "the last 30 days: daily means with the band from low to high"
 msgstr "de siste 30 dagene: døgnmiddel med båndet fra laveste til høyeste"
 
-#: admin/views/shortcodes.php:432
+#: admin/views/shortcodes.php:433
 msgid "the last 32 days in one block: daily means with the band, rain per day, dates"
 msgstr "de siste 32 dagene i én blokk: døgnmiddel med bånd, nedbør per døgn, datoer"
 
-#: admin/views/shortcodes.php:323
+#: admin/views/shortcodes.php:324
 msgid "the last completed month without the comparison"
 msgstr "siste fullførte måned uten sammenligning"
 
-#: admin/views/shortcodes.php:286
+#: admin/views/shortcodes.php:287
 msgid "the records of 2025"
 msgstr "rekordene for 2025"
 
-#: admin/views/shortcodes.php:449
+#: admin/views/shortcodes.php:450
 msgid "the six tiles of the last 24 hours"
 msgstr "de seks flisene for de siste 24 timene"
 
-#: admin/views/shortcodes.php:400
+#: admin/views/shortcodes.php:401
 msgid "this year, with a Wind / Gusts switch"
 msgstr "i år, med velger Vind / Vindkast"
 
-#: admin/views/shortcodes.php:287
+#: admin/views/shortcodes.php:288
 msgid "three records as a table"
 msgstr "tre rekorder som tabell"
 
-#: admin/views/shortcodes.php:450
+#: admin/views/shortcodes.php:451
 msgid "three tiles over two days"
 msgstr "tre fliser over to døgn"
 
@@ -4938,7 +4955,7 @@ msgstr "tre fliser over to døgn"
 msgid "threshold %s"
 msgstr "terskel %s"
 
-#: admin/views/rest-api-docs.php:329 admin/views/shortcodes.php:300
+#: admin/views/rest-api-docs.php:329 admin/views/shortcodes.php:301
 msgid "today"
 msgstr "i dag"
 
@@ -4950,7 +4967,7 @@ msgstr "true = konverter til brukerens enheter (°F, inHg osv.), false = rå met
 msgid "unknown"
 msgstr "ukjent"
 
-#: admin/views/shortcodes.php:620
+#: admin/views/shortcodes.php:621
 msgid "uses the backend setting"
 msgstr "bruker innstillingen fra administrasjonen"
 
@@ -4962,11 +4979,11 @@ msgstr "svært kaldt"
 msgid "warm"
 msgstr "varmt"
 
-#: admin/views/shortcodes.php:622
+#: admin/views/shortcodes.php:623
 msgid "wider, with a larger icon and larger figures"
 msgstr "bredere, med større ikon og større tall"
 
-#: admin/views/shortcodes.php:392
+#: admin/views/shortcodes.php:393
 msgid "wind for the ten-minute mean, gust for the gusts, both for a Wind / Gusts switch."
 msgstr "wind for ti-minutters middel, gust for vindkast, both for en velger Vind / Vindkast."
 
@@ -4974,23 +4991,23 @@ msgstr "wind for ti-minutters middel, gust for vindkast, both for en velger Vind
 msgid "wind speed, gusts, wind direction (from hourly values)"
 msgstr "vindhastighet, vindkast, vindretning (fra timeverdier)"
 
-#: admin/views/shortcodes.php:624
+#: admin/views/shortcodes.php:625
 msgid "with small curves of the last 24 hours"
 msgstr "med små kurver for de siste 24 timene"
 
-#: admin/views/shortcodes.php:267
+#: admin/views/shortcodes.php:268
 msgid "without the colour scale"
 msgstr "uten fargeskala"
 
-#: admin/views/shortcodes.php:395
+#: admin/views/shortcodes.php:396
 msgid "yes or no: the buttons for 7, 30 and 90 days, this year and everything recorded. Every period is rendered on the server; the script only swaps."
 msgstr "yes eller no: knappene for 7, 30 og 90 dager, i år og alt som er registrert. Hver periode gjengis på serveren; skriptet bare bytter."
 
-#: admin/views/shortcodes.php:524
+#: admin/views/shortcodes.php:525
 msgid "→ 3 days with custom title"
 msgstr "→ 3 dager med egen tittel"
 
-#: admin/views/shortcodes.php:523
+#: admin/views/shortcodes.php:524
 msgid "→ Uses days and location from settings"
 msgstr "→ Bruker dager og sted fra innstillingene"
 
@@ -5047,7 +5064,7 @@ msgstr "✓ Kopiert"
 msgid "❌ Error."
 msgstr "❌ Feil."
 
-#: admin/views/shortcodes.php:635
+#: admin/views/shortcodes.php:636
 msgid "📡 Available Modules (current installation)"
 msgstr "📡 Tilgjengelige moduler (denne installasjonen)"
 
@@ -5059,7 +5076,7 @@ msgstr "🖥️ Live-dashbord"
 msgid "🧩 Layout Shortcodes"
 msgstr "🧩 Layout-shortcodes"
 
-#: includes/class-naws-helpers.php:821
+#: includes/class-naws-helpers.php:894
 msgctxt "a day without precipitation"
 msgid "Dry"
 msgstr "Tørt"
@@ -5094,12 +5111,13 @@ msgctxt "calc_feels_like"
 msgid "Feels like"
 msgstr "Følt temperatur"
 
-#: includes/class-naws-helpers.php:335 includes/class-naws-helpers.php:340 includes/class-naws-labels.php:396 templates/live.php:266
+#: includes/class-naws-helpers.php:323 includes/class-naws-helpers.php:408 includes/class-naws-helpers.php:413 includes/class-naws-labels.php:396
+#: templates/live.php:273
 msgctxt "card_humidity"
 msgid "Humidity"
 msgstr "Luftfuktighet"
 
-#: includes/class-naws-helpers.php:338 includes/class-naws-labels.php:399 templates/live.php:269
+#: includes/class-naws-helpers.php:329 includes/class-naws-helpers.php:411 includes/class-naws-labels.php:399 templates/live.php:276
 msgctxt "card_noise"
 msgid "Noise"
 msgstr "Støynivå"
@@ -5115,12 +5133,12 @@ msgid "Noise"
 msgstr "Støy"
 
 #. translators: %s is a clock time such as 06:12. Add a suffix if your language uses one; German renders "06:12 Uhr".
-#: includes/class-naws-helpers.php:1057
+#: includes/class-naws-helpers.php:1130
 msgctxt "clock time"
 msgid "%s"
 msgstr "%s"
 
-#: includes/class-naws-helpers.php:829
+#: includes/class-naws-helpers.php:902
 msgctxt "co2_fair"
 msgid "Fair"
 msgstr "Forhøyet"
@@ -5330,7 +5348,7 @@ msgctxt "infobar_feels_like"
 msgid "Feels like"
 msgstr "Føles som"
 
-#: admin/views/live-settings.php:353
+#: admin/views/live-settings.php:398
 msgctxt "ls_shortcode"
 msgid "Shortcode"
 msgstr "Shortcode"
@@ -5430,8 +5448,8 @@ msgctxt "notification status"
 msgid "ok"
 msgstr "ok"
 
-#: admin/views/live-settings.php:68 admin/views/live-settings.php:83 admin/views/live-settings.php:99 includes/class-naws-helpers.php:92
-#: includes/class-naws-helpers.php:888 includes/class-naws-labels.php:74
+#: admin/views/live-settings.php:72 admin/views/live-settings.php:87 admin/views/live-settings.php:103 includes/class-naws-helpers.php:92
+#: includes/class-naws-helpers.php:961 includes/class-naws-labels.php:74
 msgctxt "param_humidity"
 msgid "Humidity"
 msgstr "Luftfuktighet"
@@ -5556,11 +5574,11 @@ msgctxt "sc_calc_col_key"
 msgid "Shortcode"
 msgstr "Skrivemåte"
 
-#: admin/views/shortcodes.php:128 admin/views/shortcodes.php:226 admin/views/shortcodes.php:250 admin/views/shortcodes.php:271
-#: admin/views/shortcodes.php:291 admin/views/shortcodes.php:308 admin/views/shortcodes.php:327 admin/views/shortcodes.php:357
-#: admin/views/shortcodes.php:381 admin/views/shortcodes.php:406 admin/views/shortcodes.php:436 admin/views/shortcodes.php:454
-#: admin/views/shortcodes.php:475 admin/views/shortcodes.php:497 admin/views/shortcodes.php:506 admin/views/shortcodes.php:528
-#: admin/views/shortcodes.php:547 admin/views/shortcodes.php:601 admin/views/shortcodes.php:628 admin/views/shortcodes.php:662
+#: admin/views/shortcodes.php:128 admin/views/shortcodes.php:227 admin/views/shortcodes.php:251 admin/views/shortcodes.php:272
+#: admin/views/shortcodes.php:292 admin/views/shortcodes.php:309 admin/views/shortcodes.php:328 admin/views/shortcodes.php:358
+#: admin/views/shortcodes.php:382 admin/views/shortcodes.php:407 admin/views/shortcodes.php:437 admin/views/shortcodes.php:455
+#: admin/views/shortcodes.php:476 admin/views/shortcodes.php:498 admin/views/shortcodes.php:507 admin/views/shortcodes.php:529
+#: admin/views/shortcodes.php:548 admin/views/shortcodes.php:602 admin/views/shortcodes.php:629 admin/views/shortcodes.php:663
 #: includes/class-naws-admin.php:327
 msgctxt "sc_copy"
 msgid "Copy"
@@ -5572,27 +5590,27 @@ msgctxt "short date"
 msgid "%2$s %1$s"
 msgstr "%1$s. %2$s"
 
-#: includes/class-naws-helpers.php:861
+#: includes/class-naws-helpers.php:934
 msgctxt "signal strength"
 msgid "Excellent"
 msgstr "Svært god"
 
-#: includes/class-naws-helpers.php:859
+#: includes/class-naws-helpers.php:932
 msgctxt "signal strength"
 msgid "Fair"
 msgstr "Middels"
 
-#: includes/class-naws-helpers.php:860
+#: includes/class-naws-helpers.php:933
 msgctxt "signal strength"
 msgid "Good"
 msgstr "God"
 
-#: includes/class-naws-helpers.php:858
+#: includes/class-naws-helpers.php:931
 msgctxt "signal strength"
 msgid "Weak"
 msgstr "Svak"
 
-#: includes/class-naws-helpers.php:865
+#: includes/class-naws-helpers.php:938
 msgctxt "signal type"
 msgid "Radio"
 msgstr "Radio"

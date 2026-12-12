@@ -94,5 +94,30 @@ $naws_exp = file_get_contents( $PLUGIN . 'includes/class-naws-export.php' );
 check( 'Import-Liste kennt die Option', (bool) preg_match( "/^\s*'naws_live_chart_order',\s*$/m", $naws_exp ), true );
 check( 'Export liefert die Option', (bool) preg_match( "/'naws_live_chart_order'\s*=>\s*get_option\( 'naws_live_chart_order', \[\] \)/", $naws_exp ), true );
 
+echo "\nSichtbarkeit in der Sortierliste\n" . str_repeat( '-', 74 ) . "\n";
+check( 'alles an: sichtbar',        NAWS_Helpers::live_chart_row_hidden( 'Pressure', 'NAMain', [], [], [] ), false );
+check( 'Verlauf aus: versteckt',    NAWS_Helpers::live_chart_row_hidden( 'Pressure', 'NAMain', [], [], [ 'Pressure' ] ), true );
+check( 'Kachel aus: versteckt',     NAWS_Helpers::live_chart_row_hidden( 'Pressure', 'NAMain', [ 'Pressure' ], [], [] ), true );
+check( 'Modul aus: versteckt',      NAWS_Helpers::live_chart_row_hidden( 'Pressure', 'NAMain', [], [ 'NAMain' ], [] ), true );
+check( 'anderes Modul aus: sichtbar', NAWS_Helpers::live_chart_row_hidden( 'Pressure', 'NAMain', [], [ 'NAModule1' ], [] ), false );
+
+echo "\nEinstellungsseite\n" . str_repeat( '-', 74 ) . "\n";
+$ls = file_get_contents( $PLUGIN . 'admin/views/live-settings.php' );
+check( 'eine Verlaufsliste',              substr_count( $ls, 'naws-ls-sortable" data-order-field="live_chart_order"' ), 1 );
+check( 'Zeilen aus live_chart_defs()',    false !== strpos( $ls, 'NAWS_Helpers::live_chart_defs()' ), true );
+check( 'Sichtbarkeit ueber die Hilfe',    false !== strpos( $ls, 'NAWS_Helpers::live_chart_row_hidden(' ), true );
+check( 'Reihenfolge wird gespeichert',    false !== strpos( $ls, "nawsCollectOrder('live_chart_order')" ), true );
+check( 'Liste folgt den Schaltern',       substr_count( $ls, 'nawsSyncVerlaufListe(' ) >= 4, true );
+check( 'kein fester deutscher Tooltip',   false === strpos( $ls, 'title="24h-Verlauf' ), true );
+check( 'Symbol mit sichtbarer Beschriftung', (bool) preg_match( "/naws-ls-chart-label\"><\?php esc_html_e\( 'Trend'/", $ls ), true );
+$p_card  = strpos( $ls, 'data-order-field="live_card_order"' );
+$p_chart = strpos( $ls, 'data-order-field="live_chart_order"' );
+$p_hist  = strpos( $ls, 'data-order-field="history_chart_order"' );
+check( 'Reihenfolge: Kacheln, Verlaeufe, Jahresvergleich', $p_card < $p_chart && $p_chart < $p_hist, true );
+$p_cols_end = strpos( $ls, '</div><!-- /.naws-ls-sortcols -->' );
+check( 'Kacheln und Verlaeufe nebeneinander, Jahresvergleich darunter', $p_chart < $p_cols_end && $p_hist > $p_cols_end, true );
+$css = file_get_contents( $PLUGIN . 'assets/css/admin.css' );
+check( 'Beschriftung am Symbol gestylt',  (bool) preg_match( '/\.naws-ls-chart-label\s*\{/', $css ), true );
+
 printf( "\n  %d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );
 exit( $failed > 0 ? 1 : 0 );

@@ -1062,7 +1062,7 @@
 .naws-ls-sc-desc{margin:.55rem 0 0;font-size:.75rem;color:#5a7a8a;line-height:1.65;}
 .naws-ls-param-row{display:flex;align-items:stretch;gap:4px;}
 .naws-ls-param-row .naws-ls-toggle{flex:1;}
-.naws-ls-chart-toggle{flex-shrink:0;width:34px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:7px;cursor:pointer;color:#b0b8c1;transition:background .13s,color .13s,border-color .13s;user-select:none;}
+.naws-ls-chart-toggle{flex-shrink:0;min-width:34px;gap:4px;padding:0 7px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:7px;cursor:pointer;color:#b0b8c1;transition:background .13s,color .13s,border-color .13s;user-select:none;}
 .naws-ls-chart-toggle:hover{background:#f0f6ff;border-color:#c7ddf5;color:#2271b1;}
 .naws-ls-chart-toggle.is-on{background:#edf7f0;border-color:#a7dfc0;color:#1a7a50;}
 .naws-ls-chart-toggle.is-off{opacity:.5;}
@@ -1084,6 +1084,8 @@
    als dreissig Zeilen am Stueck. */
 @media(max-width:1000px){.naws-ls-sortcols{grid-template-columns:1fr;}}
 .naws-ls-sortcol{min-width:0;}
+.naws-ls-sortfull{margin-top:.6rem;}
+.naws-ls-chart-label{font-size:11px;font-weight:600;line-height:1;}
 .naws-ls-sortcol .naws-section-label{margin-top:1.4rem;}
 
 /* Sortierbare Zeilen: die ganze Zeile laesst sich anfassen, die sechs Punkte

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: XTX Integration for Netatmo\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/xtx-integration-for-netatmo\n"
-"POT-Creation-Date: 2026-12-12 09:43+0000\n"
+"POT-Creation-Date: 2026-12-12 10:03+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -47,7 +47,7 @@ msgid "%1$d km, %2$s, last shown %3$s, %4$s"
 msgstr ""
 
 #. translators: 1: number of modules, 2: error messages.
-#: includes/class-naws-ajax.php:844
+#: includes/class-naws-ajax.php:845
 msgid "%1$d module processed — errors: %2$s"
 msgid_plural "%1$d modules processed — errors: %2$s"
 msgstr[0] ""
@@ -225,7 +225,7 @@ msgid "%d min"
 msgstr ""
 
 #. translators: %d: number of modules.
-#: includes/class-naws-ajax.php:842
+#: includes/class-naws-ajax.php:843
 msgid "%d module processed."
 msgid_plural "%d modules processed."
 msgstr[0] ""
@@ -262,7 +262,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of forecast days.
-#: admin/views/shortcodes.php:520 includes/class-naws-shortcodes.php:763 templates/forecast.php:14
+#: admin/views/shortcodes.php:521 includes/class-naws-shortcodes.php:763 templates/forecast.php:14
 msgid "%d-Day Forecast"
 msgstr ""
 
@@ -304,7 +304,7 @@ msgid "%s shorter than yesterday"
 msgstr ""
 
 #. translators: %s is a temperature that already carries its unit, e.g. "6 °C".
-#: includes/class-naws-helpers.php:800
+#: includes/class-naws-helpers.php:873
 msgid "%s · computed from min and max"
 msgstr ""
 
@@ -362,7 +362,7 @@ msgstr ""
 msgid "15 °C"
 msgstr ""
 
-#: admin/views/shortcodes.php:393
+#: admin/views/shortcodes.php:394
 msgid "16 directions (N, NNE, NE …) or 8 (N, NE, E …)."
 msgstr ""
 
@@ -390,7 +390,7 @@ msgstr ""
 msgid "3 days"
 msgstr ""
 
-#: admin/views/shortcodes.php:493
+#: admin/views/shortcodes.php:494
 msgid "30 days, two readings only"
 msgstr ""
 
@@ -418,15 +418,15 @@ msgstr ""
 msgid "5 °C"
 msgstr ""
 
-#: admin/views/shortcodes.php:492
+#: admin/views/shortcodes.php:493
 msgid "7 days, one row per day"
 msgstr ""
 
-#: admin/views/shortcodes.php:390
+#: admin/views/shortcodes.php:391
 msgid "7d, 30d, 90d or any number of days with a d; year for the running calendar year; all for everything recorded. Ignored when from or to is set."
 msgstr ""
 
-#: admin/views/shortcodes.php:563
+#: admin/views/shortcodes.php:564
 msgid "96 px, centred"
 msgstr ""
 
@@ -434,15 +434,15 @@ msgstr ""
 msgid "<code>naws_daily_summary</code> is empty – ready for the import."
 msgstr ""
 
-#: admin/views/live-settings.php:371
+#: admin/views/live-settings.php:416
 msgid "<strong>Module toggle (left):</strong> Hides the entire module. Individual settings are preserved."
 msgstr ""
 
-#: admin/views/live-settings.php:372
+#: admin/views/live-settings.php:417
 msgid "<strong>Sensor toggle (right):</strong> Hides individual readings."
 msgstr ""
 
-#: admin/views/live-settings.php:373
+#: admin/views/live-settings.php:418
 msgid "<strong>Wind gauge:</strong> Wind, gusts and compass are always displayed as a unit."
 msgstr ""
 
@@ -450,7 +450,7 @@ msgstr ""
 msgid "A backoff kicks in automatically on trouble: after 3 consecutive errors the interval doubles (up to 120 minutes) and resets on the first success. This applies whether or not night mode is on."
 msgstr ""
 
-#: admin/views/shortcodes.php:411
+#: admin/views/shortcodes.php:412
 msgid "A curve the size of a word: how a reading got to where it is, drawn next to the number in running text. The raw readings of the last hours, or a column of the daily summary with the band between daily low and high; rain as bars. Rendered on the server as SVG; hovering shows time and value. Colours on the Appearance page, tab Sparkline."
 msgstr ""
 
@@ -466,11 +466,11 @@ msgstr ""
 msgid "A display name replaces the Netatmo name everywhere on the site and in the admin; leave it empty to keep the Netatmo name."
 msgstr ""
 
-#: admin/views/shortcodes.php:317
+#: admin/views/shortcodes.php:318
 msgid "A fixed month as YYYY-MM. A fixed month shows no paging bar."
 msgstr ""
 
-#: admin/views/shortcodes.php:391
+#: admin/views/shortcodes.php:392
 msgid "A fixed range as YYYY-MM-DD, both days included. Only from runs to today, only to starts at the first reading. Turns the switcher off."
 msgstr ""
 
@@ -486,7 +486,7 @@ msgstr ""
 msgid "A module is unreachable or has not reported to the base station for longer than the set minutes."
 msgstr ""
 
-#: admin/views/shortcodes.php:313
+#: admin/views/shortcodes.php:314
 msgid "A month in review: mean, highest and lowest temperature, rain and the strongest gust, each set against the same month in earlier years, with a headline for what stands out. Visitors page through the months with the arrows, without reloading; the address then carries ?naws_month=YYYY-MM."
 msgstr ""
 
@@ -531,11 +531,11 @@ msgstr ""
 msgid "Access Token valid until: %s"
 msgstr ""
 
-#: admin/views/live-settings.php:175 includes/class-naws-admin.php:331
+#: admin/views/live-settings.php:179 includes/class-naws-admin.php:331
 msgid "Activate module"
 msgstr ""
 
-#: admin/views/modules.php:32 admin/views/rest-api-docs.php:75 admin/views/shortcodes.php:645
+#: admin/views/modules.php:32 admin/views/rest-api-docs.php:75 admin/views/shortcodes.php:646
 msgid "Active"
 msgstr ""
 
@@ -563,11 +563,11 @@ msgstr ""
 msgid "After saving your Client ID and Secret, click the button below to authorize:"
 msgstr ""
 
-#: includes/class-naws-helpers.php:336 includes/class-naws-labels.php:397 templates/live.php:267
+#: includes/class-naws-helpers.php:327 includes/class-naws-helpers.php:409 includes/class-naws-labels.php:397 templates/live.php:274
 msgid "Air Pressure"
 msgstr ""
 
-#: admin/views/shortcodes.php:643
+#: admin/views/shortcodes.php:644
 msgid "Alias"
 msgstr ""
 
@@ -591,7 +591,7 @@ msgstr ""
 msgid "All colors have been reset to defaults."
 msgstr ""
 
-#: includes/class-naws-ajax.php:450
+#: includes/class-naws-ajax.php:451
 msgid "All days migrated."
 msgstr ""
 
@@ -603,7 +603,7 @@ msgstr ""
 msgid "All endpoints are relative to this base URL. Send your API key in the X-NAWS-Key header (see Authentication below)."
 msgstr ""
 
-#: includes/class-naws-ajax.php:424
+#: includes/class-naws-ajax.php:425
 msgid "All past days are already migrated. Today is processed automatically at 00:01."
 msgstr ""
 
@@ -623,7 +623,7 @@ msgstr ""
 msgid "An import is already running."
 msgstr ""
 
-#: admin/views/shortcodes.php:533
+#: admin/views/shortcodes.php:534
 msgid "Animated rain radar around the station: in Germany the Deutscher Wetterdienst (through Bright Sky, or from its map server) with the last hour and a two-hour nowcast, elsewhere RainViewer with the last two hours. Your server fetches the images and your site serves them — visitors never contact a weather service. Switch it on under Settings → Rain radar."
 msgstr ""
 
@@ -688,11 +688,11 @@ msgstr ""
 msgid "At or above this rain rate the icon shows heavy rain instead of rain."
 msgstr ""
 
-#: admin/views/shortcodes.php:68 admin/views/shortcodes.php:154 admin/views/shortcodes.php:220 admin/views/shortcodes.php:234
-#: admin/views/shortcodes.php:258 admin/views/shortcodes.php:279 admin/views/shortcodes.php:299 admin/views/shortcodes.php:316
-#: admin/views/shortcodes.php:360 admin/views/shortcodes.php:376 admin/views/shortcodes.php:389 admin/views/shortcodes.php:414
-#: admin/views/shortcodes.php:444 admin/views/shortcodes.php:462 admin/views/shortcodes.php:483 admin/views/shortcodes.php:515
-#: admin/views/shortcodes.php:536 admin/views/shortcodes.php:556 admin/views/shortcodes.php:610
+#: admin/views/shortcodes.php:68 admin/views/shortcodes.php:154 admin/views/shortcodes.php:221 admin/views/shortcodes.php:235
+#: admin/views/shortcodes.php:259 admin/views/shortcodes.php:280 admin/views/shortcodes.php:300 admin/views/shortcodes.php:317
+#: admin/views/shortcodes.php:361 admin/views/shortcodes.php:377 admin/views/shortcodes.php:390 admin/views/shortcodes.php:415
+#: admin/views/shortcodes.php:445 admin/views/shortcodes.php:463 admin/views/shortcodes.php:484 admin/views/shortcodes.php:516
+#: admin/views/shortcodes.php:537 admin/views/shortcodes.php:557 admin/views/shortcodes.php:611
 msgid "Attribute"
 msgstr ""
 
@@ -708,7 +708,7 @@ msgstr ""
 msgid "Authentication"
 msgstr ""
 
-#: admin/views/shortcodes.php:222
+#: admin/views/shortcodes.php:223
 msgid "Auto-refresh in seconds (0 = disabled)"
 msgstr ""
 
@@ -756,7 +756,7 @@ msgstr ""
 msgid "Bar above each day"
 msgstr ""
 
-#: admin/views/live-settings.php:78 includes/class-naws-helpers.php:329 templates/live.php:264
+#: admin/views/live-settings.php:82 includes/class-naws-helpers.php:317 includes/class-naws-helpers.php:402 templates/live.php:271
 msgid "Base"
 msgstr ""
 
@@ -772,7 +772,7 @@ msgstr ""
 msgid "Base colors for background, surfaces, text and borders. Applied to all shortcodes."
 msgstr ""
 
-#: admin/views/import.php:33 admin/views/live-settings.php:79 includes/class-naws-helpers.php:907
+#: admin/views/import.php:33 admin/views/live-settings.php:83 includes/class-naws-helpers.php:980
 msgid "Base station (Indoor)"
 msgstr ""
 
@@ -846,8 +846,8 @@ msgstr ""
 msgid "CO2"
 msgstr ""
 
-#: includes/class-naws-helpers.php:337 includes/class-naws-labels.php:398 templates/live.php:69 templates/live.php:88
-#: templates/live.php:268
+#: includes/class-naws-helpers.php:328 includes/class-naws-helpers.php:410 includes/class-naws-labels.php:398 templates/live.php:69
+#: templates/live.php:88 templates/live.php:275
 msgid "CO₂"
 msgstr ""
 
@@ -855,12 +855,12 @@ msgstr ""
 msgid "CO₂ Base"
 msgstr ""
 
-#: admin/views/live-settings.php:69 includes/class-naws-helpers.php:91 includes/class-naws-helpers.php:887 includes/class-naws-labels.php:67
+#: admin/views/live-settings.php:73 includes/class-naws-helpers.php:91 includes/class-naws-helpers.php:960 includes/class-naws-labels.php:67
 #: includes/class-naws-labels.php:83
 msgid "CO₂ Concentration"
 msgstr ""
 
-#: admin/views/live-settings.php:86
+#: admin/views/live-settings.php:90
 msgid "CO₂ concentration"
 msgstr ""
 
@@ -905,11 +905,11 @@ msgstr ""
 msgid "Chart could not be rendered."
 msgstr ""
 
-#: admin/views/shortcodes.php:365
+#: admin/views/shortcodes.php:366
 msgid "Chart height in pixels, 200 to 900"
 msgstr ""
 
-#: admin/views/shortcodes.php:240
+#: admin/views/shortcodes.php:241
 msgid "Chart height in px"
 msgstr ""
 
@@ -929,7 +929,7 @@ msgstr ""
 msgid "Choose an icon set for the frontend and customize colors per sensor."
 msgstr ""
 
-#: admin/views/shortcodes.php:304
+#: admin/views/shortcodes.php:305
 msgid "Christmas Eve in earlier years"
 msgstr ""
 
@@ -969,7 +969,7 @@ msgstr ""
 msgid "Client Secret"
 msgstr ""
 
-#: includes/class-naws-labels.php:242 templates/live.php:234
+#: includes/class-naws-labels.php:242 templates/live.php:241
 msgid "Close"
 msgstr ""
 
@@ -1005,7 +1005,7 @@ msgstr ""
 msgid "Colour scheme"
 msgstr ""
 
-#: admin/views/shortcodes.php:616
+#: admin/views/shortcodes.php:617
 msgid "Colour scheme: light, dark or transparent. Dark is the card in dark colours; transparent draws no card and takes the colours of whatever it is placed on. Anything else counts as light."
 msgstr ""
 
@@ -1037,11 +1037,11 @@ msgstr ""
 msgid "Colours of the two wind cards in [naws_live]: the compass with its rose and pointer, and the half-circle gauge for wind, gusts and the peak gust of the day. Rings, letters and ticks follow the base theme. The defaults are the colours the dashboard has always used."
 msgstr ""
 
-#: admin/views/shortcodes.php:237
+#: admin/views/shortcodes.php:238
 msgid "Comma-separated fields: temp_min, temp_max, temp_avg, pressure_avg, rain_sum"
 msgstr ""
 
-#: admin/views/shortcodes.php:281
+#: admin/views/shortcodes.php:282
 msgid "Comma-separated keys to show, in that order: hottest_day, coldest_night, warmest_night, coldest_day, widest_range, warmest_month, coldest_month, wettest_day, wettest_month, longest_dry_spell, longest_wet_spell, strongest_gust, longest_frost, longest_heat_wave, longest_summer_run. Unknown keys are ignored."
 msgstr ""
 
@@ -1049,19 +1049,19 @@ msgstr ""
 msgid "Comma-separated list of fields to return"
 msgstr ""
 
-#: admin/views/shortcodes.php:464 admin/views/shortcodes.php:485
+#: admin/views/shortcodes.php:465 admin/views/shortcodes.php:486
 msgid "Comma-separated parameters to filter"
 msgstr ""
 
-#: admin/views/shortcodes.php:445
+#: admin/views/shortcodes.php:446
 msgid "Comma-separated, in the order of the tiles: Temperature, Humidity, Pressure, WindStrength, GustStrength, Rain, CO2, Noise."
 msgstr ""
 
-#: admin/views/shortcodes.php:394
+#: admin/views/shortcodes.php:395
 msgid "Comma-separated: legend, summary, table. The table is always in the page for screen readers; naming it makes it visible."
 msgstr ""
 
-#: admin/views/shortcodes.php:502
+#: admin/views/shortcodes.php:503
 msgid "Compact info bar with calculated values (feels like, dew point) and astronomical data (rise/set, moon phase, supermoon, lunar eclipse)."
 msgstr ""
 
@@ -1069,7 +1069,7 @@ msgstr ""
 msgid "Compact weather widget for narrow columns. Shows the icon and outdoor temperature, rain and wind below that, then the forecast. Placed with the [naws_weather_widget] shortcode."
 msgstr ""
 
-#: admin/views/shortcodes.php:606
+#: admin/views/shortcodes.php:607
 msgid "Compact weather widget for sidebars"
 msgstr ""
 
@@ -1162,11 +1162,11 @@ msgstr ""
 msgid "Current Readings"
 msgstr ""
 
-#: admin/views/shortcodes.php:552
+#: admin/views/shortcodes.php:553
 msgid "Current weather as an animated icon"
 msgstr ""
 
-#: admin/views/shortcodes.php:520
+#: admin/views/shortcodes.php:521
 msgid "Custom title for the forecast header."
 msgstr ""
 
@@ -1183,7 +1183,7 @@ msgstr ""
 msgid "DWD map server only"
 msgstr ""
 
-#: admin/views/shortcodes.php:261 includes/class-naws-shortcodes.php:332
+#: admin/views/shortcodes.php:262 includes/class-naws-shortcodes.php:332
 msgid "Daily Average Temperature"
 msgstr ""
 
@@ -1191,7 +1191,7 @@ msgstr ""
 msgid "Daily Evaluation"
 msgstr ""
 
-#: admin/views/shortcodes.php:261 includes/class-naws-shortcodes.php:331
+#: admin/views/shortcodes.php:262 includes/class-naws-shortcodes.php:331
 msgid "Daily Precipitation"
 msgstr ""
 
@@ -1244,7 +1244,7 @@ msgstr ""
 msgid "Daily summary data (temperature, rain, pressure etc.)"
 msgstr ""
 
-#: templates/live.php:209
+#: templates/live.php:216
 msgid "Daily trend (last 24h)"
 msgstr ""
 
@@ -1265,7 +1265,7 @@ msgid "Data Types"
 msgstr ""
 
 #. translators: %d: age of the data in minutes.
-#: templates/live.php:278
+#: templates/live.php:285
 msgid "Data outdated (%d min.)"
 msgstr ""
 
@@ -1298,7 +1298,7 @@ msgstr ""
 msgid "Days"
 msgstr ""
 
-#: admin/views/live-settings.php:175 includes/class-naws-admin.php:330
+#: admin/views/live-settings.php:179 includes/class-naws-admin.php:330
 msgid "Deactivate module"
 msgstr ""
 
@@ -1314,11 +1314,11 @@ msgstr ""
 msgid "Decimal places"
 msgstr ""
 
-#: admin/views/rest-api-docs.php:275 admin/views/rest-api-docs.php:326 admin/views/shortcodes.php:71 admin/views/shortcodes.php:220
-#: admin/views/shortcodes.php:234 admin/views/shortcodes.php:258 admin/views/shortcodes.php:279 admin/views/shortcodes.php:299
-#: admin/views/shortcodes.php:316 admin/views/shortcodes.php:360 admin/views/shortcodes.php:376 admin/views/shortcodes.php:389
-#: admin/views/shortcodes.php:414 admin/views/shortcodes.php:444 admin/views/shortcodes.php:462 admin/views/shortcodes.php:483
-#: admin/views/shortcodes.php:517 admin/views/shortcodes.php:536 admin/views/shortcodes.php:558 admin/views/shortcodes.php:612
+#: admin/views/rest-api-docs.php:275 admin/views/rest-api-docs.php:326 admin/views/shortcodes.php:71 admin/views/shortcodes.php:221
+#: admin/views/shortcodes.php:235 admin/views/shortcodes.php:259 admin/views/shortcodes.php:280 admin/views/shortcodes.php:300
+#: admin/views/shortcodes.php:317 admin/views/shortcodes.php:361 admin/views/shortcodes.php:377 admin/views/shortcodes.php:390
+#: admin/views/shortcodes.php:415 admin/views/shortcodes.php:445 admin/views/shortcodes.php:463 admin/views/shortcodes.php:484
+#: admin/views/shortcodes.php:518 admin/views/shortcodes.php:537 admin/views/shortcodes.php:559 admin/views/shortcodes.php:613
 msgid "Default"
 msgstr ""
 
@@ -1361,11 +1361,11 @@ msgstr ""
 
 #: admin/views/notifications.php:73 admin/views/rest-api-docs.php:168 admin/views/rest-api-docs.php:225 admin/views/rest-api-docs.php:242
 #: admin/views/rest-api-docs.php:275 admin/views/rest-api-docs.php:326 admin/views/rest-api-docs.php:533 admin/views/shortcodes.php:69
-#: admin/views/shortcodes.php:96 admin/views/shortcodes.php:155 admin/views/shortcodes.php:220 admin/views/shortcodes.php:234
-#: admin/views/shortcodes.php:258 admin/views/shortcodes.php:279 admin/views/shortcodes.php:299 admin/views/shortcodes.php:316
-#: admin/views/shortcodes.php:360 admin/views/shortcodes.php:376 admin/views/shortcodes.php:389 admin/views/shortcodes.php:414
-#: admin/views/shortcodes.php:444 admin/views/shortcodes.php:462 admin/views/shortcodes.php:483 admin/views/shortcodes.php:516
-#: admin/views/shortcodes.php:536 admin/views/shortcodes.php:557 admin/views/shortcodes.php:611
+#: admin/views/shortcodes.php:96 admin/views/shortcodes.php:155 admin/views/shortcodes.php:221 admin/views/shortcodes.php:235
+#: admin/views/shortcodes.php:259 admin/views/shortcodes.php:280 admin/views/shortcodes.php:300 admin/views/shortcodes.php:317
+#: admin/views/shortcodes.php:361 admin/views/shortcodes.php:377 admin/views/shortcodes.php:390 admin/views/shortcodes.php:415
+#: admin/views/shortcodes.php:445 admin/views/shortcodes.php:463 admin/views/shortcodes.php:484 admin/views/shortcodes.php:517
+#: admin/views/shortcodes.php:537 admin/views/shortcodes.php:558 admin/views/shortcodes.php:612
 msgid "Description"
 msgstr ""
 
@@ -1381,7 +1381,7 @@ msgstr ""
 msgid "Direction"
 msgstr ""
 
-#: includes/class-naws-admin.php:333
+#: admin/views/live-settings.php:241 includes/class-naws-admin.php:333
 msgid "Disable 24h chart"
 msgstr ""
 
@@ -1393,7 +1393,7 @@ msgstr ""
 msgid "Disconnect from Netatmo?"
 msgstr ""
 
-#: templates/live.php:174
+#: templates/live.php:181
 msgid "Disconnected"
 msgstr ""
 
@@ -1410,7 +1410,7 @@ msgstr ""
 msgid "Displayed as default title in the live dashboard and shortcodes. Leave empty to use the WordPress site title."
 msgstr ""
 
-#: admin/views/shortcodes.php:511
+#: admin/views/shortcodes.php:512
 msgid "Displays a multi-day weather forecast with temperature, precipitation, wind and weather condition. The number of days and location are configurable in the plugin settings."
 msgstr ""
 
@@ -1431,7 +1431,7 @@ msgstr ""
 msgid "Download Weather Data"
 msgstr ""
 
-#: admin/views/live-settings.php:32 admin/views/live-settings.php:33
+#: admin/views/live-settings.php:36 admin/views/live-settings.php:37
 msgid "Drag to reorder, or move with the arrow keys"
 msgstr ""
 
@@ -1447,7 +1447,7 @@ msgstr ""
 msgid "During night hours every second fetch is skipped, doubling the interval. The window follows the timezone configured in WordPress."
 msgstr ""
 
-#: admin/views/shortcodes.php:560
+#: admin/views/shortcodes.php:561
 msgid "Edge length in pixels. Values below 64 are raised to 64; below that the states are no longer distinguishable."
 msgstr ""
 
@@ -1455,7 +1455,7 @@ msgstr ""
 msgid "Emoji"
 msgstr ""
 
-#: includes/class-naws-admin.php:334
+#: admin/views/live-settings.php:241 includes/class-naws-admin.php:334
 msgid "Enable 24h chart"
 msgstr ""
 
@@ -1463,7 +1463,7 @@ msgstr ""
 msgid "Enable REST API"
 msgstr ""
 
-#: admin/views/shortcodes.php:467
+#: admin/views/shortcodes.php:468
 msgid "Enable animation (true/false)"
 msgstr ""
 
@@ -1471,7 +1471,7 @@ msgstr ""
 msgid "Enable reduced polling between 23:00 and 06:00"
 msgstr ""
 
-#: admin/views/live-settings.php:264
+#: admin/views/live-settings.php:361
 msgid "Enables/disables the individual charts in the <code>[naws_history]</code> widget. Pick a row up with the mouse and move it — that is the order the front end uses."
 msgstr ""
 
@@ -1575,7 +1575,7 @@ msgstr ""
 msgid "Examples"
 msgstr ""
 
-#: includes/class-naws-helpers.php:827
+#: includes/class-naws-helpers.php:900
 msgid "Excellent"
 msgstr ""
 
@@ -1583,7 +1583,7 @@ msgstr ""
 msgid "Existing Data"
 msgstr ""
 
-#: templates/history.php:80 templates/live.php:217
+#: templates/history.php:80 templates/live.php:224
 msgid "Expand"
 msgstr ""
 
@@ -1645,7 +1645,7 @@ msgstr ""
 msgid "Fetch failing"
 msgstr ""
 
-#: admin/views/shortcodes.php:276
+#: admin/views/shortcodes.php:277
 msgid "Fifteen records from the daily summary — hottest day, coldest night, wettest month, longest dry spell, strongest gust and more — each with its date, as tiles or as a table."
 msgstr ""
 
@@ -1693,7 +1693,7 @@ msgstr ""
 msgid "Forecast Provider"
 msgstr ""
 
-#: admin/views/shortcodes.php:614
+#: admin/views/shortcodes.php:615
 msgid "Forecast length. Only 3 or 5; other values are pulled to the nearer one."
 msgstr ""
 
@@ -1730,7 +1730,7 @@ msgstr ""
 msgid "Full Moon"
 msgstr ""
 
-#: admin/views/shortcodes.php:217
+#: admin/views/shortcodes.php:218
 msgid "Full live dashboard with tiles, daily charts and wind rose. Automatic AJAX refresh."
 msgstr ""
 
@@ -1766,7 +1766,7 @@ msgstr ""
 msgid "Go to Settings"
 msgstr ""
 
-#: includes/class-naws-helpers.php:828
+#: includes/class-naws-helpers.php:901
 msgid "Good"
 msgstr ""
 
@@ -1786,11 +1786,11 @@ msgstr ""
 msgid "Grouped response"
 msgstr ""
 
-#: admin/views/shortcodes.php:238
+#: admin/views/shortcodes.php:239
 msgid "Grouping: day, week, month, year"
 msgstr ""
 
-#: admin/views/shortcodes.php:488
+#: admin/views/shortcodes.php:489
 msgid "Grouping: hour, day, week, month, year. Any other value lists single readings."
 msgstr ""
 
@@ -1802,16 +1802,16 @@ msgstr ""
 msgid "Growing degree days"
 msgstr ""
 
-#: admin/views/live-settings.php:111 includes/class-naws-helpers.php:102 includes/class-naws-helpers.php:900 includes/class-naws-labels.php:78
+#: admin/views/live-settings.php:115 includes/class-naws-helpers.php:102 includes/class-naws-helpers.php:973 includes/class-naws-labels.php:78
 msgid "Gust Direction"
 msgstr ""
 
-#: admin/views/live-settings.php:109 includes/class-naws-helpers.php:101 includes/class-naws-helpers.php:899 includes/class-naws-labels.php:76
+#: admin/views/live-settings.php:113 includes/class-naws-helpers.php:101 includes/class-naws-helpers.php:972 includes/class-naws-labels.php:76
 msgid "Gust Speed"
 msgstr ""
 
-#: admin/views/appearance.php:40 admin/views/appearance.php:464 includes/class-naws-labels.php:403 templates/forecast.php:116
-#: templates/live.php:75 templates/live.php:273 templates/windrose.php:94
+#: admin/views/appearance.php:40 admin/views/appearance.php:464 includes/class-naws-helpers.php:333 includes/class-naws-labels.php:403
+#: templates/forecast.php:116 templates/live.php:75 templates/live.php:280 templates/windrose.php:94
 msgid "Gusts"
 msgstr ""
 
@@ -1844,7 +1844,7 @@ msgstr ""
 msgid "Header Bar – Text"
 msgstr ""
 
-#: admin/views/shortcodes.php:283 admin/views/shortcodes.php:301 admin/views/shortcodes.php:377 admin/views/shortcodes.php:397
+#: admin/views/shortcodes.php:284 admin/views/shortcodes.php:302 admin/views/shortcodes.php:378 admin/views/shortcodes.php:398
 msgid "Heading; an empty title=\"\" leaves it out"
 msgstr ""
 
@@ -1904,11 +1904,11 @@ msgstr ""
 msgid "Heavy thunderstorm"
 msgstr ""
 
-#: admin/views/shortcodes.php:354
+#: admin/views/shortcodes.php:355
 msgid "Height"
 msgstr ""
 
-#: admin/views/shortcodes.php:538
+#: admin/views/shortcodes.php:539
 msgid "Height in px (200–1200)"
 msgstr ""
 
@@ -1925,7 +1925,7 @@ msgstr ""
 msgid "High %s"
 msgstr ""
 
-#: admin/views/shortcodes.php:239 includes/class-naws-shortcodes.php:300
+#: admin/views/shortcodes.php:240 includes/class-naws-shortcodes.php:300
 msgid "Historical Weather Data"
 msgstr ""
 
@@ -1966,7 +1966,7 @@ msgstr ""
 msgid "How many days the forecast should display (1–7). This is the default for the [naws_forecast] shortcode."
 msgstr ""
 
-#: admin/views/shortcodes.php:318
+#: admin/views/shortcodes.php:319
 msgid "How many earlier years each tile compares with, 0 to 10. 0 leaves the comparison out."
 msgstr ""
 
@@ -1994,7 +1994,7 @@ msgstr ""
 msgid "Icon Colors"
 msgstr ""
 
-#: admin/views/shortcodes.php:606
+#: admin/views/shortcodes.php:607
 msgid "Icon and outdoor temperature, rain and wind below that, then the forecast. Width adjustable between 250 and 500 pixels, with the contents scaling to match. A missing add-on module drops its value entirely. Rendered on page load and does not refresh by itself — the time in the footer shows its age."
 msgstr ""
 
@@ -2092,11 +2092,11 @@ msgstr ""
 msgid "Individual colors for each sensor icon. These colors are also used for the tile accent bar."
 msgstr ""
 
-#: admin/views/appearance.php:35 admin/views/live-settings.php:82 includes/class-naws-labels.php:64
+#: admin/views/appearance.php:35 admin/views/live-settings.php:86 includes/class-naws-labels.php:64
 msgid "Indoor Temperature"
 msgstr ""
 
-#: admin/views/live-settings.php:63 includes/class-naws-helpers.php:911
+#: admin/views/live-settings.php:67 includes/class-naws-helpers.php:984
 msgid "Indoor module (NAModule4)"
 msgstr ""
 
@@ -2108,11 +2108,11 @@ msgstr ""
 msgid "Inherit the theme font"
 msgstr ""
 
-#: admin/views/shortcodes.php:363
+#: admin/views/shortcodes.php:364
 msgid "Instead of from: the last 1 to 120 months"
 msgstr ""
 
-#: admin/views/shortcodes.php:231
+#: admin/views/shortcodes.php:232
 msgid "Interactive annual comparison charts for temperature, pressure and precipitation."
 msgstr ""
 
@@ -2185,7 +2185,7 @@ msgstr ""
 msgid "Latest sensor reading per module/parameter"
 msgstr ""
 
-#: admin/views/shortcodes.php:465
+#: admin/views/shortcodes.php:466
 msgid "Layout: grid or list"
 msgstr ""
 
@@ -2249,12 +2249,16 @@ msgstr ""
 msgid "List of active modules with type and capabilities"
 msgstr ""
 
-#: templates/live.php:176
+#: templates/live.php:183
 msgid "Live"
 msgstr ""
 
-#: admin/views/live-settings.php:292
+#: admin/views/live-settings.php:267
 msgid "Live Dashboard — Card Order"
+msgstr ""
+
+#: admin/views/live-settings.php:318
+msgid "Live Dashboard — Chart Order"
 msgstr ""
 
 #: includes/class-naws-colors.php:850
@@ -2293,7 +2297,7 @@ msgstr ""
 msgid "Live value now"
 msgstr ""
 
-#: admin/views/live-settings.php:141
+#: admin/views/live-settings.php:145
 msgid "Live-Dashboard — Display Settings"
 msgstr ""
 
@@ -2347,7 +2351,7 @@ msgstr ""
 msgid "Lunar Eclipse"
 msgstr ""
 
-#: admin/views/shortcodes.php:300
+#: admin/views/shortcodes.php:301
 msgid "MM-DD or YYYY-MM-DD; the year only decides which years count as earlier. Anything else is today."
 msgstr ""
 
@@ -2359,7 +2363,7 @@ msgstr ""
 msgid "Mainly clear"
 msgstr ""
 
-#: templates/live.php:280
+#: templates/live.php:287
 msgid "Make sure the sync function is active."
 msgstr ""
 
@@ -2384,12 +2388,12 @@ msgstr ""
 msgid "Master switch"
 msgstr ""
 
-#: admin/views/appearance.php:465 templates/history.php:135 templates/live.php:274 templates/table.php:67
+#: admin/views/appearance.php:465 templates/history.php:135 templates/live.php:281 templates/table.php:67
 #: templates/windrose.php:73 templates/windrose.php:187
 msgid "Max"
 msgstr ""
 
-#: includes/class-naws-database.php:1138 includes/class-naws-helpers.php:104 includes/class-naws-helpers.php:106 includes/class-naws-helpers.php:896
+#: includes/class-naws-database.php:1138 includes/class-naws-helpers.php:104 includes/class-naws-helpers.php:106 includes/class-naws-helpers.php:969
 #: includes/class-naws-labels.php:73
 msgid "Max Temperature (day)"
 msgstr ""
@@ -2398,11 +2402,11 @@ msgstr ""
 msgid "Max results (1–5000)"
 msgstr ""
 
-#: admin/views/shortcodes.php:487
+#: admin/views/shortcodes.php:488
 msgid "Max. number of records"
 msgstr ""
 
-#: admin/views/live-settings.php:98
+#: admin/views/live-settings.php:102
 msgid "Max. temperature (day)"
 msgstr ""
 
@@ -2410,7 +2414,7 @@ msgstr ""
 msgid "Max. wind speed"
 msgstr ""
 
-#: admin/views/shortcodes.php:396
+#: admin/views/shortcodes.php:397
 msgid "Maximum width in pixels, 200–1200; empty fills the column up to 640 px."
 msgstr ""
 
@@ -2450,12 +2454,12 @@ msgstr ""
 msgid "Min"
 msgstr ""
 
-#: includes/class-naws-database.php:1137 includes/class-naws-helpers.php:103 includes/class-naws-helpers.php:105 includes/class-naws-helpers.php:895
+#: includes/class-naws-database.php:1137 includes/class-naws-helpers.php:103 includes/class-naws-helpers.php:105 includes/class-naws-helpers.php:968
 #: includes/class-naws-labels.php:70
 msgid "Min Temperature (day)"
 msgstr ""
 
-#: admin/views/live-settings.php:97
+#: admin/views/live-settings.php:101
 msgid "Min. temperature (day)"
 msgstr ""
 
@@ -2467,7 +2471,7 @@ msgstr ""
 msgid "Minimum: 5 minutes. Note: Netatmo updates sensors every 5 minutes."
 msgstr ""
 
-#: admin/views/shortcodes.php:339 templates/table.php:60
+#: admin/views/shortcodes.php:340 templates/table.php:60
 msgid "Module"
 msgstr ""
 
@@ -2475,7 +2479,7 @@ msgstr ""
 msgid "Module ID (MAC)"
 msgstr ""
 
-#: admin/views/shortcodes.php:463 admin/views/shortcodes.php:484
+#: admin/views/shortcodes.php:464 admin/views/shortcodes.php:485
 msgid "Module MAC (empty = all modules)"
 msgstr ""
 
@@ -2499,12 +2503,12 @@ msgstr ""
 msgid "Module4 Temperature"
 msgstr ""
 
-#: admin/views/dashboard.php:79 admin/views/export.php:83 admin/views/modules.php:9 admin/views/shortcodes.php:641
+#: admin/views/dashboard.php:79 admin/views/export.php:83 admin/views/modules.php:9 admin/views/shortcodes.php:642
 #: includes/class-naws-admin.php:57
 msgid "Modules"
 msgstr ""
 
-#: admin/views/live-settings.php:151
+#: admin/views/live-settings.php:155
 msgid "Modules & Sensors"
 msgstr ""
 
@@ -2657,8 +2661,12 @@ msgstr ""
 msgid "No active base station found. Under Netatmo → Modules the station (NAMain) must be active."
 msgstr ""
 
-#: admin/views/live-settings.php:333
+#: admin/views/live-settings.php:308
 msgid "No card is switched on at the moment — turn one on above, with the modules."
+msgstr ""
+
+#: admin/views/live-settings.php:348
+msgid "No chart is switched on at the moment — turn one on above, with the modules."
 msgstr ""
 
 #: includes/class-naws-forecast.php:777
@@ -2673,7 +2681,7 @@ msgstr ""
 msgid "No data for this period."
 msgstr ""
 
-#: includes/class-naws-ajax.php:406
+#: includes/class-naws-ajax.php:407
 msgid "No data found in naws_readings."
 msgstr ""
 
@@ -2685,7 +2693,7 @@ msgstr ""
 msgid "No data yet"
 msgstr ""
 
-#: admin/views/live-settings.php:209
+#: admin/views/live-settings.php:213
 msgid "No data yet — module has not delivered any readings."
 msgstr ""
 
@@ -2701,7 +2709,7 @@ msgstr ""
 msgid "No forecast data available."
 msgstr ""
 
-#: templates/live.php:279
+#: templates/live.php:286
 msgid "No live data available."
 msgstr ""
 
@@ -2729,7 +2737,7 @@ msgstr ""
 msgid "No notifications sent yet."
 msgstr ""
 
-#: includes/class-naws-helpers.php:793 includes/class-naws-helpers.php:818
+#: includes/class-naws-helpers.php:866 includes/class-naws-helpers.php:891
 msgid "No reading"
 msgstr ""
 
@@ -2741,7 +2749,7 @@ msgstr ""
 msgid "No server cron job yet – WP-Cron runs when visitors open the site."
 msgstr ""
 
-#: admin/views/shortcodes.php:595
+#: admin/views/shortcodes.php:596
 msgid "No state determinable right now — neither station readings nor forecast are available. Nothing would be output."
 msgstr ""
 
@@ -2757,7 +2765,7 @@ msgstr ""
 msgid "Noise Base"
 msgstr ""
 
-#: admin/views/live-settings.php:87 includes/class-naws-helpers.php:93 includes/class-naws-helpers.php:889 includes/class-naws-labels.php:68
+#: admin/views/live-settings.php:91 includes/class-naws-helpers.php:93 includes/class-naws-helpers.php:962 includes/class-naws-labels.php:68
 msgid "Noise Level"
 msgstr ""
 
@@ -2782,7 +2790,7 @@ msgstr ""
 msgid "Not yet connected to Netatmo."
 msgstr ""
 
-#: admin/views/live-settings.php:367
+#: admin/views/live-settings.php:412
 msgid "Notes"
 msgstr ""
 
@@ -2802,11 +2810,11 @@ msgstr ""
 msgid "Nov"
 msgstr ""
 
-#: admin/views/shortcodes.php:235
+#: admin/views/shortcodes.php:236
 msgid "Number of comparison years"
 msgstr ""
 
-#: admin/views/shortcodes.php:519
+#: admin/views/shortcodes.php:520
 msgid "Number of forecast days (1–7). Defaults to value from settings."
 msgstr ""
 
@@ -2818,7 +2826,7 @@ msgstr ""
 msgid "Oct"
 msgstr ""
 
-#: admin/views/shortcodes.php:322
+#: admin/views/shortcodes.php:323
 msgid "October 2026, fixed"
 msgstr ""
 
@@ -2830,7 +2838,7 @@ msgstr ""
 msgid "One shortcode for every computed value. The value goes in the <code>value</code> attribute — which of the other attributes apply depends on its kind (instant value, day class, sum or index); see the table below."
 msgstr ""
 
-#: admin/views/shortcodes.php:255
+#: admin/views/shortcodes.php:256
 msgid "One year of outdoor daily average temperature as a calendar grid: months down, days across, one coloured tile per day."
 msgstr ""
 
@@ -2846,7 +2854,7 @@ msgstr ""
 msgid "Only visible to logged-in editors."
 msgstr ""
 
-#: admin/views/shortcodes.php:424
+#: admin/views/shortcodes.php:425
 msgid "Only with layout=\"tile\": the name at the top of the card instead of the name of the quantity."
 msgstr ""
 
@@ -2862,19 +2870,19 @@ msgstr ""
 msgid "Operation"
 msgstr ""
 
-#: admin/views/shortcodes.php:364
+#: admin/views/shortcodes.php:365
 msgid "Optional heading above the chart"
 msgstr ""
 
-#: admin/views/shortcodes.php:319
+#: admin/views/shortcodes.php:320
 msgid "Optional heading above the review"
 msgstr ""
 
-#: admin/views/shortcodes.php:489
+#: admin/views/shortcodes.php:490
 msgid "Optional table title"
 msgstr ""
 
-#: admin/views/shortcodes.php:466
+#: admin/views/shortcodes.php:467
 msgid "Optional title"
 msgstr ""
 
@@ -2882,7 +2890,7 @@ msgstr ""
 msgid "Or, if curl is missing:"
 msgstr ""
 
-#: includes/class-naws-helpers.php:328 templates/live.php:263
+#: includes/class-naws-helpers.php:316 includes/class-naws-helpers.php:401 templates/live.php:270
 msgid "Outdoor"
 msgstr ""
 
@@ -2894,7 +2902,7 @@ msgstr ""
 msgid "Outdoor Humidity (Annual Mean)"
 msgstr ""
 
-#: admin/views/import.php:32 admin/views/live-settings.php:92 includes/class-naws-helpers.php:908
+#: admin/views/import.php:32 admin/views/live-settings.php:96 includes/class-naws-helpers.php:981
 msgid "Outdoor Module"
 msgstr ""
 
@@ -2902,7 +2910,7 @@ msgstr ""
 msgid "Outdoor Temperature"
 msgstr ""
 
-#: admin/views/live-settings.php:96 includes/class-naws-labels.php:69
+#: admin/views/live-settings.php:100 includes/class-naws-labels.php:69
 msgid "Outdoor Temperature (current)"
 msgstr ""
 
@@ -2910,7 +2918,7 @@ msgstr ""
 msgid "Outdoor module"
 msgstr ""
 
-#: admin/views/live-settings.php:93
+#: admin/views/live-settings.php:97
 msgid "Outdoor sensor"
 msgstr ""
 
@@ -2963,11 +2971,11 @@ msgstr ""
 msgid "Penumbral"
 msgstr ""
 
-#: admin/views/shortcodes.php:347
+#: admin/views/shortcodes.php:348
 msgid "Period"
 msgstr ""
 
-#: admin/views/shortcodes.php:362
+#: admin/views/shortcodes.php:363
 msgid "Period as YYYY-MM or YYYY-MM-DD"
 msgstr ""
 
@@ -3003,7 +3011,7 @@ msgstr ""
 msgid "Please enter at least 30 days."
 msgstr ""
 
-#: includes/class-naws-helpers.php:830
+#: includes/class-naws-helpers.php:903
 msgid "Poor"
 msgstr ""
 
@@ -3015,12 +3023,12 @@ msgstr ""
 msgid "Possible values"
 msgstr ""
 
-#: includes/class-naws-helpers.php:96 includes/class-naws-helpers.php:341 includes/class-naws-helpers.php:892 includes/class-naws-labels.php:400
-#: templates/forecast.php:108 templates/live.php:270
+#: includes/class-naws-helpers.php:96 includes/class-naws-helpers.php:414 includes/class-naws-helpers.php:965 includes/class-naws-labels.php:400
+#: templates/forecast.php:108 templates/live.php:277
 msgid "Precipitation"
 msgstr ""
 
-#: admin/views/live-settings.php:117
+#: admin/views/live-settings.php:121
 msgid "Precipitation module"
 msgstr ""
 
@@ -3036,11 +3044,11 @@ msgstr ""
 msgid "Pressure (Annual Mean)"
 msgstr ""
 
-#: admin/views/live-settings.php:85 includes/class-naws-helpers.php:95 includes/class-naws-helpers.php:891 includes/class-naws-labels.php:66
+#: admin/views/live-settings.php:89 includes/class-naws-helpers.php:95 includes/class-naws-helpers.php:964 includes/class-naws-labels.php:66
 msgid "Pressure (absolute)"
 msgstr ""
 
-#: admin/views/live-settings.php:84 includes/class-naws-helpers.php:94 includes/class-naws-helpers.php:890 includes/class-naws-labels.php:65
+#: admin/views/live-settings.php:88 includes/class-naws-helpers.php:94 includes/class-naws-helpers.php:963 includes/class-naws-labels.php:65
 msgid "Pressure (relative)"
 msgstr ""
 
@@ -3070,7 +3078,7 @@ msgstr ""
 msgid "Purge now"
 msgstr ""
 
-#: admin/views/shortcodes.php:340
+#: admin/views/shortcodes.php:341
 msgid "Quantity"
 msgstr ""
 
@@ -3108,11 +3116,11 @@ msgstr ""
 msgid "Rain (24 h)"
 msgstr ""
 
-#: admin/views/live-settings.php:120 includes/class-naws-labels.php:79
+#: admin/views/live-settings.php:124 includes/class-naws-labels.php:79
 msgid "Rain (current)"
 msgstr ""
 
-#: templates/live.php:79
+#: includes/class-naws-helpers.php:336 templates/live.php:79
 msgid "Rain (hourly)"
 msgstr ""
 
@@ -3120,7 +3128,7 @@ msgstr ""
 msgid "Rain (last hour)"
 msgstr ""
 
-#: admin/views/import.php:35 admin/views/live-settings.php:116 includes/class-naws-helpers.php:910
+#: admin/views/import.php:35 admin/views/live-settings.php:120 includes/class-naws-helpers.php:983
 msgid "Rain Gauge"
 msgstr ""
 
@@ -3192,7 +3200,7 @@ msgstr ""
 msgid "Rate limit exceeded. Wait 60 seconds."
 msgstr ""
 
-#: admin/views/shortcodes.php:415
+#: admin/views/shortcodes.php:416
 msgid "Raw readings: Temperature, Humidity, Pressure, WindStrength, GustStrength, Rain, CO2, Noise. Daily summary: temp_avg, temp_min, temp_max, humidity_avg, pressure_avg, rain_sum, wind_avg, gust_max, co2_avg, noise_avg."
 msgstr ""
 
@@ -3204,7 +3212,7 @@ msgstr ""
 msgid "Readings"
 msgstr ""
 
-#: admin/views/shortcodes.php:213
+#: admin/views/shortcodes.php:214
 msgid "Ready-made, complete widgets with Chart.js visualizations and automatic data refresh."
 msgstr ""
 
@@ -3243,7 +3251,7 @@ msgstr ""
 msgid "Records %d"
 msgstr ""
 
-#: admin/views/shortcodes.php:280
+#: admin/views/shortcodes.php:281
 msgid "Records of one year only. Empty means since the first day with readings."
 msgstr ""
 
@@ -3400,7 +3408,7 @@ msgstr ""
 msgid "Second direction"
 msgstr ""
 
-#: admin/views/live-settings.php:360
+#: admin/views/live-settings.php:405
 msgid "Seconds (default: 60)"
 msgstr ""
 
@@ -3428,11 +3436,11 @@ msgstr ""
 msgid "Sep"
 msgstr ""
 
-#: admin/views/shortcodes.php:336
+#: admin/views/shortcodes.php:337
 msgid "Series A"
 msgstr ""
 
-#: admin/views/shortcodes.php:336
+#: admin/views/shortcodes.php:337
 msgid "Series B"
 msgstr ""
 
@@ -3444,7 +3452,11 @@ msgstr ""
 msgid "Set up step 2 first."
 msgstr ""
 
-#: admin/views/live-settings.php:294
+#: admin/views/live-settings.php:320
+msgid "Sets the order of the 24h charts in the <code>[naws_live]</code> widget. Only charts that are switched on appear here; switch them on and off above, with the modules."
+msgstr ""
+
+#: admin/views/live-settings.php:269
 msgid "Sets the order the cards appear in within the <code>[naws_live]</code> widget. Showing and hiding them happens above, with the modules."
 msgstr ""
 
@@ -3488,11 +3500,11 @@ msgstr ""
 msgid "Show [naws_radar] and fetch its images"
 msgstr ""
 
-#: admin/views/shortcodes.php:241
+#: admin/views/shortcodes.php:242
 msgid "Show range picker (true/false)"
 msgstr ""
 
-#: admin/views/shortcodes.php:262
+#: admin/views/shortcodes.php:263
 msgid "Show the colour scale below the grid (yes/no)"
 msgstr ""
 
@@ -3512,11 +3524,11 @@ msgstr ""
 msgid "Show the stored days for the import period"
 msgstr ""
 
-#: admin/views/shortcodes.php:511
+#: admin/views/shortcodes.php:512
 msgid "Shows a weather forecast based on station location."
 msgstr ""
 
-#: admin/views/shortcodes.php:459
+#: admin/views/shortcodes.php:460
 msgid "Shows animated metric cards with the latest sensor values from all or specific modules."
 msgstr ""
 
@@ -3524,7 +3536,7 @@ msgstr ""
 msgid "Shows the current readings on another WordPress site. Paste the code into a snippet plugin (for example Code Snippets or WPCode) without the opening <?php line and let it run everywhere, or put it into the functions.php of a child theme. Then place [weather_now] on a page – in Elementor with the Shortcode widget, not the HTML widget. [weather_now module=\"Outdoor\"] shows one module only."
 msgstr ""
 
-#: admin/views/shortcodes.php:552
+#: admin/views/shortcodes.php:553
 msgid "Shows the current weather state as an animated icon. Deliberately without a visible caption — the state is carried by the aria-label for screen readers. If the icon sits on the same page as the live dashboard it refreshes along with that page's polling cycle. When no state can be determined, nothing is output."
 msgstr ""
 
@@ -3546,7 +3558,7 @@ msgstr ""
 msgid "Since: %s"
 msgstr ""
 
-#: admin/views/shortcodes.php:419
+#: admin/views/shortcodes.php:420
 msgid "Size in pixels, width 20–600 and height 10–200. Left out, the curve is 4.6 × 1.05 em and grows with the text."
 msgstr ""
 
@@ -3574,7 +3586,7 @@ msgstr ""
 msgid "Solid filled icons for a bolder, modern look."
 msgstr ""
 
-#: admin/views/shortcodes.php:584 templates/forecast.php:127
+#: admin/views/shortcodes.php:585 templates/forecast.php:127
 msgid "Source"
 msgstr ""
 
@@ -3586,7 +3598,7 @@ msgstr ""
 msgid "Sparklines"
 msgstr ""
 
-#: admin/views/shortcodes.php:236
+#: admin/views/shortcodes.php:237
 msgid "Specific year(s), e.g. \"2025\" or \"2023,2025\". Empty = all available years."
 msgstr ""
 
@@ -3638,15 +3650,15 @@ msgstr ""
 msgid "Station metadata, location and unit settings"
 msgstr ""
 
-#: admin/views/live-settings.php:359
+#: admin/views/live-settings.php:404
 msgid "Station name"
 msgstr ""
 
-#: admin/views/shortcodes.php:221
+#: admin/views/shortcodes.php:222
 msgid "Station name from Netatmo"
 msgstr ""
 
-#: admin/views/shortcodes.php:221
+#: admin/views/shortcodes.php:222
 msgid "Station title"
 msgstr ""
 
@@ -3752,7 +3764,7 @@ msgstr ""
 msgid "Syncing…"
 msgstr ""
 
-#: admin/views/shortcodes.php:480
+#: admin/views/shortcodes.php:481
 msgid "Tabular view of historical readings with configurable time period and grouping."
 msgstr ""
 
@@ -3768,11 +3780,11 @@ msgstr ""
 msgid "Temp. Base"
 msgstr ""
 
-#: includes/class-naws-helpers.php:334 includes/class-naws-labels.php:406 templates/live.php:277
+#: includes/class-naws-helpers.php:407 includes/class-naws-labels.php:406 templates/live.php:284
 msgid "Temp. Max"
 msgstr ""
 
-#: includes/class-naws-helpers.php:333 includes/class-naws-labels.php:405 templates/live.php:276
+#: includes/class-naws-helpers.php:406 includes/class-naws-labels.php:405 templates/live.php:283
 msgid "Temp. Min"
 msgstr ""
 
@@ -3780,9 +3792,9 @@ msgstr ""
 msgid "Temp. Outdoor"
 msgstr ""
 
-#: admin/views/appearance.php:144 admin/views/live-settings.php:67 admin/views/settings.php:353 includes/class-naws-helpers.php:90
-#: includes/class-naws-helpers.php:332 includes/class-naws-helpers.php:339 includes/class-naws-helpers.php:886 includes/class-naws-labels.php:82
-#: includes/class-naws-labels.php:395 templates/live.php:265
+#: admin/views/appearance.php:144 admin/views/live-settings.php:71 admin/views/settings.php:353 includes/class-naws-helpers.php:90
+#: includes/class-naws-helpers.php:322 includes/class-naws-helpers.php:326 includes/class-naws-helpers.php:405 includes/class-naws-helpers.php:412
+#: includes/class-naws-helpers.php:959 includes/class-naws-labels.php:82 includes/class-naws-labels.php:395 templates/live.php:272
 msgid "Temperature"
 msgstr ""
 
@@ -3831,7 +3843,7 @@ msgstr ""
 msgid "The 5-day forecast uses the free Open-Meteo API. Choose whether the location is determined automatically from your Netatmo station or entered manually."
 msgstr ""
 
-#: admin/views/live-settings.php:153
+#: admin/views/live-settings.php:157
 msgid "The <strong>left toggle</strong> activates/deactivates the entire module. The <strong>middle toggle</strong> shows/hides the tile in the dashboard. The <strong>📈 icon</strong> toggles the 24h chart. Click the module name to expand/collapse."
 msgstr ""
 
@@ -3924,7 +3936,7 @@ msgstr ""
 msgid "The key belongs in the header so it never shows up in server logs or browser history."
 msgstr ""
 
-#: admin/views/shortcodes.php:617
+#: admin/views/shortcodes.php:618
 msgid "The last 24 hours as small curves: the temperature in the head, and tiles for humidity, pressure, wind, rain and CO2 with low and high. 1 shows them, 0 hides them."
 msgstr ""
 
@@ -3985,11 +3997,11 @@ msgstr ""
 msgid "The refresh token has been revoked or expired. Cron sync is paused until reconnected. Please click \"Connect to Netatmo\" below."
 msgstr ""
 
-#: admin/views/shortcodes.php:441
+#: admin/views/shortcodes.php:442
 msgid "The sparkline tiles side by side: one card per quantity with its name, the current value, low and high of the last hours and a large curve. Without attributes, the six tiles temperature, humidity, pressure, wind, rain and CO2. The grid wraps by itself, one below the other on a phone. A quantity whose module is missing or silent is left out."
 msgstr ""
 
-#: admin/views/shortcodes.php:373
+#: admin/views/shortcodes.php:374
 msgid "The sun on its arc over the station: sunrise, solar noon and sunset, the part of the day already travelled, and the sun where it stands. Below it the day length, the change since yesterday, and the year’s longest and shortest day. Computed from the station’s coordinates. No script: the sun stands where it stood when the page was built, so a page cache shows it until the cache is refreshed."
 msgstr ""
 
@@ -4013,7 +4025,7 @@ msgstr ""
 msgid "The time zone of your station differs from the time zone of this website (Settings → General). Daily values are dated in the station’s time zone. Set the website to the station’s time zone so that the days match."
 msgstr ""
 
-#: admin/views/shortcodes.php:361
+#: admin/views/shortcodes.php:362
 msgid "The two series as module:quantity. b=\"\" draws one series only."
 msgstr ""
 
@@ -4047,11 +4059,11 @@ msgstr ""
 msgid "Thermal sensation"
 msgstr ""
 
-#: admin/views/shortcodes.php:637
+#: admin/views/shortcodes.php:638
 msgid "These module IDs can be used directly in shortcodes as module_id= or module=\"MAC-address\"."
 msgstr ""
 
-#: admin/views/shortcodes.php:296
+#: admin/views/shortcodes.php:297
 msgid "This calendar day in every earlier year: low, high, mean and rain, with the day’s record marked in each column. The running year is left out."
 msgstr ""
 
@@ -4121,19 +4133,19 @@ msgstr ""
 msgid "Time of the radar image"
 msgstr ""
 
-#: admin/views/shortcodes.php:486
+#: admin/views/shortcodes.php:487
 msgid "Time period, e.g. 24h, 7d, 30d"
 msgstr ""
 
-#: admin/views/shortcodes.php:353
+#: admin/views/shortcodes.php:354
 msgid "Title"
 msgstr ""
 
-#: admin/views/shortcodes.php:239
+#: admin/views/shortcodes.php:240
 msgid "Title above the chart"
 msgstr ""
 
-#: admin/views/shortcodes.php:261
+#: admin/views/shortcodes.php:262
 msgid "Title above the grid"
 msgstr ""
 
@@ -4177,13 +4189,17 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
-#: admin/views/live-settings.php:122 includes/class-naws-database.php:1141 includes/class-naws-helpers.php:98 includes/class-naws-helpers.php:894
+#: admin/views/live-settings.php:126 includes/class-naws-database.php:1141 includes/class-naws-helpers.php:98 includes/class-naws-helpers.php:967
 #: includes/class-naws-labels.php:81
 msgid "Total last 24h"
 msgstr ""
 
-#: admin/views/live-settings.php:121 includes/class-naws-helpers.php:97 includes/class-naws-helpers.php:893 includes/class-naws-labels.php:80
+#: admin/views/live-settings.php:125 includes/class-naws-helpers.php:97 includes/class-naws-helpers.php:966 includes/class-naws-labels.php:80
 msgid "Total last hour"
+msgstr ""
+
+#: admin/views/live-settings.php:242
+msgid "Trend"
 msgstr ""
 
 #: includes/class-naws-labels.php:104
@@ -4198,12 +4214,12 @@ msgstr ""
 msgid "Tuesday"
 msgstr ""
 
-#: admin/views/shortcodes.php:332
+#: admin/views/shortcodes.php:333
 msgid "Two daily series from any modules in one chart over months and years — indoor against outdoor humidity, one room against another, temperature against rain. Values come from the daily summary, one point per day; a gap stays a gap. Two units get an axis each. Pick the series below, copy the shortcode, and check the preview."
 msgstr ""
 
 #: admin/views/modules.php:34 admin/views/rest-api-docs.php:225 admin/views/rest-api-docs.php:242 admin/views/rest-api-docs.php:275
-#: admin/views/rest-api-docs.php:326 admin/views/shortcodes.php:642
+#: admin/views/rest-api-docs.php:326 admin/views/shortcodes.php:643
 msgid "Type"
 msgstr ""
 
@@ -4211,7 +4227,7 @@ msgstr ""
 msgid "Ultra-thin, geometric icons for a reduced style."
 msgstr ""
 
-#: includes/class-naws-helpers.php:831
+#: includes/class-naws-helpers.php:904
 msgid "Unhealthy"
 msgstr ""
 
@@ -4335,7 +4351,7 @@ msgstr ""
 msgid "What is imported"
 msgstr ""
 
-#: admin/views/shortcodes.php:259
+#: admin/views/shortcodes.php:260
 msgid "What the tiles show: temp (daily average temperature) or rain (daily precipitation)"
 msgstr ""
 
@@ -4351,7 +4367,7 @@ msgstr ""
 msgid "Where do I find this?"
 msgstr ""
 
-#: admin/views/shortcodes.php:386
+#: admin/views/shortcodes.php:387
 msgid "Where the wind comes from, how often, and how hard: one ray per compass direction, its length the share of readings from there, stacked by Beaufort class from light (centre) to strong (edge). Calm sits in the hub. Below it the main directions, mean, peak and calm share, the legend, and a table for screen readers. Built from the raw ten-minute readings; the switcher offers 7, 30 and 90 days, this year and everything recorded, all rendered on the server."
 msgstr ""
 
@@ -4371,7 +4387,7 @@ msgstr ""
 msgid "Why?"
 msgstr ""
 
-#: includes/class-naws-helpers.php:865 includes/class-naws-labels.php:437
+#: includes/class-naws-helpers.php:938 includes/class-naws-labels.php:437
 msgid "Wi-Fi"
 msgstr ""
 
@@ -4379,36 +4395,37 @@ msgstr ""
 msgid "Width"
 msgstr ""
 
-#: admin/views/shortcodes.php:615
+#: admin/views/shortcodes.php:616
 msgid "Width in pixels, 250 to 500. Values outside that range are pulled to the nearer bound."
 msgstr ""
 
-#: admin/views/shortcodes.php:539
+#: admin/views/shortcodes.php:540
 msgid "Width of the map section in km (Bright Sky / DWD 50–600, RainViewer 150–1500). Applies to the longer side of the frame."
 msgstr ""
 
-#: admin/views/shortcodes.php:537
+#: admin/views/shortcodes.php:538
 msgid "Width on the page, in px or %"
 msgstr ""
 
-#: admin/views/appearance.php:39 admin/views/appearance.php:147 admin/views/appearance.php:463 includes/class-naws-labels.php:44
-#: includes/class-naws-labels.php:402 templates/live.php:74 templates/live.php:272 templates/windrose.php:94
+#: admin/views/appearance.php:39 admin/views/appearance.php:147 admin/views/appearance.php:463 includes/class-naws-helpers.php:332
+#: includes/class-naws-labels.php:44 includes/class-naws-labels.php:402 templates/live.php:74 templates/live.php:279
+#: templates/windrose.php:94
 msgid "Wind"
 msgstr ""
 
-#: admin/views/appearance.php:447 includes/class-naws-helpers.php:342 includes/class-naws-labels.php:401 templates/live.php:271
+#: admin/views/appearance.php:447 includes/class-naws-helpers.php:415 includes/class-naws-labels.php:401 templates/live.php:278
 msgid "Wind &amp; Gusts"
 msgstr ""
 
-#: admin/views/appearance.php:414 includes/class-naws-helpers.php:343 includes/class-naws-labels.php:404 templates/live.php:275
+#: admin/views/appearance.php:414 includes/class-naws-helpers.php:416 includes/class-naws-labels.php:404 templates/live.php:282
 msgid "Wind Direction"
 msgstr ""
 
-#: admin/views/live-settings.php:110 includes/class-naws-helpers.php:100 includes/class-naws-helpers.php:898 includes/class-naws-labels.php:77
+#: admin/views/live-settings.php:114 includes/class-naws-helpers.php:100 includes/class-naws-helpers.php:971 includes/class-naws-labels.php:77
 msgid "Wind Direction (compass)"
 msgstr ""
 
-#: admin/views/import.php:36 admin/views/live-settings.php:104 includes/class-naws-helpers.php:909
+#: admin/views/import.php:36 admin/views/live-settings.php:108 includes/class-naws-helpers.php:982
 msgid "Wind Gauge"
 msgstr ""
 
@@ -4416,7 +4433,7 @@ msgstr ""
 msgid "Wind Rose"
 msgstr ""
 
-#: admin/views/live-settings.php:108 admin/views/settings.php:362 includes/class-naws-helpers.php:99 includes/class-naws-helpers.php:897
+#: admin/views/live-settings.php:112 admin/views/settings.php:362 includes/class-naws-helpers.php:99 includes/class-naws-helpers.php:970
 #: includes/class-naws-labels.php:75
 msgid "Wind Speed"
 msgstr ""
@@ -4433,7 +4450,7 @@ msgstr ""
 msgid "Wind gauge"
 msgstr ""
 
-#: admin/views/live-settings.php:105
+#: admin/views/live-settings.php:109
 msgid "Wind module"
 msgstr ""
 
@@ -4450,15 +4467,15 @@ msgstr ""
 msgid "Wind, 10-minute mean"
 msgstr ""
 
-#: admin/views/shortcodes.php:417
+#: admin/views/shortcodes.php:418
 msgid "Window in days from the daily summary, 2–366. For the daily columns; 30 if left out. Not allowed with a raw reading."
 msgstr ""
 
-#: admin/views/shortcodes.php:416 admin/views/shortcodes.php:446
+#: admin/views/shortcodes.php:417 admin/views/shortcodes.php:447
 msgid "Window of raw readings in hours, 1–168."
 msgstr ""
 
-#: admin/views/shortcodes.php:255
+#: admin/views/shortcodes.php:256
 msgid "With type=\"rain\" the same grid shows the daily precipitation, with its own colour scale and a colour of its own for dry days."
 msgstr ""
 
@@ -4491,11 +4508,11 @@ msgstr ""
 msgid "Year Comparison Palette"
 msgstr ""
 
-#: admin/views/live-settings.php:262
+#: admin/views/live-settings.php:359
 msgid "Year Comparison — Charts"
 msgstr ""
 
-#: admin/views/shortcodes.php:260
+#: admin/views/shortcodes.php:261
 msgid "Year to open with. A year with no readings falls back to the current one."
 msgstr ""
 
@@ -4528,15 +4545,15 @@ msgstr ""
 msgid "[naws_value] – Attributes"
 msgstr ""
 
-#: admin/views/shortcodes.php:431
+#: admin/views/shortcodes.php:432
 msgid "a card: name, current value, low and high, a large curve"
 msgstr ""
 
-#: admin/views/shortcodes.php:543
+#: admin/views/shortcodes.php:544
 msgid "a lower frame, closer around the station"
 msgstr ""
 
-#: admin/views/live-settings.php:195 includes/class-naws-admin.php:332
+#: admin/views/live-settings.php:199 includes/class-naws-admin.php:332
 msgid "active"
 msgstr ""
 
@@ -4544,7 +4561,7 @@ msgstr ""
 msgid "after 3 errors in a row"
 msgstr ""
 
-#: admin/views/shortcodes.php:281
+#: admin/views/shortcodes.php:282
 msgid "all"
 msgstr ""
 
@@ -4560,11 +4577,11 @@ msgstr ""
 msgid "as long as yesterday"
 msgstr ""
 
-#: admin/views/shortcodes.php:540
+#: admin/views/shortcodes.php:541
 msgid "auto (Bright Sky in Germany, RainViewer elsewhere), brightsky, dwd (DWD map server only) or rainviewer"
 msgstr ""
 
-#: admin/views/shortcodes.php:421
+#: admin/views/shortcodes.php:422
 msgid "automatic"
 msgstr ""
 
@@ -4577,7 +4594,7 @@ msgstr ""
 msgid "below %s"
 msgstr ""
 
-#: admin/views/shortcodes.php:282
+#: admin/views/shortcodes.php:283
 msgid "cards or table"
 msgstr ""
 
@@ -4589,7 +4606,7 @@ msgstr ""
 msgid "cool"
 msgstr ""
 
-#: admin/views/shortcodes.php:260
+#: admin/views/shortcodes.php:261
 msgid "current year"
 msgstr ""
 
@@ -4617,8 +4634,8 @@ msgstr ""
 msgid "e.g. My Weather Station Leipzig"
 msgstr ""
 
-#: admin/views/shortcodes.php:391 admin/views/shortcodes.php:396 admin/views/shortcodes.php:417 admin/views/shortcodes.php:422
-#: admin/views/shortcodes.php:424
+#: admin/views/shortcodes.php:392 admin/views/shortcodes.php:397 admin/views/shortcodes.php:418 admin/views/shortcodes.php:423
+#: admin/views/shortcodes.php:425
 msgid "empty"
 msgstr ""
 
@@ -4632,7 +4649,7 @@ msgstr ""
 msgid "everything kept (last %d days)"
 msgstr ""
 
-#: admin/views/shortcodes.php:348 admin/views/shortcodes.php:362 includes/class-naws-labels.php:302
+#: admin/views/shortcodes.php:349 admin/views/shortcodes.php:363 includes/class-naws-labels.php:302
 msgid "everything recorded"
 msgstr ""
 
@@ -4644,27 +4661,27 @@ msgstr ""
 msgid "failed"
 msgstr ""
 
-#: templates/live.php:256
+#: templates/live.php:263
 msgid "falling"
 msgstr ""
 
-#: admin/views/shortcodes.php:623
+#: admin/views/shortcodes.php:624
 msgid "for a dark sidebar"
 msgstr ""
 
-#: admin/views/shortcodes.php:590
+#: admin/views/shortcodes.php:591
 msgid "forecast stale, last known value"
 msgstr ""
 
-#: admin/views/shortcodes.php:349
+#: admin/views/shortcodes.php:350
 msgid "from"
 msgstr ""
 
-#: admin/views/shortcodes.php:418
+#: admin/views/shortcodes.php:419
 msgid "from param"
 msgstr ""
 
-#: admin/views/shortcodes.php:540
+#: admin/views/shortcodes.php:541
 msgid "from the radar setting"
 msgstr ""
 
@@ -4694,7 +4711,7 @@ msgstr ""
 msgid "indoor temperature, air pressure, indoor humidity"
 msgstr ""
 
-#: admin/views/shortcodes.php:423
+#: admin/views/shortcodes.php:424
 msgid "inline (the curve in running text), tile (a card: name, current value, low and high, a large curve) or month (daily means with the band from low to high and rain per day, with a date axis; needs no param, days 7–366)."
 msgstr ""
 
@@ -4702,7 +4719,7 @@ msgstr ""
 msgid "instant values"
 msgstr ""
 
-#: admin/views/shortcodes.php:564
+#: admin/views/shortcodes.php:565
 msgid "larger, e.g. as a header graphic"
 msgstr ""
 
@@ -4713,15 +4730,15 @@ msgid_plural "last %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/views/shortcodes.php:317
+#: admin/views/shortcodes.php:318
 msgid "last completed month"
 msgstr ""
 
-#: admin/views/shortcodes.php:421
+#: admin/views/shortcodes.php:422
 msgid "line or bars. Bars are for rain only; left out, rain gets bars and everything else a line."
 msgstr ""
 
-#: admin/views/shortcodes.php:470
+#: admin/views/shortcodes.php:471
 msgid "list view"
 msgstr ""
 
@@ -4730,11 +4747,11 @@ msgstr ""
 msgid "longest day %1$s, shortest %2$s"
 msgstr ""
 
-#: admin/views/shortcodes.php:422
+#: admin/views/shortcodes.php:423
 msgid "minmax: with days and temp_avg, the band between daily low and high under the line of daily means."
 msgstr ""
 
-#: admin/views/shortcodes.php:350
+#: admin/views/shortcodes.php:351
 msgid "months"
 msgstr ""
 
@@ -4746,7 +4763,7 @@ msgstr ""
 msgid "no fetch"
 msgstr ""
 
-#: admin/views/shortcodes.php:342
+#: admin/views/shortcodes.php:343
 msgid "no second series"
 msgstr ""
 
@@ -4754,11 +4771,11 @@ msgstr ""
 msgid "no value yet"
 msgstr ""
 
-#: admin/views/shortcodes.php:319 admin/views/shortcodes.php:364
+#: admin/views/shortcodes.php:320 admin/views/shortcodes.php:365
 msgid "none"
 msgstr ""
 
-#: admin/views/shortcodes.php:420
+#: admin/views/shortcodes.php:421
 msgid "none, value (the latest value, or the rain total, after the curve) or minmax (dots on the lowest and the highest point)."
 msgstr ""
 
@@ -4775,29 +4792,29 @@ msgstr ""
 msgid "on %s"
 msgstr ""
 
-#: admin/views/shortcodes.php:401
+#: admin/views/shortcodes.php:402
 msgid "one fixed summer, eight directions"
 msgstr ""
 
-#: admin/views/shortcodes.php:402
+#: admin/views/shortcodes.php:403
 msgid "one period, the table visible, 420 px wide"
 msgstr ""
 
 #. translators: %s: year.
-#: admin/views/shortcodes.php:244
+#: admin/views/shortcodes.php:245
 msgid "only %s"
 msgstr ""
 
-#: admin/views/shortcodes.php:471
+#: admin/views/shortcodes.php:472
 msgid "only temperature and humidity"
 msgstr ""
 
 #. translators: %s: year.
-#: admin/views/shortcodes.php:266
+#: admin/views/shortcodes.php:267
 msgid "opens with %s"
 msgstr ""
 
-#: admin/views/shortcodes.php:418
+#: admin/views/shortcodes.php:419
 msgid "outdoor, indoor, wind, rain, in-<name> or a MAC address. Left out, the module that measures the reading. Ignored with days."
 msgstr ""
 
@@ -4818,19 +4835,19 @@ msgstr ""
 msgid "pleasantly cool"
 msgstr ""
 
-#: admin/views/shortcodes.php:265
+#: admin/views/shortcodes.php:266
 msgid "precipitation per day"
 msgstr ""
 
-#: admin/views/shortcodes.php:246
+#: admin/views/shortcodes.php:247
 msgid "precipitation per month"
 msgstr ""
 
-#: admin/views/shortcodes.php:428
+#: admin/views/shortcodes.php:429
 msgid "pressure over two days, the latest value after it"
 msgstr ""
 
-#: admin/views/shortcodes.php:429
+#: admin/views/shortcodes.php:430
 msgid "rain of the last day as bars, 120 × 24 pixels"
 msgstr ""
 
@@ -4847,7 +4864,7 @@ msgstr ""
 msgid "record for this day"
 msgstr ""
 
-#: templates/live.php:256
+#: templates/live.php:263
 msgid "rising"
 msgstr ""
 
@@ -4863,11 +4880,11 @@ msgstr ""
 msgid "sent"
 msgstr ""
 
-#: admin/views/shortcodes.php:621
+#: admin/views/shortcodes.php:622
 msgid "shorter, for very narrow columns"
 msgstr ""
 
-#: templates/live.php:256
+#: templates/live.php:263
 msgid "stable"
 msgstr ""
 
@@ -4887,7 +4904,7 @@ msgstr ""
 msgid "temperature (minimum, maximum, average), humidity"
 msgstr ""
 
-#: admin/views/shortcodes.php:427
+#: admin/views/shortcodes.php:428
 msgid "temperature of the last 24 hours, the size of a word"
 msgstr ""
 
@@ -4899,39 +4916,39 @@ msgstr ""
 msgid "the first reading"
 msgstr ""
 
-#: admin/views/shortcodes.php:350
+#: admin/views/shortcodes.php:351
 msgid "the last"
 msgstr ""
 
-#: admin/views/shortcodes.php:430
+#: admin/views/shortcodes.php:431
 msgid "the last 30 days: daily means with the band from low to high"
 msgstr ""
 
-#: admin/views/shortcodes.php:432
+#: admin/views/shortcodes.php:433
 msgid "the last 32 days in one block: daily means with the band, rain per day, dates"
 msgstr ""
 
-#: admin/views/shortcodes.php:323
+#: admin/views/shortcodes.php:324
 msgid "the last completed month without the comparison"
 msgstr ""
 
-#: admin/views/shortcodes.php:286
+#: admin/views/shortcodes.php:287
 msgid "the records of 2025"
 msgstr ""
 
-#: admin/views/shortcodes.php:449
+#: admin/views/shortcodes.php:450
 msgid "the six tiles of the last 24 hours"
 msgstr ""
 
-#: admin/views/shortcodes.php:400
+#: admin/views/shortcodes.php:401
 msgid "this year, with a Wind / Gusts switch"
 msgstr ""
 
-#: admin/views/shortcodes.php:287
+#: admin/views/shortcodes.php:288
 msgid "three records as a table"
 msgstr ""
 
-#: admin/views/shortcodes.php:450
+#: admin/views/shortcodes.php:451
 msgid "three tiles over two days"
 msgstr ""
 
@@ -4940,7 +4957,7 @@ msgstr ""
 msgid "threshold %s"
 msgstr ""
 
-#: admin/views/rest-api-docs.php:329 admin/views/shortcodes.php:300
+#: admin/views/rest-api-docs.php:329 admin/views/shortcodes.php:301
 msgid "today"
 msgstr ""
 
@@ -4952,7 +4969,7 @@ msgstr ""
 msgid "unknown"
 msgstr ""
 
-#: admin/views/shortcodes.php:620
+#: admin/views/shortcodes.php:621
 msgid "uses the backend setting"
 msgstr ""
 
@@ -4964,11 +4981,11 @@ msgstr ""
 msgid "warm"
 msgstr ""
 
-#: admin/views/shortcodes.php:622
+#: admin/views/shortcodes.php:623
 msgid "wider, with a larger icon and larger figures"
 msgstr ""
 
-#: admin/views/shortcodes.php:392
+#: admin/views/shortcodes.php:393
 msgid "wind for the ten-minute mean, gust for the gusts, both for a Wind / Gusts switch."
 msgstr ""
 
@@ -4976,23 +4993,23 @@ msgstr ""
 msgid "wind speed, gusts, wind direction (from hourly values)"
 msgstr ""
 
-#: admin/views/shortcodes.php:624
+#: admin/views/shortcodes.php:625
 msgid "with small curves of the last 24 hours"
 msgstr ""
 
-#: admin/views/shortcodes.php:267
+#: admin/views/shortcodes.php:268
 msgid "without the colour scale"
 msgstr ""
 
-#: admin/views/shortcodes.php:395
+#: admin/views/shortcodes.php:396
 msgid "yes or no: the buttons for 7, 30 and 90 days, this year and everything recorded. Every period is rendered on the server; the script only swaps."
 msgstr ""
 
-#: admin/views/shortcodes.php:524
+#: admin/views/shortcodes.php:525
 msgid "→ 3 days with custom title"
 msgstr ""
 
-#: admin/views/shortcodes.php:523
+#: admin/views/shortcodes.php:524
 msgid "→ Uses days and location from settings"
 msgstr ""
 
@@ -5049,7 +5066,7 @@ msgstr ""
 msgid "❌ Error."
 msgstr ""
 
-#: admin/views/shortcodes.php:635
+#: admin/views/shortcodes.php:636
 msgid "📡 Available Modules (current installation)"
 msgstr ""
 
@@ -5061,7 +5078,7 @@ msgstr ""
 msgid "🧩 Layout Shortcodes"
 msgstr ""
 
-#: includes/class-naws-helpers.php:821
+#: includes/class-naws-helpers.php:894
 msgctxt "a day without precipitation"
 msgid "Dry"
 msgstr ""
@@ -5096,12 +5113,13 @@ msgctxt "calc_feels_like"
 msgid "Feels like"
 msgstr ""
 
-#: includes/class-naws-helpers.php:335 includes/class-naws-helpers.php:340 includes/class-naws-labels.php:396 templates/live.php:266
+#: includes/class-naws-helpers.php:323 includes/class-naws-helpers.php:408 includes/class-naws-helpers.php:413 includes/class-naws-labels.php:396
+#: templates/live.php:273
 msgctxt "card_humidity"
 msgid "Humidity"
 msgstr ""
 
-#: includes/class-naws-helpers.php:338 includes/class-naws-labels.php:399 templates/live.php:269
+#: includes/class-naws-helpers.php:329 includes/class-naws-helpers.php:411 includes/class-naws-labels.php:399 templates/live.php:276
 msgctxt "card_noise"
 msgid "Noise"
 msgstr ""
@@ -5117,12 +5135,12 @@ msgid "Noise"
 msgstr ""
 
 #. translators: %s is a clock time such as 06:12. Add a suffix if your language uses one; German renders "06:12 Uhr".
-#: includes/class-naws-helpers.php:1057
+#: includes/class-naws-helpers.php:1130
 msgctxt "clock time"
 msgid "%s"
 msgstr ""
 
-#: includes/class-naws-helpers.php:829
+#: includes/class-naws-helpers.php:902
 msgctxt "co2_fair"
 msgid "Fair"
 msgstr ""
@@ -5332,7 +5350,7 @@ msgctxt "infobar_feels_like"
 msgid "Feels like"
 msgstr ""
 
-#: admin/views/live-settings.php:353
+#: admin/views/live-settings.php:398
 msgctxt "ls_shortcode"
 msgid "Shortcode"
 msgstr ""
@@ -5432,8 +5450,8 @@ msgctxt "notification status"
 msgid "ok"
 msgstr ""
 
-#: admin/views/live-settings.php:68 admin/views/live-settings.php:83 admin/views/live-settings.php:99 includes/class-naws-helpers.php:92
-#: includes/class-naws-helpers.php:888 includes/class-naws-labels.php:74
+#: admin/views/live-settings.php:72 admin/views/live-settings.php:87 admin/views/live-settings.php:103 includes/class-naws-helpers.php:92
+#: includes/class-naws-helpers.php:961 includes/class-naws-labels.php:74
 msgctxt "param_humidity"
 msgid "Humidity"
 msgstr ""
@@ -5558,11 +5576,11 @@ msgctxt "sc_calc_col_key"
 msgid "Shortcode"
 msgstr ""
 
-#: admin/views/shortcodes.php:128 admin/views/shortcodes.php:226 admin/views/shortcodes.php:250 admin/views/shortcodes.php:271
-#: admin/views/shortcodes.php:291 admin/views/shortcodes.php:308 admin/views/shortcodes.php:327 admin/views/shortcodes.php:357
-#: admin/views/shortcodes.php:381 admin/views/shortcodes.php:406 admin/views/shortcodes.php:436 admin/views/shortcodes.php:454
-#: admin/views/shortcodes.php:475 admin/views/shortcodes.php:497 admin/views/shortcodes.php:506 admin/views/shortcodes.php:528
-#: admin/views/shortcodes.php:547 admin/views/shortcodes.php:601 admin/views/shortcodes.php:628 admin/views/shortcodes.php:662
+#: admin/views/shortcodes.php:128 admin/views/shortcodes.php:227 admin/views/shortcodes.php:251 admin/views/shortcodes.php:272
+#: admin/views/shortcodes.php:292 admin/views/shortcodes.php:309 admin/views/shortcodes.php:328 admin/views/shortcodes.php:358
+#: admin/views/shortcodes.php:382 admin/views/shortcodes.php:407 admin/views/shortcodes.php:437 admin/views/shortcodes.php:455
+#: admin/views/shortcodes.php:476 admin/views/shortcodes.php:498 admin/views/shortcodes.php:507 admin/views/shortcodes.php:529
+#: admin/views/shortcodes.php:548 admin/views/shortcodes.php:602 admin/views/shortcodes.php:629 admin/views/shortcodes.php:663
 #: includes/class-naws-admin.php:327
 msgctxt "sc_copy"
 msgid "Copy"
@@ -5574,27 +5592,27 @@ msgctxt "short date"
 msgid "%2$s %1$s"
 msgstr ""
 
-#: includes/class-naws-helpers.php:861
+#: includes/class-naws-helpers.php:934
 msgctxt "signal strength"
 msgid "Excellent"
 msgstr ""
 
-#: includes/class-naws-helpers.php:859
+#: includes/class-naws-helpers.php:932
 msgctxt "signal strength"
 msgid "Fair"
 msgstr ""
 
-#: includes/class-naws-helpers.php:860
+#: includes/class-naws-helpers.php:933
 msgctxt "signal strength"
 msgid "Good"
 msgstr ""
 
-#: includes/class-naws-helpers.php:858
+#: includes/class-naws-helpers.php:931
 msgctxt "signal strength"
 msgid "Weak"
 msgstr ""
 
-#: includes/class-naws-helpers.php:865
+#: includes/class-naws-helpers.php:938
 msgctxt "signal type"
 msgid "Radio"
 msgstr ""

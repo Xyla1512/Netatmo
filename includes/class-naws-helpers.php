@@ -350,6 +350,18 @@ class NAWS_Helpers {
     }
 
     /**
+     * Whether a chart's row is hidden in the sorting list: the dashboard
+     * draws a chart only when its module is on, its card's parameter is
+     * visible and the chart itself is switched on. The live settings
+     * script applies the same rule without a reload.
+     */
+    public static function live_chart_row_hidden( string $id, string $module, array $hidden_params, array $hidden_modules, array $hidden_charts ): bool {
+        return in_array( $id, $hidden_charts, true )
+            || in_array( $id, $hidden_params, true )
+            || in_array( $module, $hidden_modules, true );
+    }
+
+    /**
      * Chart keys in the saved order of naws_live_chart_order; keys the
      * order does not know keep their default order at the end.
      *

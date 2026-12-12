@@ -20,6 +20,10 @@ $history_chart_defs = NAWS_Helpers::history_chart_defs();
 // controls for one thing.
 $live_card_defs = NAWS_Helpers::live_card_defs();
 
+// The 24h charts of the live dashboard, in their saved order. Switched on
+// and off with the modules above, like the cards; only sorted here.
+$live_chart_defs = NAWS_Helpers::live_chart_defs();
+
 // ── Sort handle, shared by both sortable lists ─────────────────────────────
 // The whole row is draggable; the six dots say so. They are also the keyboard
 // route: the handle takes focus and the arrow keys move the row, so the lists
@@ -234,8 +238,8 @@ $module_defs = array_merge( $module_defs, $extra_module4_defs );
                             <!-- Chart-Toggle -->
                             <label class="naws-ls-chart-toggle <?php echo $chart_vis ? 'is-on' : 'is-off'; ?>"
                                    data-chart="<?php echo esc_attr($param); ?>"
-                                   title="24h-Verlauf <?php echo $chart_vis ? 'deaktivieren' : 'aktivieren'; ?>">
-                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                   title="<?php echo esc_attr( $chart_vis ? __( 'Disable 24h chart', 'xtx-integration-for-netatmo' ) : __( 'Enable 24h chart', 'xtx-integration-for-netatmo' ) ); ?>">
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="naws-ls-chart-label"><?php esc_html_e( 'Trend', 'xtx-integration-for-netatmo' ); ?></span>
                                 <input type="checkbox" class="naws-chart-cb" value="<?php echo esc_attr($param); ?>"
                                        <?php checked($chart_vis); ?> style="display:none">
                             </label>
@@ -250,40 +254,11 @@ $module_defs = array_merge( $module_defs, $extra_module4_defs );
             <?php endforeach; ?>
             </div><!-- /.naws-ls-accordion -->
 
-            <!-- ── Reihenfolgen: Jahresvergleiche links, Live-Kacheln rechts ──
+            <!-- ── Reihenfolgen: Live-Kacheln und Tagesverlaeufe nebeneinander, Jahresvergleich darunter ──
                  Zwei Listen mit derselben Bedienung, nebeneinander statt
                  untereinander — zusammen sind es schnell dreissig Zeilen, und
                  die will niemand am Stueck herunterscrollen. -->
             <div class="naws-ls-sortcols">
-            <div class="naws-ls-sortcol">
-
-            <div class="naws-section-label" style="margin:1.4rem 0 .5rem;">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                <?php esc_html_e( 'Year Comparison — Charts', 'xtx-integration-for-netatmo' ); ?>
-            </div>
-            <p class="naws-ls-hint"><?php echo wp_kses_post( __( 'Enables/disables the individual charts in the <code>[naws_history]</code> widget. Pick a row up with the mouse and move it — that is the order the front end uses.', 'xtx-integration-for-netatmo' ) ); ?></p>
-            <div class="naws-ls-history-charts naws-ls-sortable" data-order-field="history_chart_order">
-            <?php foreach ( $history_chart_defs as $cdef ) :
-                $chart_key = $cdef['id'];
-                $hc_on     = ! in_array( $chart_key, $hidden_history_charts, true );
-            ?>
-            <div class="naws-ls-sortrow" data-key="<?php echo esc_attr($chart_key); ?>" draggable="true">
-                <label class="naws-ls-hc-toggle <?php echo $hc_on ? 'is-on' : 'is-off'; ?>"
-                       data-hc="<?php echo esc_attr($chart_key); ?>">
-                    <?php naws_ls_grip(); ?>
-                    <div class="naws-ls-tgl-info">
-                        <span class="naws-ls-tgl-label"><?php echo esc_html($cdef['label']); ?></span>
-                        <span class="naws-ls-tgl-meta"><code><?php echo esc_html($chart_key); ?></code></span>
-                    </div>
-                    <span class="naws-ls-sw"><span class="naws-ls-sw-knob"></span></span>
-                    <input type="checkbox" class="naws-hc-cb" value="<?php echo esc_attr($chart_key); ?>"
-                           <?php checked($hc_on); ?> style="display:none">
-                </label>
-            </div>
-            <?php endforeach; ?>
-            </div>
-
-            </div><!-- /.naws-ls-sortcol -->
             <div class="naws-ls-sortcol">
 
             <!-- ── Live-Dashboard: Reihenfolge der Kacheln ─────────────────── -->
@@ -335,7 +310,77 @@ $module_defs = array_merge( $module_defs, $extra_module4_defs );
             </div>
 
             </div><!-- /.naws-ls-sortcol -->
+            <div class="naws-ls-sortcol">
+
+            <!-- ── Live-Dashboard: Reihenfolge der Tagesverlaeufe ─────────── -->
+            <div class="naws-section-label" style="margin:1.4rem 0 .5rem;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <?php esc_html_e( 'Live Dashboard — Chart Order', 'xtx-integration-for-netatmo' ); ?>
+            </div>
+            <p class="naws-ls-hint"><?php echo wp_kses_post( __( 'Sets the order of the 24h charts in the <code>[naws_live]</code> widget. Only charts that are switched on appear here; switch them on and off above, with the modules.', 'xtx-integration-for-netatmo' ) ); ?></p>
+            <div class="naws-ls-history-charts naws-ls-sortable" data-order-field="live_chart_order">
+            <?php
+            $lv_sichtbar = 0;
+            foreach ( $live_chart_defs as $vdef ) :
+                // Hidden rows stay in the form and keep their place, as in the card list.
+                $lv_hidden = NAWS_Helpers::live_chart_row_hidden( $vdef['id'], $vdef['module'], $hidden_params, $hidden_modules, $hidden_charts );
+                if ( ! $lv_hidden ) {
+                    $lv_sichtbar++;
+                }
+            ?>
+            <div class="naws-ls-sortrow" data-key="<?php echo esc_attr( $vdef['id'] ); ?>"
+                 data-module="<?php echo esc_attr( $vdef['module'] ); ?>"
+                 draggable="true" <?php echo $lv_hidden ? 'hidden' : ''; ?>>
+                <div class="naws-ls-hc-toggle naws-ls-card-row">
+                    <?php naws_ls_grip(); ?>
+                    <div class="naws-ls-tgl-info">
+                        <span class="naws-ls-tgl-label"><?php echo esc_html( $vdef['label'] ); ?>
+                            <?php if ( $vdef['group'] !== '' ) : ?>
+                            <span class="naws-ls-card-group"><?php echo esc_html( $vdef['group'] ); ?></span>
+                            <?php endif; ?>
+                        </span>
+                        <span class="naws-ls-tgl-meta"><code><?php echo esc_html( $vdef['id'] ); ?></code></span>
+                    </div>
+                </div>
+            </div>
+            <?php endforeach; ?>
+            <p class="naws-ls-hint naws-ls-charts-empty" <?php echo $lv_sichtbar ? 'hidden' : ''; ?>>
+                <?php esc_html_e( 'No chart is switched on at the moment — turn one on above, with the modules.', 'xtx-integration-for-netatmo' ); ?>
+            </p>
+            </div>
+
+            </div><!-- /.naws-ls-sortcol -->
             </div><!-- /.naws-ls-sortcols -->
+
+            <!-- ── Jahresvergleich: volle Breite unter den beiden Live-Listen ── -->
+            <div class="naws-ls-sortfull">
+            <div class="naws-section-label" style="margin:1.4rem 0 .5rem;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <?php esc_html_e( 'Year Comparison — Charts', 'xtx-integration-for-netatmo' ); ?>
+            </div>
+            <p class="naws-ls-hint"><?php echo wp_kses_post( __( 'Enables/disables the individual charts in the <code>[naws_history]</code> widget. Pick a row up with the mouse and move it — that is the order the front end uses.', 'xtx-integration-for-netatmo' ) ); ?></p>
+            <div class="naws-ls-history-charts naws-ls-sortable" data-order-field="history_chart_order">
+            <?php foreach ( $history_chart_defs as $cdef ) :
+                $chart_key = $cdef['id'];
+                $hc_on     = ! in_array( $chart_key, $hidden_history_charts, true );
+            ?>
+            <div class="naws-ls-sortrow" data-key="<?php echo esc_attr($chart_key); ?>" draggable="true">
+                <label class="naws-ls-hc-toggle <?php echo $hc_on ? 'is-on' : 'is-off'; ?>"
+                       data-hc="<?php echo esc_attr($chart_key); ?>">
+                    <?php naws_ls_grip(); ?>
+                    <div class="naws-ls-tgl-info">
+                        <span class="naws-ls-tgl-label"><?php echo esc_html($cdef['label']); ?></span>
+                        <span class="naws-ls-tgl-meta"><code><?php echo esc_html($chart_key); ?></code></span>
+                    </div>
+                    <span class="naws-ls-sw"><span class="naws-ls-sw-knob"></span></span>
+                    <input type="checkbox" class="naws-hc-cb" value="<?php echo esc_attr($chart_key); ?>"
+                           <?php checked($hc_on); ?> style="display:none">
+                </label>
+            </div>
+            <?php endforeach; ?>
+            </div>
+
+            </div><!-- /.naws-ls-sortfull -->
 
             <div class="naws-ls-actions">
                 <button id="naws-save-live" class="button button-primary naws-ls-save-btn">
@@ -412,6 +457,7 @@ document.querySelectorAll('.naws-ls-mod-toggle').forEach(function(btn){
         this.title=isOn?nawsAdmin.strings.ls_mod_deactivate:nawsAdmin.strings.ls_mod_activate;
         refreshCount(mod);
         nawsSyncKachelListe(); // Modul aus heisst: alle seine Kacheln raus
+        nawsSyncVerlaufListe();
     });
 });
 
@@ -424,6 +470,7 @@ document.querySelectorAll('.naws-ls-toggle').forEach(function(lbl){
         this.classList.toggle('is-off',!on);
         refreshCount(this.closest('.naws-ls-mod'));
         nawsSyncKachelListe();
+        nawsSyncVerlaufListe();
     });
 });
 
@@ -444,6 +491,7 @@ document.querySelectorAll('.naws-ls-chart-toggle').forEach(function(lbl){
         this.classList.toggle('is-on',on);
         this.classList.toggle('is-off',!on);
         this.title=(on?nawsAdmin.strings.ls_chart_disable:nawsAdmin.strings.ls_chart_enable);
+        nawsSyncVerlaufListe();
     });
 });
 
@@ -556,6 +604,28 @@ function nawsSyncKachelListe(){
 
 nawsSyncKachelListe();
 
+/* Die Verlaufsliste folgt den Schaltern oben, ohne Neuladen — dieselbe
+   Regel wie NAWS_Helpers::live_chart_row_hidden(): Verlauf aus, Kachel aus
+   oder Modul aus heisst verborgen. Verborgene Zeilen behalten ihren Platz. */
+function nawsSyncVerlaufListe(){
+    var liste=document.querySelector('.naws-ls-sortable[data-order-field="live_chart_order"]');
+    if(!liste){return;}
+    var verlaufAus={}, paramAus={}, modulAus={};
+    document.querySelectorAll('.naws-chart-cb').forEach(function(cb){ if(!cb.checked){verlaufAus[cb.value]=true;} });
+    document.querySelectorAll('.naws-ls-toggle input[type=checkbox]').forEach(function(cb){ if(!cb.checked){paramAus[cb.value]=true;} });
+    document.querySelectorAll('.naws-mod-cb').forEach(function(cb){ if(cb.checked){modulAus[cb.value]=true;} });
+    var sichtbar=0;
+    liste.querySelectorAll('.naws-ls-sortrow').forEach(function(row){
+        var aus=!!(verlaufAus[row.dataset.key]||paramAus[row.dataset.key]||modulAus[row.dataset.module]);
+        row.hidden=aus;
+        if(!aus){sichtbar++;}
+    });
+    var leer=liste.querySelector('.naws-ls-charts-empty');
+    if(leer){leer.hidden=sichtbar>0;}
+}
+
+nawsSyncVerlaufListe();
+
 /** Liest die Reihenfolge einer Liste als Feld fuer den POST. */
 function nawsCollectOrder(field){
     var list=document.querySelector('.naws-ls-sortable[data-order-field="'+field+'"]');
@@ -597,6 +667,7 @@ document.getElementById('naws-save-live').addEventListener('click',function(){
     // Reihenfolge beider Listen, so wie sie gerade dastehen
     body+=nawsCollectOrder('history_chart_order');
     body+=nawsCollectOrder('live_card_order');
+    body+=nawsCollectOrder('live_chart_order');
 
     var xhr=new XMLHttpRequest();
     xhr.open('POST',nawsAdmin.ajax_url);
