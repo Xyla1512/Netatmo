@@ -47,7 +47,7 @@ $value_params = [
 ?>
 <?php // Styles moved to assets/css/admin.css ?>
 
-<div class="wrap naws-admin-wrap">
+<div class="wrap naws-admin-wrap naws-sc-page">
 <h1 class="naws-admin-page-title"><span class="naws-title-icon">&#x1F4DD;</span> <?php esc_html_e( 'Shortcode Reference', 'xtx-integration-for-netatmo' ); ?></h1>
 
 <?php /* ── naws_value ── */ ?>
@@ -56,7 +56,11 @@ $value_params = [
     <div class="naws-panel-body">
     <p class="naws-section-intro"><?php esc_html_e( 'Returns a single sensor value — ideal for embedding readings directly in text, headings or custom HTML layouts.', 'xtx-integration-for-netatmo' ); ?></p>
 
-    <div class="naws-sc-card">
+    <details class="naws-sc-fold naws-sc-fold-section">
+        <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><?php esc_html_e( 'Attributes and values', 'xtx-integration-for-netatmo' ); ?></span></summary>
+        <div class="naws-sc-fold-body">
+
+    <div class="naws-sc-card naws-sc-attrs">
         <h3><code>[naws_value]</code> &ndash; <?php esc_html_e( '[naws_value] – Attributes', 'xtx-integration-for-netatmo' ); ?></h3>
         <table class="naws-attr-table">
             <tr>
@@ -127,6 +131,9 @@ $value_params = [
         <?php endforeach; ?>
         </tbody>
     </table>
+        </div>
+    </details>
+    </div><!-- /.naws-panel-body -->
 </div>
 
 <?php /* ── naws_calc ── */ ?>
@@ -135,7 +142,11 @@ $value_params = [
     <div class="naws-panel-body">
     <p class="naws-section-intro"><?php echo wp_kses_post( __( 'One shortcode for every computed value. The value goes in the <code>value</code> attribute — which of the other attributes apply depends on its kind (instant value, day class, sum or index); see the table below.', 'xtx-integration-for-netatmo' ) ); ?></p>
 
-    <div class="naws-sc-card">
+    <details class="naws-sc-fold naws-sc-fold-section">
+        <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><?php esc_html_e( 'Attributes and values', 'xtx-integration-for-netatmo' ); ?></span></summary>
+        <div class="naws-sc-fold-body">
+
+    <div class="naws-sc-card naws-sc-attrs">
         <h3><?php esc_html_e( 'Additional attributes', 'xtx-integration-for-netatmo' ); ?></h3>
         <table class="naws-attr-table">
             <tr>
@@ -190,6 +201,8 @@ $value_params = [
             $naws_spi_basis['years']
         ) );
     ?></p>
+        </div>
+    </details>
     </div><!-- /.naws-panel-body -->
 </div>
 
@@ -198,21 +211,24 @@ $value_params = [
     <div class="naws-panel-header"><h2><?php esc_html_e( '🧩 Layout Shortcodes', 'xtx-integration-for-netatmo' ); ?></h2></div>
     <p class="naws-section-intro"><?php esc_html_e( 'Ready-made, complete widgets with Chart.js visualizations and automatic data refresh.', 'xtx-integration-for-netatmo' ); ?></p>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_live]</code></h3>
-        <p><?php esc_html_e( 'Full live dashboard with tiles, daily charts and wind rose. Automatic AJAX refresh.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_live refresh="60"]</pre><button class="naws-copy-btn" data-copy='[naws_live refresh="60"]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_live]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'Full live dashboard with tiles, daily charts and wind rose. Automatic AJAX refresh.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr><th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th></tr>
             <tr><td><code>title</code></td><td><?php esc_html_e( 'Station title', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default"><?php esc_html_e( 'Station name from Netatmo', 'xtx-integration-for-netatmo' ); ?></span></td></tr>
             <tr><td><code>refresh</code></td><td><?php esc_html_e( 'Auto-refresh in seconds (0 = disabled)', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">60</span></td></tr>
         </table>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_live refresh="60"]</pre><button class="naws-copy-btn" data-copy='[naws_live refresh="60"]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_history]</code></h3>
-        <p><?php esc_html_e( 'Interactive annual comparison charts for temperature, pressure and precipitation.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_history years="3"]</pre><button class="naws-copy-btn" data-copy='[naws_history years="3"]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_history]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'Interactive annual comparison charts for temperature, pressure and precipitation.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr><th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th></tr>
             <tr><td><code>years</code></td><td><?php esc_html_e( 'Number of comparison years', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">3</span></td></tr>
@@ -228,12 +244,15 @@ $value_params = [
             <div class="naws-inline-ex"><code>[naws_history year="2023,2025"]</code> &rarr; 2023 &amp; 2025</div>
             <div class="naws-inline-ex"><code>[naws_history fields="rain_sum" group_by="month"]</code> &rarr; <?php esc_html_e( 'precipitation per month', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_history years="3"]</pre><button class="naws-copy-btn" data-copy='[naws_history years="3"]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_heatmap]</code></h3>
-        <p><?php esc_html_e( 'One year of outdoor daily average temperature as a calendar grid: months down, days across, one coloured tile per day.', 'xtx-integration-for-netatmo' ); ?> <?php esc_html_e( 'With type="rain" the same grid shows the daily precipitation, with its own colour scale and a colour of its own for dry days.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_heatmap]</pre><button class="naws-copy-btn" data-copy='[naws_heatmap]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_heatmap]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'One year of outdoor daily average temperature as a calendar grid: months down, days across, one coloured tile per day.', 'xtx-integration-for-netatmo' ); ?> <?php esc_html_e( 'With type="rain" the same grid shows the daily precipitation, with its own colour scale and a colour of its own for dry days.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr><th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th></tr>
             <tr><td><code>type</code></td><td><?php esc_html_e( 'What the tiles show: temp (daily average temperature) or rain (daily precipitation)', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">temp</span></td></tr>
@@ -246,12 +265,15 @@ $value_params = [
             <div class="naws-inline-ex"><code>[naws_heatmap year="2025"]</code> &rarr; <?php echo esc_html( sprintf( /* translators: %s: year. */ __( 'opens with %s', 'xtx-integration-for-netatmo' ), '2025' ) ); ?></div>
             <div class="naws-inline-ex"><code>[naws_heatmap legend="no"]</code> &rarr; <?php esc_html_e( 'without the colour scale', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_heatmap]</pre><button class="naws-copy-btn" data-copy='[naws_heatmap]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_records]</code></h3>
-        <p><?php esc_html_e( 'Fifteen records from the daily summary — hottest day, coldest night, wettest month, longest dry spell, strongest gust and more — each with its date, as tiles or as a table.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_records]</pre><button class="naws-copy-btn" data-copy='[naws_records]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_records]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'Fifteen records from the daily summary — hottest day, coldest night, wettest month, longest dry spell, strongest gust and more — each with its date, as tiles or as a table.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr><th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th></tr>
             <tr><td><code>year</code></td><td><?php esc_html_e( 'Records of one year only. Empty means since the first day with readings.', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">&ndash;</span></td></tr>
@@ -263,12 +285,15 @@ $value_params = [
             <div class="naws-inline-ex"><code>[naws_records year="2025"]</code> &rarr; <?php esc_html_e( 'the records of 2025', 'xtx-integration-for-netatmo' ); ?></div>
             <div class="naws-inline-ex"><code>[naws_records records="hottest_day,coldest_night,wettest_day" layout="table"]</code> &rarr; <?php esc_html_e( 'three records as a table', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_records]</pre><button class="naws-copy-btn" data-copy='[naws_records]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_on_this_day]</code></h3>
-        <p><?php esc_html_e( 'This calendar day in every earlier year: low, high, mean and rain, with the day’s record marked in each column. The running year is left out.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_on_this_day]</pre><button class="naws-copy-btn" data-copy='[naws_on_this_day]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_on_this_day]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'This calendar day in every earlier year: low, high, mean and rain, with the day’s record marked in each column. The running year is left out.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr><th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th></tr>
             <tr><td><code>date</code></td><td><?php esc_html_e( 'MM-DD or YYYY-MM-DD; the year only decides which years count as earlier. Anything else is today.', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default"><?php esc_html_e( 'today', 'xtx-integration-for-netatmo' ); ?></span></td></tr>
@@ -277,12 +302,15 @@ $value_params = [
         <div class="naws-inline-examples">
             <div class="naws-inline-ex"><code>[naws_on_this_day date="12-24"]</code> &rarr; <?php esc_html_e( 'Christmas Eve in earlier years', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_on_this_day]</pre><button class="naws-copy-btn" data-copy='[naws_on_this_day]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_month_review]</code></h3>
-        <p><?php esc_html_e( 'A month in review: mean, highest and lowest temperature, rain and the strongest gust, each set against the same month in earlier years, with a headline for what stands out. Visitors page through the months with the arrows, without reloading; the address then carries ?naws_month=YYYY-MM.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_month_review]</pre><button class="naws-copy-btn" data-copy='[naws_month_review]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_month_review]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'A month in review: mean, highest and lowest temperature, rain and the strongest gust, each set against the same month in earlier years, with a headline for what stands out. Visitors page through the months with the arrows, without reloading; the address then carries ?naws_month=YYYY-MM.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr><th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th></tr>
             <tr><td><code>month</code></td><td><?php esc_html_e( 'A fixed month as YYYY-MM. A fixed month shows no paging bar.', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default"><?php esc_html_e( 'last completed month', 'xtx-integration-for-netatmo' ); ?></span></td></tr>
@@ -293,11 +321,15 @@ $value_params = [
             <div class="naws-inline-ex"><code>[naws_month_review month="2026-10"]</code> &rarr; <?php esc_html_e( 'October 2026, fixed', 'xtx-integration-for-netatmo' ); ?></div>
             <div class="naws-inline-ex"><code>[naws_month_review years="0"]</code> &rarr; <?php esc_html_e( 'the last completed month without the comparison', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_month_review]</pre><button class="naws-copy-btn" data-copy='[naws_month_review]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card naws-cmp-builder">
-        <h3><code>[naws_compare]</code></h3>
-        <p><?php esc_html_e( 'Two daily series from any modules in one chart over months and years — indoor against outdoor humidity, one room against another, temperature against rain. Values come from the daily summary, one point per day; a gap stays a gap. Two units get an axis each. Pick the series below, copy the shortcode, and check the preview.', 'xtx-integration-for-netatmo' ); ?></p>
+    <div class="naws-sc-card naws-sc-item naws-cmp-builder">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_compare]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'Two daily series from any modules in one chart over months and years — indoor against outdoor humidity, one room against another, temperature against rain. Values come from the daily summary, one point per day; a gap stays a gap. Two units get an axis each. Pick the series below, copy the shortcode, and check the preview.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <script type="application/json" id="naws-cmp-catalogue"><?php echo wp_json_encode( NAWS_Compare::catalogue_for_admin(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON with < > & hex-escaped, read by admin.js ?></script>
         <div class="naws-cmp-form">
             <?php foreach ( [ 'a' => __( 'Series A', 'xtx-integration-for-netatmo' ), 'b' => __( 'Series B', 'xtx-integration-for-netatmo' ) ] as $naws_cmp_key => $naws_cmp_label ) : ?>
@@ -331,22 +363,27 @@ $value_params = [
             <tr><td><code>title</code></td><td><?php esc_html_e( 'Optional heading above the chart', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default"><?php esc_html_e( 'none', 'xtx-integration-for-netatmo' ); ?></span></td></tr>
             <tr><td><code>height</code></td><td><?php esc_html_e( 'Chart height in pixels, 200 to 900', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">360</span></td></tr>
         </table>
+            </div>
+        </details>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_sunpath]</code></h3>
-        <p><?php esc_html_e( 'The sun on its arc over the station: sunrise, solar noon and sunset, the part of the day already travelled, and the sun where it stands. Below it the day length, the change since yesterday, and the year’s longest and shortest day. Computed from the station’s coordinates. No script: the sun stands where it stood when the page was built, so a page cache shows it until the cache is refreshed.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_sunpath]</pre><button class="naws-copy-btn" data-copy='[naws_sunpath]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_sunpath]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'The sun on its arc over the station: sunrise, solar noon and sunset, the part of the day already travelled, and the sun where it stands. Below it the day length, the change since yesterday, and the year’s longest and shortest day. Computed from the station’s coordinates. No script: the sun stands where it stood when the page was built, so a page cache shows it until the cache is refreshed.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr><th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th></tr>
             <tr><td><code>title</code></td><td><?php esc_html_e( 'Heading; an empty title="" leaves it out', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default"><?php echo esc_html( naws_label( 'sun_title' ) ); ?></span></td></tr>
         </table>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_sunpath]</pre><button class="naws-copy-btn" data-copy='[naws_sunpath]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_windrose]</code></h3>
-        <p><?php esc_html_e( 'Where the wind comes from, how often, and how hard: one ray per compass direction, its length the share of readings from there, stacked by Beaufort class from light (centre) to strong (edge). Calm sits in the hub. Below it the main directions, mean, peak and calm share, the legend, and a table for screen readers. Built from the raw ten-minute readings; the switcher offers 7, 30 and 90 days, this year and everything recorded, all rendered on the server.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_windrose]</pre><button class="naws-copy-btn" data-copy='[naws_windrose]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_windrose]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'Where the wind comes from, how often, and how hard: one ray per compass direction, its length the share of readings from there, stacked by Beaufort class from light (centre) to strong (edge). Calm sits in the hub. Below it the main directions, mean, peak and calm share, the legend, and a table for screen readers. Built from the raw ten-minute readings; the switcher offers 7, 30 and 90 days, this year and everything recorded, all rendered on the server.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr><th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th></tr>
             <tr><td><code>period</code></td><td><?php esc_html_e( '7d, 30d, 90d or any number of days with a d; year for the running calendar year; all for everything recorded. Ignored when from or to is set.', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">90d</span></td></tr>
@@ -363,12 +400,15 @@ $value_params = [
             <div class="naws-inline-ex"><code>[naws_windrose from="2026-05-01" to="2026-08-31" sectors="8" title="Summer wind"]</code> &rarr; <?php esc_html_e( 'one fixed summer, eight directions', 'xtx-integration-for-netatmo' ); ?></div>
             <div class="naws-inline-ex"><code>[naws_windrose switcher="no" show="legend,summary,table" size="420"]</code> &rarr; <?php esc_html_e( 'one period, the table visible, 420 px wide', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_windrose]</pre><button class="naws-copy-btn" data-copy='[naws_windrose]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_sparkline]</code></h3>
-        <p><?php esc_html_e( 'A curve the size of a word: how a reading got to where it is, drawn next to the number in running text. The raw readings of the last hours, or a column of the daily summary with the band between daily low and high; rain as bars. Rendered on the server as SVG; hovering shows time and value. Colours on the Appearance page, tab Sparkline.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_sparkline param="Temperature"]</pre><button class="naws-copy-btn" data-copy='[naws_sparkline param="Temperature"]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_sparkline]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'A curve the size of a word: how a reading got to where it is, drawn next to the number in running text. The raw readings of the last hours, or a column of the daily summary with the band between daily low and high; rain as bars. Rendered on the server as SVG; hovering shows time and value. Colours on the Appearance page, tab Sparkline.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr><th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th></tr>
             <tr><td><code>param</code></td><td><?php esc_html_e( 'Raw readings: Temperature, Humidity, Pressure, WindStrength, GustStrength, Rain, CO2, Noise. Daily summary: temp_avg, temp_min, temp_max, humidity_avg, pressure_avg, rain_sum, wind_avg, gust_max, co2_avg, noise_avg.', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">Temperature</span></td></tr>
@@ -390,12 +430,15 @@ $value_params = [
             <div class="naws-inline-ex"><code>[naws_sparkline param="Temperature" layout="tile" title="Outdoor temperature"]</code> &rarr; <?php esc_html_e( 'a card: name, current value, low and high, a large curve', 'xtx-integration-for-netatmo' ); ?></div>
             <div class="naws-inline-ex"><code>[naws_sparkline layout="month" days="32"]</code> &rarr; <?php esc_html_e( 'the last 32 days in one block: daily means with the band, rain per day, dates', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_sparkline param="Temperature"]</pre><button class="naws-copy-btn" data-copy='[naws_sparkline param="Temperature"]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_sparkline_tiles]</code></h3>
-        <p><?php esc_html_e( 'The sparkline tiles side by side: one card per quantity with its name, the current value, low and high of the last hours and a large curve. Without attributes, the six tiles temperature, humidity, pressure, wind, rain and CO2. The grid wraps by itself, one below the other on a phone. A quantity whose module is missing or silent is left out.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_sparkline_tiles]</pre><button class="naws-copy-btn" data-copy='[naws_sparkline_tiles]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_sparkline_tiles]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'The sparkline tiles side by side: one card per quantity with its name, the current value, low and high of the last hours and a large curve. Without attributes, the six tiles temperature, humidity, pressure, wind, rain and CO2. The grid wraps by itself, one below the other on a phone. A quantity whose module is missing or silent is left out.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr><th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th></tr>
             <tr><td><code>params</code></td><td><?php esc_html_e( 'Comma-separated, in the order of the tiles: Temperature, Humidity, Pressure, WindStrength, GustStrength, Rain, CO2, Noise.', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">Temperature,Humidity,Pressure,WindStrength,Rain,CO2</span></td></tr>
@@ -405,12 +448,15 @@ $value_params = [
             <div class="naws-inline-ex"><code>[naws_sparkline_tiles]</code> &rarr; <?php esc_html_e( 'the six tiles of the last 24 hours', 'xtx-integration-for-netatmo' ); ?></div>
             <div class="naws-inline-ex"><code>[naws_sparkline_tiles params="Temperature,Rain,WindStrength" hours="48"]</code> &rarr; <?php esc_html_e( 'three tiles over two days', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_sparkline_tiles]</pre><button class="naws-copy-btn" data-copy='[naws_sparkline_tiles]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_current]</code></h3>
-        <p><?php esc_html_e( 'Shows animated metric cards with the latest sensor values from all or specific modules.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_current]</pre><button class="naws-copy-btn" data-copy='[naws_current]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_current]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'Shows animated metric cards with the latest sensor values from all or specific modules.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr><th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th></tr>
             <tr><td><code>module_id</code></td><td><?php esc_html_e( 'Module MAC (empty = all modules)', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">&ndash;</span></td></tr>
@@ -423,12 +469,15 @@ $value_params = [
             <div class="naws-inline-ex"><code>[naws_current layout="list"]</code> &rarr; <?php esc_html_e( 'list view', 'xtx-integration-for-netatmo' ); ?></div>
             <div class="naws-inline-ex"><code>[naws_current parameters="Temperature,Humidity"]</code> &rarr; <?php esc_html_e( 'only temperature and humidity', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_current]</pre><button class="naws-copy-btn" data-copy='[naws_current]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_table]</code></h3>
-        <p><?php esc_html_e( 'Tabular view of historical readings with configurable time period and grouping.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_table period="24h"]</pre><button class="naws-copy-btn" data-copy='[naws_table period="24h"]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_table]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'Tabular view of historical readings with configurable time period and grouping.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr><th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th></tr>
             <tr><td><code>module_id</code></td><td><?php esc_html_e( 'Module MAC (empty = all modules)', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">&ndash;</span></td></tr>
@@ -442,18 +491,24 @@ $value_params = [
             <div class="naws-inline-ex"><code>[naws_table period="7d" group_by="day"]</code> &rarr; <?php esc_html_e( '7 days, one row per day', 'xtx-integration-for-netatmo' ); ?></div>
             <div class="naws-inline-ex"><code>[naws_table parameters="Temperature,Pressure" period="30d"]</code> &rarr; <?php esc_html_e( '30 days, two readings only', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_table period="24h"]</pre><button class="naws-copy-btn" data-copy='[naws_table period="24h"]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_infobar]</code></h3>
-        <p><?php esc_html_e( 'Compact info bar with calculated values (feels like, dew point) and astronomical data (rise/set, moon phase, supermoon, lunar eclipse).', 'xtx-integration-for-netatmo' ); ?></p>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_infobar]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'Compact info bar with calculated values (feels like, dew point) and astronomical data (rise/set, moon phase, supermoon, lunar eclipse).', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
+            </div>
+        </details>
         <div class="naws-copy-wrap"><pre>[naws_infobar]</pre><button class="naws-copy-btn" data-copy='[naws_infobar]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_forecast]</code> &ndash; <?php esc_html_e( 'Shows a weather forecast based on station location.', 'xtx-integration-for-netatmo' ); ?></h3>
-        <p><?php esc_html_e( 'Displays a multi-day weather forecast with temperature, precipitation, wind and weather condition. The number of days and location are configurable in the plugin settings.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_forecast]</pre><button class="naws-copy-btn" data-copy='[naws_forecast]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_forecast]</code> &ndash; <?php esc_html_e( 'Shows a weather forecast based on station location.', 'xtx-integration-for-netatmo' ); ?></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'Displays a multi-day weather forecast with temperature, precipitation, wind and weather condition. The number of days and location are configurable in the plugin settings.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr>
                 <th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th>
@@ -467,12 +522,15 @@ $value_params = [
             <div class="naws-inline-ex"><code>[naws_forecast]</code> <?php esc_html_e( '→ Uses days and location from settings', 'xtx-integration-for-netatmo' ); ?></div>
             <div class="naws-inline-ex"><code>[naws_forecast days="3" title="Weekend"]</code> <?php esc_html_e( '→ 3 days with custom title', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_forecast]</pre><button class="naws-copy-btn" data-copy='[naws_forecast]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_radar]</code></h3>
-        <p><?php esc_html_e( 'Animated rain radar around the station: in Germany the Deutscher Wetterdienst (through Bright Sky, or from its map server) with the last hour and a two-hour nowcast, elsewhere RainViewer with the last two hours. Your server fetches the images and your site serves them — visitors never contact a weather service. Switch it on under Settings → Rain radar.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_radar]</pre><button class="naws-copy-btn" data-copy='[naws_radar]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_radar]</code></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'Animated rain radar around the station: in Germany the Deutscher Wetterdienst (through Bright Sky, or from its map server) with the last hour and a two-hour nowcast, elsewhere RainViewer with the last two hours. Your server fetches the images and your site serves them — visitors never contact a weather service. Switch it on under Settings → Rain radar.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr><th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Description', 'xtx-integration-for-netatmo' ); ?></th><th><?php esc_html_e( 'Default', 'xtx-integration-for-netatmo' ); ?></th></tr>
             <tr><td><code>width</code></td><td><?php esc_html_e( 'Width on the page, in px or %', 'xtx-integration-for-netatmo' ); ?></td><td><span class="naws-tag-default">100%</span></td></tr>
@@ -483,12 +541,15 @@ $value_params = [
         <div class="naws-inline-examples">
             <div class="naws-inline-ex"><code>[naws_radar height="320" km="80"]</code> &rarr; <?php esc_html_e( 'a lower frame, closer around the station', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_radar]</pre><button class="naws-copy-btn" data-copy='[naws_radar]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_weather_icon]</code> &ndash; <?php esc_html_e( 'Current weather as an animated icon', 'xtx-integration-for-netatmo' ); ?></h3>
-        <p><?php esc_html_e( 'Shows the current weather state as an animated icon. Deliberately without a visible caption — the state is carried by the aria-label for screen readers. If the icon sits on the same page as the live dashboard it refreshes along with that page\'s polling cycle. When no state can be determined, nothing is output.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_weather_icon]</pre><button class="naws-copy-btn" data-copy='[naws_weather_icon]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_weather_icon]</code> &ndash; <?php esc_html_e( 'Current weather as an animated icon', 'xtx-integration-for-netatmo' ); ?></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'Shows the current weather state as an animated icon. Deliberately without a visible caption — the state is carried by the aria-label for screen readers. If the icon sits on the same page as the live dashboard it refreshes along with that page\'s polling cycle. When no state can be determined, nothing is output.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr>
                 <th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th>
@@ -534,12 +595,15 @@ $value_params = [
                 <?php endif; ?>
             </div>
         <?php endif; ?>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_weather_icon]</pre><button class="naws-copy-btn" data-copy='[naws_weather_icon]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
 
-    <div class="naws-sc-card">
-        <h3><code>[naws_weather_widget]</code> &ndash; <?php esc_html_e( 'Compact weather widget for sidebars', 'xtx-integration-for-netatmo' ); ?></h3>
-        <p><?php esc_html_e( 'Icon and outdoor temperature, rain and wind below that, then the forecast. Width adjustable between 250 and 500 pixels, with the contents scaling to match. A missing add-on module drops its value entirely. Rendered on page load and does not refresh by itself — the time in the footer shows its age.', 'xtx-integration-for-netatmo' ); ?></p>
-        <div class="naws-copy-wrap"><pre>[naws_weather_widget]</pre><button class="naws-copy-btn" data-copy='[naws_weather_widget]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
+    <div class="naws-sc-card naws-sc-item">
+        <details class="naws-sc-fold">
+            <summary class="naws-sc-fold-head"><span class="naws-sc-fold-title"><code>[naws_weather_widget]</code> &ndash; <?php esc_html_e( 'Compact weather widget for sidebars', 'xtx-integration-for-netatmo' ); ?></span><span class="naws-sc-fold-desc"><?php esc_html_e( 'Icon and outdoor temperature, rain and wind below that, then the forecast. Width adjustable between 250 and 500 pixels, with the contents scaling to match. A missing add-on module drops its value entirely. Rendered on page load and does not refresh by itself — the time in the footer shows its age.', 'xtx-integration-for-netatmo' ); ?></span></summary>
+            <div class="naws-sc-fold-body">
         <table class="naws-attr-table" style="margin-top:10px">
             <tr>
                 <th><?php esc_html_e( 'Attribute', 'xtx-integration-for-netatmo' ); ?></th>
@@ -558,6 +622,9 @@ $value_params = [
             <div class="naws-inline-ex"><code>[naws_weather_widget scheme="dark"]</code> <?php esc_html_e( 'for a dark sidebar', 'xtx-integration-for-netatmo' ); ?></div>
             <div class="naws-inline-ex"><code>[naws_weather_widget sparklines="1"]</code> <?php esc_html_e( 'with small curves of the last 24 hours', 'xtx-integration-for-netatmo' ); ?></div>
         </div>
+            </div>
+        </details>
+        <div class="naws-copy-wrap"><pre>[naws_weather_widget]</pre><button class="naws-copy-btn" data-copy='[naws_weather_widget]'><?php echo esc_html( _x( 'Copy', 'sc_copy', 'xtx-integration-for-netatmo' ) ); ?></button></div>
     </div>
     </div><!-- /.naws-panel-body -->
 </div>

@@ -971,6 +971,25 @@
 .naws-sc-card h3{margin:0 0 6px;font-size:14px;color:#1e293b}
 .naws-sc-card h3 code{font-size:14px;color:#7c3aed;background:#f5f3ff;padding:2px 8px;border-radius:4px}
 .naws-sc-card p{margin:0 0 12px;color:#64748b;font-size:13px}
+/* Collapsible shortcode reference (native <details>). The head is the
+   summary: name, description and an arrow on the right; the copy block sits
+   outside it, so copying never toggles. Own hover/focus rules with two
+   classes against the theme reset (rule of 10.09.2026). */
+.naws-sc-item{padding:14px 22px}
+.naws-sc-fold-head{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;cursor:pointer;position:relative;padding:4px 32px 4px 0;border-radius:6px}
+.naws-sc-fold-head::-webkit-details-marker{display:none}
+.naws-sc-fold-head::after{content:"";position:absolute;right:8px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid #64748b;border-bottom:2px solid #64748b;transform:rotate(-45deg);transition:transform .15s ease}
+.naws-sc-fold[open] > .naws-sc-fold-head::after{transform:rotate(45deg)}
+.naws-sc-fold .naws-sc-fold-head:hover{background:#f8fafc}
+.naws-sc-fold .naws-sc-fold-head:hover::after{border-color:#1e293b}
+.naws-sc-fold .naws-sc-fold-head:focus-visible{outline:2px solid #2271b1;outline-offset:2px;background:#f8fafc}
+.naws-sc-fold-title{font-size:14px;font-weight:600;color:#1e293b}
+.naws-sc-fold-title code{font-size:14px;color:#7c3aed;background:#f5f3ff;padding:2px 8px;border-radius:4px}
+.naws-sc-fold-desc{flex:1 1 100%;color:#64748b;font-size:13px;line-height:1.5}
+.naws-sc-fold:not([open]) .naws-sc-fold-desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.naws-sc-fold-body{padding-top:12px}
+.naws-sc-item > .naws-copy-wrap{margin-top:10px}
+.naws-sc-fold-section{margin-top:8px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 16px}
 .naws-attr-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
 .naws-attr-table th{background:#f8fafc;padding:6px 10px;text-align:left;color:#64748b;border:1px solid #e2e8f0;font-weight:600}
 .naws-attr-table td{padding:6px 10px;border:1px solid #e2e8f0;color:#334155}
