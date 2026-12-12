@@ -324,6 +324,7 @@ class NAWS_Helpers {
         }
         if ( in_array( 'NAMain', $types, true ) ) {
             $defs[] = [ 'id' => 'Temperature_indoor', 'module' => 'NAMain', 'label' => __( 'Temperature', 'xtx-integration-for-netatmo' ), 'group' => $base ];
+            $defs[] = [ 'id' => 'Humidity_indoor',    'module' => 'NAMain', 'label' => _x( 'Humidity', 'card_humidity', 'xtx-integration-for-netatmo' ), 'group' => $base ];
             $defs[] = [ 'id' => 'Pressure',           'module' => 'NAMain', 'label' => __( 'Air Pressure', 'xtx-integration-for-netatmo' ), 'group' => $base ];
             $defs[] = [ 'id' => 'CO2',                'module' => 'NAMain', 'label' => __( 'CO₂', 'xtx-integration-for-netatmo' ), 'group' => $base ];
             $defs[] = [ 'id' => 'Noise',              'module' => 'NAMain', 'label' => _x( 'Noise', 'card_noise', 'xtx-integration-for-netatmo' ), 'group' => $base ];

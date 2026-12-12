@@ -71,17 +71,17 @@ modules( [
 ] );
 $defs = NAWS_Helpers::live_chart_defs();
 check( 'Ids in Standardfolge wie templates/live.php', array_column( $defs, 'id' ), [
-    'Temperature', 'Humidity', 'Temperature_indoor', 'Pressure', 'CO2', 'Noise',
+    'Temperature', 'Humidity', 'Temperature_indoor', 'Humidity_indoor', 'Pressure', 'CO2', 'Noise',
     'WindStrength', 'GustStrength', 'Rain', 'Temperature_gast', 'Humidity_gast', 'CO2_gast',
 ] );
 check( 'Modulschalter-Werte', array_values( array_unique( array_column( $defs, 'module' ) ) ),
     [ 'NAModule1', 'NAMain', 'NAModule2', 'NAModule3', 'NAModule4_gast' ] );
-check( 'jede Zeile hat ein Label', count( array_filter( array_column( $defs, 'label' ) ) ), 12 );
+check( 'jede Zeile hat ein Label', count( array_filter( array_column( $defs, 'label' ) ) ), 13 );
 check( 'Labels ohne HTML-Entities', 0 === count( array_filter( array_column( $defs, 'label' ), static fn( $l ) => false !== strpos( $l, '&amp;' ) ) ), true );
 modules( [ [ '70:ee:50:00:00:01', 'NAMain', 'Wohnzimmer' ] ] );
-check( 'nur Basis: nur Basis-Verlaeufe', array_column( NAWS_Helpers::live_chart_defs(), 'id' ), [ 'Temperature_indoor', 'Pressure', 'CO2', 'Noise' ] );
+check( 'nur Basis: nur Basis-Verlaeufe', array_column( NAWS_Helpers::live_chart_defs(), 'id' ), [ 'Temperature_indoor', 'Humidity_indoor', 'Pressure', 'CO2', 'Noise' ] );
 option( 'naws_live_chart_order', [ 'Noise', 'Pressure' ] );
-check( 'Definitionsliste folgt der Option', array_column( NAWS_Helpers::live_chart_defs(), 'id' ), [ 'Noise', 'Pressure', 'Temperature_indoor', 'CO2' ] );
+check( 'Definitionsliste folgt der Option', array_column( NAWS_Helpers::live_chart_defs(), 'id' ), [ 'Noise', 'Pressure', 'Temperature_indoor', 'Humidity_indoor', 'CO2' ] );
 unset( $GLOBALS['naws_test_options']['naws_live_chart_order'] );
 
 echo "\nVerdrahtung\n" . str_repeat( '-', 74 ) . "\n";
@@ -89,6 +89,7 @@ $live = file_get_contents( $PLUGIN . 'templates/live.php' );
 $p_filter = strpos( $live, 'chart explicitly hidden' );
 $p_order  = strpos( $live, 'NAWS_Helpers::live_chart_order(' );
 check( 'live.php sortiert nach dem Filter', false !== $p_filter && false !== $p_order && $p_order > $p_filter, true );
+check( 'live.php zeichnet Luftfeuchte der Basis', (bool) preg_match( "/'key'=>'Humidity_indoor',\s*'param'=>'Humidity',\s*'module_ref'=>'indoor'/", $live ), true );
 check( 'AJAX speichert live_chart_order', false !== strpos( file_get_contents( $PLUGIN . 'includes/class-naws-ajax.php' ), "'live_chart_order'    => 'naws_live_chart_order'" ) || (bool) preg_match( "/'live_chart_order'\s*=>\s*'naws_live_chart_order'/", file_get_contents( $PLUGIN . 'includes/class-naws-ajax.php' ) ), true );
 $naws_exp = file_get_contents( $PLUGIN . 'includes/class-naws-export.php' );
 check( 'Import-Liste kennt die Option', (bool) preg_match( "/^\s*'naws_live_chart_order',\s*$/m", $naws_exp ), true );

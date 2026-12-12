@@ -302,7 +302,7 @@ msgid "%s shorter than yesterday"
 msgstr "%s kürzer als gestern"
 
 #. translators: %s is a temperature that already carries its unit, e.g. "6 °C".
-#: includes/class-naws-helpers.php:873
+#: includes/class-naws-helpers.php:874
 msgid "%s · computed from min and max"
 msgstr "%s · aus Min und Max berechnet"
 
@@ -432,15 +432,15 @@ msgstr "96 px, zentriert"
 msgid "<code>naws_daily_summary</code> is empty – ready for the import."
 msgstr "<code>naws_daily_summary</code> ist leer – bereit für den Import."
 
-#: admin/views/live-settings.php:416
+#: admin/views/live-settings.php:420
 msgid "<strong>Module toggle (left):</strong> Hides the entire module. Individual settings are preserved."
 msgstr "<strong>Modul-Schalter (links):</strong> Blendet das gesamte Modul aus. Einzel-Einstellungen bleiben erhalten."
 
-#: admin/views/live-settings.php:417
+#: admin/views/live-settings.php:421
 msgid "<strong>Sensor toggle (right):</strong> Hides individual readings."
 msgstr "<strong>Sensor-Schalter (rechts):</strong> Blendet einzelne Messwerte aus."
 
-#: admin/views/live-settings.php:418
+#: admin/views/live-settings.php:422
 msgid "<strong>Wind gauge:</strong> Wind, gusts and compass are always displayed as a unit."
 msgstr "<strong>Windmesser:</strong> Wind, Böen und Kompass werden immer als Einheit angezeigt."
 
@@ -529,7 +529,7 @@ msgstr "Access Token abgelaufen – wird beim nächsten Sync automatisch erneuer
 msgid "Access Token valid until: %s"
 msgstr "Access Token gültig bis: %s"
 
-#: admin/views/live-settings.php:179 includes/class-naws-admin.php:331
+#: admin/views/live-settings.php:181 includes/class-naws-admin.php:331
 msgid "Activate module"
 msgstr "Modul aktivieren"
 
@@ -561,7 +561,7 @@ msgstr "Nach jedem Abruf prüft das Plugin die unten eingeschalteten Regeln und 
 msgid "After saving your Client ID and Secret, click the button below to authorize:"
 msgstr "Speichere Client ID und Secret, dann klicke auf den Button:"
 
-#: includes/class-naws-helpers.php:327 includes/class-naws-helpers.php:409 includes/class-naws-labels.php:397 templates/live.php:274
+#: includes/class-naws-helpers.php:328 includes/class-naws-helpers.php:410 includes/class-naws-labels.php:397 templates/live.php:275
 msgid "Air Pressure"
 msgstr "Luftdruck"
 
@@ -754,7 +754,7 @@ msgstr "Band (Tagestief bis Tageshoch)"
 msgid "Bar above each day"
 msgstr "Balken über jedem Tag"
 
-#: admin/views/live-settings.php:82 includes/class-naws-helpers.php:317 includes/class-naws-helpers.php:402 templates/live.php:271
+#: admin/views/live-settings.php:84 includes/class-naws-helpers.php:317 includes/class-naws-helpers.php:403 templates/live.php:272
 msgid "Base"
 msgstr "Basis"
 
@@ -770,7 +770,7 @@ msgstr "Basis-URL"
 msgid "Base colors for background, surfaces, text and borders. Applied to all shortcodes."
 msgstr "Grundfarben für Hintergrund, Oberflächen, Text und Rahmen. Diese gelten für alle Shortcodes."
 
-#: admin/views/import.php:33 admin/views/live-settings.php:83 includes/class-naws-helpers.php:980
+#: admin/views/import.php:33 admin/views/live-settings.php:85 includes/class-naws-helpers.php:981
 msgid "Base station (Indoor)"
 msgstr "Basisstation (Indoor)"
 
@@ -844,21 +844,21 @@ msgstr "Bright Sky"
 msgid "CO2"
 msgstr "CO₂"
 
-#: includes/class-naws-helpers.php:328 includes/class-naws-helpers.php:410 includes/class-naws-labels.php:398 templates/live.php:69
-#: templates/live.php:88 templates/live.php:275
+#: includes/class-naws-helpers.php:329 includes/class-naws-helpers.php:411 includes/class-naws-labels.php:398 templates/live.php:70
+#: templates/live.php:89 templates/live.php:276
 msgid "CO₂"
 msgstr "CO₂"
 
-#: templates/live.php:69
+#: templates/live.php:70
 msgid "CO₂ Base"
 msgstr "CO₂ Basis"
 
-#: admin/views/live-settings.php:73 includes/class-naws-helpers.php:91 includes/class-naws-helpers.php:960 includes/class-naws-labels.php:67
+#: admin/views/live-settings.php:75 includes/class-naws-helpers.php:91 includes/class-naws-helpers.php:961 includes/class-naws-labels.php:67
 #: includes/class-naws-labels.php:83
 msgid "CO₂ Concentration"
 msgstr "CO₂-Konzentration"
 
-#: admin/views/live-settings.php:90
+#: admin/views/live-settings.php:92
 msgid "CO₂ concentration"
 msgstr "CO₂-Konzentration"
 
@@ -967,7 +967,7 @@ msgstr "Client ID"
 msgid "Client Secret"
 msgstr "Client Secret"
 
-#: includes/class-naws-labels.php:242 templates/live.php:241
+#: includes/class-naws-labels.php:242 templates/live.php:242
 msgid "Close"
 msgstr "Schließen"
 
@@ -1242,7 +1242,7 @@ msgstr "Tagesauswertungen"
 msgid "Daily summary data (temperature, rain, pressure etc.)"
 msgstr "Tägliche Zusammenfassungsdaten (Temperatur, Regen, Luftdruck etc.)"
 
-#: templates/live.php:216
+#: templates/live.php:217
 msgid "Daily trend (last 24h)"
 msgstr "Tagesverlauf (letzte 24h)"
 
@@ -1263,7 +1263,7 @@ msgid "Data Types"
 msgstr "Datentypen"
 
 #. translators: %d: age of the data in minutes.
-#: templates/live.php:285
+#: templates/live.php:286
 msgid "Data outdated (%d min.)"
 msgstr "Daten veraltet (%d Min.)"
 
@@ -1296,7 +1296,7 @@ msgstr "Tag ohne Messwert"
 msgid "Days"
 msgstr "Tage"
 
-#: admin/views/live-settings.php:179 includes/class-naws-admin.php:330
+#: admin/views/live-settings.php:181 includes/class-naws-admin.php:330
 msgid "Deactivate module"
 msgstr "Modul deaktivieren"
 
@@ -1379,7 +1379,7 @@ msgstr "Taupunkt"
 msgid "Direction"
 msgstr "Richtung"
 
-#: admin/views/live-settings.php:241 includes/class-naws-admin.php:333
+#: admin/views/live-settings.php:244 includes/class-naws-admin.php:333
 msgid "Disable 24h chart"
 msgstr "24h-Verlauf deaktivieren"
 
@@ -1391,7 +1391,7 @@ msgstr "Trennen"
 msgid "Disconnect from Netatmo?"
 msgstr "Verbindung zu Netatmo trennen?"
 
-#: templates/live.php:181
+#: templates/live.php:182
 msgid "Disconnected"
 msgstr "Getrennt"
 
@@ -1429,7 +1429,7 @@ msgstr "Komplettes Backup herunterladen"
 msgid "Download Weather Data"
 msgstr "Wetterdaten herunterladen"
 
-#: admin/views/live-settings.php:36 admin/views/live-settings.php:37
+#: admin/views/live-settings.php:38 admin/views/live-settings.php:39
 msgid "Drag to reorder, or move with the arrow keys"
 msgstr "Ziehen zum Sortieren, oder mit den Pfeiltasten verschieben"
 
@@ -1453,7 +1453,7 @@ msgstr "Kantenlänge in Pixeln. Kleinere Werte als 64 werden auf 64 angehoben, d
 msgid "Emoji"
 msgstr "Emoji"
 
-#: admin/views/live-settings.php:241 includes/class-naws-admin.php:334
+#: admin/views/live-settings.php:244 includes/class-naws-admin.php:334
 msgid "Enable 24h chart"
 msgstr "24h-Verlauf aktivieren"
 
@@ -1469,7 +1469,7 @@ msgstr "Animation aktivieren (true/false)"
 msgid "Enable reduced polling between 23:00 and 06:00"
 msgstr "Reduziertes Polling zwischen 23:00 und 06:00 Uhr aktivieren"
 
-#: admin/views/live-settings.php:361
+#: admin/views/live-settings.php:365
 msgid "Enables/disables the individual charts in the <code>[naws_history]</code> widget. Pick a row up with the mouse and move it — that is the order the front end uses."
 msgstr "Aktiviert / deaktiviert die einzelnen Graphen im <code>[naws_history]</code>-Widget. Die Zeilen lassen sich mit der Maus anfassen und verschieben — das ändert die Reihenfolge im Frontend."
 
@@ -1573,7 +1573,7 @@ msgstr "Beispiel: Monatsdaten 2025"
 msgid "Examples"
 msgstr "Beispiele"
 
-#: includes/class-naws-helpers.php:900
+#: includes/class-naws-helpers.php:901
 msgid "Excellent"
 msgstr "Ausgezeichnet"
 
@@ -1581,7 +1581,7 @@ msgstr "Ausgezeichnet"
 msgid "Existing Data"
 msgstr "Vorhandene Daten"
 
-#: templates/history.php:80 templates/live.php:224
+#: templates/history.php:80 templates/live.php:225
 msgid "Expand"
 msgstr "Vergrößern"
 
@@ -1764,7 +1764,7 @@ msgstr "Zum Dashboard"
 msgid "Go to Settings"
 msgstr "Zu den Einstellungen"
 
-#: includes/class-naws-helpers.php:901
+#: includes/class-naws-helpers.php:902
 msgid "Good"
 msgstr "Gut"
 
@@ -1800,16 +1800,16 @@ msgstr "Gruppierung: raw (keine), hour, day, week, month"
 msgid "Growing degree days"
 msgstr "Wachstumsgradtage"
 
-#: admin/views/live-settings.php:115 includes/class-naws-helpers.php:102 includes/class-naws-helpers.php:973 includes/class-naws-labels.php:78
+#: admin/views/live-settings.php:117 includes/class-naws-helpers.php:102 includes/class-naws-helpers.php:974 includes/class-naws-labels.php:78
 msgid "Gust Direction"
 msgstr "Böenrichtung"
 
-#: admin/views/live-settings.php:113 includes/class-naws-helpers.php:101 includes/class-naws-helpers.php:972 includes/class-naws-labels.php:76
+#: admin/views/live-settings.php:115 includes/class-naws-helpers.php:101 includes/class-naws-helpers.php:973 includes/class-naws-labels.php:76
 msgid "Gust Speed"
 msgstr "Böengeschwindigkeit"
 
-#: admin/views/appearance.php:40 admin/views/appearance.php:464 includes/class-naws-helpers.php:333 includes/class-naws-labels.php:403
-#: templates/forecast.php:116 templates/live.php:75 templates/live.php:280 templates/windrose.php:94
+#: admin/views/appearance.php:40 admin/views/appearance.php:464 includes/class-naws-helpers.php:334 includes/class-naws-labels.php:403
+#: templates/forecast.php:116 templates/live.php:76 templates/live.php:281 templates/windrose.php:94
 msgid "Gusts"
 msgstr "Böen"
 
@@ -1976,6 +1976,10 @@ msgstr "So funktioniert der Import"
 msgid "Hub (calm)"
 msgstr "Nabe (Windstille)"
 
+#: templates/live.php:68
+msgid "Humidity Base"
+msgstr "Luftfeuchte Basis"
+
 #: templates/live.php:63
 msgid "Humidity Outdoor"
 msgstr "Luftfeuchte"
@@ -2090,11 +2094,11 @@ msgstr "Inaktiv"
 msgid "Individual colors for each sensor icon. These colors are also used for the tile accent bar."
 msgstr "Individuelle Farben für jedes Sensor-Icon. Diese Farben werden auch für den Akzent-Balken der Kacheln verwendet."
 
-#: admin/views/appearance.php:35 admin/views/live-settings.php:86 includes/class-naws-labels.php:64
+#: admin/views/appearance.php:35 admin/views/live-settings.php:88 includes/class-naws-labels.php:64
 msgid "Indoor Temperature"
 msgstr "Innentemperatur"
 
-#: admin/views/live-settings.php:67 includes/class-naws-helpers.php:984
+#: admin/views/live-settings.php:69 includes/class-naws-helpers.php:985
 msgid "Indoor module (NAModule4)"
 msgstr "Indoor-Modul (NAModule4)"
 
@@ -2247,15 +2251,15 @@ msgstr "Linie auf dunklem Grund"
 msgid "List of active modules with type and capabilities"
 msgstr "Liste der aktiven Module mit Typ und Messmöglichkeiten"
 
-#: templates/live.php:183
+#: templates/live.php:184
 msgid "Live"
 msgstr "Live"
 
-#: admin/views/live-settings.php:267
+#: admin/views/live-settings.php:271
 msgid "Live Dashboard — Card Order"
 msgstr "Live-Dashboard — Reihenfolge der Kacheln"
 
-#: admin/views/live-settings.php:318
+#: admin/views/live-settings.php:322
 msgid "Live Dashboard — Chart Order"
 msgstr "Live-Dashboard — Reihenfolge der Verläufe"
 
@@ -2295,7 +2299,7 @@ msgstr "Live-Vorschau — Windrose"
 msgid "Live value now"
 msgstr "Live-Wert jetzt"
 
-#: admin/views/live-settings.php:145
+#: admin/views/live-settings.php:147
 msgid "Live-Dashboard — Display Settings"
 msgstr "Live-Dashboard — Anzeige-Einstellungen"
 
@@ -2361,7 +2365,7 @@ msgstr "Hauptrichtung"
 msgid "Mainly clear"
 msgstr "Überwiegend klar"
 
-#: templates/live.php:287
+#: templates/live.php:288
 msgid "Make sure the sync function is active."
 msgstr "Stelle sicher, dass die Sync-Funktion aktiv ist."
 
@@ -2386,12 +2390,12 @@ msgstr "Mär"
 msgid "Master switch"
 msgstr "Generalschalter"
 
-#: admin/views/appearance.php:465 templates/history.php:135 templates/live.php:281 templates/table.php:67
+#: admin/views/appearance.php:465 templates/history.php:135 templates/live.php:282 templates/table.php:67
 #: templates/windrose.php:73 templates/windrose.php:187
 msgid "Max"
 msgstr "Max"
 
-#: includes/class-naws-database.php:1138 includes/class-naws-helpers.php:104 includes/class-naws-helpers.php:106 includes/class-naws-helpers.php:969
+#: includes/class-naws-database.php:1138 includes/class-naws-helpers.php:104 includes/class-naws-helpers.php:106 includes/class-naws-helpers.php:970
 #: includes/class-naws-labels.php:73
 msgid "Max Temperature (day)"
 msgstr "Max-Temperatur (Tag)"
@@ -2404,7 +2408,7 @@ msgstr "Max. Ergebnisse (1–5000)"
 msgid "Max. number of records"
 msgstr "Max. Anzahl Datensätze"
 
-#: admin/views/live-settings.php:102
+#: admin/views/live-settings.php:104
 msgid "Max. temperature (day)"
 msgstr "Max-Temperatur (Tag)"
 
@@ -2452,12 +2456,12 @@ msgstr "Rohwerte → Tagesübersicht migrieren"
 msgid "Min"
 msgstr "Min"
 
-#: includes/class-naws-database.php:1137 includes/class-naws-helpers.php:103 includes/class-naws-helpers.php:105 includes/class-naws-helpers.php:968
+#: includes/class-naws-database.php:1137 includes/class-naws-helpers.php:103 includes/class-naws-helpers.php:105 includes/class-naws-helpers.php:969
 #: includes/class-naws-labels.php:70
 msgid "Min Temperature (day)"
 msgstr "Min-Temperatur (Tag)"
 
-#: admin/views/live-settings.php:101
+#: admin/views/live-settings.php:103
 msgid "Min. temperature (day)"
 msgstr "Min-Temperatur (Tag)"
 
@@ -2506,7 +2510,7 @@ msgstr "Modul4 Temperatur"
 msgid "Modules"
 msgstr "Module"
 
-#: admin/views/live-settings.php:155
+#: admin/views/live-settings.php:157
 msgid "Modules & Sensors"
 msgstr "Module &amp; Sensoren"
 
@@ -2659,11 +2663,11 @@ msgstr "Kein Refresh Token – das verursacht den Cron-Fehler!"
 msgid "No active base station found. Under Netatmo → Modules the station (NAMain) must be active."
 msgstr "Keine aktive Basisstation gefunden. Unter Netatmo → Module muss die Station (NAMain) aktiv sein."
 
-#: admin/views/live-settings.php:308
+#: admin/views/live-settings.php:312
 msgid "No card is switched on at the moment — turn one on above, with the modules."
 msgstr "Zurzeit ist keine Kachel aktiv — oben bei den Modulen einschalten."
 
-#: admin/views/live-settings.php:348
+#: admin/views/live-settings.php:352
 msgid "No chart is switched on at the moment — turn one on above, with the modules."
 msgstr "Zurzeit ist kein Verlauf aktiv — oben bei den Modulen einschalten."
 
@@ -2691,7 +2695,7 @@ msgstr "Keine Daten zum Exportieren. Importiere zuerst historische Daten."
 msgid "No data yet"
 msgstr "Noch keine Daten"
 
-#: admin/views/live-settings.php:213
+#: admin/views/live-settings.php:215
 msgid "No data yet — module has not delivered any readings."
 msgstr "Noch keine Daten — Modul hat noch keine Messwerte geliefert."
 
@@ -2707,7 +2711,7 @@ msgstr "Keine Fehler protokolliert."
 msgid "No forecast data available."
 msgstr "Keine Vorhersagedaten verfügbar."
 
-#: templates/live.php:286
+#: templates/live.php:287
 msgid "No live data available."
 msgstr "Keine Live-Daten verfügbar."
 
@@ -2735,7 +2739,7 @@ msgstr "Keine Module zum Importieren."
 msgid "No notifications sent yet."
 msgstr "Noch keine Benachrichtigung verschickt."
 
-#: includes/class-naws-helpers.php:866 includes/class-naws-helpers.php:891
+#: includes/class-naws-helpers.php:867 includes/class-naws-helpers.php:892
 msgid "No reading"
 msgstr "Kein Messwert"
 
@@ -2759,11 +2763,11 @@ msgstr "Noch kein erfolgreicher Sync"
 msgid "No wind readings in this period."
 msgstr "Keine Windmessungen in diesem Zeitraum."
 
-#: templates/live.php:70
+#: templates/live.php:71
 msgid "Noise Base"
 msgstr "Lärm Basis"
 
-#: admin/views/live-settings.php:91 includes/class-naws-helpers.php:93 includes/class-naws-helpers.php:962 includes/class-naws-labels.php:68
+#: admin/views/live-settings.php:93 includes/class-naws-helpers.php:93 includes/class-naws-helpers.php:963 includes/class-naws-labels.php:68
 msgid "Noise Level"
 msgstr "Lautstärke / Lärmpegel"
 
@@ -2788,7 +2792,7 @@ msgstr "Nicht geplant"
 msgid "Not yet connected to Netatmo."
 msgstr "Noch nicht mit Netatmo verbunden."
 
-#: admin/views/live-settings.php:412
+#: admin/views/live-settings.php:416
 msgid "Notes"
 msgstr "Hinweise"
 
@@ -2888,7 +2892,7 @@ msgstr "Optionaler Titel"
 msgid "Or, if curl is missing:"
 msgstr "Oder, falls curl fehlt:"
 
-#: includes/class-naws-helpers.php:316 includes/class-naws-helpers.php:401 templates/live.php:270
+#: includes/class-naws-helpers.php:316 includes/class-naws-helpers.php:402 templates/live.php:271
 msgid "Outdoor"
 msgstr "Außen"
 
@@ -2900,7 +2904,7 @@ msgstr "Außenfeuchte"
 msgid "Outdoor Humidity (Annual Mean)"
 msgstr "Außenluftfeuchte (Jahresmittel)"
 
-#: admin/views/import.php:32 admin/views/live-settings.php:96 includes/class-naws-helpers.php:981
+#: admin/views/import.php:32 admin/views/live-settings.php:98 includes/class-naws-helpers.php:982
 msgid "Outdoor Module"
 msgstr "Außenmodul"
 
@@ -2908,7 +2912,7 @@ msgstr "Außenmodul"
 msgid "Outdoor Temperature"
 msgstr "Außentemperatur"
 
-#: admin/views/live-settings.php:100 includes/class-naws-labels.php:69
+#: admin/views/live-settings.php:102 includes/class-naws-labels.php:69
 msgid "Outdoor Temperature (current)"
 msgstr "Außentemperatur (aktuell)"
 
@@ -2916,7 +2920,7 @@ msgstr "Außentemperatur (aktuell)"
 msgid "Outdoor module"
 msgstr "Außenmodul"
 
-#: admin/views/live-settings.php:97
+#: admin/views/live-settings.php:99
 msgid "Outdoor sensor"
 msgstr "Außensensor"
 
@@ -3009,7 +3013,7 @@ msgstr "Bitte verbinde dich unter XTX Netatmo → Einstellungen erneut mit Netat
 msgid "Please enter at least 30 days."
 msgstr "Bitte mindestens 30 Tage eingeben."
 
-#: includes/class-naws-helpers.php:903
+#: includes/class-naws-helpers.php:904
 msgid "Poor"
 msgstr "Schlecht"
 
@@ -3021,12 +3025,12 @@ msgstr "Schlechtes WLAN an der Basisstation"
 msgid "Possible values"
 msgstr "Mögliche Werte"
 
-#: includes/class-naws-helpers.php:96 includes/class-naws-helpers.php:414 includes/class-naws-helpers.php:965 includes/class-naws-labels.php:400
-#: templates/forecast.php:108 templates/live.php:277
+#: includes/class-naws-helpers.php:96 includes/class-naws-helpers.php:415 includes/class-naws-helpers.php:966 includes/class-naws-labels.php:400
+#: templates/forecast.php:108 templates/live.php:278
 msgid "Precipitation"
 msgstr "Niederschlag"
 
-#: admin/views/live-settings.php:121
+#: admin/views/live-settings.php:123
 msgid "Precipitation module"
 msgstr "Niederschlags-Modul"
 
@@ -3034,7 +3038,7 @@ msgstr "Niederschlags-Modul"
 msgid "Precipitation probability"
 msgstr "Regenwahrscheinlichkeit"
 
-#: admin/views/appearance.php:36 admin/views/appearance.php:146 admin/views/settings.php:373 templates/live.php:68
+#: admin/views/appearance.php:36 admin/views/appearance.php:146 admin/views/settings.php:373 templates/live.php:69
 msgid "Pressure"
 msgstr "Luftdruck"
 
@@ -3042,11 +3046,11 @@ msgstr "Luftdruck"
 msgid "Pressure (Annual Mean)"
 msgstr "Luftdruck (Jahresmittel)"
 
-#: admin/views/live-settings.php:89 includes/class-naws-helpers.php:95 includes/class-naws-helpers.php:964 includes/class-naws-labels.php:66
+#: admin/views/live-settings.php:91 includes/class-naws-helpers.php:95 includes/class-naws-helpers.php:965 includes/class-naws-labels.php:66
 msgid "Pressure (absolute)"
 msgstr "Luftdruck absolut"
 
-#: admin/views/live-settings.php:88 includes/class-naws-helpers.php:94 includes/class-naws-helpers.php:963 includes/class-naws-labels.php:65
+#: admin/views/live-settings.php:90 includes/class-naws-helpers.php:94 includes/class-naws-helpers.php:964 includes/class-naws-labels.php:65
 msgid "Pressure (relative)"
 msgstr "Luftdruck relativ"
 
@@ -3114,11 +3118,11 @@ msgstr "Regen"
 msgid "Rain (24 h)"
 msgstr "Regen (24 h)"
 
-#: admin/views/live-settings.php:124 includes/class-naws-labels.php:79
+#: admin/views/live-settings.php:126 includes/class-naws-labels.php:79
 msgid "Rain (current)"
 msgstr "Regen aktuell"
 
-#: includes/class-naws-helpers.php:336 templates/live.php:79
+#: includes/class-naws-helpers.php:337 templates/live.php:80
 msgid "Rain (hourly)"
 msgstr "Regen (stündl.)"
 
@@ -3126,7 +3130,7 @@ msgstr "Regen (stündl.)"
 msgid "Rain (last hour)"
 msgstr "Regen (letzte Stunde)"
 
-#: admin/views/import.php:35 admin/views/live-settings.php:120 includes/class-naws-helpers.php:983
+#: admin/views/import.php:35 admin/views/live-settings.php:122 includes/class-naws-helpers.php:984
 msgid "Rain Gauge"
 msgstr "Regenmesser"
 
@@ -3406,7 +3410,7 @@ msgstr "Speichern…"
 msgid "Second direction"
 msgstr "Zweite Richtung"
 
-#: admin/views/live-settings.php:405
+#: admin/views/live-settings.php:409
 msgid "Seconds (default: 60)"
 msgstr "Sekunden (Standard: 60)"
 
@@ -3450,11 +3454,11 @@ msgstr "Cronjob beim Hoster einrichten (empfohlen)"
 msgid "Set up step 2 first."
 msgstr "Richte zuerst Schritt 2 ein."
 
-#: admin/views/live-settings.php:320
+#: admin/views/live-settings.php:324
 msgid "Sets the order of the 24h charts in the <code>[naws_live]</code> widget. Only charts that are switched on appear here; switch them on and off above, with the modules."
 msgstr "Legt fest, in welcher Reihenfolge die 24-h-Verläufe im <code>[naws_live]</code>-Widget stehen. Hier erscheinen nur eingeschaltete Verläufe; ein- und ausgeschaltet werden sie oben bei den Modulen."
 
-#: admin/views/live-settings.php:269
+#: admin/views/live-settings.php:273
 msgid "Sets the order the cards appear in within the <code>[naws_live]</code> widget. Showing and hiding them happens above, with the modules."
 msgstr "Legt fest, in welcher Reihenfolge die Kacheln im <code>[naws_live]</code>-Widget stehen. Ein- und ausgeblendet werden sie oben bei den Modulen."
 
@@ -3648,7 +3652,7 @@ msgstr "Stationspunkt"
 msgid "Station metadata, location and unit settings"
 msgstr "Stations-Metadaten, Standort und Einheiten-Konfiguration"
 
-#: admin/views/live-settings.php:404
+#: admin/views/live-settings.php:408
 msgid "Station name"
 msgstr "Stationsname"
 
@@ -3770,7 +3774,7 @@ msgstr "Tabellarische Ansicht der historischen Messwerte mit konfigurierbarem Ze
 msgid "Temp Ø (°C)"
 msgstr "Temp Ø (°C)"
 
-#: templates/live.php:62 templates/live.php:67 templates/live.php:86
+#: templates/live.php:62 templates/live.php:67 templates/live.php:87
 msgid "Temp."
 msgstr "Temp."
 
@@ -3778,11 +3782,11 @@ msgstr "Temp."
 msgid "Temp. Base"
 msgstr "Temp. Basis"
 
-#: includes/class-naws-helpers.php:407 includes/class-naws-labels.php:406 templates/live.php:284
+#: includes/class-naws-helpers.php:408 includes/class-naws-labels.php:406 templates/live.php:285
 msgid "Temp. Max"
 msgstr "Temp. Max"
 
-#: includes/class-naws-helpers.php:406 includes/class-naws-labels.php:405 templates/live.php:283
+#: includes/class-naws-helpers.php:407 includes/class-naws-labels.php:405 templates/live.php:284
 msgid "Temp. Min"
 msgstr "Temp. Min"
 
@@ -3790,9 +3794,9 @@ msgstr "Temp. Min"
 msgid "Temp. Outdoor"
 msgstr "Temp. Außen"
 
-#: admin/views/appearance.php:144 admin/views/live-settings.php:71 admin/views/settings.php:353 includes/class-naws-helpers.php:90
-#: includes/class-naws-helpers.php:322 includes/class-naws-helpers.php:326 includes/class-naws-helpers.php:405 includes/class-naws-helpers.php:412
-#: includes/class-naws-helpers.php:959 includes/class-naws-labels.php:82 includes/class-naws-labels.php:395 templates/live.php:272
+#: admin/views/appearance.php:144 admin/views/live-settings.php:73 admin/views/settings.php:353 includes/class-naws-helpers.php:90
+#: includes/class-naws-helpers.php:322 includes/class-naws-helpers.php:326 includes/class-naws-helpers.php:406 includes/class-naws-helpers.php:413
+#: includes/class-naws-helpers.php:960 includes/class-naws-labels.php:82 includes/class-naws-labels.php:395 templates/live.php:273
 msgid "Temperature"
 msgstr "Temperatur"
 
@@ -3841,7 +3845,7 @@ msgstr "Das hat nicht geklappt: %s"
 msgid "The 5-day forecast uses the free Open-Meteo API. Choose whether the location is determined automatically from your Netatmo station or entered manually."
 msgstr "Die 5-Tage-Vorhersage nutzt die kostenlose Open-Meteo API. Wählen Sie, ob der Standort automatisch von Ihrer Netatmo-Station ermittelt oder manuell eingegeben wird."
 
-#: admin/views/live-settings.php:157
+#: admin/views/live-settings.php:159
 msgid "The <strong>left toggle</strong> activates/deactivates the entire module. The <strong>middle toggle</strong> shows/hides the tile in the dashboard. The <strong>📈 icon</strong> toggles the 24h chart. Click the module name to expand/collapse."
 msgstr "Der <strong>linke Schalter</strong> aktiviert/deaktiviert das gesamte Modul. Der <strong>mittlere Schalter</strong> zeigt/verbirgt die Kachel im Dashboard. Das <strong>📈-Symbol</strong> schaltet den 24h-Verlaufsgraph. Zum Auf-/Zuklappen auf den Modulnamen klicken."
 
@@ -4187,16 +4191,16 @@ msgstr "Tooltip Titel"
 msgid "Total"
 msgstr "Total"
 
-#: admin/views/live-settings.php:126 includes/class-naws-database.php:1141 includes/class-naws-helpers.php:98 includes/class-naws-helpers.php:967
+#: admin/views/live-settings.php:128 includes/class-naws-database.php:1141 includes/class-naws-helpers.php:98 includes/class-naws-helpers.php:968
 #: includes/class-naws-labels.php:81
 msgid "Total last 24h"
 msgstr "Summe letzte 24h"
 
-#: admin/views/live-settings.php:125 includes/class-naws-helpers.php:97 includes/class-naws-helpers.php:966 includes/class-naws-labels.php:80
+#: admin/views/live-settings.php:127 includes/class-naws-helpers.php:97 includes/class-naws-helpers.php:967 includes/class-naws-labels.php:80
 msgid "Total last hour"
 msgstr "Summe letzte Stunde"
 
-#: admin/views/live-settings.php:242
+#: admin/views/live-settings.php:245
 msgid "Trend"
 msgstr "Verlauf"
 
@@ -4225,7 +4229,7 @@ msgstr "Typ"
 msgid "Ultra-thin, geometric icons for a reduced style."
 msgstr "Ultra-dünne, geometrische Icons für einen reduzierten Stil."
 
-#: includes/class-naws-helpers.php:904
+#: includes/class-naws-helpers.php:905
 msgid "Unhealthy"
 msgstr "Ungesund"
 
@@ -4385,7 +4389,7 @@ msgstr "Welche Station gelesen wird, per Modul- oder Stations-ID."
 msgid "Why?"
 msgstr "Warum?"
 
-#: includes/class-naws-helpers.php:938 includes/class-naws-labels.php:437
+#: includes/class-naws-helpers.php:939 includes/class-naws-labels.php:437
 msgid "Wi-Fi"
 msgstr "WLAN"
 
@@ -4405,25 +4409,25 @@ msgstr "Breite des Kartenausschnitts in km (Bright Sky / DWD 50–600, RainViewe
 msgid "Width on the page, in px or %"
 msgstr "Breite auf der Seite, in px oder %"
 
-#: admin/views/appearance.php:39 admin/views/appearance.php:147 admin/views/appearance.php:463 includes/class-naws-helpers.php:332
-#: includes/class-naws-labels.php:44 includes/class-naws-labels.php:402 templates/live.php:74 templates/live.php:279
+#: admin/views/appearance.php:39 admin/views/appearance.php:147 admin/views/appearance.php:463 includes/class-naws-helpers.php:333
+#: includes/class-naws-labels.php:44 includes/class-naws-labels.php:402 templates/live.php:75 templates/live.php:280
 #: templates/windrose.php:94
 msgid "Wind"
 msgstr "Wind"
 
-#: admin/views/appearance.php:447 includes/class-naws-helpers.php:415 includes/class-naws-labels.php:401 templates/live.php:278
+#: admin/views/appearance.php:447 includes/class-naws-helpers.php:416 includes/class-naws-labels.php:401 templates/live.php:279
 msgid "Wind &amp; Gusts"
 msgstr "Wind &amp; Böen"
 
-#: admin/views/appearance.php:414 includes/class-naws-helpers.php:416 includes/class-naws-labels.php:404 templates/live.php:282
+#: admin/views/appearance.php:414 includes/class-naws-helpers.php:417 includes/class-naws-labels.php:404 templates/live.php:283
 msgid "Wind Direction"
 msgstr "Windrichtung"
 
-#: admin/views/live-settings.php:114 includes/class-naws-helpers.php:100 includes/class-naws-helpers.php:971 includes/class-naws-labels.php:77
+#: admin/views/live-settings.php:116 includes/class-naws-helpers.php:100 includes/class-naws-helpers.php:972 includes/class-naws-labels.php:77
 msgid "Wind Direction (compass)"
 msgstr "Windrichtung (Kompass)"
 
-#: admin/views/import.php:36 admin/views/live-settings.php:108 includes/class-naws-helpers.php:982
+#: admin/views/import.php:36 admin/views/live-settings.php:110 includes/class-naws-helpers.php:983
 msgid "Wind Gauge"
 msgstr "Windmesser"
 
@@ -4431,7 +4435,7 @@ msgstr "Windmesser"
 msgid "Wind Rose"
 msgstr "Windrose"
 
-#: admin/views/live-settings.php:112 admin/views/settings.php:362 includes/class-naws-helpers.php:99 includes/class-naws-helpers.php:970
+#: admin/views/live-settings.php:114 admin/views/settings.php:362 includes/class-naws-helpers.php:99 includes/class-naws-helpers.php:971
 #: includes/class-naws-labels.php:75
 msgid "Wind Speed"
 msgstr "Windgeschwindigkeit"
@@ -4448,7 +4452,7 @@ msgstr "Windstärke (Beaufort)"
 msgid "Wind gauge"
 msgstr "Windmesser"
 
-#: admin/views/live-settings.php:109
+#: admin/views/live-settings.php:111
 msgid "Wind module"
 msgstr "Wind-Modul"
 
@@ -4506,7 +4510,7 @@ msgstr "Jahr %d"
 msgid "Year Comparison Palette"
 msgstr "Jahresvergleich-Palette"
 
-#: admin/views/live-settings.php:359
+#: admin/views/live-settings.php:363
 msgid "Year Comparison — Charts"
 msgstr "Jahresvergleich — Graphen"
 
@@ -4551,7 +4555,7 @@ msgstr "eine Karte: Name, aktueller Wert, Tief und Hoch, große Kurve"
 msgid "a lower frame, closer around the station"
 msgstr "ein niedrigerer Rahmen, näher um die Station"
 
-#: admin/views/live-settings.php:199 includes/class-naws-admin.php:332
+#: admin/views/live-settings.php:201 includes/class-naws-admin.php:332
 msgid "active"
 msgstr "aktiv"
 
@@ -4659,7 +4663,7 @@ msgstr "extrem heiß"
 msgid "failed"
 msgstr "fehlgeschlagen"
 
-#: templates/live.php:263
+#: templates/live.php:264
 msgid "falling"
 msgstr "fallend"
 
@@ -4862,7 +4866,7 @@ msgstr "Messungen ab %s"
 msgid "record for this day"
 msgstr "Rekord für diesen Tag"
 
-#: templates/live.php:263
+#: templates/live.php:264
 msgid "rising"
 msgstr "steigend"
 
@@ -4882,7 +4886,7 @@ msgstr "gesendet"
 msgid "shorter, for very narrow columns"
 msgstr "kürzer, für sehr schmale Spalten"
 
-#: templates/live.php:263
+#: templates/live.php:264
 msgid "stable"
 msgstr "stabil"
 
@@ -5076,7 +5080,7 @@ msgstr "🖥️ Live-Dashboard"
 msgid "🧩 Layout Shortcodes"
 msgstr "🧩 Layout-Shortcodes"
 
-#: includes/class-naws-helpers.php:894
+#: includes/class-naws-helpers.php:895
 msgctxt "a day without precipitation"
 msgid "Dry"
 msgstr "Trocken"
@@ -5111,34 +5115,34 @@ msgctxt "calc_feels_like"
 msgid "Feels like"
 msgstr "Gefühlte Temperatur"
 
-#: includes/class-naws-helpers.php:323 includes/class-naws-helpers.php:408 includes/class-naws-helpers.php:413 includes/class-naws-labels.php:396
-#: templates/live.php:273
+#: includes/class-naws-helpers.php:323 includes/class-naws-helpers.php:327 includes/class-naws-helpers.php:409 includes/class-naws-helpers.php:414
+#: includes/class-naws-labels.php:396 templates/live.php:274
 msgctxt "card_humidity"
 msgid "Humidity"
 msgstr "Luftfeuchte"
 
-#: includes/class-naws-helpers.php:329 includes/class-naws-helpers.php:411 includes/class-naws-labels.php:399 templates/live.php:276
+#: includes/class-naws-helpers.php:330 includes/class-naws-helpers.php:412 includes/class-naws-labels.php:399 templates/live.php:277
 msgctxt "card_noise"
 msgid "Noise"
 msgstr "Lautstärke"
 
-#: templates/live.php:63 templates/live.php:87
+#: templates/live.php:63 templates/live.php:68 templates/live.php:88
 msgctxt "chart_humid_prefix"
 msgid "Humidity"
 msgstr "Luftfeuchte"
 
-#: templates/live.php:70
+#: templates/live.php:71
 msgctxt "chart_noise_prefix"
 msgid "Noise"
 msgstr "Lärm"
 
 #. translators: %s is a clock time such as 06:12. Add a suffix if your language uses one; German renders "06:12 Uhr".
-#: includes/class-naws-helpers.php:1130
+#: includes/class-naws-helpers.php:1131
 msgctxt "clock time"
 msgid "%s"
 msgstr "%s Uhr"
 
-#: includes/class-naws-helpers.php:902
+#: includes/class-naws-helpers.php:903
 msgctxt "co2_fair"
 msgid "Fair"
 msgstr "Erhöht"
@@ -5348,7 +5352,7 @@ msgctxt "infobar_feels_like"
 msgid "Feels like"
 msgstr "Gefühlte Temp."
 
-#: admin/views/live-settings.php:398
+#: admin/views/live-settings.php:402
 msgctxt "ls_shortcode"
 msgid "Shortcode"
 msgstr "Shortcode"
@@ -5448,8 +5452,8 @@ msgctxt "notification status"
 msgid "ok"
 msgstr "ok"
 
-#: admin/views/live-settings.php:72 admin/views/live-settings.php:87 admin/views/live-settings.php:103 includes/class-naws-helpers.php:92
-#: includes/class-naws-helpers.php:961 includes/class-naws-labels.php:74
+#: admin/views/live-settings.php:74 admin/views/live-settings.php:89 admin/views/live-settings.php:105 includes/class-naws-helpers.php:92
+#: includes/class-naws-helpers.php:962 includes/class-naws-labels.php:74
 msgctxt "param_humidity"
 msgid "Humidity"
 msgstr "Luftfeuchtigkeit"
@@ -5590,27 +5594,27 @@ msgctxt "short date"
 msgid "%2$s %1$s"
 msgstr "%1$s. %2$s"
 
-#: includes/class-naws-helpers.php:934
+#: includes/class-naws-helpers.php:935
 msgctxt "signal strength"
 msgid "Excellent"
 msgstr "Sehr gut"
 
-#: includes/class-naws-helpers.php:932
+#: includes/class-naws-helpers.php:933
 msgctxt "signal strength"
 msgid "Fair"
 msgstr "Mittel"
 
-#: includes/class-naws-helpers.php:933
+#: includes/class-naws-helpers.php:934
 msgctxt "signal strength"
 msgid "Good"
 msgstr "Gut"
 
-#: includes/class-naws-helpers.php:931
+#: includes/class-naws-helpers.php:932
 msgctxt "signal strength"
 msgid "Weak"
 msgstr "Schwach"
 
-#: includes/class-naws-helpers.php:938
+#: includes/class-naws-helpers.php:939
 msgctxt "signal type"
 msgid "Radio"
 msgstr "Funk"
