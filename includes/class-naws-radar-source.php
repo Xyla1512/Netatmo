@@ -15,6 +15,7 @@ class NAWS_Radar_Source {
     const DWD_WMS   = 'https://maps.dwd.de/geoserver/dwd/wms';
     const DWD_PAST  = 'dwd:Niederschlagsradar';
     const DWD_AHEAD = 'dwd:Radar_wn-product_1x1km_ger';
+    const BS_URL    = 'https://api.brightsky.dev/radar';
     const RV_INDEX  = 'https://api.rainviewer.com/public/weather-maps.json';
     const OSM_TILES = 'https://tile.openstreetmap.org/';
 
@@ -57,12 +58,41 @@ class NAWS_Radar_Source {
         return $inside;
     }
 
-    /** 'dwd' or 'rainviewer'. DWD only where it has data. */
+    /**
+     * 'brightsky', 'dwd' or 'rainviewer'. The German services only where
+     * they have data; there, Bright Sky is the default and DWD (WMS) is
+     * used only when asked for.
+     */
     public static function pick( string $wanted, float $lat, float $lon ): string {
-        if ( 'rainviewer' === $wanted ) {
+        if ( 'rainviewer' === $wanted || ! self::in_germany( $lat, $lon ) ) {
             return 'rainviewer';
         }
-        return self::in_germany( $lat, $lon ) ? 'dwd' : 'rainviewer';
+        return 'dwd' === $wanted ? 'dwd' : 'brightsky';
+    }
+
+    /**
+     * Bright Sky radar request: all frames from $from to $to (Unix time)
+     * within $km around the point.
+     */
+    public static function bs_url( float $lat, float $lon, int $km, int $from, int $to ): string {
+        $args = [
+            'lat'       => $lat,
+            'lon'       => $lon,
+            'distance'  => self::bs_distance( $lat, $km ),
+            'date'      => gmdate( 'Y-m-d\TH:i:s\Z', $from ),
+            'last_date' => gmdate( 'Y-m-d\TH:i:s\Z', $to ),
+        ];
+        return self::BS_URL . '?' . http_build_query( $args, '', '&', PHP_QUERY_RFC3986 );
+    }
+
+    /**
+     * Metres from the point to the corner of a square box of $km: half
+     * the diagonal plus 10 %, so the box is covered. Bright Sky's
+     * distance is measured on the ground, not in Mercator, so $lat does
+     * not matter.
+     */
+    public static function bs_distance( float $lat, int $km ): int {
+        return (int) ceil( $km * 1000 / 2 * sqrt( 2 ) * 1.1 );
     }
 
     /**

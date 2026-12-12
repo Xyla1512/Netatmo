@@ -24,6 +24,7 @@ class NAWS_Radar_Geo {
 
     /** Width of the box in km, per source: [ min, max ]. */
     const KM_LIMITS = [
+        'brightsky'  => [ 50, 600 ],
         'dwd'        => [ 50, 600 ],
         'rainviewer' => [ 150, 1500 ],
     ];

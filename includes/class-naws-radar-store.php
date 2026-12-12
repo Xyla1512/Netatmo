@@ -20,7 +20,7 @@ class NAWS_Radar_Store {
     const BACKOFF    = 'naws_radar_backoff_';
     const STREAK     = 'naws_radar_fails_';  // failures in a row, per source
     const WARN_AFTER = 3;                    // log a slow or unreachable service from this many on
-    const SOURCES    = [ 'dwd', 'rainviewer', 'osm' ];
+    const SOURCES    = [ 'brightsky', 'dwd', 'rainviewer', 'osm' ];
     const LOCK_TTL   = 600;      // a run may take up to 100 requests
     const GRACE      = 1800;     // an open player may still show the previous set
     const UNUSED     = 604800;   // 7 days without a page showing the set

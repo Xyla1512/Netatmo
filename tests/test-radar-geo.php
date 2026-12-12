@@ -31,6 +31,8 @@ echo "\nclamp_km()\n" . str_repeat( '-', 74 ) . "\n";
 check( 'DWD: 150 bleibt',              NAWS_Radar_Geo::clamp_km( '150', 'dwd' ), 150 );
 check( 'DWD: 10 wird 50',              NAWS_Radar_Geo::clamp_km( '10', 'dwd' ), 50 );
 check( 'DWD: 5000 wird 600',           NAWS_Radar_Geo::clamp_km( '5000', 'dwd' ), 600 );
+check( 'Bright Sky: 900 wird 600',     NAWS_Radar_Geo::clamp_km( 900, 'brightsky' ), 600 );
+check( 'Bright Sky: 10 wird 50',       NAWS_Radar_Geo::clamp_km( 10, 'brightsky' ), 50 );
 check( 'RainViewer: 50 wird 150',      NAWS_Radar_Geo::clamp_km( '50', 'rainviewer' ), 150 );
 check( 'RainViewer: 5000 wird 1500',   NAWS_Radar_Geo::clamp_km( '5000', 'rainviewer' ), 1500 );
 check( 'Unsinn wird Vorgabe 150',      NAWS_Radar_Geo::clamp_km( 'abc', 'dwd' ), 150 );

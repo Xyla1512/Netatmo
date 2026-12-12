@@ -26,11 +26,24 @@ $out = [ 'Zuerich' => [ 47.37, 8.54 ], 'Basel' => [ 47.56, 7.59 ], 'Strassburg' 
          'Salzburg' => [ 47.80, 13.04 ], 'Amsterdam' => [ 52.37, 4.90 ], 'Kopenhagen' => [ 55.68, 12.57 ], 'Oslo' => [ 59.91, 10.75 ] ];
 foreach ( $in as $name => [ $lat, $lon ] )  { check( "$name liegt in Deutschland", NAWS_Radar_Source::in_germany( $lat, $lon ), true ); }
 foreach ( $out as $name => [ $lat, $lon ] ) { check( "$name liegt nicht in Deutschland", NAWS_Radar_Source::in_germany( $lat, $lon ), false ); }
-check( 'auto in Leipzig: DWD',            NAWS_Radar_Source::pick( 'auto', 51.35, 12.37 ), 'dwd' );
+check( 'auto in Leipzig: Bright Sky',     NAWS_Radar_Source::pick( 'auto', 51.35, 12.37 ), 'brightsky' );
 check( 'auto in Oslo: RainViewer',        NAWS_Radar_Source::pick( 'auto', 59.91, 10.75 ), 'rainviewer' );
 check( 'dwd in Oslo faellt zurueck',      NAWS_Radar_Source::pick( 'dwd', 59.91, 10.75 ), 'rainviewer' );
 check( 'rainviewer in Leipzig erzwungen', NAWS_Radar_Source::pick( 'rainviewer', 51.35, 12.37 ), 'rainviewer' );
-check( 'Unsinn gilt als auto',            NAWS_Radar_Source::pick( 'xyz', 51.35, 12.37 ), 'dwd' );
+check( 'Unsinn gilt als auto',            NAWS_Radar_Source::pick( 'xyz', 51.35, 12.37 ), 'brightsky' );
+check( 'brightsky in Leipzig',            NAWS_Radar_Source::pick( 'brightsky', 51.35, 12.37 ), 'brightsky' );
+check( 'dwd in Leipzig bleibt dwd',       NAWS_Radar_Source::pick( 'dwd', 51.35, 12.37 ), 'dwd' );
+check( 'auto in Paris: RainViewer',       NAWS_Radar_Source::pick( 'auto', 48.85, 2.35 ), 'rainviewer' );
+check( 'brightsky in Paris: RainViewer',  NAWS_Radar_Source::pick( 'brightsky', 48.85, 2.35 ), 'rainviewer' );
+
+echo "\nbs_distance() und bs_url()\n" . str_repeat( '-', 74 ) . "\n";
+check( 'bs_distance Leipzig 150 km',      NAWS_Radar_Source::bs_distance( 51.35, 150 ), 116673 );
+$bs = NAWS_Radar_Source::bs_url( 51.35, 12.37, 150, gmmktime( 14, 0, 0, 12, 10, 2026 ), gmmktime( 16, 0, 0, 12, 10, 2026 ) );
+check( 'bs_url Host und Pfad',            strpos( $bs, 'https://api.brightsky.dev/radar?' ), 0 );
+check( 'bs_url distance',                 str_contains( $bs, 'distance=116673' ), true );
+check( 'bs_url date (RFC 3986 kodiert)',  str_contains( $bs, 'date=2026-12-10T14%3A00%3A00Z' ), true );
+check( 'bs_url last_date',                str_contains( $bs, 'last_date=2026-12-10T16%3A00%3A00Z' ), true );
+check( 'bs_url lat und lon',              str_contains( $bs, 'lat=51.35' ) && str_contains( $bs, 'lon=12.37' ), true );
 
 echo "\ndwd_times()\n" . str_repeat( '-', 74 ) . "\n";
 $now   = gmmktime( 15, 26, 0, 10, 13, 2026 );       // 15:26 UTC
