@@ -535,7 +535,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                     </div>
                 </div>
 
-                <div class="naws-admin-panel">
+                <div class="naws-admin-panel" id="naws-radar-settings">
                     <div class="naws-panel-header"><h2><?php esc_html_e( 'Rain radar', 'xtx-integration-for-netatmo' ); ?></h2></div>
                     <div class="naws-panel-body">
                         <table class="form-table naws-form-table">

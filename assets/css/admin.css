@@ -1290,3 +1290,6 @@
 .naws-import-log .naws-log-error { color: #ef4444; }
 .naws-import-log .naws-log-warn { color: #f59e0b; }
 .naws-import-log .naws-log-info { color: #94a3b8; }
+
+/* Jump target of the Bright Sky notice: keep the panel clear of the admin bar. */
+#naws-radar-settings { scroll-margin-top: 48px; }

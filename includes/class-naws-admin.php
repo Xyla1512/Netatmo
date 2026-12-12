@@ -546,7 +546,7 @@ class NAWS_Admin {
                 '<div class="notice notice-%1$s naws-radar-notice"><p>%2$s <a href="%3$s">%4$s</a> &middot; <a href="%5$s">%6$s</a></p></div>',
                 esc_attr( $radar['type'] ),
                 esc_html( $radar['text'] ),
-                esc_url( admin_url( 'admin.php?page=naws-settings' ) ),
+                esc_url( admin_url( 'admin.php?page=naws-settings#naws-radar-settings' ) ),
                 esc_html__( 'Radar settings', 'xtx-integration-for-netatmo' ),
                 esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=naws_radar_notice_seen' ), 'naws_radar_notice_seen' ) ),
                 esc_html__( 'Hide this notice', 'xtx-integration-for-netatmo' )

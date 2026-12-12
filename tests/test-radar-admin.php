@@ -96,6 +96,12 @@ check( 'uninstall loescht nur den Radar-Ordner',  str_contains( $un, "'/naws-rad
 check( 'uninstall loescht die Radar-Option',      str_contains( $un, "delete_option( 'naws_radar_sets' )" ), true );
 check( 'uninstall laesst Messdaten in Ruhe',      preg_match( '/DROP TABLE|naws_readings|naws_settings/', $un ), 0 );
 
+echo "\nHinweis-Link springt zum Radar-Block\n" . str_repeat( '-', 74 ) . "\n";
+$naws_set_src = file_get_contents( dirname( __DIR__ ) . '/admin/views/settings.php' );
+$naws_adm_src = file_get_contents( dirname( __DIR__ ) . '/includes/class-naws-admin.php' );
+check( 'Radar-Block hat den Anker',  substr_count( $naws_set_src, 'id="naws-radar-settings"' ), 1 );
+check( 'Hinweis verlinkt den Anker', substr_count( $naws_adm_src, 'page=naws-settings#naws-radar-settings' ), 1 );
+
 echo "\n" . str_repeat( '-', 74 ) . "\n";
 printf( "%d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );
 exit( $failed > 0 ? 1 : 0 );
