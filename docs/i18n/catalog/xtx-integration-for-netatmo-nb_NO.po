@@ -3394,7 +3394,8 @@ msgstr "Lagre påloggingsopplysninger"
 msgid "Save Notifications"
 msgstr "Lagre varsler"
 
-#: admin/views/appearance.php:966 admin/views/appearance.php:1082 admin/views/rest-api-docs.php:88 admin/views/settings.php:610
+#: admin/views/appearance.php:966 admin/views/appearance.php:1082 admin/views/live-settings.php:392 admin/views/rest-api-docs.php:88
+#: admin/views/settings.php:610
 msgid "Save Settings"
 msgstr "Lagre innstillinger"
 
@@ -3846,8 +3847,8 @@ msgid "The 5-day forecast uses the free Open-Meteo API. Choose whether the locat
 msgstr "5-dagers værvarselet bruker et gratis vær-API. Velg om posisjonen skal hentes automatisk fra Netatmo-stasjonen eller legges inn manuelt."
 
 #: admin/views/live-settings.php:159
-msgid "The <strong>left toggle</strong> activates/deactivates the entire module. The <strong>middle toggle</strong> shows/hides the tile in the dashboard. The <strong>📈 icon</strong> toggles the 24h chart. Click the module name to expand/collapse."
-msgstr "Den <strong>venstre bryteren</strong> aktiverer/deaktiverer hele modulen. Den <strong>midtre bryteren</strong> viser/skjuler kachelen i dashbordet. <strong>📈-ikonet</strong> slår av/på 24t-diagrammet. Klikk på modulnavnet for å utvide/skjule."
+msgid "The <strong>left toggle</strong> activates/deactivates the entire module. The <strong>middle toggle</strong> shows/hides the tile in the dashboard. The <strong>Trend</strong> switch next to it toggles the 24h chart. Click the module name to expand/collapse."
+msgstr "Den <strong>venstre bryteren</strong> aktiverer/deaktiverer hele modulen. Den <strong>midtre bryteren</strong> viser/skjuler kachelen i dashbordet. Bryteren <strong>Graf</strong> ved siden av slår av/på 24t-diagrammet. Klikk på modulnavnet for å utvide/skjule."
 
 #: includes/class-naws-labels.php:434
 msgid "The CO₂ of the base station or an indoor module is at or above the threshold."

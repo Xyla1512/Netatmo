@@ -120,6 +120,9 @@ check( 'Kacheln und Verlaeufe nebeneinander, Jahresvergleich darunter', $p_chart
 $css = file_get_contents( $PLUGIN . 'assets/css/admin.css' );
 check( 'Verlaufsschalter nur bei Messgroessen mit Diagramm', (bool) preg_match( '/if \\( in_array\\( \\$param, \\$live_chart_ids, true \\) \\) : \\?>\\s*<!-- Chart-Toggle -->/', $ls ), true );
 check( 'Ids der Diagramme vor der Schleife gebildet', false !== strpos( $ls, "\$live_chart_ids = array_column( \$live_chart_defs, 'id' );" ), true );
+check( 'Speichern-Knopf ohne festen deutschen Text', false === strpos( $ls, 'Einstellungen speichern' ), true );
+check( 'Speichern-Knopf uebersetzt', (bool) preg_match( "/esc_html_e\\( 'Save Settings', 'xtx-integration-for-netatmo' \\)/", $ls ), true );
+check( 'Hinweis nennt die Beschriftung statt des Symbols', false === strpos( $ls, '📈 icon' ), true );
 check( 'Beschriftung am Symbol gestylt',  (bool) preg_match( '/\.naws-ls-chart-label\s*\{/', $css ), true );
 
 printf( "\n  %d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );

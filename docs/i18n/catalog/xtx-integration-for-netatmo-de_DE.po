@@ -3394,7 +3394,8 @@ msgstr "Zugangsdaten speichern"
 msgid "Save Notifications"
 msgstr "Benachrichtigungen speichern"
 
-#: admin/views/appearance.php:966 admin/views/appearance.php:1082 admin/views/rest-api-docs.php:88 admin/views/settings.php:610
+#: admin/views/appearance.php:966 admin/views/appearance.php:1082 admin/views/live-settings.php:392 admin/views/rest-api-docs.php:88
+#: admin/views/settings.php:610
 msgid "Save Settings"
 msgstr "Einstellungen speichern"
 
@@ -3846,8 +3847,8 @@ msgid "The 5-day forecast uses the free Open-Meteo API. Choose whether the locat
 msgstr "Die 5-Tage-Vorhersage nutzt die kostenlose Open-Meteo API. Wählen Sie, ob der Standort automatisch von Ihrer Netatmo-Station ermittelt oder manuell eingegeben wird."
 
 #: admin/views/live-settings.php:159
-msgid "The <strong>left toggle</strong> activates/deactivates the entire module. The <strong>middle toggle</strong> shows/hides the tile in the dashboard. The <strong>📈 icon</strong> toggles the 24h chart. Click the module name to expand/collapse."
-msgstr "Der <strong>linke Schalter</strong> aktiviert/deaktiviert das gesamte Modul. Der <strong>mittlere Schalter</strong> zeigt/verbirgt die Kachel im Dashboard. Das <strong>📈-Symbol</strong> schaltet den 24h-Verlaufsgraph. Zum Auf-/Zuklappen auf den Modulnamen klicken."
+msgid "The <strong>left toggle</strong> activates/deactivates the entire module. The <strong>middle toggle</strong> shows/hides the tile in the dashboard. The <strong>Trend</strong> switch next to it toggles the 24h chart. Click the module name to expand/collapse."
+msgstr "Der <strong>linke Schalter</strong> aktiviert/deaktiviert das gesamte Modul. Der <strong>mittlere Schalter</strong> zeigt/verbirgt die Kachel im Dashboard. Der Schalter <strong>Verlauf</strong> daneben schaltet den 24-h-Verlauf. Zum Auf-/Zuklappen auf den Modulnamen klicken."
 
 #: includes/class-naws-labels.php:434
 msgid "The CO₂ of the base station or an indoor module is at or above the threshold."

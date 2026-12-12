@@ -156,7 +156,7 @@ $module_defs = array_merge( $module_defs, $extra_module4_defs );
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                 <?php esc_html_e( 'Modules & Sensors', 'xtx-integration-for-netatmo' ); ?>
             </div>
-            <p class="naws-ls-hint"><?php echo wp_kses_post( __( 'The <strong>left toggle</strong> activates/deactivates the entire module. The <strong>middle toggle</strong> shows/hides the tile in the dashboard. The <strong>📈 icon</strong> toggles the 24h chart. Click the module name to expand/collapse.', 'xtx-integration-for-netatmo' ) ); ?></p>
+            <p class="naws-ls-hint"><?php echo wp_kses_post( __( 'The <strong>left toggle</strong> activates/deactivates the entire module. The <strong>middle toggle</strong> shows/hides the tile in the dashboard. The <strong>Trend</strong> switch next to it toggles the 24h chart. Click the module name to expand/collapse.', 'xtx-integration-for-netatmo' ) ); ?></p>
 
             <div class="naws-ls-accordion">
             <?php foreach ( $module_defs as $idx => $md ) :
@@ -389,7 +389,7 @@ $module_defs = array_merge( $module_defs, $extra_module4_defs );
             <div class="naws-ls-actions">
                 <button id="naws-save-live" class="button button-primary naws-ls-save-btn">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    Einstellungen speichern
+                    <?php esc_html_e( 'Save Settings', 'xtx-integration-for-netatmo' ); ?>
                 </button>
                 <span id="naws-ls-status"></span>
             </div>
@@ -644,6 +644,7 @@ function nawsCollectOrder(field){
 /* Save */
 document.getElementById('naws-save-live').addEventListener('click',function(){
     var btn=this, status=document.getElementById('naws-ls-status');
+    var btnHtml=btn.innerHTML; // translated label as rendered, restored after saving
     btn.disabled=true;
     btn.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> '+nawsAdmin.strings.ls_saving;
 
@@ -678,7 +679,7 @@ document.getElementById('naws-save-live').addEventListener('click',function(){
     xhr.setRequestHeader('Content-Type','application/x-www-form-urlencoded');
     xhr.onload=function(){
         btn.disabled=false;
-        btn.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Einstellungen speichern';
+        btn.innerHTML=btnHtml;
         try{
             var r=JSON.parse(xhr.responseText);
             if(r.success){status.textContent=nawsAdmin.strings.ls_saved;status.style.color='#1a7a50';}
