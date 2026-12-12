@@ -401,7 +401,7 @@ check( 'Zeiten 14:15 bis 17:15',            [ $bm['frames'][0]['t'] ?? 0, array_
 $bu = $GLOBALS['calls'][0] ?? '';
 check( 'Abruf: gerundete Lage, Fenster, distance', [
     str_contains( $bu, 'lat=51.35&lon=12.37&distance=' . NAWS_Radar_Source::bs_distance( 51.35, 150 ) ),
-    str_contains( $bu, 'date=2026-10-13T14%3A00%3A00Z' ),
+    str_contains( $bu, 'date=2026-10-13T13%3A45%3A00Z' ),
     str_contains( $bu, 'last_date=2026-10-13T17%3A30%3A00Z' ),
 ], [ true, true, true ] );
 check( 'Abruf mit 15 s Zeitlimit',          $GLOBALS['call_args'][0]['timeout'] ?? 0, 15 );

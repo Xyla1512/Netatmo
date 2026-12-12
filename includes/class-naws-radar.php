@@ -293,9 +293,10 @@ class NAWS_Radar {
                 (float) $set['lat'],
                 (float) $set['lon'],
                 (int) $set['km'],
-                // One step before the oldest frame of the grid, so that when the newest
-                // measurement is behind the grid, base - PAST steps is still inside.
-                $grid - ( NAWS_Radar_Source::PAST + 1 ) * $step,
+                // Two steps before the oldest frame of the grid: a measurement may lag up
+                // to two steps behind (more counts as stale), so base - PAST steps is
+                // always inside the window.
+                $grid - ( NAWS_Radar_Source::PAST + 2 ) * $step,
                 $grid + ( NAWS_Radar_Source::AHEAD + 1 ) * $step
             )
         );
