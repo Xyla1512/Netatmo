@@ -744,7 +744,7 @@ class NAWS_Radar {
         }
         wp_add_privacy_policy_content(
             'XTX Integration for Netatmo',
-            '<p>' . esc_html__( 'If the rain radar is switched on, this website fetches radar images from the Deutscher Wetterdienst (maps.dwd.de) or RainViewer (rainviewer.com) and map tiles from OpenStreetMap (tile.openstreetmap.org) and stores them on its own server. Only the map section around the weather station and the time are sent. Visitors\' browsers load the images from this website only; no visitor data, IP address or cookie reaches these services.', 'xtx-integration-for-netatmo' ) . '</p>'
+            '<p>' . esc_html__( 'If the rain radar is switched on, this website fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev), or from the DWD map server (maps.dwd.de) or RainViewer (rainviewer.com), and map tiles from OpenStreetMap (tile.openstreetmap.org) and stores them on its own server. Only the map section around the weather station (the centre rounded to 0.01 degrees, the radius) and the time are sent. Visitors\' browsers load the images from this website only; no visitor data, IP address or cookie reaches these services.', 'xtx-integration-for-netatmo' ) . '</p>'
         );
     }
 }

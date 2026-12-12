@@ -67,7 +67,7 @@ check( 'gewaehlte Option markiert (selected())', (bool) preg_match( '/<option va
 check( 'Optionstext Automatic',           str_contains( $view, 'Automatic (recommended): Bright Sky in Germany, DWD map server as fallback, RainViewer elsewhere' ), true );
 check( 'Optionstexte: DWD map server only, RainViewer', str_contains( $view, "'DWD map server only'" ) && str_contains( $view, "'RainViewer'" ), true );
 $scv = (string) file_get_contents( $R . 'admin/views/shortcodes.php' );
-check( 'Shortcode-Tabelle: brightsky',    str_contains( $scv, 'auto (Bright Sky in Germany, RainViewer elsewhere), brightsky, dwd or rainviewer' ), true );
+check( 'Shortcode-Tabelle: brightsky',    str_contains( $scv, 'auto (Bright Sky in Germany, RainViewer elsewhere), brightsky, dwd (DWD map server only) or rainviewer' ), true );
 check( 'sc_radar: source ohne Vorgabe (Einstellung greift)', (bool) preg_match( "/function sc_radar\(.*?'source' => '',/s", $sc ), true );
 
 echo "\nCron und Deinstallation\n" . str_repeat( '-', 74 ) . "\n";

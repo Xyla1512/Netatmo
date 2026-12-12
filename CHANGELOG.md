@@ -2,6 +2,15 @@
 
 All notable changes to the XTX Netatmo plugin are documented here.
 
+## [Unreleased]
+
+### Added
+- **Notice about Bright Sky.** Administrators of a site with the rain radar switched on see a one-time, dismissible notice that the radar now fetches its data through Bright Sky (api.brightsky.dev) and that the privacy policy should be checked. Hiding it is remembered per user.
+- **Setting "Radar source"** (Automatic, Bright Sky, DWD map server only, RainViewer) in the Rain radar block; `[naws_radar source="…"]` overrides it.
+
+### Changed
+- **The rain radar in Germany fetches its data through Bright Sky** (api.brightsky.dev), a free service that passes on Deutscher Wetterdienst data, instead of from the DWD map server. The DWD map server stays as an automatic fallback. The image credit reads "Radar: Deutscher Wetterdienst via Bright Sky". The privacy text, the settings description and the readme (External services) name the new service and what is sent to it: the centre of the section rounded to 0.01 degrees, the radius and the time window.
+
 ## [2.3.0]
 
 ### Changed

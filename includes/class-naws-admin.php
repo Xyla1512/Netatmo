@@ -24,6 +24,7 @@ class NAWS_Admin {
         add_action( 'admin_post_naws_import_historical', [ $this, 'handle_import_historical' ] );
         add_action( 'admin_post_naws_disconnect',    [ $this, 'handle_disconnect' ] );
         add_action( 'admin_post_naws_import_notice_seen', [ $this, 'handle_import_notice_seen' ] );
+        add_action( 'admin_post_naws_radar_notice_seen', [ $this, 'handle_radar_notice_seen' ] );
         add_action( 'admin_post_naws_clear_error_log', [ $this, 'handle_clear_error_log' ] );
         add_action( 'admin_post_naws_export_weather', [ $this, 'handle_export_weather' ] );
         add_action( 'admin_post_naws_export_full',    [ $this, 'handle_export_full' ] );
@@ -518,26 +519,65 @@ class NAWS_Admin {
     public function admin_notices() {
         settings_errors( 'naws' );
 
-        if ( ! current_user_can( 'manage_options' ) || ! class_exists( 'NAWS_Import_Job' ) ) {
+        if ( ! current_user_can( 'manage_options' ) ) {
             return;
         }
-        $notice = self::import_notice( NAWS_Import_Job::get() );
-        if ( ! $notice ) {
-            return;
+        $notice = class_exists( 'NAWS_Import_Job' ) ? self::import_notice( NAWS_Import_Job::get() ) : null;
+        if ( $notice ) {
+            $link = $notice['dismissible']
+                ? wp_nonce_url( admin_url( 'admin-post.php?action=naws_import_notice_seen' ), 'naws_import_notice_seen' )
+                : admin_url( 'admin.php?page=naws-import' );
+            $label = $notice['dismissible']
+                ? __( 'Hide this notice', 'xtx-integration-for-netatmo' )
+                : __( 'Open the import page', 'xtx-integration-for-netatmo' );
+            printf(
+                '<div class="notice notice-%1$s naws-import-notice"><p>%2$s <a href="%3$s">%4$s</a></p></div>',
+                esc_attr( $notice['type'] ),
+                esc_html( $notice['text'] ),
+                esc_url( $link ),
+                esc_html( $label )
+            );
         }
-        $link = $notice['dismissible']
-            ? wp_nonce_url( admin_url( 'admin-post.php?action=naws_import_notice_seen' ), 'naws_import_notice_seen' )
-            : admin_url( 'admin.php?page=naws-import' );
-        $label = $notice['dismissible']
-            ? __( 'Hide this notice', 'xtx-integration-for-netatmo' )
-            : __( 'Open the import page', 'xtx-integration-for-netatmo' );
-        printf(
-            '<div class="notice notice-%1$s naws-import-notice"><p>%2$s <a href="%3$s">%4$s</a></p></div>',
-            esc_attr( $notice['type'] ),
-            esc_html( $notice['text'] ),
-            esc_url( $link ),
-            esc_html( $label )
-        );
+        $radar = class_exists( 'NAWS_Radar' )
+            ? self::radar_notice( NAWS_Radar::enabled(), (bool) get_user_meta( get_current_user_id(), 'naws_radar_brightsky_seen', true ) )
+            : null;
+        if ( $radar ) {
+            printf(
+                '<div class="notice notice-%1$s naws-radar-notice"><p>%2$s <a href="%3$s">%4$s</a> &middot; <a href="%5$s">%6$s</a></p></div>',
+                esc_attr( $radar['type'] ),
+                esc_html( $radar['text'] ),
+                esc_url( admin_url( 'admin.php?page=naws-settings' ) ),
+                esc_html__( 'Radar settings', 'xtx-integration-for-netatmo' ),
+                esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=naws_radar_notice_seen' ), 'naws_radar_notice_seen' ) ),
+                esc_html__( 'Hide this notice', 'xtx-integration-for-netatmo' )
+            );
+        }
+    }
+
+    /**
+     * One-time notice that the rain radar now fetches through Bright Sky.
+     * Pure: shown while the radar is on and the user has not hidden it.
+     *
+     * @return array|null [ type => info, text, dismissible ]
+     */
+    public static function radar_notice( bool $radar_on, bool $seen ): ?array {
+        if ( ! $radar_on || $seen ) {
+            return null;
+        }
+        return [
+            'type'        => 'info',
+            'text'        => __( 'The rain radar now fetches its data through Bright Sky (api.brightsky.dev), a free service that passes on data of the Deutscher Wetterdienst. Please check your privacy policy.', 'xtx-integration-for-netatmo' ),
+            'dismissible' => true,
+        ];
+    }
+
+    /** "Hide this notice" link of the Bright Sky notice: remembered per user. */
+    public function handle_radar_notice_seen() {
+        check_admin_referer( 'naws_radar_notice_seen' );
+        if ( ! current_user_can( 'manage_options' ) ) wp_die( 'Unauthorized' );
+        update_user_meta( get_current_user_id(), 'naws_radar_brightsky_seen', 1 );
+        wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=naws-settings' ) );
+        exit;
     }
 
     /**

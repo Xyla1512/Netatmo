@@ -60,7 +60,7 @@ Connects to the Netatmo API, stores all sensor data locally and displays live da
 * `[naws_sparkline]` – A curve the size of a word: the raw readings of the last hours or a column of the daily summary, rain as bars, the band between daily low and high, time and value on hover; as a card or a month block too (`param`, `hours`, `days`, `module`, `width`, `height`, `show`, `type`, `band`, `layout`, `title`)
 * `[naws_sparkline_tiles]` – The sparkline cards side by side in a grid that wraps by itself: temperature, humidity, pressure, wind, rain and CO2 by default (`params`, `hours`)
 * `[naws_forecast]` – Multi-day weather forecast
-* `[naws_radar]` – Animated rain radar around the station: Deutscher Wetterdienst in Germany (last hour plus two-hour nowcast), RainViewer elsewhere, on a grey OpenStreetMap map. Images are fetched by your server and served from your site (`width`, `height`, `km`, `source`). Must be switched on under Settings → Rain radar.
+* `[naws_radar]` – Animated rain radar around the station: Deutscher Wetterdienst data in Germany, fetched through Bright Sky (last hour plus two-hour nowcast; the DWD map server as fallback), RainViewer elsewhere, on a grey OpenStreetMap map. Images are fetched by your server and served from your site (`width`, `height`, `km`, `source`; the default source comes from the radar setting). Must be switched on under Settings → Rain radar.
 * `[naws_table]` – Readings as a table over a period, grouped by hour, day, week, month or year (`module_id`, `parameters`, `period`, `limit`, `group_by`, `title`)
 * `[naws_weather_widget]` – Compact forecast widget for a sidebar (`days` 3 or 5, `width` 250–500, `scheme` light, dark or transparent, `sparklines` 0 or 1)
 * `[naws_weather_icon]` – Just the animated icon for the current weather state (`size`); renders nothing when the state is unknown
@@ -216,9 +216,16 @@ Only your server talks to the services below, without any visitor data:
 * **Terms:** [https://developer.yr.no/doc/TermsOfService/](https://developer.yr.no/doc/TermsOfService/)
 * **Note:** Free API, no API key needed. MET Norway's terms require every client to identify itself, so requests to this service carry a User-Agent naming the plugin, its version and your site address — that address is how MET Norway would reach you before restricting a misbehaving client. This is sent to api.met.no only, and only while Yr.no is the selected provider.
 
+= Bright Sky (api.brightsky.dev) =
+
+* **Purpose:** Radar data of the Deutscher Wetterdienst (measured and two-hour nowcast) for the rain radar `[naws_radar]` when the station is in Germany. Bright Sky is a free, open-source service that passes on DWD open data.
+* **Data sent:** The centre of the map section around your station (latitude and longitude rounded to 0.01 degrees), the radius in metres and the time window of the images. No visitor data: your server fetches the data, draws the images and your site serves them.
+* **When:** Only if "Allow rain radar" is on and the radar source is Automatic or Bright Sky, after a page showed the radar, at most every 15 minutes
+* **Terms and privacy:** Bright Sky publishes no terms of use or privacy policy of its own; it states that the DWD Terms of Use apply to all data retrieved through it ("DWD terms apply to the data"): [https://www.dwd.de/EN/service/legal_notice/legal_notice.html](https://www.dwd.de/EN/service/legal_notice/legal_notice.html), [https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html](https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html). About the service: [https://brightsky.dev/](https://brightsky.dev/), source code [https://github.com/jdemaeyer/brightsky/](https://github.com/jdemaeyer/brightsky/)
+
 = Deutscher Wetterdienst (maps.dwd.de) =
 
-* **Purpose:** Radar images (measured and two-hour nowcast) for the rain radar `[naws_radar]` when the station is in Germany
+* **Purpose:** Radar images (measured and two-hour nowcast) for the rain radar `[naws_radar]` when the station is in Germany: the fallback if Bright Sky does not deliver, or the source if "DWD map server only" is chosen
 * **Data sent:** The map section around your station (as a bounding box) and the time of each image. No visitor data: your server fetches the images and your site serves them.
 * **When:** Only if "Allow rain radar" is on, after a page showed the radar, at most every 15 minutes
 * **Terms and privacy:** [https://www.dwd.de/EN/service/copyright/copyright_node.html](https://www.dwd.de/EN/service/copyright/copyright_node.html), [https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html](https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html)

@@ -39,8 +39,8 @@ msgstr "«%s»: Denne stasjonen har ingen slik modul. Byggeren på siden Shortco
 msgid "%1$d days processed, %2$d entries saved (%3$s → %4$s)"
 msgstr "%1$d dager behandlet, %2$d oppføringer lagret (%3$s → %4$s)"
 
-#. translators: 1: width of the map section in km, 2: DWD or RainViewer, 3: date and time last shown, 4: size on disk
-#: admin/views/settings.php:567
+#. translators: 1: width of the map section in km, 2: Bright Sky, DWD or RainViewer, 3: date and time last shown, 4: size on disk
+#: admin/views/settings.php:580
 msgid "%1$d km, %2$s, last shown %3$s, %4$s"
 msgstr "%1$d km, %2$s, sist vist %3$s, %4$s"
 
@@ -196,7 +196,7 @@ msgid "%d error(s) in the last hour"
 msgstr "%d feil den siste timen"
 
 #. translators: %d: number of frost days
-#: includes/class-naws-labels.php:535
+#: includes/class-naws-labels.php:538
 msgid "%d frost day"
 msgid_plural "%d frost days"
 msgstr[0] "%d frostdag"
@@ -235,19 +235,19 @@ msgid "%d modules"
 msgstr "%d moduler"
 
 #. translators: %d: number of days with rain
-#: includes/class-naws-labels.php:532
+#: includes/class-naws-labels.php:535
 msgid "%d rain day"
 msgid_plural "%d rain days"
 msgstr[0] "%d regndag"
 msgstr[1] "%d regndager"
 
 #. translators: %d: number of deleted readings
-#: includes/class-naws-admin.php:321
+#: includes/class-naws-admin.php:326
 msgid "%d readings deleted."
 msgstr "%d målinger slettet."
 
 #. translators: %d: number of summer days
-#: includes/class-naws-labels.php:538
+#: includes/class-naws-labels.php:541
 msgid "%d summer day"
 msgid_plural "%d summer days"
 msgstr[0] "%d sommerdag"
@@ -529,7 +529,7 @@ msgstr "Access-token er utløpt – fornyes automatisk ved neste synkronisering.
 msgid "Access Token valid until: %s"
 msgstr "Token present. Access Token gyldig til: %s"
 
-#: admin/views/live-settings.php:175 includes/class-naws-admin.php:326
+#: admin/views/live-settings.php:175 includes/class-naws-admin.php:331
 msgid "Activate module"
 msgstr "Aktiver modul"
 
@@ -641,7 +641,7 @@ msgstr "En gyldig CSS-klasse"
 msgid "Any text"
 msgstr "Valgfri tekst"
 
-#: admin/views/appearance.php:157 includes/class-naws-admin.php:60
+#: admin/views/appearance.php:157 includes/class-naws-admin.php:61
 msgid "Appearance"
 msgstr "Utseende"
 
@@ -709,6 +709,10 @@ msgstr "Automatisk oppdatering i sekunder (0 = av)"
 #: admin/views/settings.php:423
 msgid "Automatic (from Netatmo station coordinates)"
 msgstr "Automatisk (fra Netatmo-stasjonskoordinater)"
+
+#: admin/views/settings.php:560
+msgid "Automatic (recommended): Bright Sky in Germany, DWD map server as fallback, RainViewer elsewhere"
+msgstr "Automatisk (anbefalt): Bright Sky i Tyskland, DWD-kartserveren som reserve, ellers RainViewer"
 
 #: admin/views/settings.php:290
 msgid "Automatic deletion"
@@ -828,6 +832,10 @@ msgstr "Ramme"
 msgid "Both conditions must hold. The dew-point spread is the difference between air temperature and dew point — the smaller it is, the closer the air is to saturation."
 msgstr "Begge vilkår må være oppfylt. Duggpunktavstanden er forskjellen mellom lufttemperatur og duggpunkt — jo mindre, desto nærmere metning er lufta."
 
+#: admin/views/settings.php:561
+msgid "Bright Sky"
+msgstr "Bright Sky"
+
 #: admin/views/appearance.php:37 admin/views/appearance.php:149
 msgid "CO2"
 msgstr "CO2"
@@ -943,7 +951,7 @@ msgstr "Klar natt"
 msgid "Clear sky"
 msgstr "Klar himmel"
 
-#: admin/views/settings.php:577
+#: admin/views/settings.php:590
 msgid "Clear storage"
 msgstr "Tøm mellomlager"
 
@@ -1112,7 +1120,7 @@ msgstr "Kopier rapporten"
 msgid "Could not load data (HTTP %s)"
 msgstr "Kunne ikke laste data (HTTP %s)"
 
-#: includes/class-naws-admin.php:308
+#: includes/class-naws-admin.php:313
 msgid "Could not save the display name."
 msgstr "Kunne ikke lagre visningsnavnet."
 
@@ -1132,7 +1140,7 @@ msgstr "Påloggingen er utløpt"
 msgid "Cron Interval (minutes)"
 msgstr "Cron-intervall (minutter)"
 
-#: admin/views/cron-log.php:6 admin/views/dashboard.php:376 includes/class-naws-admin.php:58
+#: admin/views/cron-log.php:6 admin/views/dashboard.php:376 includes/class-naws-admin.php:59
 msgid "Cron Log"
 msgstr "Cron-logg"
 
@@ -1161,6 +1169,10 @@ msgstr "DISABLE_WP_CRON er satt, men ingen cron-kall har kommet på %s – sjekk
 msgid "DISABLE_WP_CRON is set, but no cron call has arrived yet – check the cron job at your host."
 msgstr "DISABLE_WP_CRON er satt, men ingen cron-kall har kommet ennå – sjekk cron-jobben hos verten din."
 
+#: admin/views/settings.php:562
+msgid "DWD map server only"
+msgstr "Bare DWD-kartserveren"
+
 #: admin/views/shortcodes.php:241 includes/class-naws-shortcodes.php:332
 msgid "Daily Average Temperature"
 msgstr "Døgnmiddeltemperatur"
@@ -1173,7 +1185,7 @@ msgstr "Daglig oppsummering"
 msgid "Daily Precipitation"
 msgstr "Nedbør per døgn"
 
-#: admin/views/dashboard.php:104 admin/views/dashboard.php:322 admin/views/dashboard.php:345 includes/class-naws-admin.php:324
+#: admin/views/dashboard.php:104 admin/views/dashboard.php:322 admin/views/dashboard.php:345 includes/class-naws-admin.php:329
 msgid "Daily Summary"
 msgstr "Daglig sammendrag"
 
@@ -1226,7 +1238,7 @@ msgstr "Daglige sammendragsdata (temperatur, nedbør, lufttrykk osv.)"
 msgid "Daily trend (last 24h)"
 msgstr "DAGLIG TREND (SISTE 24T)"
 
-#: admin/views/dashboard.php:359 includes/class-naws-admin.php:52
+#: admin/views/dashboard.php:359 includes/class-naws-admin.php:53
 msgid "Dashboard"
 msgstr "Oversikt"
 
@@ -1276,7 +1288,7 @@ msgstr "Dag uten måling"
 msgid "Days"
 msgstr "Dager"
 
-#: admin/views/live-settings.php:175 includes/class-naws-admin.php:325
+#: admin/views/live-settings.php:175 includes/class-naws-admin.php:330
 msgid "Deactivate module"
 msgstr "Deaktiver modul"
 
@@ -1304,7 +1316,7 @@ msgstr "Standard"
 msgid "Delete all entries"
 msgstr "Slett alle oppføringer"
 
-#: includes/class-naws-admin.php:298
+#: includes/class-naws-admin.php:303
 msgid "Delete all stored rain radar images and map tiles? They are fetched again the next time a page shows the radar."
 msgstr "Slette alle lagrede nedbørsradarbilder og kartfliser? De hentes på nytt neste gang en side viser radaren."
 
@@ -1313,7 +1325,7 @@ msgid "Delete entries older than:"
 msgstr "Slett oppføringer eldre enn:"
 
 #. translators: %d: number of days
-#: includes/class-naws-admin.php:318
+#: includes/class-naws-admin.php:323
 msgid "Delete every reading older than %d days? This is permanent and cannot be undone. Afterwards [naws_table], [naws_chart], the wind rose and the REST readings endpoint can only reach back that far. History, heatmap, records and climate indices are not affected."
 msgstr "Slette alle målinger eldre enn %d dager? Dette er endelig og kan ikke angres. Etterpå rekker [naws_table], [naws_chart], vindrosen og REST-endepunktet «readings» bare så langt tilbake. Historikk, heatmap, rekorder og klimaindekser berøres ikke."
 
@@ -1359,7 +1371,7 @@ msgstr "Duggpunkt"
 msgid "Direction"
 msgstr "Retning"
 
-#: includes/class-naws-admin.php:328
+#: includes/class-naws-admin.php:333
 msgid "Disable 24h chart"
 msgstr "Deaktiver 24t-diagram"
 
@@ -1433,7 +1445,7 @@ msgstr "Kantlengde i piksler. Verdier under 64 heves til 64; under det lar tilst
 msgid "Emoji"
 msgstr "Emoji"
 
-#: includes/class-naws-admin.php:329
+#: includes/class-naws-admin.php:334
 msgid "Enable 24h chart"
 msgstr "Aktiver 24t-diagram"
 
@@ -1494,15 +1506,15 @@ msgid "Error Log"
 msgstr "Feillogg"
 
 #. translators: 1: number of consecutive errors, 2: minutes since the last sync.
-#: includes/class-naws-cron.php:657
+#: includes/class-naws-cron.php:689
 msgid "Error backoff: %1$d consecutive errors, last sync %2$d min ago"
 msgstr "Feil-backoff: %1$d feil på rad, siste sync %2$d min. siden"
 
-#: admin/views/dashboard.php:315 includes/class-naws-admin.php:304
+#: admin/views/dashboard.php:315 includes/class-naws-admin.php:309
 msgid "Error occurred."
 msgstr "Det oppstod en feil."
 
-#: includes/class-naws-admin.php:306
+#: includes/class-naws-admin.php:311
 msgid "Error toggling module. Please try again."
 msgstr "Feil ved oppdatering."
 
@@ -1525,7 +1537,7 @@ msgstr "Feil på rad"
 msgid "Every %d minutes"
 msgstr "Hvert %d. minutt"
 
-#: admin/views/settings.php:579
+#: admin/views/settings.php:592
 msgid "Every renewal deletes the old images; a radar no page has shown for 7 days is deleted with its map."
 msgstr "Hver fornyelse sletter de gamle bildene; en radar som ingen side har vist på 7 dager, slettes sammen med kartet."
 
@@ -1590,7 +1602,7 @@ msgstr "Forventet varighet for valgt periode: %2$s (%1$d Netatmo-kall)."
 msgid "Export & Import"
 msgstr "Eksport & Import"
 
-#: includes/class-naws-admin.php:55
+#: includes/class-naws-admin.php:56
 msgid "Export / Import"
 msgstr "Eksport / Import"
 
@@ -1623,7 +1635,7 @@ msgstr "Henting feiler"
 msgid "Fifteen records from the daily summary — hottest day, coldest night, wettest month, longest dry spell, strongest gust and more — each with its date, as tiles or as a table."
 msgstr "Femten rekorder fra dagssammendraget — varmeste dag, kaldeste natt, våteste måned, lengste tørkeperiode, sterkeste vindkast og mer — hver med sin dato, som fliser eller som tabell."
 
-#: includes/class-naws-admin.php:896
+#: includes/class-naws-admin.php:940
 msgid "File too large. Maximum size: 100 MB."
 msgstr "Filen er for stor. Maksimal størrelse: 100 MB."
 
@@ -1886,11 +1898,11 @@ msgstr "Høyde"
 msgid "Height in px (200–1200)"
 msgstr "Høyde i px (200–1200)"
 
-#: includes/class-naws-admin.php:315
+#: includes/class-naws-admin.php:320
 msgid "Hide"
 msgstr "Skjul"
 
-#: includes/class-naws-admin.php:528
+#: includes/class-naws-admin.php:531 includes/class-naws-admin.php:552
 msgid "Hide this notice"
 msgstr "Skjul denne meldingen"
 
@@ -1907,7 +1919,7 @@ msgstr "Historiske værdata"
 msgid "History"
 msgstr "Historikk"
 
-#: admin/views/dashboard.php:370 includes/class-naws-admin.php:54
+#: admin/views/dashboard.php:370 includes/class-naws-admin.php:55
 msgid "History Import"
 msgstr "Historieimport"
 
@@ -1976,9 +1988,9 @@ msgstr "Ikon og utetemperatur, under det regn og vind, deretter varselet. Bredde
 msgid "Icons"
 msgstr "Ikoner"
 
-#: includes/class-naws-radar.php:563
-msgid "If the rain radar is switched on, this website fetches radar images from the Deutscher Wetterdienst (maps.dwd.de) or RainViewer (rainviewer.com) and map tiles from OpenStreetMap (tile.openstreetmap.org) and stores them on its own server. Only the map section around the weather station and the time are sent. Visitors' browsers load the images from this website only; no visitor data, IP address or cookie reaches these services."
-msgstr "Når nedbørsradaren er slått på, henter dette nettstedet radarbilder fra Deutscher Wetterdienst (maps.dwd.de) eller RainViewer (rainviewer.com) og kartfliser fra OpenStreetMap (tile.openstreetmap.org) og lagrer dem på sin egen server. Bare kartutsnittet rundt værstasjonen og tidspunktet sendes. De besøkendes nettlesere laster bildene bare fra dette nettstedet; ingen besøksdata, IP-adresse eller informasjonskapsler når disse tjenestene."
+#: includes/class-naws-radar.php:747
+msgid "If the rain radar is switched on, this website fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev), or from the DWD map server (maps.dwd.de) or RainViewer (rainviewer.com), and map tiles from OpenStreetMap (tile.openstreetmap.org) and stores them on its own server. Only the map section around the weather station (the centre rounded to 0.01 degrees, the radius) and the time are sent. Visitors' browsers load the images from this website only; no visitor data, IP address or cookie reaches these services."
+msgstr "Når nedbørsradaren er slått på, henter dette nettstedet radardata fra Deutscher Wetterdienst via Bright Sky (api.brightsky.dev), eller fra DWD-kartserveren (maps.dwd.de) eller RainViewer (rainviewer.com), og kartfliser fra OpenStreetMap (tile.openstreetmap.org) og lagrer dem på sin egen server. Bare kartutsnittet rundt værstasjonen (midtpunktet avrundet til 0,01 grad, radiusen) og tidspunktet sendes. De besøkendes nettlesere laster bildene bare fra dette nettstedet; ingen besøksdata, IP-adresse eller informasjonskapsler når disse tjenestene."
 
 #: admin/views/cron-log.php:99
 msgid "If you ask for help, copy this report and paste it into your support request. It lists the plugin, WordPress, PHP and database versions, whether the plugin tables exist, the cron state and the newest log entries. It contains no passwords, tokens or API keys."
@@ -2010,7 +2022,7 @@ msgstr "Importlogg"
 msgid "Import cancelled. %d days already saved stay."
 msgstr "Import avbrutt. %d dager som allerede er lagret, blir værende."
 
-#: admin/views/export.php:22 includes/class-naws-admin.php:303
+#: admin/views/export.php:22 includes/class-naws-admin.php:308
 msgid "Import chunk complete!"
 msgstr "Import-del fullført!"
 
@@ -2050,7 +2062,7 @@ msgstr "Importerer rad %1$s/%2$s…"
 msgid "Importing will overwrite existing daily data for matching dates."
 msgstr "Import overskriver eksisterende daglige data for matchende datoer."
 
-#: includes/class-naws-admin.php:302
+#: includes/class-naws-admin.php:307
 msgid "Importing…"
 msgstr "Importerer …"
 
@@ -2058,7 +2070,7 @@ msgstr "Importerer …"
 msgid "In your host’s customer area, usually under “Cron Jobs”, “Scheduled Tasks” or “Timed Tasks”: in cPanel under “Cron Jobs”, in Plesk under “Scheduled Tasks”. If your host offers no cron jobs, an external cron service can call the address above every 5 minutes."
 msgstr "I kundeområdet hos verten din, vanligvis under «Cron Jobs», «Planlagte oppgaver» eller «Tidsstyrte oppgaver»: i cPanel under «Cron Jobs», i Plesk under «Scheduled Tasks». Tilbyr ikke verten cron-jobber, kan en ekstern cron-tjeneste kalle adressen over hvert 5. minutt."
 
-#: admin/views/rest-api-docs.php:75 includes/class-naws-admin.php:305
+#: admin/views/rest-api-docs.php:75 includes/class-naws-admin.php:310
 msgid "Inactive"
 msgstr "Inaktiv"
 
@@ -2094,7 +2106,7 @@ msgstr "Interaktive årssammenligningsdiagrammer for temperatur, lufttrykk og ne
 msgid "Invalid date format or parameters."
 msgstr "Ugyldig datoformat eller parametere."
 
-#: includes/class-naws-admin.php:875 includes/class-naws-admin.php:890
+#: includes/class-naws-admin.php:919 includes/class-naws-admin.php:934
 msgid "Invalid file. Please select a valid NAWS export file (.json)."
 msgstr "Ugyldig fil. Velg en gyldig NAWS-eksportfil (.json)."
 
@@ -2346,7 +2358,7 @@ msgid "Manual purge"
 msgstr "Manuell opprydding"
 
 #. translators: %s: "OpenStreetMap", linked to its copyright page
-#: includes/class-naws-labels.php:508
+#: includes/class-naws-labels.php:511
 msgid "Map: © %s contributors"
 msgstr "Kart: © %s-bidragsytere"
 
@@ -2474,7 +2486,7 @@ msgid "Module4 Temperature"
 msgstr "Modul4 temperatur"
 
 #: admin/views/dashboard.php:79 admin/views/export.php:83 admin/views/modules.php:9 admin/views/shortcodes.php:573
-#: includes/class-naws-admin.php:56
+#: includes/class-naws-admin.php:57
 msgid "Modules"
 msgstr "Moduler"
 
@@ -2550,12 +2562,12 @@ msgid "Netatmo calls of this site, last hour: %d"
 msgstr "Netatmo-kall fra dette nettstedet siste time: %d"
 
 #. translators: %d: number of days saved.
-#: includes/class-naws-admin.php:561
+#: includes/class-naws-admin.php:605
 msgid "Netatmo history import finished: %d days saved."
 msgstr "Netatmo-historikkimport ferdig: %d dager lagret."
 
 #. translators: %s: what stopped, with module name and date.
-#: includes/class-naws-admin.php:553
+#: includes/class-naws-admin.php:597
 msgid "Netatmo history import stopped: %s"
 msgstr "Netatmo-historikkimport stoppet: %s"
 
@@ -2615,7 +2627,7 @@ msgstr "Neste supermåne"
 msgid "Night Mode"
 msgstr "Nattmodus"
 
-#: includes/class-naws-cron.php:679
+#: includes/class-naws-cron.php:711
 msgid "Night mode active (reduced polling)"
 msgstr "Nattmodus aktiv (redusert polling)"
 
@@ -2719,7 +2731,7 @@ msgstr "Ingen cron-jobb hos verten ennå – WP-Cron kjører når besøkende åp
 msgid "No state determinable right now — neither station readings nor forecast are available. Nothing would be output."
 msgstr "Ingen tilstand kan fastslås nå — verken stasjonsmålinger eller varsel foreligger. Ingenting ville blitt vist."
 
-#: includes/class-naws-cron.php:646
+#: includes/class-naws-cron.php:678
 msgid "No successful sync yet"
 msgstr "Ingen vellykket sync ennå"
 
@@ -2735,7 +2747,7 @@ msgstr "Støy basis"
 msgid "Noise Level"
 msgstr "Støynivå"
 
-#: admin/views/settings.php:560
+#: admin/views/settings.php:573
 msgid "None yet."
 msgstr "Ingen ennå."
 
@@ -2764,7 +2776,7 @@ msgstr "Merknader"
 msgid "Nothing displayable right now — neither station readings nor forecast are available. The widget would output nothing."
 msgstr "Ingenting kan vises nå — verken stasjonsmålinger eller varsel foreligger. Widgeten ville ikke vist noe."
 
-#: admin/views/notifications.php:18 includes/class-naws-admin.php:57
+#: admin/views/notifications.php:18 includes/class-naws-admin.php:58
 msgid "Notifications"
 msgstr "Varsler"
 
@@ -2824,7 +2836,7 @@ msgstr "Bare synlig for innloggede redaktører."
 msgid "Only with layout=\"tile\": the name at the top of the card instead of the name of the quantity."
 msgstr "Bare med layout=\"tile\": navnet øverst på kortet i stedet for navnet på måleverdien."
 
-#: includes/class-naws-admin.php:529
+#: includes/class-naws-admin.php:532
 msgid "Open the import page"
 msgstr "Åpne importsiden"
 
@@ -2891,6 +2903,10 @@ msgstr "Utendørssensor"
 #: includes/class-naws-icons.php:66
 msgid "Outline"
 msgstr "Outline"
+
+#: admin/views/settings.php:565
+msgid "Outside Germany RainViewer is always used. A [naws_radar] with its own source attribute overrides this setting."
+msgstr "Utenfor Tyskland brukes alltid RainViewer. En [naws_radar] med eget source-attributt overstyrer denne innstillingen."
 
 #: includes/class-naws-forecast.php:987 includes/class-naws-labels.php:385
 msgid "Overcast"
@@ -2969,7 +2985,7 @@ msgstr "Klikk på \"Koble til Netatmo\" under og autoriser appen på nytt. Dette
 msgid "Please connect to Netatmo again under XTX Netatmo → Settings."
 msgstr "Koble til Netatmo på nytt under XTX Netatmo → Innstillinger."
 
-#: includes/class-naws-admin.php:316
+#: includes/class-naws-admin.php:321
 msgid "Please enter at least 30 days."
 msgstr "Skriv inn minst 30 dager."
 
@@ -3048,6 +3064,19 @@ msgstr "Størrelse"
 msgid "REST API"
 msgstr "REST API"
 
+#: includes/class-naws-admin.php:550
+msgid "Radar settings"
+msgstr "Radarinnstillinger"
+
+#: admin/views/settings.php:556
+msgid "Radar source"
+msgstr "Radarkilde"
+
+#. translators: 1: "Deutscher Wetterdienst", linked to dwd.de; 2: "Bright Sky", linked to brightsky.dev
+#: includes/class-naws-labels.php:508
+msgid "Radar: %1$s via %2$s"
+msgstr "Radar: %1$s via %2$s"
+
 #. translators: %s: "Deutscher Wetterdienst", linked to dwd.de
 #: includes/class-naws-labels.php:505
 msgid "Radar: %s"
@@ -3125,7 +3154,7 @@ msgstr "Nedbørsradar rundt %s"
 msgid "Rain radar frames of a [naws_radar] on this site (public, no key; used by the radar player)."
 msgstr "Nedbørsradarbilder fra en [naws_radar] på dette nettstedet (offentlig, uten nøkkel; brukes av radarspilleren)."
 
-#: includes/class-naws-admin.php:299
+#: includes/class-naws-admin.php:304
 msgid "Rain radar storage cleared."
 msgstr "Mellomlageret for nedbørsradaren er tømt."
 
@@ -3136,6 +3165,10 @@ msgstr "Regnbyger"
 #: includes/class-naws-labels.php:420
 msgid "Rain starting"
 msgstr "Regn begynner"
+
+#: admin/views/settings.php:563
+msgid "RainViewer"
+msgstr "RainViewer"
 
 #: admin/views/rest-api-docs.php:80
 msgid "Rate Limit"
@@ -3216,7 +3249,7 @@ msgstr "Refresh-token finnes."
 msgid "Regenerate Key"
 msgstr "Generer ny nøkkel"
 
-#: admin/views/import.php:271 includes/class-naws-admin.php:309
+#: admin/views/import.php:271 includes/class-naws-admin.php:314
 msgid "Request failed."
 msgstr "Forespørsel mislyktes."
 
@@ -3337,15 +3370,15 @@ msgstr "Lagre påloggingsopplysninger"
 msgid "Save Notifications"
 msgstr "Lagre varsler"
 
-#: admin/views/appearance.php:966 admin/views/appearance.php:1082 admin/views/rest-api-docs.php:88 admin/views/settings.php:589
+#: admin/views/appearance.php:966 admin/views/appearance.php:1082 admin/views/rest-api-docs.php:88 admin/views/settings.php:602
 msgid "Save Settings"
 msgstr "Lagre innstillinger"
 
-#: includes/class-naws-admin.php:307
+#: includes/class-naws-admin.php:312
 msgid "Saved"
 msgstr "Lagret"
 
-#: includes/class-naws-admin.php:330
+#: includes/class-naws-admin.php:335
 msgid "Saving…"
 msgstr "Lagrer …"
 
@@ -3401,7 +3434,7 @@ msgstr "Sett opp trinn 2 først."
 msgid "Sets the order the cards appear in within the <code>[naws_live]</code> widget. Showing and hiding them happens above, with the modules."
 msgstr "Bestemmer rekkefølgen kortene står i i <code>[naws_live]</code>-widgeten. Vis og skjul dem øverst, sammen med modulene."
 
-#: includes/class-naws-admin.php:53
+#: includes/class-naws-admin.php:54
 msgid "Settings"
 msgstr "Innstillinger"
 
@@ -3429,7 +3462,7 @@ msgstr "Andel"
 msgid "Shortcode Reference"
 msgstr "Shortcode-referanse"
 
-#: admin/views/settings.php:151 includes/class-naws-admin.php:314
+#: admin/views/settings.php:151 includes/class-naws-admin.php:319
 msgid "Show"
 msgstr "Vis"
 
@@ -3615,7 +3648,7 @@ msgstr "Trinn 2: opprett en cron-jobb hvert 5. minutt"
 msgid "Stored encrypted"
 msgstr "Lagret kryptert"
 
-#: admin/views/settings.php:556
+#: admin/views/settings.php:569
 msgid "Stored radars"
 msgstr "Lagrede radarer"
 
@@ -3680,7 +3713,7 @@ msgstr "Støtterapport"
 msgid "Switch off to pause every mail without losing your rules; the test mail still works."
 msgstr "Slå av for å sette alle e-poster på pause uten å miste reglene; test-e-posten fungerer fortsatt."
 
-#: includes/class-naws-admin.php:319
+#: includes/class-naws-admin.php:324
 msgid "Switch on automatic deletion? Once you save, raw readings older than the configured number of days will be deleted every night, permanently and beyond recovery. Afterwards [naws_table], [naws_chart], the wind rose and the REST readings endpoint can only reach back that far. History, heatmap, records and climate indices are not affected."
 msgstr "Slå på automatisk sletting? Etter lagring slettes råmålinger eldre enn det innstilte antallet dager hver natt, endelig og uten mulighet for gjenoppretting. Etterpå rekker [naws_table], [naws_chart], vindrosen og REST-endepunktet «readings» bare så langt tilbake. Historikk, heatmap, rekorder og klimaindekser berøres ikke."
 
@@ -3689,15 +3722,15 @@ msgid "Sync Now"
 msgstr "Synkroniser nå"
 
 #. translators: %d: minutes since the last sync.
-#: includes/class-naws-cron.php:685
+#: includes/class-naws-cron.php:717
 msgid "Sync OK (%d min ago)"
 msgstr "Sync OK (%d min. siden)"
 
-#: includes/class-naws-admin.php:301
+#: includes/class-naws-admin.php:306
 msgid "Sync complete!"
 msgstr "Synkronisering fullført!"
 
-#: includes/class-naws-admin.php:300
+#: includes/class-naws-admin.php:305
 msgid "Syncing…"
 msgstr "Synkroniserer …"
 
@@ -3821,8 +3854,8 @@ msgstr "Den kaldeste %1$s siden målingene startet"
 msgid "The connection could not be stored securely. See the notices above for the reason."
 msgstr "Tilkoblingen kunne ikke lagres sikkert. Se merknadene over for årsaken."
 
-#: admin/views/rest-api-docs.php:20 admin/views/rest-api-docs.php:30 admin/views/settings.php:35 includes/class-naws-admin.php:112
-#: includes/class-naws-admin.php:125 includes/class-naws-labels.php:33
+#: admin/views/rest-api-docs.php:20 admin/views/rest-api-docs.php:30 admin/views/settings.php:35 includes/class-naws-admin.php:113
+#: includes/class-naws-admin.php:126 includes/class-naws-labels.php:33
 msgid "The credentials were NOT saved: they could not be stored encrypted. The previously stored value is unchanged."
 msgstr "Tilgangsdataene ble IKKE lagret: de kunne ikke lagres kryptert. Verdien som var lagret fra før, er uendret."
 
@@ -3914,7 +3947,7 @@ msgstr "Regnet de siste 24 timene er på eller over terskelen. Ingen friskmeldin
 msgid "The rain radar is being prepared. It will appear in a moment."
 msgstr "Nedbørsradaren forberedes. Den vises om et øyeblikk."
 
-#: includes/class-naws-labels.php:510
+#: includes/class-naws-labels.php:513
 msgid "The rain radar is switched off. Admins can switch it on under Settings → Rain radar. Only you see this note."
 msgstr "Nedbørsradaren er slått av. Administratorer kan slå den på under Innstillinger → Nedbørsradar. Bare du ser dette notatet."
 
@@ -3922,9 +3955,13 @@ msgstr "Nedbørsradaren er slått av. Administratorer kan slå den på under Inn
 msgid "The rain radar is temporarily unavailable."
 msgstr "Nedbørsradaren er midlertidig utilgjengelig."
 
-#: includes/class-naws-labels.php:512
+#: includes/class-naws-labels.php:515
 msgid "The rain radar needs the station coordinates or a forecast location. Only you see this note."
 msgstr "Nedbørsradaren trenger stasjonens koordinater eller et varselsted. Bare du ser dette notatet."
+
+#: includes/class-naws-admin.php:569
+msgid "The rain radar now fetches its data through Bright Sky (api.brightsky.dev), a free service that passes on data of the Deutscher Wetterdienst. Please check your privacy policy."
+msgstr "Nedbørsradaren henter nå dataene sine via Bright Sky (api.brightsky.dev), en gratis tjeneste som videreformidler data fra Deutscher Wetterdienst. Kontroller personvernerklæringen din."
 
 #: admin/views/settings.php:70
 msgid "The refresh token has been revoked or expired. Cron sync is paused until reconnected. Please click \"Connect to Netatmo\" below."
@@ -4224,7 +4261,7 @@ msgid "Warning since %s"
 msgstr "Varsel siden %s"
 
 #. translators: %d: minutes since the last sync.
-#: includes/class-naws-cron.php:671
+#: includes/class-naws-cron.php:703
 msgid "Warning: last sync %d minutes ago"
 msgstr "Advarsel: Siste sync %d minutter siden"
 
@@ -4289,8 +4326,8 @@ msgid "When grouping is active, each entry additionally contains min_value, max_
 msgstr "Når gruppering er aktiv, inneholder hver oppføring i tillegg min_value, max_value og data_points."
 
 #: admin/views/settings.php:548
-msgid "When on, this server fetches radar images from the Deutscher Wetterdienst (in Germany) or RainViewer (elsewhere) at most every 15 minutes, and map tiles from OpenStreetMap once per map section – only after a page showed the radar. Visitors load the images from this site only. Switching off deletes the stored images."
-msgstr "Når det er slått på, henter denne serveren radarbilder fra Deutscher Wetterdienst (i Tyskland) eller RainViewer (ellers) høyst hvert 15. minutt, og kartfliser fra OpenStreetMap én gang per kartutsnitt – og bare etter at en side har vist radaren. Besøkende laster bildene bare fra dette nettstedet. Når det slås av, slettes de lagrede bildene."
+msgid "When on, this server fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev; in Germany, with the DWD map server as fallback) or radar images from RainViewer (elsewhere) at most every 15 minutes, and map tiles from OpenStreetMap once per map section – only after a page showed the radar. Visitors load the images from this site only. Switching off deletes the stored images."
+msgstr "Når det er slått på, henter denne serveren radardata fra Deutscher Wetterdienst via Bright Sky (api.brightsky.dev; i Tyskland, med DWD-kartserveren som reserve) eller radarbilder fra RainViewer (ellers) høyst hvert 15. minutt, og kartfliser fra OpenStreetMap én gang per kartutsnitt – og bare etter at en side har vist radaren. Besøkende laster bildene bare fra dette nettstedet. Når det slås av, slettes de lagrede bildene."
 
 #: admin/views/partials/cron-help.php:66
 msgid "Where do I find this?"
@@ -4415,7 +4452,7 @@ msgstr "Uten cron-jobben hos verten kjører ingen planlagte oppgaver i det hele 
 msgid "WordPress has no clock. Scheduled tasks – fetching the readings, the daily summary, the history import – only run when someone opens the site. On a quiet site this leaves gaps. A cron job at your host calls WordPress at regular intervals. This is recommended for every site that uses this plugin, not only for the import."
 msgstr "WordPress har ingen klokke. Planlagte oppgaver – henting av målinger, dagsoppsummeringen, historikkimporten – kjører bare når noen åpner nettstedet. På et nettsted med lite trafikk gir det hull. En cron-jobb hos verten kaller WordPress med jevne mellomrom. Det anbefales for alle nettsteder med denne utvidelsen, ikke bare for importen."
 
-#: admin/views/dashboard.php:30 includes/class-naws-admin.php:43 includes/class-naws-admin.php:44
+#: admin/views/dashboard.php:30 includes/class-naws-admin.php:44 includes/class-naws-admin.php:45
 msgid "XTX Netatmo"
 msgstr "XTX Netatmo"
 
@@ -4481,7 +4518,7 @@ msgstr "et kort: navn, gjeldende verdi, lavest og høyest, en stor kurve"
 msgid "a lower frame, closer around the station"
 msgstr "en lavere ramme, nærmere rundt stasjonen"
 
-#: admin/views/live-settings.php:195 includes/class-naws-admin.php:327
+#: admin/views/live-settings.php:195 includes/class-naws-admin.php:332
 msgid "active"
 msgstr "aktive"
 
@@ -4506,8 +4543,8 @@ msgid "as long as yesterday"
 msgstr "like lang som i går"
 
 #: admin/views/shortcodes.php:481
-msgid "auto (DWD in Germany, RainViewer elsewhere), dwd or rainviewer"
-msgstr "auto (DWD i Tyskland, ellers RainViewer), dwd eller rainviewer"
+msgid "auto (Bright Sky in Germany, RainViewer elsewhere), brightsky, dwd (DWD map server only) or rainviewer"
+msgstr "auto (Bright Sky i Tyskland, ellers RainViewer), brightsky, dwd (bare DWD-kartserveren) eller rainviewer"
 
 #: admin/views/shortcodes.php:380
 msgid "automatic"
@@ -4609,6 +4646,10 @@ msgstr "fra"
 msgid "from param"
 msgstr "fra param"
 
+#: admin/views/shortcodes.php:481
+msgid "from the radar setting"
+msgstr "fra radarinnstillingen"
+
 #: includes/class-naws-labels.php:377
 msgid "hot"
 msgstr "hett"
@@ -4679,7 +4720,7 @@ msgstr "minmax: med days og temp_avg, båndet mellom døgnets laveste og høyest
 msgid "months"
 msgstr "måneder"
 
-#: includes/class-naws-admin.php:311
+#: includes/class-naws-admin.php:316
 msgid "no data"
 msgstr "ingen data"
 
@@ -4747,7 +4788,7 @@ msgstr "outdoor, indoor, wind, rain, in-<name> eller en MAC-adresse. Utelatt: mo
 msgid "overdue by %s"
 msgstr "forsinket med %s"
 
-#: includes/class-naws-admin.php:310
+#: includes/class-naws-admin.php:315
 msgid "patchy"
 msgstr "mangelfull"
 
@@ -4978,15 +5019,15 @@ msgstr "✅ Av — alle råmålinger beholdes."
 msgid "✅ On — raw readings older than %d days are deleted every night."
 msgstr "✅ På — råmålinger eldre enn %d dager slettes hver natt."
 
-#: includes/class-naws-admin.php:331
+#: includes/class-naws-admin.php:336
 msgid "✅ Saved!"
 msgstr "Dashboard-innstillinger lagret."
 
-#: includes/class-naws-admin.php:323
+#: includes/class-naws-admin.php:328
 msgid "✓ Copied"
 msgstr "✓ Kopiert"
 
-#: includes/class-naws-admin.php:332
+#: includes/class-naws-admin.php:337
 msgid "❌ Error."
 msgstr "❌ Feil."
 
@@ -4994,7 +5035,7 @@ msgstr "❌ Feil."
 msgid "📡 Available Modules (current installation)"
 msgstr "📡 Tilgjengelige moduler (denne installasjonen)"
 
-#: includes/class-naws-admin.php:59
+#: includes/class-naws-admin.php:60
 msgid "🖥️ Live-Dashboard"
 msgstr "🖥️ Live-dashbord"
 
@@ -5504,7 +5545,7 @@ msgstr "Skrivemåte"
 #: admin/views/shortcodes.php:339 admin/views/shortcodes.php:349 admin/views/shortcodes.php:371 admin/views/shortcodes.php:398
 #: admin/views/shortcodes.php:413 admin/views/shortcodes.php:431 admin/views/shortcodes.php:450 admin/views/shortcodes.php:456
 #: admin/views/shortcodes.php:475 admin/views/shortcodes.php:491 admin/views/shortcodes.php:542 admin/views/shortcodes.php:594
-#: includes/class-naws-admin.php:322
+#: includes/class-naws-admin.php:327
 msgctxt "sc_copy"
 msgid "Copy"
 msgstr "Kopier"

@@ -28,7 +28,8 @@ if ( WP_Filesystem() && $wp_filesystem ) {
     $naws_direct->delete( $naws_dir, true );
 }
 delete_option( 'naws_radar_sets' );
-foreach ( [ 'dwd', 'rainviewer', 'osm' ] as $naws_source ) {
+delete_metadata( 'user', 0, 'naws_radar_brightsky_seen', '', true );
+foreach ( [ 'brightsky', 'dwd', 'rainviewer', 'osm' ] as $naws_source ) {
     delete_transient( 'naws_radar_backoff_' . $naws_source );
     delete_transient( 'naws_radar_fails_' . $naws_source );
 }
