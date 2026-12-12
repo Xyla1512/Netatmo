@@ -19,7 +19,7 @@
 - Neue Verläufe ans Ende (Verhalten von `apply_order()`).
 - Kurven-Symbol bekommt sichtbare Beschriftung „Trend“ und gettext-Tooltip („Hide 24h trend“ / „Show 24h trend“); keine festen deutschen Texte mehr.
 - Bedienung/Optik exakt wie die Liste „Card Order“ (Griff `naws_ls_grip()`, Tastatur-Pfeile, `naws-ls-sortrow`).
-- `.naws-ls-sortcols` bricht bei drei Listen um (`repeat(auto-fill,minmax(…,1fr))`).
+- Anordnung (Frank 12.12.): erste Zeile `.naws-ls-sortcols` mit „Card Order“ (links) und „Chart Order“ (rechts); darunter „Year Comparison — Charts“ in eigener Zeile über die volle Breite. Unter 1000 px alles untereinander (bestehende Media-Query).
 - Neue Texte gettext, de/nb.
 
 ## Review Focus
@@ -61,8 +61,8 @@
 ### Task 2: Liste auf der Seite Live-Dashboard, Beschriftung, Übersetzung
 
 **Files:**
-- Modify: `admin/views/live-settings.php` (dritte `naws-ls-sortcol` nach Z. ~337; Kurven-Symbol Z. ~235–241; Skript: Sync-Funktion + `nawsCollectOrder('live_chart_order')` beim Speichern)
-- Modify: `assets/css/admin.css` (`.naws-ls-sortcols` Z. ~1081/1085; Beschriftung am Symbol)
+- Modify: `admin/views/live-settings.php` (Listen umordnen: „Card Order“ + neue Liste in `.naws-ls-sortcols`, „Year Comparison“ danach volle Breite; Kurven-Symbol Z. ~235–241; Skript: Sync-Funktion + `nawsCollectOrder('live_chart_order')` beim Speichern)
+- Modify: `assets/css/admin.css` (Beschriftung am Symbol; Abstand der Jahresvergleichs-Zeile)
 - Modify: `docs/i18n/catalog/*`, `languages/*`
 - Test: `tests/test-live-chart-order.php`
 
@@ -74,7 +74,7 @@
   - `live_chart_row_hidden( 'Pressure', 'NAMain', [], [], [] )` → false; mit `hidden_charts=['Pressure']` → true; mit `hidden_params=['Pressure']` → true; mit `hidden_modules=['NAMain']` → true
   - View: genau 1× `data-order-field="live_chart_order"`; Zeilen über `live_chart_defs()`; benutzt `live_chart_row_hidden(`; Skript enthält `nawsCollectOrder('live_chart_order')` und `nawsSyncVerlaufListe`
   - View: kein `title="24h-Verlauf` mehr; Kurven-Symbol trägt sichtbares `naws-ls-chart-label` mit gettext „Trend“
-  - CSS: `.naws-ls-sortcols` mit `auto-fill`/`auto-fit`
+  - View: Reihenfolge im Quelltext: `data-order-field="live_card_order"` vor `data-order-field="live_chart_order"` vor `data-order-field="history_chart_order"`; die ersten beiden in derselben `naws-ls-sortcols`, `history_chart_order` außerhalb davon
 - [ ] **Step 2: Laufen lassen** → FAIL.
 - [ ] **Step 3: Implementieren**; JS-Regel = PHP-Regel (Verlauf aus ODER Parameter aus ODER Modul aus → `hidden`); Überschrift „Live Dashboard — Chart Order“ und Hinweistext („Sets the order of the 24h charts in the <code>[naws_live]</code> widget. Only charts that are switched on appear here; switch them on and off above, with the modules.“); Übersetzungen: „Live Dashboard — Chart Order“ → „Live-Dashboard — Reihenfolge der Verläufe“ / „Live-dashbord — rekkefølge for grafer“, „Trend“ → „Verlauf“ / „Graf“, „Hide 24h trend“ → „24-h-Verlauf ausblenden“ / „Skjul 24-timers graf“, „Show 24h trend“ → „24-h-Verlauf einblenden“ / „Vis 24-timers graf“, Hinweistext und Leer-Hinweis („No chart is switched on.“ → „Kein Verlauf eingeschaltet.“ / „Ingen graf er slått på.“) sinngemäß; make_mo; `tests/test-mo-files.php` grün.
 - [ ] **Step 4: Laufen lassen** → PASS; Suite + phpcs 0.

@@ -24,8 +24,9 @@ fest deutsch.
 
 - Neue Liste „Live Dashboard — Chart Order“ auf der Seite Live-Dashboard,
   Bedienung wie „Card Order“ (Griff, Ziehen, Speichern mit dem Knopf der Seite).
-- Dritte Liste neben „Jahresvergleich“ und „Card Order“; bricht bei Platzmangel
-  in eine neue Zeile um.
+- Anordnung (Frank 12.12.): oben „Card Order“ und die neue Liste nebeneinander,
+  darunter „Jahresvergleich — Diagramme“ (volle Breite). Schmale Fenster: alles
+  untereinander.
 - Sichtbar sind nur Verläufe, die das Dashboard zeichnet: Modul vorhanden und
   eingeschaltet, Kachel sichtbar, Verlauf eingeschaltet. Ausgeblendete behalten
   ihren Platz (Zeile bleibt im Formular, versteckt) – wie bei „Card Order“.
