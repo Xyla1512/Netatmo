@@ -194,11 +194,23 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
         <?php wp_nonce_field( 'naws_save_settings' ); ?>
         <input type="hidden" name="action" value="naws_save_settings">
 
-        <?php // Columns are assigned by hand so neither ends far short of the other. ?>
-        <div class="naws-settings-grid">
-            <div class="naws-settings-col">
+        <?php
+        // One tab per panel below the API connection. The open tab comes from
+        // ?tab= (validated) and is posted back so the save returns to it.
+        // Without JavaScript all panels stay visible; admin.js switches the
+        // tabs on by adding naws-settings-tabs-on.
+        $naws_tab_now  = NAWS_Admin::settings_tab( isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which tab is open, read-only UI state, validated against the tab list
+        $naws_pane_cls = static fn( string $id ): string => 'naws-admin-panel naws-settings-pane' . ( $id === $naws_tab_now ? ' active' : '' );
+        ?>
+        <div class="naws-settings-tabbed">
+            <nav class="nav-tab-wrapper naws-settings-tabs" aria-label="<?php esc_attr_e( 'Settings sections', 'xtx-integration-for-netatmo' ); ?>">
+                <?php foreach ( NAWS_Admin::settings_tabs() as $naws_tab_id => $naws_tab_label ) : ?>
+                    <button type="button" class="nav-tab naws-settings-tab<?php echo esc_attr( $naws_tab_id === $naws_tab_now ? ' nav-tab-active active' : '' ); ?>" data-tab="<?php echo esc_attr( $naws_tab_id ); ?>" aria-pressed="<?php echo esc_attr( $naws_tab_id === $naws_tab_now ? 'true' : 'false' ); ?>"><?php echo esc_html( $naws_tab_label ); ?></button>
+                <?php endforeach; ?>
+            </nav>
+            <input type="hidden" name="naws_settings_tab" id="naws-settings-tab-field" value="<?php echo esc_attr( $naws_tab_now ); ?>">
 
-                <div class="naws-admin-panel">
+                <div class="<?php echo esc_attr( $naws_pane_cls( 'station' ) ); ?>" data-pane="station" id="naws-tab-station">
                     <div class="naws-panel-header"><h2><?php esc_html_e( 'Language & station', 'xtx-integration-for-netatmo' ); ?></h2></div>
                     <div class="naws-panel-body">
                         <table class="form-table naws-form-table">
@@ -216,7 +228,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                     </div>
                 </div>
 
-                <div class="naws-admin-panel">
+                <div class="<?php echo esc_attr( $naws_pane_cls( 'operation' ) ); ?>" data-pane="operation" id="naws-tab-operation">
                     <div class="naws-panel-header"><h2><?php esc_html_e( 'Operation', 'xtx-integration-for-netatmo' ); ?></h2></div>
                     <div class="naws-panel-body">
                         <table class="form-table naws-form-table">
@@ -277,7 +289,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                     </div>
                 </div>
 
-                <div class="naws-admin-panel">
+                <div class="<?php echo esc_attr( $naws_pane_cls( 'retention' ) ); ?>" data-pane="retention" id="naws-tab-retention">
                     <div class="naws-panel-header"><h2><?php esc_html_e( 'Data Retention', 'xtx-integration-for-netatmo' ); ?></h2></div>
                     <div class="naws-panel-body">
                         <?php
@@ -333,7 +345,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                     </div>
                 </div>
 
-                <div class="naws-admin-panel">
+                <div class="<?php echo esc_attr( $naws_pane_cls( 'units' ) ); ?>" data-pane="units" id="naws-tab-units">
                     <div class="naws-panel-header"><h2><?php esc_html_e( 'Units', 'xtx-integration-for-netatmo' ); ?></h2></div>
                     <div class="naws-panel-body">
                         <table class="form-table naws-form-table">
@@ -380,11 +392,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                     </div>
                 </div>
 
-            </div><!-- /left column -->
 
-            <div class="naws-settings-col">
-
-                <div class="naws-admin-panel">
+                <div class="<?php echo esc_attr( $naws_pane_cls( 'forecast' ) ); ?>" data-pane="forecast" id="naws-tab-forecast">
                     <div class="naws-panel-header"><h2><?php esc_html_e( 'Weather Forecast', 'xtx-integration-for-netatmo' ); ?></h2></div>
                     <div class="naws-panel-body">
                         <p class="description naws-panel-intro"><?php esc_html_e( 'The 5-day forecast uses the free Open-Meteo API. Choose whether the location is determined automatically from your Netatmo station or entered manually.', 'xtx-integration-for-netatmo' ); ?></p>
@@ -471,7 +480,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                     </div>
                 </div>
 
-                <div class="naws-admin-panel">
+                <div class="<?php echo esc_attr( $naws_pane_cls( 'icon' ) ); ?>" data-pane="icon" id="naws-tab-icon">
                     <div class="naws-panel-header"><h2><?php esc_html_e( 'Weather icon', 'xtx-integration-for-netatmo' ); ?></h2></div>
                     <div class="naws-panel-body">
                         <p class="description naws-panel-intro"><?php esc_html_e( 'The icon shows current weather. Station readings take precedence over the forecast; the forecast only fills in where the station cannot measure — cloud cover, thunderstorms, and precipitation when no rain gauge is present.', 'xtx-integration-for-netatmo' ); ?></p>
@@ -535,7 +544,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                     </div>
                 </div>
 
-                <div class="naws-admin-panel" id="naws-radar-settings">
+                <div class="<?php echo esc_attr( $naws_pane_cls( 'radar' ) ); ?>" data-pane="radar" id="naws-radar-settings">
                     <div class="naws-panel-header"><h2><?php esc_html_e( 'Rain radar', 'xtx-integration-for-netatmo' ); ?></h2></div>
                     <div class="naws-panel-body">
                         <table class="form-table naws-form-table">
@@ -596,8 +605,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                     </div>
                 </div>
 
-            </div><!-- /right column -->
-        </div>
+        </div><!-- /tabbed -->
 
         <?php submit_button( __( 'Save Settings', 'xtx-integration-for-netatmo' ) ); ?>
     </form>

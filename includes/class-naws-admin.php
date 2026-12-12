@@ -450,6 +450,14 @@ class NAWS_Admin {
         // notices key off `updated`, so it is re-added explicitly instead of
         // assuming the referer URL still carries it.
         $redirect_to = wp_get_referer() ?: admin_url( 'admin.php?page=naws-settings' );
+        // Back to the settings tab that was open. Only the
+        // settings page posts the field; the appearance page's widget form
+        // does not, and its redirect stays as it was.
+        $naws_tab_post = [];
+        if ( isset( $_POST['naws_settings_tab'] ) ) {
+            $naws_tab_post['naws_settings_tab'] = is_string( $_POST['naws_settings_tab'] ) ? sanitize_key( wp_unslash( $_POST['naws_settings_tab'] ) ) : '';
+        }
+        $redirect_to = self::settings_redirect_url( $redirect_to, $naws_tab_post );
 
         if ( $crypto_failed ) {
             // The referer is the page a previous save already redirected to,
@@ -562,6 +570,49 @@ class NAWS_Admin {
             }
         }
         return false;
+    }
+
+    /**
+     * Tabs of the settings page below the API connection, in display order.
+     * The labels are the panel headings, so they need no new translation.
+     *
+     * @return array<string,string> tab id => label
+     */
+    public static function settings_tabs(): array {
+        return [
+            'station'   => __( 'Language & station', 'xtx-integration-for-netatmo' ),
+            'operation' => __( 'Operation', 'xtx-integration-for-netatmo' ),
+            'retention' => __( 'Data Retention', 'xtx-integration-for-netatmo' ),
+            'units'     => __( 'Units', 'xtx-integration-for-netatmo' ),
+            'forecast'  => __( 'Weather Forecast', 'xtx-integration-for-netatmo' ),
+            'icon'      => __( 'Weather icon', 'xtx-integration-for-netatmo' ),
+            'radar'     => __( 'Rain radar', 'xtx-integration-for-netatmo' ),
+        ];
+    }
+
+    /**
+     * A settings tab id, or the first tab for anything that is not one.
+     *
+     * @param mixed $id Requested tab, unchecked.
+     */
+    public static function settings_tab( $id ): string {
+        return is_string( $id ) && array_key_exists( $id, self::settings_tabs() ) ? $id : 'station';
+    }
+
+    /**
+     * Redirect target after saving: adds the open tab when the settings
+     * page sent one, and leaves every other form's target unchanged.
+     *
+     * @param string $base Target URL without the tab.
+     * @param array  $post Posted fields (only naws_settings_tab is read).
+     */
+    public static function settings_redirect_url( string $base, array $post ): string {
+        if ( ! array_key_exists( 'naws_settings_tab', $post ) ) {
+            return $base;
+        }
+        $base = (string) preg_replace( '/([?&])tab=[^&#]*(&|$)/', '$1', $base );
+        $base = rtrim( $base, '?&' );
+        return $base . ( false === strpos( $base, '?' ) ? '?' : '&' ) . 'tab=' . self::settings_tab( $post['naws_settings_tab'] );
     }
 
     /**
