@@ -117,6 +117,8 @@ check( 'Reihenfolge: Kacheln, Verlaeufe, Jahresvergleich', $p_card < $p_chart &&
 $p_cols_end = strpos( $ls, '</div><!-- /.naws-ls-sortcols -->' );
 check( 'Kacheln und Verlaeufe nebeneinander, Jahresvergleich darunter', $p_chart < $p_cols_end && $p_hist > $p_cols_end, true );
 $css = file_get_contents( $PLUGIN . 'assets/css/admin.css' );
+check( 'Verlaufsschalter nur bei Messgroessen mit Diagramm', (bool) preg_match( '/if \\( in_array\\( \\$param, \\$live_chart_ids, true \\) \\) : \\?>\\s*<!-- Chart-Toggle -->/', $ls ), true );
+check( 'Ids der Diagramme vor der Schleife gebildet', false !== strpos( $ls, "\$live_chart_ids = array_column( \$live_chart_defs, 'id' );" ), true );
 check( 'Beschriftung am Symbol gestylt',  (bool) preg_match( '/\.naws-ls-chart-label\s*\{/', $css ), true );
 
 printf( "\n  %d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );

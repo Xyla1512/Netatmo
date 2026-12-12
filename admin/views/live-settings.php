@@ -23,6 +23,8 @@ $live_card_defs = NAWS_Helpers::live_card_defs();
 // The 24h charts of the live dashboard, in their saved order. Switched on
 // and off with the modules above, like the cards; only sorted here.
 $live_chart_defs = NAWS_Helpers::live_chart_defs();
+// Only these readings have a 24h chart; the others get no chart switch.
+$live_chart_ids = array_column( $live_chart_defs, 'id' );
 
 // ── Sort handle, shared by both sortable lists ─────────────────────────────
 // The whole row is draggable; the six dots say so. They are also the keyboard
@@ -235,6 +237,7 @@ $module_defs = array_merge( $module_defs, $extra_module4_defs );
                                 <input type="checkbox" name="visible_params[]" value="<?php echo esc_attr($param); ?>"
                                        <?php checked($vis); ?> style="display:none">
                             </label>
+                            <?php if ( in_array( $param, $live_chart_ids, true ) ) : ?>
                             <!-- Chart-Toggle -->
                             <label class="naws-ls-chart-toggle <?php echo $chart_vis ? 'is-on' : 'is-off'; ?>"
                                    data-chart="<?php echo esc_attr($param); ?>"
@@ -243,6 +246,7 @@ $module_defs = array_merge( $module_defs, $extra_module4_defs );
                                 <input type="checkbox" class="naws-chart-cb" value="<?php echo esc_attr($param); ?>"
                                        <?php checked($chart_vis); ?> style="display:none">
                             </label>
+                            <?php endif; ?>
                         </div>
                         <?php endforeach; ?>
                         </div>
