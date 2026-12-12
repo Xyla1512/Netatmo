@@ -19,6 +19,7 @@ class NAWS_Radar_Store {
     const LOCK       = 'naws_radar_lock_';
     const BACKOFF    = 'naws_radar_backoff_';
     const STREAK     = 'naws_radar_fails_';  // failures in a row, per source
+    const LOGGED     = 'naws_radar_logged_'; // Bright Sky: a streak warning went to the log in the last 24 hours
     const WARN_AFTER = 3;                    // log a slow or unreachable service from this many on
     const SOURCES    = [ 'brightsky', 'dwd', 'rainviewer', 'osm' ];
     const LOCK_TTL   = 600;      // a run may take up to 100 requests
@@ -346,7 +347,15 @@ class NAWS_Radar_Store {
         if ( $streak >= self::WARN_AFTER ) {
             $reason .= sprintf( ' %d times in a row', $streak );
         }
-        self::pause( $source, $seconds, $reason, $streak >= self::WARN_AFTER );
+        $log = $streak >= self::WARN_AFTER;
+        if ( $log && 'brightsky' === $source ) {
+            // The DWD map server keeps the radar working meanwhile: one line a day is enough.
+            $log = false === get_transient( self::LOGGED . $source );
+            if ( $log ) {
+                set_transient( self::LOGGED . $source, 1, DAY_IN_SECONDS );
+            }
+        }
+        self::pause( $source, $seconds, $reason, $log );
     }
 
     /** What went wrong when no HTTP answer came: a time-out or the transport's own message. */
@@ -370,6 +379,7 @@ class NAWS_Radar_Store {
     /** $source delivered an image: start counting failures from zero. */
     public static function end_streak( string $source ): void {
         delete_transient( self::STREAK . $source );
+        delete_transient( self::LOGGED . $source );
     }
 
     /** No request to $source for $seconds; the reason goes to the log unless $log is false. */

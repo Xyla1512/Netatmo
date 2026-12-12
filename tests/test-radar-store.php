@@ -115,6 +115,29 @@ $GLOBALS['logged'] = [];
 NAWS_Radar_Store::start_backoff( 'rainviewer', resp( 403, 'nein' ) );
 check( 'Abweisung (403) sofort, ohne Zaehler', [ $GLOBALS['logged'], get_transient( 'naws_radar_fails_rainviewer' ) ], [ [ 'rainviewer request failed (403), next attempt in 5 minute(s)' ], 3 ] );
 
+// Bright Sky: die Meldung einer langen Stoerung hoechstens einmal je 24 Stunden.
+$GLOBALS['logged'] = [];
+$bs = new WP_Error( 'x', '' );
+NAWS_Radar_Store::start_backoff( 'brightsky', $bs );
+NAWS_Radar_Store::start_backoff( 'brightsky', $bs );
+check( 'brightsky 1.+2. Fehler: still',      $GLOBALS['logged'], [] );
+NAWS_Radar_Store::start_backoff( 'brightsky', $bs );
+check( 'brightsky 3. Fehler: eine Zeile',    count( $GLOBALS['logged'] ), 1 );
+foreach ( [ 4, 5, 6, 7 ] as $n ) { NAWS_Radar_Store::start_backoff( 'brightsky', $bs ); }
+check( 'brightsky 4.-7. Fehler binnen 24 h: keine neue Zeile', count( $GLOBALS['logged'] ), 1 );
+check( '... Pause und Zaehler laufen weiter', [ NAWS_Radar_Store::in_backoff( 'brightsky' ), get_transient( 'naws_radar_fails_brightsky' ) ], [ true, 7 ] );
+delete_transient( 'naws_radar_logged_brightsky' ); // 24 Stunden sind um
+NAWS_Radar_Store::start_backoff( 'brightsky', $bs );
+check( 'brightsky nach 24 h: wieder eine Zeile', count( $GLOBALS['logged'] ), 2 );
+NAWS_Radar_Store::end_streak( 'brightsky' );
+$GLOBALS['logged'] = [];
+foreach ( [ 1, 2, 3 ] as $n ) { NAWS_Radar_Store::start_backoff( 'brightsky', $bs ); }
+check( 'nach einem Bild: 3. Fehler meldet wieder', count( $GLOBALS['logged'] ), 1 );
+$GLOBALS['logged'] = [];
+NAWS_Radar_Store::end_streak( 'dwd' );
+foreach ( [ 1, 2, 3, 4, 5 ] as $n ) { NAWS_Radar_Store::start_backoff( 'dwd', $bs ); }
+check( 'dwd unveraendert: ab dem 3. jeder Lauf',  count( $GLOBALS['logged'] ), 3 );
+
 echo "\nNur ein direktes Dateisystem\n" . str_repeat( '-', 74 ) . "\n";
 // Ein FTP-Dateisystem ohne Zugangsdaten ist nicht verbunden; es zu benutzen
 // endet in einem TypeError (auch im taeglichen Cron-Lauf).
