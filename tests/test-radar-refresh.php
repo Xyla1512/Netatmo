@@ -451,6 +451,18 @@ $GLOBALS['http_routes'] = [ $BS => resp( 503, 'down' ), 'https://maps.dwd.de/' =
 NAWS_Radar::refresh( $kb, $now );
 check( 'erster 503: keine Zeile im Protokoll (Serie)', $GLOBALS['logged'], [] );
 
+// Bright Sky und Kartenserver fallen die ganze Nacht aus (dev, 13./14.12.2026):
+// je Quelle hoechstens eine Zeile, nicht eine je Lauf.
+$kb = fresh_bs( 51.65 );
+$GLOBALS['http_routes'] = [ $BS => resp( 500, 'down' ), 'https://maps.dwd.de/' => resp( 503, 'down' ), 'https://tile.openstreetmap.org/' => png( 'osm' ) ];
+for ( $n = 0; $n < 8; $n++ ) {
+    unset( $GLOBALS['transients']['naws_radar_backoff_brightsky'], $GLOBALS['transients']['naws_radar_backoff_dwd'] ); // Pausen abgelaufen
+    NAWS_Radar::refresh( $kb, $now );
+}
+$by_src = fn( string $s ) => count( array_filter( $GLOBALS['logged'], fn( $l ) => str_contains( $l, "$s request" ) ) );
+check( '8 Laeufe, beide tot: je eine Zeile',  [ $by_src( 'brightsky' ), $by_src( 'dwd' ), count( $GLOBALS['logged'] ) ], [ 1, 1, 2 ] );
+check( '... DWD-Zeile nennt den Ersatz',      str_contains( implode( "\n", $GLOBALS['logged'] ), 'dwd request failed (503) 3 times in a row while standing in for Bright Sky' ), true );
+
 echo "\nBright Sky: einzelner Datensatz kaputt\n" . str_repeat( '-', 74 ) . "\n";
 $recs = bs_series( $q( 14, 15 ), $q( 17, 30 ), $q( 15, 20 ), $grid );
 foreach ( $recs as $n => $r ) {

@@ -138,6 +138,25 @@ NAWS_Radar_Store::end_streak( 'dwd' );
 foreach ( [ 1, 2, 3, 4, 5 ] as $n ) { NAWS_Radar_Store::start_backoff( 'dwd', $bs ); }
 check( 'dwd unveraendert: ab dem 3. jeder Lauf',  count( $GLOBALS['logged'] ), 3 );
 
+// DWD als Ersatz fuer Bright Sky: dieselbe 24-Stunden-Regel (Frank, 14.12.2026:
+// 23 DWD-Warnungen in einer Nacht, als Bright Sky ausfiel).
+$GLOBALS['logged'] = [];
+NAWS_Radar_Store::end_streak( 'dwd' );
+foreach ( [ 1, 2, 3, 4, 5, 6, 7 ] as $n ) { NAWS_Radar_Store::start_backoff( 'dwd', $bs, true ); }
+check( 'dwd als Ersatz: eine Zeile in 24 h',      count( $GLOBALS['logged'] ), 1 );
+check( '... mit Hinweis auf den Ersatz',          $GLOBALS['logged'][0] ?? '', 'dwd request failed (no response) 3 times in a row while standing in for Bright Sky, next attempt in 5 minute(s)' );
+check( '... Pause und Zaehler laufen weiter',     [ NAWS_Radar_Store::in_backoff( 'dwd' ), get_transient( 'naws_radar_fails_dwd' ) ], [ true, 7 ] );
+NAWS_Radar_Store::end_streak( 'dwd' );
+$GLOBALS['logged'] = [];
+foreach ( [ 1, 2, 3 ] as $n ) { NAWS_Radar_Store::start_backoff( 'dwd', $bs, true ); }
+check( 'dwd als Ersatz nach einem Bild: 3. Fehler meldet wieder', count( $GLOBALS['logged'] ), 1 );
+$GLOBALS['logged'] = [];
+NAWS_Radar_Store::start_backoff( 'dwd', $bs );
+check( 'dwd direkt gewaehlt: Ersatz-Sperre gilt nicht', count( $GLOBALS['logged'] ), 1 );
+$GLOBALS['logged'] = [];
+NAWS_Radar_Store::start_backoff( 'dwd', resp( 403, '' ), true );
+check( 'dwd als Ersatz: Abweisung weiter sofort', $GLOBALS['logged'], [ 'dwd request failed (403), next attempt in 5 minute(s)' ] );
+
 echo "\nNur ein direktes Dateisystem\n" . str_repeat( '-', 74 ) . "\n";
 // Ein FTP-Dateisystem ohne Zugangsdaten ist nicht verbunden; es zu benutzen
 // endet in einem TypeError (auch im taeglichen Cron-Lauf).
@@ -215,10 +234,13 @@ check( 'ausgemustert, Frist laeuft: bleibt', NAWS_Radar_Store::has( $k1, 'frames
 check( 'im Manifest: bleibt weiter',        NAWS_Radar_Store::has( $k1, 'frames/keep.png' ), true );
 check( 'Sperre wieder frei',                NAWS_Radar_Store::lock( $k1 ), true );
 NAWS_Radar_Store::unlock( $k1 );
+set_transient( 'naws_radar_logged_dwd', 1, DAY_IN_SECONDS );
+set_transient( 'naws_radar_logged_brightsky', 1, DAY_IN_SECONDS );
 NAWS_Radar_Store::clear_all();
 check( 'clear_all: Ordner leer',            fs()->exists( '/up/naws-radar' ), false );
 check( 'clear_all: Option weg',             get_option( NAWS_Radar_Store::OPTION, 'weg' ), 'weg' );
 check( 'clear_all: Sperrfristen weg',       NAWS_Radar_Store::in_backoff( 'dwd' ), false );
 check( 'clear_all: Fehlerzaehler weg',      [ get_transient( 'naws_radar_fails_dwd' ), get_transient( 'naws_radar_fails_osm' ), get_transient( 'naws_radar_fails_rainviewer' ) ], [ false, false, false ] );
+check( 'clear_all: 24-Stunden-Vermerke weg', [ get_transient( 'naws_radar_logged_dwd' ), get_transient( 'naws_radar_logged_brightsky' ) ], [ false, false ] );
 
 done();

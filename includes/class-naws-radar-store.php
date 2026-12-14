@@ -19,7 +19,7 @@ class NAWS_Radar_Store {
     const LOCK       = 'naws_radar_lock_';
     const BACKOFF    = 'naws_radar_backoff_';
     const STREAK     = 'naws_radar_fails_';  // failures in a row, per source
-    const LOGGED     = 'naws_radar_logged_'; // Bright Sky: a streak warning went to the log in the last 24 hours
+    const LOGGED     = 'naws_radar_logged_'; // Bright Sky, or the DWD standing in for it: a streak warning went to the log in the last 24 hours
     const WARN_AFTER = 3;                    // log a slow or unreachable service from this many on
     const SOURCES    = [ 'brightsky', 'dwd', 'rainviewer', 'osm' ];
     const LOCK_TTL   = 600;      // a run may take up to 100 requests
@@ -292,6 +292,7 @@ class NAWS_Radar_Store {
         foreach ( self::SOURCES as $source ) {
             delete_transient( self::BACKOFF . $source );
             delete_transient( self::STREAK . $source );
+            delete_transient( self::LOGGED . $source );
         }
     }
 
@@ -332,8 +333,11 @@ class NAWS_Radar_Store {
      * A slow or briefly unreachable service (no answer, 5xx) pauses quietly
      * until it fails WARN_AFTER times in a row without delivering an image
      * in between; a refusal (401, 403, 418, 429) is logged at once.
+     *
+     * Bright Sky's streak, and the DWD map server's while it stands in for
+     * Bright Sky ($standby), go to the log at most once in 24 hours.
      */
-    public static function start_backoff( string $source, $response ): void {
+    public static function start_backoff( string $source, $response, bool $standby = false ): void {
         $code    = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
         $retry   = is_wp_error( $response ) ? '' : (string) wp_remote_retrieve_header( $response, 'retry-after' );
         $seconds = NAWS_Forecast::backoff_seconds( $code, $retry );
@@ -347,9 +351,13 @@ class NAWS_Radar_Store {
         if ( $streak >= self::WARN_AFTER ) {
             $reason .= sprintf( ' %d times in a row', $streak );
         }
+        if ( $standby ) {
+            $reason .= ' while standing in for Bright Sky';
+        }
         $log = $streak >= self::WARN_AFTER;
-        if ( $log && 'brightsky' === $source ) {
-            // The DWD map server keeps the radar working meanwhile: one line a day is enough.
+        if ( $log && ( 'brightsky' === $source || $standby ) ) {
+            // One line a day is enough: for Bright Sky the map server keeps the
+            // radar working meanwhile, and a stand-in failing too is the same outage.
             $log = false === get_transient( self::LOGGED . $source );
             if ( $log ) {
                 set_transient( self::LOGGED . $source, 1, DAY_IN_SECONDS );

@@ -12,7 +12,7 @@ All notable changes to the XTX Netatmo plugin are documented here.
 - **The rain radar in Germany fetches its data through Bright Sky** (api.brightsky.dev), a free service that passes on Deutscher Wetterdienst data, instead of from the DWD map server. The DWD map server stays as an automatic fallback. The image credit reads "Radar: Deutscher Wetterdienst via Bright Sky". The privacy text, the settings description and the readme (External services) name the new service and what is sent to it: the centre of the section rounded to 0.01 degrees, the radius and the time window.
 
 ### Fixed
-- **A long Bright Sky outage fills the error log once a day, not on every run.** While the DWD map server keeps the radar working, the warning "request failed N times in a row" for Bright Sky is written when the streak reaches three and then at most every 24 hours; the other services are unchanged.
+- **A long Bright Sky outage fills the error log once a day, not on every run.** While the DWD map server keeps the radar working, the warning "request failed N times in a row" for Bright Sky is written when the streak reaches three and then at most every 24 hours. The same holds for the DWD map server while it stands in for Bright Sky: if it fails too, its warning ("… while standing in for Bright Sky") also comes at most once in 24 hours instead of every 20 minutes. The other services, and the DWD map server chosen as the source, are unchanged.
 
 ## [2.3.0]
 

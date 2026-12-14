@@ -173,7 +173,7 @@ class NAWS_Radar {
                 // of requests or time, never when the uploads are not writable.
                 if ( ! $frames && ! self::$capped && ! self::$put_failed && ! NAWS_Radar_Store::in_backoff( 'dwd' ) ) {
                     $by     = 'dwd';
-                    $frames = self::fetch_dwd( $key, $box, $now );
+                    $frames = self::fetch_dwd( $key, $box, $now, true );
                 }
             } else {
                 $frames = 'dwd' === $source ? self::fetch_dwd( $key, $box, $now ) : self::fetch_rainviewer( $key, $box, $now );
@@ -435,8 +435,11 @@ class NAWS_Radar {
         return is_string( $grid ) && strlen( $grid ) === $bytes ? $grid : null;
     }
 
-    /** DWD: measured frames are reused, nowcast frames belong to their run. */
-    private static function fetch_dwd( string $key, array $box, int $now ): array {
+    /**
+     * DWD: measured frames are reused, nowcast frames belong to their run.
+     * $standby: the map server stands in for Bright Sky in this run.
+     */
+    private static function fetch_dwd( string $key, array $box, int $now, bool $standby = false ): array {
         $times = NAWS_Radar_Source::dwd_times( $now );
         $base  = $times[ NAWS_Radar_Source::PAST ]['t'];
         $out   = [];
@@ -446,7 +449,7 @@ class NAWS_Radar {
                 $r              = self::get( NAWS_Radar_Source::dwd_url( $box, $f['t'], $f['forecast'] ), self::DWD_TIMEOUT );
                 [ $kind, $png ] = self::classify( $r );
                 if ( 'fail' === $kind ) {
-                    NAWS_Radar_Store::start_backoff( 'dwd', $r );
+                    NAWS_Radar_Store::start_backoff( 'dwd', $r, $standby );
                     break;
                 }
                 if ( 'cap' === $kind ) {
