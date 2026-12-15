@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XTX Integration for Netatmo - Stable Readme\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "<strong>Data sent:</strong> The tile numbers of the map section around your station, plus a User-Agent header with the plugin name and version and the address of your site. Fetched once per map section and kept on your server."
+msgstr "<strong>Übermittelte Daten:</strong> Die Kachelnummern des Kartenausschnitts um deine Station, dazu ein User-Agent-Header mit Name und Version des Plugins und der Adresse deiner Website. Einmal je Kartenausschnitt abgerufen und auf deinem Server aufbewahrt."
+
+msgid "<strong>Data sent:</strong> The tile numbers of the map section around your station and the time of each image, plus a User-Agent header with the plugin name and version and the address of your site. No visitor data: your server fetches the images and your site serves them."
+msgstr "<strong>Übermittelte Daten:</strong> Die Kachelnummern des Kartenausschnitts um deine Station und die Uhrzeit jedes Bildes, dazu ein User-Agent-Header mit Name und Version des Plugins und der Adresse deiner Website. Keine Besucherdaten: Die Bilder holt dein Server, ausgeliefert werden sie von deiner Website."
+
+msgid "<strong>Data sent:</strong> The map section around your station (as a bounding box) and the time of each image, plus a User-Agent header with the plugin name and version and the address of your site. No visitor data: your server fetches the images and your site serves them."
+msgstr "<strong>Übermittelte Daten:</strong> Der Kartenausschnitt um deine Station (als Begrenzungsrechteck) und die Uhrzeit jedes Bildes, dazu ein User-Agent-Header mit Name und Version des Plugins und der Adresse deiner Website. Keine Besucherdaten: Die Bilder holt dein Server, ausgeliefert werden sie von deiner Website."
+
+msgid "<strong>Purpose:</strong> Radar images (measured and two-hour nowcast) for the rain radar <code>[naws_radar]</code> when the station is in Germany: the fallback if Bright Sky does not deliver, or the source if \"DWD map server only\" is chosen"
+msgstr "<strong>Zweck:</strong> Radarbilder (gemessen und zwei Stunden Vorschau) für das Regenradar <code>[naws_radar]</code>, wenn die Station in Deutschland steht: der Rückfall, wenn Bright Sky nicht liefert, oder die Quelle, wenn „nur DWD-Kartenserver“ gewählt ist"
+
+msgid "<strong>Terms and privacy:</strong> Bright Sky publishes no terms of use or privacy policy of its own; it states that the DWD's Terms of Use apply to all data retrieved through the API: <a href=\"https://www.dwd.de/EN/service/legal_notice/legal_notice.html\">https://www.dwd.de/EN/service/legal_notice/legal_notice.html</a>, <a href=\"https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html\">https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html</a>. About the service: <a href=\"https://brightsky.dev/\">https://brightsky.dev/</a>, source code <a href=\"https://github.com/jdemaeyer/brightsky/\">https://github.com/jdemaeyer/brightsky/</a>"
+msgstr "<strong>Bedingungen und Datenschutz:</strong> Bright Sky veröffentlicht keine eigenen Nutzungsbedingungen und keine Datenschutzerklärung; laut Bright Sky gelten für alle über die API abgerufenen Daten die Nutzungsbedingungen des DWD: <a href=\"https://www.dwd.de/EN/service/legal_notice/legal_notice.html\">https://www.dwd.de/EN/service/legal_notice/legal_notice.html</a>, <a href=\"https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html\">https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html</a>. Über den Dienst: <a href=\"https://brightsky.dev/\">https://brightsky.dev/</a>, Quellcode <a href=\"https://github.com/jdemaeyer/brightsky/\">https://github.com/jdemaeyer/brightsky/</a>"
+
+msgid "<strong>When:</strong> Only if \"Allow rain radar\" is on and the radar source is Automatic or Bright Sky, after a page showed the radar, at most every 15 minutes"
+msgstr "<strong>Wann:</strong> Nur wenn „Regenradar erlauben“ eingeschaltet und die Radarquelle Automatisch oder Bright Sky ist, nachdem eine Seite das Radar gezeigt hat, höchstens alle 15 Minuten"
+
+msgid "<strong>Data sent:</strong> The centre of the map section around your station (latitude and longitude rounded to 0.01 degrees), the radius in metres and the time window of the images, plus a User-Agent header with the plugin name and version and the address of your site. No visitor data: your server fetches the data, draws the images and your site serves them."
+msgstr "<strong>Übermittelte Daten:</strong> Die Mitte des Kartenausschnitts um deine Station (Breiten- und Längengrad auf 0,01 Grad gerundet), der Radius in Metern und das Zeitfenster der Bilder, dazu ein User-Agent-Header mit Name und Version des Plugins und der Adresse deiner Website. Keine Besucherdaten: Die Daten holt dein Server, er malt daraus die Bilder, ausgeliefert werden sie von deiner Website."
+
+msgid "<strong>Purpose:</strong> Radar data of the Deutscher Wetterdienst (measured and two-hour nowcast) for the rain radar <code>[naws_radar]</code> when the station is in Germany. Bright Sky is a free, open-source service that passes on DWD open data."
+msgstr "<strong>Zweck:</strong> Radardaten des Deutschen Wetterdienstes (gemessen und zwei Stunden Vorschau) für das Regenradar <code>[naws_radar]</code>, wenn die Station in Deutschland steht. Bright Sky ist ein kostenloser Open-Source-Dienst, der die offenen Daten des DWD weitergibt."
+
+msgid "<strong>Note:</strong> Free API, no API key needed. MET Norway's terms require every client to identify itself, so requests to this service carry a User-Agent naming the plugin, its version and your site address — that address is how MET Norway would reach you before restricting a misbehaving client. The plugin sends the same header to the other weather, radar and map services listed here, and each of them lists it under \"Data sent\"."
+msgstr "<strong>Hinweis:</strong> Kostenlose API, kein API-Schlüssel nötig. Die Nutzungsbedingungen von MET Norway verlangen, dass sich jeder Client zu erkennen gibt; Anfragen an diesen Dienst tragen deshalb einen User-Agent mit dem Namen des Plugins, seiner Version und deiner Seitenadresse — über diese Adresse würde MET Norway dich erreichen, bevor ein auffälliger Client eingeschränkt wird. Denselben Header schickt das Plugin an die anderen hier genannten Wetter-, Radar- und Kartendienste; bei jedem steht er unter „Übermittelte Daten“."
+
+msgid "<strong>Data sent:</strong> Latitude and longitude of your weather station, plus a User-Agent header with the plugin name and version and the address of your site (MET Norway's terms require it)"
+msgstr "<strong>Übermittelte Daten:</strong> Breiten- und Längengrad deiner Wetterstation, dazu ein User-Agent-Header mit Name und Version des Plugins und der Adresse deiner Website (von den Nutzungsbedingungen von MET Norway verlangt)"
+
+msgid "<strong>Data sent:</strong> In \"manual\" location mode, the city name or postal code entered in the plugin settings. In \"automatic\" mode, the latitude and longitude of your weather station, rounded to two decimal places, in order to look up the name of the nearest place. In both modes also a User-Agent header with the plugin name and version and the address of your site."
+msgstr "<strong>Übermittelte Daten:</strong> Im Standortmodus „manuell“ der Ortsname oder die Postleitzahl, die in den Plugin-Einstellungen eingetragen sind. Im Modus „automatisch“ Breiten- und Längengrad deiner Wetterstation, auf zwei Nachkommastellen gerundet, um den Namen des nächstgelegenen Ortes nachzuschlagen. In beiden Modi außerdem ein User-Agent-Header mit Name und Version des Plugins und der Adresse deiner Website."
+
+msgid "<strong>Data sent:</strong> Latitude and longitude of your weather station, plus a User-Agent header with the plugin name and version and the address of your site"
+msgstr "<strong>Übermittelte Daten:</strong> Breiten- und Längengrad deiner Wetterstation, dazu ein User-Agent-Header mit Name und Version des Plugins und der Adresse deiner Website"
+
+msgid "<code>[naws_radar]</code> – Animated rain radar around the station: Deutscher Wetterdienst data in Germany, fetched through Bright Sky (last hour plus two-hour nowcast; the DWD map server as fallback), RainViewer elsewhere, on a grey OpenStreetMap map. Images are fetched by your server and served from your site (<code>width</code>, <code>height</code>, <code>km</code>, <code>source</code>; the default source comes from the radar setting). Must be switched on under Settings → Rain radar."
+msgstr "<code>[naws_radar]</code> – Animiertes Regenradar um die Station: in Deutschland Daten des Deutschen Wetterdienstes, geholt über Bright Sky (die letzte Stunde und zwei Stunden Vorschau; der DWD-Kartenserver als Rückfall), anderswo von RainViewer, auf einer grauen OpenStreetMap-Karte. Die Bilder holt dein Server, ausgeliefert werden sie von deiner Website (<code>width</code>, <code>height</code>, <code>km</code>, <code>source</code>; die voreingestellte Quelle kommt aus der Radar-Einstellung). Muss unter Einstellungen → Regenradar eingeschaltet werden."
+
+msgid "Bright Sky (api.brightsky.dev)"
+msgstr "Bright Sky (api.brightsky.dev)"
+
+msgid "Fix: a long outage of Bright Sky, or of the DWD map server standing in for it, is logged once a day instead of every 20 minutes."
+msgstr "Fix: Ein längerer Ausfall von Bright Sky oder des DWD-Kartenservers, der dafür einspringt, landet einmal am Tag im Protokoll statt alle 20 Minuten."
+
+msgid "Added: own order for the 24h charts of <code>[naws_live]</code>, a labelled \"Trend\" switch, and a 24h humidity chart for the base station."
+msgstr "Added: eigene Reihenfolge für die 24-h-Verläufe von <code>[naws_live]</code>, ein beschrifteter Schalter „Verlauf“ und ein 24-h-Verlauf der Luftfeuchte für die Basisstation."
+
+msgid "Added: the Shortcodes page opens and closes each shortcode like an accordion, with \"Expand all\"."
+msgstr "Added: Die Shortcode-Seite klappt jeden Shortcode wie ein Akkordeon auf und zu, mit „Alle öffnen“."
+
+msgid "Added: the Settings page has a tab for each section below the API connection."
+msgstr "Added: Die Seite Einstellungen hat unter der API-Verbindung für jeden Bereich einen eigenen Reiter."
+
+msgid "Changed: in Germany the rain radar fetches the data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev): one request instead of up to 13 slow images from the DWD map server, which stays as automatic fallback. New setting \"Radar source\" (Automatic, Bright Sky, DWD map server only, RainViewer). Please check your privacy policy; the readme names what is sent."
+msgstr "Changed: In Deutschland holt das Regenradar die Daten des Deutschen Wetterdienstes über Bright Sky (api.brightsky.dev): ein Abruf statt bis zu 13 langsamer Bilder vom DWD-Kartenserver, der als automatischer Rückfall bleibt. Neue Einstellung „Radarquelle“ (Automatisch, Bright Sky, nur DWD-Kartenserver, RainViewer). Bitte prüfe deine Datenschutzerklärung; die Readme nennt, was übermittelt wird."
+
