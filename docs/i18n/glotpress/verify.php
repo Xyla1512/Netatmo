@@ -46,6 +46,7 @@ $absicht = [
     'Open-Meteo API (api.open-meteo.com)',
     'Netatmo API (api.netatmo.com)',
     'Deutscher Wetterdienst (maps.dwd.de)',
+    'Bright Sky (api.brightsky.dev)',
     'RainViewer (api.rainviewer.com, tilecache.rainviewer.com)',
     'Shortcodes',
 ];

@@ -34,8 +34,8 @@ foreach ( $alle as $e ) {
 
 $fehler = [];
 
-if ( count( $liste ) !== 139 ) {
-    $fehler[] = 'Erwartet 139 Eintraege, gefunden ' . count( $liste );
+if ( count( $liste ) !== 145 ) {
+    $fehler[] = 'Erwartet 145 Eintraege, gefunden ' . count( $liste );
 }
 $fehlend = array_diff( range( 1, count( $liste ) ), array_keys( $de ) );
 if ( $fehlend ) {
@@ -45,13 +45,13 @@ if ( $fehlend ) {
 // ── Stichproben gegen eine Verschiebung ─────────────────────────────────
 $anker = [
     1   => 'Connects to the Netatmo API',
-    53  => 'Which forecast providers',
-    68  => '/wp-content/plugins/',
-    81  => 'MET Norway',
-    99  => 'Authenticate via OAuth2',
-    15  => 'Full Netatmo Integration',
-    132 => 'Key Features',
-    139 => 'Live dashboard with sensor cards',
+    62  => 'Which forecast providers',
+    77  => '/wp-content/plugins/',
+    11  => 'MET Norway',
+    105 => 'Authenticate via OAuth2',
+    29  => 'Full Netatmo Integration',
+    138 => 'Key Features',
+    145 => 'Live dashboard with sensor cards',
 ];
 foreach ( $anker as $nr => $erwartet ) {
     $ist = $liste[ $nr - 1 ]['msgid'] ?? '';
