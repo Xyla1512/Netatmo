@@ -3,7 +3,7 @@ Contributors: xylaender
 Tags: netatmo, weather, weather station, temperature, chart
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -134,6 +134,13 @@ Open XTX Netatmo → Notifications and press "Send test mail". If the page repor
 
 == Changelog ==
 
+= 2.3.1 =
+* Changed: in Germany the rain radar fetches the data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev): one request instead of up to 13 slow images from the DWD map server, which stays as automatic fallback. New setting "Radar source" (Automatic, Bright Sky, DWD map server only, RainViewer). Please check your privacy policy; the readme names what is sent.
+* Added: the Settings page has a tab for each section below the API connection.
+* Added: the Shortcodes page opens and closes each shortcode like an accordion, with "Expand all".
+* Added: own order for the 24h charts of `[naws_live]`, a labelled "Trend" switch, and a 24h humidity chart for the base station.
+* Fix: a long outage of Bright Sky, or of the DWD map server standing in for it, is logged once a day instead of every 20 minutes.
+
 = 2.3.0 =
 * Changed: the history import runs in the background via WP-Cron, one section about every 3 minutes, so it leaves room for Netatmo's limit of 100 calls per hour from March 2027. It counts every Netatmo call of the site, waits while the last hour is busy and pauses for an hour when Netatmo reports too many calls. The page may be closed.
 * Changed: the import fetches daily values (Netatmo `scale=1day`), so a whole history takes a handful of calls instead of hundreds; the wind gauge stays hourly. The nightly run fetches yesterday as daily values as well.
@@ -159,23 +166,18 @@ Open XTX Netatmo → Notifications and press "Send test mail". If the page repor
 * Fix: moon — the supermoon date was off and lunar eclipses were misclassified; full moons are now computed after Meeus and eclipses come from NASA's canon.
 * Fix: the wind card's compass points are translated, `[naws_table]` grouped by day shows seven calendar days in local time in a stable order, `[naws_current]` shows its values without JavaScript, and SVG symbols keep their viewBox.
 
-= 2.1.8 =
-* Added: display names for modules. Type a name under a module on the Modules page and it replaces the Netatmo name everywhere — the cards, badges and chart titles of `[naws_live]`, `[naws_current]`, `[naws_table]`, the admin pages and the e-mail notifications; `[naws_current]` then shows only that name, without the type badge. An empty field keeps the Netatmo name. The REST API adds `display_name` beside `module_name`.
-* Fix: `GET /naws/v1/modules` failed with HTTP 500 on every call.
-* Fix: switching a module off on the Modules page did not grey out its row until the page was reloaded.
-
 Older versions: the complete changelog since 1.0.0 is kept in [CHANGELOG.md](https://github.com/Xyla1512/Netatmo/blob/main/CHANGELOG.md) on GitHub.
 
 == Upgrade Notice ==
+
+= 2.3.1 =
+The rain radar in Germany now fetches its data through Bright Sky (api.brightsky.dev) — please check your privacy policy. Settings in tabs, an accordion on the Shortcodes page and your own order for the 24h charts.
 
 = 2.3.0 =
 The history import now runs in the background with daily values and stays within Netatmo's new limit of 100 calls per hour (from March 2027). A server cron job is recommended; the import page shows how. The nightly run is on time again.
 
 = 2.2.2 =
 Fix: the month review follows your colour settings, and the error log keeps real errors instead of a line after every sync. Nothing to reconfigure.
-
-= 2.2.1 =
-New: a heatmap of daily precipitation with [naws_heatmap type="rain"]. Fix: the rain radar no longer reports "no response" when the German weather service is slow. Nothing to reconfigure.
 
 == Privacy & External Services ==
 

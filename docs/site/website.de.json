@@ -1,5 +1,5 @@
 {
-    "aktualisiert": "2026-12-11",
+    "aktualisiert": "2026-12-15",
     "vorhaben": [
         {
             "id": "import-hintergrund",
@@ -32,8 +32,15 @@
         {
             "id": "regenradar-brightsky",
             "titel": "Regenradar über Bright Sky",
-            "satz": "Das Regenradar holt die Radardaten des Deutschen Wetterdienstes künftig über Bright Sky: ein Abruf in unter einer Sekunde statt bis zu 13 einzelner Bilder vom oft überlasteten DWD-Kartenserver. Das Plugin malt die Bilder selbst in den gewohnten DWD-Farben; fällt Bright Sky aus, springt der DWD-Kartenserver ein.",
-            "ab": null,
+            "satz": "Das Regenradar holt die Radardaten des Deutschen Wetterdienstes jetzt über Bright Sky: ein Abruf in unter einer Sekunde statt bis zu 13 einzelner Bilder vom oft überlasteten DWD-Kartenserver. Das Plugin malt die Bilder selbst in den gewohnten DWD-Farben; fällt Bright Sky aus, springt der DWD-Kartenserver ein.",
+            "ab": "2.3.1",
+            "bild": null
+        },
+        {
+            "id": "verwaltung-uebersichtlich",
+            "titel": "Übersichtlichere Verwaltung, Verläufe in eigener Reihenfolge",
+            "satz": "Die Einstellungen haben unter der API-Verbindung für jeden Bereich einen eigenen Reiter, die Shortcode-Seite klappt jeden Shortcode einzeln auf. Die 24-h-Verläufe im Live-Dashboard lassen sich wie die Kacheln selbst sortieren, und die Basisstation bekommt einen Verlauf der Luftfeuchte.",
+            "ab": "2.3.1",
             "bild": null
         },
         {

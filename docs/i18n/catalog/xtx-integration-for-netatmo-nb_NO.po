@@ -2004,7 +2004,7 @@ msgstr "Ikon og utetemperatur, under det regn og vind, deretter varselet. Bredde
 msgid "Icons"
 msgstr "Ikoner"
 
-#: includes/class-naws-radar.php:752
+#: includes/class-naws-radar.php:755
 msgid "If the rain radar is switched on, this website fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev), or from the DWD map server (maps.dwd.de) or RainViewer (rainviewer.com), and map tiles from OpenStreetMap (tile.openstreetmap.org) and stores them on its own server. Only the map section around the weather station (the centre rounded to 0.01 degrees, the radius) and the time are sent, together with a User-Agent header that names the plugin, its version and the address of this website. Visitors' browsers load the images from this website only; no visitor data, IP address or cookie reaches these services."
 msgstr "Når nedbørsradaren er slått på, henter dette nettstedet radardata fra Deutscher Wetterdienst via Bright Sky (api.brightsky.dev), eller fra DWD-kartserveren (maps.dwd.de) eller RainViewer (rainviewer.com), og kartfliser fra OpenStreetMap (tile.openstreetmap.org) og lagrer dem på sin egen server. Bare kartutsnittet rundt værstasjonen (midtpunktet avrundet til 0,01 grad, radiusen) og tidspunktet sendes, sammen med en User-Agent-header som oppgir utvidelsen, versjonen og adressen til dette nettstedet. De besøkendes nettlesere laster bildene bare fra dette nettstedet; ingen besøksdata, IP-adresse eller informasjonskapsler når disse tjenestene."
 

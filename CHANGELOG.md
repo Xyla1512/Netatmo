@@ -2,9 +2,13 @@
 
 All notable changes to the XTX Netatmo plugin are documented here.
 
-## [Unreleased]
+## [2.3.1]
 
 ### Added
+- **Settings in tabs.** The API connection stays at the top of the Settings page; below it each section has a tab of its own: Language & Station, Operation, Data retention, Units, Weather forecast, Weather icon, Rain radar. One "Save Settings" button still saves every tab, the tab last open stays open after saving, and `admin.php?page=naws-settings#naws-radar-settings` opens the rain radar tab directly (the Bright Sky notice links there). If a field is invalid, its tab opens. Without JavaScript all sections stand one below the other as before.
+- **Shortcodes page as an accordion.** Each shortcode shows its name, description and example with the copy button; attributes and further examples open with the arrow. "Expand all" / "Collapse all" at the top; the list of available modules stays open.
+- **Order of the 24h charts in `[naws_live]`.** A new list "Live Dashboard — Chart Order" next to "Card Order" sorts the charts below the cards, room by room for indoor modules. It lists only the charts that are drawn and follows the switches above at once. The chart switch of each reading is now labelled "Trend" and only appears for readings that have a 24h chart. The order is part of the display settings export.
+- **24h humidity chart for the base station** in `[naws_live]`.
 - **Notice about Bright Sky.** Administrators of a site with the rain radar switched on see a one-time, dismissible notice that the radar now fetches its data through Bright Sky (api.brightsky.dev) and that the privacy policy should be checked. Hiding it is remembered per user.
 - **Setting "Radar source"** (Automatic, Bright Sky, DWD map server only, RainViewer) in the Rain radar block; `[naws_radar source="…"]` overrides it.
 
@@ -13,6 +17,10 @@ All notable changes to the XTX Netatmo plugin are documented here.
 
 ### Fixed
 - **A long Bright Sky outage fills the error log once a day, not on every run.** While the DWD map server keeps the radar working, the warning "request failed N times in a row" for Bright Sky is written when the streak reaches three and then at most every 24 hours. The same holds for the DWD map server while it stands in for Bright Sky: if it fails too, its warning ("… while standing in for Bright Sky") also comes at most once in 24 hours instead of every 20 minutes. The other services, and the DWD map server chosen as the source, are unchanged.
+- **The "Save Settings" button of the live dashboard settings was always English.** It is translated now.
+- **The radar credit links lost their small type and underline under some themes** (Elementor's global link style with `!important`). They keep both now.
+
+German and Norwegian Bokmål translations included.
 
 ## [2.3.0]
 

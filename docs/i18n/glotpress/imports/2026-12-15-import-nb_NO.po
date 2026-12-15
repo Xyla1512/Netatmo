@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XTX Integration for Netatmo\n"
+"Language: nb_NO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Animated rain radar around the station: in Germany the Deutscher Wetterdienst (through Bright Sky, or from its map server) with the last hour and a two-hour nowcast, elsewhere RainViewer with the last two hours. Your server fetches the images and your site serves them — visitors never contact a weather service. Switch it on under Settings → Rain radar."
+msgstr "Animert nedbørsradar rundt stasjonen: i Tyskland fra Deutscher Wetterdienst (via Bright Sky, eller fra dens kartserver) med den siste timen og en totimers prognose, ellers fra RainViewer med de to siste timene. Serveren din henter bildene og nettstedet ditt leverer dem – besøkende kontakter aldri en værtjeneste. Slå det på under Innstillinger → Nedbørsradar."
+
+msgid "Attributes and values"
+msgstr "Attributter og verdier"
+
+msgid "Automatic (recommended): Bright Sky in Germany, DWD map server as fallback, RainViewer elsewhere"
+msgstr "Automatisk (anbefalt): Bright Sky i Tyskland, DWD-kartserveren som reserve, ellers RainViewer"
+
+msgid "Bright Sky"
+msgstr "Bright Sky"
+
+msgid "Collapse all"
+msgstr "Skjul alle"
+
+msgid "DWD map server only"
+msgstr "Bare DWD-kartserveren"
+
+msgid "Expand all"
+msgstr "Utvid alle"
+
+msgid "Humidity Base"
+msgstr "Luftfuktighet base"
+
+msgid "If the rain radar is switched on, this website fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev), or from the DWD map server (maps.dwd.de) or RainViewer (rainviewer.com), and map tiles from OpenStreetMap (tile.openstreetmap.org) and stores them on its own server. Only the map section around the weather station (the centre rounded to 0.01 degrees, the radius) and the time are sent, together with a User-Agent header that names the plugin, its version and the address of this website. Visitors' browsers load the images from this website only; no visitor data, IP address or cookie reaches these services."
+msgstr "Når nedbørsradaren er slått på, henter dette nettstedet radardata fra Deutscher Wetterdienst via Bright Sky (api.brightsky.dev), eller fra DWD-kartserveren (maps.dwd.de) eller RainViewer (rainviewer.com), og kartfliser fra OpenStreetMap (tile.openstreetmap.org) og lagrer dem på sin egen server. Bare kartutsnittet rundt værstasjonen (midtpunktet avrundet til 0,01 grad, radiusen) og tidspunktet sendes, sammen med en User-Agent-header som oppgir utvidelsen, versjonen og adressen til dette nettstedet. De besøkendes nettlesere laster bildene bare fra dette nettstedet; ingen besøksdata, IP-adresse eller informasjonskapsler når disse tjenestene."
+
+msgid "Live Dashboard — Chart Order"
+msgstr "Live-dashbord — rekkefølge på grafene"
+
+msgid "No chart is switched on at the moment — turn one on above, with the modules."
+msgstr "Ingen grafer er aktive nå — slå dem på øverst, sammen med modulene."
+
+msgid "Outside Germany RainViewer is always used. A [naws_radar] with its own source attribute overrides this setting."
+msgstr "Utenfor Tyskland brukes alltid RainViewer. En [naws_radar] med eget source-attributt overstyrer denne innstillingen."
+
+msgid "Radar settings"
+msgstr "Radarinnstillinger"
+
+msgid "Radar source"
+msgstr "Radarkilde"
+
+msgid "Radar: %1$s via %2$s"
+msgstr "Radar: %1$s via %2$s"
+
+msgid "RainViewer"
+msgstr "RainViewer"
+
+msgid "Sets the order of the 24h charts in the <code>[naws_live]</code> widget. Only charts that are switched on appear here; switch them on and off above, with the modules."
+msgstr "Bestemmer rekkefølgen 24-timersgrafene står i i <code>[naws_live]</code>-widgeten. Bare grafer som er slått på vises her; slå dem av og på øverst, sammen med modulene."
+
+msgid "Settings sections"
+msgstr "Innstillingsdeler"
+
+msgid "The <strong>left toggle</strong> activates/deactivates the entire module. The <strong>middle toggle</strong> shows/hides the tile in the dashboard. The <strong>Trend</strong> switch next to it toggles the 24h chart. Click the module name to expand/collapse."
+msgstr "Den <strong>venstre bryteren</strong> aktiverer/deaktiverer hele modulen. Den <strong>midtre bryteren</strong> viser/skjuler kachelen i dashbordet. Bryteren <strong>Graf</strong> ved siden av slår av/på 24t-diagrammet. Klikk på modulnavnet for å utvide/skjule."
+
+msgid "The rain radar now fetches its data through Bright Sky (api.brightsky.dev), a free service that passes on data of the Deutscher Wetterdienst. Please check your privacy policy."
+msgstr "Nedbørsradaren henter nå dataene sine via Bright Sky (api.brightsky.dev), en gratis tjeneste som videreformidler data fra Deutscher Wetterdienst. Kontroller personvernerklæringen din."
+
+msgid "Trend"
+msgstr "Graf"
+
+msgid "When on, this server fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev; in Germany, with the DWD map server as fallback) or radar images from RainViewer (elsewhere) at most every 15 minutes, and map tiles from OpenStreetMap once per map section – only after a page showed the radar. Visitors load the images from this site only. Switching off deletes the stored images."
+msgstr "Når det er slått på, henter denne serveren radardata fra Deutscher Wetterdienst via Bright Sky (api.brightsky.dev; i Tyskland, med DWD-kartserveren som reserve) eller radarbilder fra RainViewer (ellers) høyst hvert 15. minutt, og kartfliser fra OpenStreetMap én gang per kartutsnitt – og bare etter at en side har vist radaren. Besøkende laster bildene bare fra dette nettstedet. Når det slås av, slettes de lagrede bildene."
+
+msgid "Width of the map section in km (Bright Sky / DWD 50–600, RainViewer 150–1500). Applies to the longer side of the frame."
+msgstr "Bredden på kartutsnittet i km (Bright Sky / DWD 50–600, RainViewer 150–1500). Gjelder rammens lengste side."
+
+msgid "auto (Bright Sky in Germany, RainViewer elsewhere), brightsky, dwd (DWD map server only) or rainviewer"
+msgstr "auto (Bright Sky i Tyskland, ellers RainViewer), brightsky, dwd (bare DWD-kartserveren) eller rainviewer"
+
+msgid "from the radar setting"
+msgstr "fra radarinnstillingen"

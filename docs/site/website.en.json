@@ -1,5 +1,5 @@
 {
-    "aktualisiert": "2026-12-11",
+    "aktualisiert": "2026-12-15",
     "vorhaben": [
         {
             "id": "import-hintergrund",
@@ -32,8 +32,15 @@
         {
             "id": "regenradar-brightsky",
             "titel": "Rain radar via Bright Sky",
-            "satz": "The rain radar will fetch the German Weather Service’s radar data through Bright Sky: one request in under a second instead of up to 13 single images from the often overloaded DWD map server. The plugin paints the images itself in the familiar DWD colours; if Bright Sky fails, the DWD map server steps in.",
-            "ab": null,
+            "satz": "The rain radar now fetches the German Weather Service’s radar data through Bright Sky: one request in under a second instead of up to 13 single images from the often overloaded DWD map server. The plugin paints the images itself in the familiar DWD colours; if Bright Sky fails, the DWD map server steps in.",
+            "ab": "2.3.1",
+            "bild": null
+        },
+        {
+            "id": "verwaltung-uebersichtlich",
+            "titel": "Tidier admin, charts in your own order",
+            "satz": "Below the API connection the settings have a tab for each section, and the Shortcodes page opens each shortcode on its own. The 24h charts of the live dashboard can be sorted like the cards, and the base station gets a humidity chart.",
+            "ab": "2.3.1",
             "bild": null
         },
         {

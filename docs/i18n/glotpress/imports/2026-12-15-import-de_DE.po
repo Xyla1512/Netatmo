@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XTX Integration for Netatmo\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Animated rain radar around the station: in Germany the Deutscher Wetterdienst (through Bright Sky, or from its map server) with the last hour and a two-hour nowcast, elsewhere RainViewer with the last two hours. Your server fetches the images and your site serves them — visitors never contact a weather service. Switch it on under Settings → Rain radar."
+msgstr "Animiertes Regenradar um die Station: in Deutschland vom Deutschen Wetterdienst (über Bright Sky oder von dessen Kartenserver) mit der letzten Stunde und einer Zwei-Stunden-Vorhersage, anderswo von RainViewer mit den letzten zwei Stunden. Dein Server holt die Bilder, deine Website liefert sie aus – Besucher sprechen nie mit einem Wetterdienst. Schalte es unter Einstellungen → Regenradar ein."
+
+msgid "Attributes and values"
+msgstr "Attribute und Werte"
+
+msgid "Automatic (recommended): Bright Sky in Germany, DWD map server as fallback, RainViewer elsewhere"
+msgstr "Automatisch (empfohlen): Bright Sky in Deutschland, DWD-Kartenserver als Ersatz, sonst RainViewer"
+
+msgid "Bright Sky"
+msgstr "Bright Sky"
+
+msgid "Collapse all"
+msgstr "Alle schließen"
+
+msgid "DWD map server only"
+msgstr "Nur DWD-Kartenserver"
+
+msgid "Expand all"
+msgstr "Alle öffnen"
+
+msgid "Humidity Base"
+msgstr "Luftfeuchte Basis"
+
+msgid "If the rain radar is switched on, this website fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev), or from the DWD map server (maps.dwd.de) or RainViewer (rainviewer.com), and map tiles from OpenStreetMap (tile.openstreetmap.org) and stores them on its own server. Only the map section around the weather station (the centre rounded to 0.01 degrees, the radius) and the time are sent, together with a User-Agent header that names the plugin, its version and the address of this website. Visitors' browsers load the images from this website only; no visitor data, IP address or cookie reaches these services."
+msgstr "Ist das Regenradar eingeschaltet, holt diese Website Radardaten des Deutschen Wetterdienstes über Bright Sky (api.brightsky.dev) oder vom DWD-Kartenserver (maps.dwd.de) bzw. von RainViewer (rainviewer.com) sowie Kartenkacheln von OpenStreetMap (tile.openstreetmap.org) und speichert sie auf dem eigenen Server. Gesendet werden nur der Kartenausschnitt um die Wetterstation (der Mittelpunkt auf 0,01 Grad gerundet, der Umkreis) und die Uhrzeit, dazu ein User-Agent-Header, der das Plugin, seine Version und die Adresse dieser Website nennt. Die Browser der Besucher laden die Bilder nur von dieser Website; keine Besucherdaten, keine IP-Adresse und kein Cookie erreichen diese Dienste."
+
+msgid "Live Dashboard — Chart Order"
+msgstr "Live-Dashboard — Reihenfolge der Verläufe"
+
+msgid "No chart is switched on at the moment — turn one on above, with the modules."
+msgstr "Zurzeit ist kein Verlauf aktiv — oben bei den Modulen einschalten."
+
+msgid "Outside Germany RainViewer is always used. A [naws_radar] with its own source attribute overrides this setting."
+msgstr "Außerhalb Deutschlands wird immer RainViewer genutzt. Ein [naws_radar] mit eigenem Attribut source überschreibt diese Einstellung."
+
+msgid "Radar settings"
+msgstr "Radar-Einstellungen"
+
+msgid "Radar source"
+msgstr "Radarquelle"
+
+msgid "Radar: %1$s via %2$s"
+msgstr "Radar: %1$s über %2$s"
+
+msgid "RainViewer"
+msgstr "RainViewer"
+
+msgid "Sets the order of the 24h charts in the <code>[naws_live]</code> widget. Only charts that are switched on appear here; switch them on and off above, with the modules."
+msgstr "Legt fest, in welcher Reihenfolge die 24-h-Verläufe im <code>[naws_live]</code>-Widget stehen. Hier erscheinen nur eingeschaltete Verläufe; ein- und ausgeschaltet werden sie oben bei den Modulen."
+
+msgid "Settings sections"
+msgstr "Bereiche der Einstellungen"
+
+msgid "The <strong>left toggle</strong> activates/deactivates the entire module. The <strong>middle toggle</strong> shows/hides the tile in the dashboard. The <strong>Trend</strong> switch next to it toggles the 24h chart. Click the module name to expand/collapse."
+msgstr "Der <strong>linke Schalter</strong> aktiviert/deaktiviert das gesamte Modul. Der <strong>mittlere Schalter</strong> zeigt/verbirgt die Kachel im Dashboard. Der Schalter <strong>Verlauf</strong> daneben schaltet den 24-h-Verlauf. Zum Auf-/Zuklappen auf den Modulnamen klicken."
+
+msgid "The rain radar now fetches its data through Bright Sky (api.brightsky.dev), a free service that passes on data of the Deutscher Wetterdienst. Please check your privacy policy."
+msgstr "Das Regenradar holt seine Daten jetzt über Bright Sky (api.brightsky.dev), einen kostenlosen Dienst, der Daten des Deutschen Wetterdienstes weitergibt. Bitte prüfe deine Datenschutzerklärung."
+
+msgid "Trend"
+msgstr "Verlauf"
+
+msgid "When on, this server fetches radar data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev; in Germany, with the DWD map server as fallback) or radar images from RainViewer (elsewhere) at most every 15 minutes, and map tiles from OpenStreetMap once per map section – only after a page showed the radar. Visitors load the images from this site only. Switching off deletes the stored images."
+msgstr "Ist es an, holt dieser Server Radardaten des Deutschen Wetterdienstes über Bright Sky (api.brightsky.dev; in Deutschland, mit dem DWD-Kartenserver als Ersatz) oder Radarbilder von RainViewer (anderswo) höchstens alle 15 Minuten und Kartenkacheln von OpenStreetMap einmal je Kartenausschnitt – und nur, nachdem eine Seite das Radar gezeigt hat. Besucher laden die Bilder nur von dieser Website. Beim Ausschalten werden die gespeicherten Bilder gelöscht."
+
+msgid "Width of the map section in km (Bright Sky / DWD 50–600, RainViewer 150–1500). Applies to the longer side of the frame."
+msgstr "Breite des Kartenausschnitts in km (Bright Sky / DWD 50–600, RainViewer 150–1500). Gilt für die längere Seite des Rahmens."
+
+msgid "auto (Bright Sky in Germany, RainViewer elsewhere), brightsky, dwd (DWD map server only) or rainviewer"
+msgstr "auto (Bright Sky in Deutschland, sonst RainViewer), brightsky, dwd (nur DWD-Kartenserver) oder rainviewer"
+
+msgid "from the radar setting"
+msgstr "aus der Radar-Einstellung"
