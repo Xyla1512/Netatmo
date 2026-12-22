@@ -19,6 +19,7 @@ function number_format_i18n( $n, $d = 0 ) { return number_format( (float) $n, $d
 function sanitize_text_field( $s ) { return is_string( $s ) ? trim( strip_tags( $s ) ) : ''; }
 require_once __DIR__ . '/i18n-stubs.php';
 require_once dirname( __DIR__ ) . '/includes/class-naws-helpers.php';
+require_once dirname( __DIR__ ) . '/includes/class-naws-weather-state.php';
 require_once dirname( __DIR__ ) . '/includes/class-naws-sparkline.php';
 
 /** Stand-in for the database: records what was asked, answers from $GLOBALS. */

@@ -139,5 +139,24 @@ check( 'Tageslauf seit ueber 1 h ueberfaellig: Nachholer springt ein', NAWS_Cron
 $GLOBALS['naws_test_events'] = [];
 check( 'Kein Tageslauf eingeplant: Nachholer springt ein', NAWS_Cron::daily_run_pending( $night ), false );
 
+// Ein Abruf in der Minute davor: der Tag ist schon um, der Tageslauf noch
+// nicht faellig. Der Nachholer holte alles, um 00:01 der Tageslauf noch einmal.
+$pending = function ( int $event, int $now ): bool {
+    $GLOBALS['naws_test_events'] = [ NAWS_Cron::HOOK_DAILY => [ 'ts' => $event, 'rec' => 'naws_daily' ] ];
+    return NAWS_Cron::daily_run_pending( $now );
+};
+foreach ( [ 'normale Nacht' => '2026-12-10', 'nach der Umstellung auf Winterzeit' => '2026-10-26', 'nach der Umstellung auf Sommerzeit' => '2027-03-29', 'Nacht der Umstellung' => '2026-10-25' ] as $which => $d ) {
+    $at = berlin( "$d 00:00:01" );
+    check( "00:00:01, $which: Nachholer wartet", $pending( NAWS_Cron::next_daily_run( $at, $tz ), $at ), true );
+}
+// Beirut stellt um Mitternacht um: 00:00 gibt es nicht, der Tag beginnt um 01:00.
+$beirut = new DateTimeZone( 'Asia/Beirut' );
+$at     = ( new DateTimeImmutable( '2026-03-29 01:00:01', $beirut ) )->getTimestamp();
+check( 'Umstellung um Mitternacht: Nachholer wartet', $pending( NAWS_Cron::next_daily_run( $at, $beirut ), $at ), true );
+// Nie auf Dauer blockiert, wo das Ereignis auch steht.
+$noon = berlin( '2026-12-10 12:00:00' );
+check( 'Verrutscht, in 3 min: Nachholer darf', $pending( $noon + 180, $noon ), false );
+check( 'Verrutscht, in 1 min und nie gelaufen: nach 1 h darf er', [ $pending( $noon + 60, $noon ), $pending( $noon + 60, $noon + 60 + 3600 ) ], [ true, false ] );
+
 printf( "\n%d bestanden, %d fehlgeschlagen\n", $passed, $failed );
 exit( $failed > 0 ? 1 : 0 );

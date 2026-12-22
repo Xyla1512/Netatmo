@@ -897,6 +897,121 @@ class NAWS_Helpers {
         return self::display_value( 'Rain', $mm ) . ' ' . self::get_unit( 'Rain' );
     }
 
+    /**
+     * Minutes after which the newest reading counts as outdated: half an hour,
+     * or three fetch intervals where those are longer.
+     */
+    public static function stale_after_minutes(): int {
+        $options  = get_option( 'naws_settings', [] );
+        $interval = (int) ( $options['cron_interval'] ?? 10 );
+        // 5 to 120 minutes, the schedules NAWS_Cron offers.
+        $interval = $interval > 0 ? max( 5, min( 120, $interval ) ) : 10;
+        return max( 30, 3 * $interval );
+    }
+
+    /**
+     * Air pressure now against about three hours ago.
+     *
+     * The newer value is the very reading the pressure card shows, the older
+     * one is of the same parameter and module, from a window around the three
+     * hours. An outdated reading or a gap in the data means no trend, not a
+     * wrong one.
+     *
+     * @param int|null   $now  Current time, for tests.
+     * @param array|null $rows The readings the page is being sent, null to read them.
+     * @return array{trend:string,diff:float}|null diff in hPa; null without a trend.
+     */
+    public static function pressure_trend( ?int $now = null, ?array $rows = null ): ?array {
+        global $wpdb;
+        if ( ! isset( $wpdb ) ) {
+            return null;
+        }
+        $now    = $now ?? time();
+        $stale  = self::stale_after_minutes();
+        // Half-width of the window: 30 minutes, wider when the station is
+        // fetched so rarely that no reading would fall into it.
+        $window = max( 30, (int) ( $stale / 6 ) + 10 ) * 60;
+
+        // Extra indoor modules have cards of their own, not the pressure card.
+        $extra = [];
+        foreach ( NAWS_Database::get_modules() as $module ) {
+            if ( ( $module['module_type'] ?? '' ) === 'NAModule4' ) {
+                $extra[] = $module['module_id'];
+            }
+        }
+        // As live-boot.js picks the card: the first row of the response, which
+        // keeps the order of get_latest_readings(), sea-level pressure before
+        // absolute pressure. With two base stations the trend stays with the
+        // one shown.
+        $latest = null;
+        $param  = '';
+        $rows   = $rows ?? NAWS_Database::get_latest_readings();
+        foreach ( [ 'Pressure', 'AbsolutePressure' ] as $candidate ) {
+            foreach ( $rows as $row ) {
+                if ( $row['parameter'] === $candidate && ! in_array( $row['module_id'], $extra, true ) ) {
+                    $latest = $row;
+                    $param  = $candidate;
+                    break 2;
+                }
+            }
+        }
+        if ( ! $latest || (int) $latest['recorded_at'] < $now - $stale * 60 ) {
+            return null;
+        }
+
+        $table   = $wpdb->prefix . NAWS_TABLE_READINGS;
+        $target  = (int) $latest['recorded_at'] - 3 * 3600;
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- $table is prefix+constant; live display, no caching appropriate
+        $earlier = $wpdb->get_row( $wpdb->prepare(
+            "SELECT value FROM {$table}
+             WHERE module_id = %s AND parameter = %s AND recorded_at BETWEEN %d AND %d
+             ORDER BY ABS(CAST(recorded_at AS SIGNED) - %d) LIMIT 1",
+            $latest['module_id'], $param, $target - $window, $target + $window, $target
+        ), ARRAY_A );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+        if ( ! $earlier ) {
+            return null;
+        }
+        $diff  = round( (float) $latest['value'] - (float) $earlier['value'], 1 );
+        $trend = $diff > 1.5 ? 'up' : ( $diff < -1.5 ? 'down' : 'stable' );
+        return [ 'trend' => $trend, 'diff' => $diff ];
+    }
+
+    /**
+     * The trend line under the pressure card, '' without a trend. The
+     * difference is written like the card's value: configured unit, the
+     * site's decimal mark.
+     */
+    public static function pressure_trend_html( ?array $rows = null ): string {
+        $data = self::pressure_trend( null, $rows );
+        if ( $data === null ) {
+            return '';
+        }
+        $arrows = [
+            'up'     => '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>',
+            'down'   => '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>',
+            'stable' => '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+        ];
+        $labels = [
+            'up'     => __( 'rising', 'xtx-integration-for-netatmo' ),
+            'down'   => __( 'falling', 'xtx-integration-for-netatmo' ),
+            'stable' => __( 'stable', 'xtx-integration-for-netatmo' ),
+        ];
+
+        $unit     = self::get_unit( 'Pressure' );
+        $decimals = $unit === 'inHg' ? 2 : 1;
+        $diff     = (float) self::format_value( 'Pressure', $data['diff'] );
+        $text     = $labels[ $data['trend'] ];
+        if ( round( $diff, $decimals ) !== 0.0 ) {
+            $text .= ' (' . ( $diff > 0 ? '+' : '' ) . self::display_number( $diff, $decimals ) . ' ' . $unit . ')';
+        }
+
+        return '<div class="naws-press-trend naws-trend-' . $data['trend'] . '">'
+            . '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'
+            . $arrows[ $data['trend'] ] . '</svg>'
+            . '<span>' . esc_html( $text ) . '</span></div>';
+    }
+
     public static function get_co2_level( $ppm ) {
         if ( $ppm < 800 )  return [ 'level' => 'excellent', 'color' => '#10b981', 'label' => __( 'Excellent', 'xtx-integration-for-netatmo' ) ];
         if ( $ppm < 1000 ) return [ 'level' => 'good',      'color' => '#84cc16', 'label' => __( 'Good', 'xtx-integration-for-netatmo' ) ];

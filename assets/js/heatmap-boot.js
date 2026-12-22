@@ -166,6 +166,34 @@
         root.setAttribute('data-year', String(data.year));
     }
 
+    /**
+     * POST an die Heatmap-Route. Ist der Nonce der Seite abgelaufen (403
+     * oder "-1", etwa aus einem Seiten-Cache), wird einmal ein neuer geholt
+     * und die Anfrage genau einmal wiederholt.
+     */
+    function request(root, body, renewed) {
+        var url = root.getAttribute('data-ajax');
+        body.set('nonce', root.getAttribute('data-nonce') || '');
+        return fetch(url, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body.toString()
+        }).then(function (res) {
+            return res.text().then(function (text) {
+                if (!renewed && (res.status === 403 || text === '-1') && window.NAWS_refreshNonce) {
+                    return window.NAWS_refreshNonce(url).then(function (nonce) {
+                        if (!nonce) { throw new Error(String(res.status)); }
+                        root.setAttribute('data-nonce', nonce);
+                        return request(root, body, true);
+                    });
+                }
+                if (!res.ok) { throw new Error(String(res.status)); }
+                try { return JSON.parse(text); } catch (e) { throw new Error('0'); }
+            });
+        });
+    }
+
     function bindYears(root, endPending) {
         var cache = {};
         var buttons = root.querySelectorAll('.naws-hm-year');
@@ -197,23 +225,13 @@
 
                 var body = new URLSearchParams();
                 body.append('action', 'naws_get_heatmap_data');
-                body.append('nonce', root.getAttribute('data-nonce') || '');
                 body.append('year', year);
                 body.append('type', root.getAttribute('data-type') || 'temp');
 
                 var empty = root.querySelector('.naws-hm-empty');
                 if (empty) { empty.textContent = ''; }
 
-                fetch(root.getAttribute('data-ajax'), {
-                    method: 'POST',
-                    credentials: 'same-origin',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: body.toString()
-                })
-                    .then(function (res) {
-                        if (!res.ok) { throw new Error(String(res.status)); }
-                        return res.json();
-                    })
+                request(root, body, false)
                     .then(function (json) {
                         if (!json || !json.success || !json.data) { throw new Error('0'); }
                         cache[year] = json.data;

@@ -312,14 +312,24 @@ class NAWS_Rest_API {
 
         $params = $parameter ? array_map( 'trim', explode( ',', $parameter ) ) : null;
 
-        $rows = NAWS_Database::get_readings( [
+        $limit = max( 1, min( $limit, 5000 ) );
+        // Without a from the caller wants the latest readings. With one, the
+        // cut stays at the end: clients page forward by moving from.
+        $newest = ! $from;
+        $rows  = NAWS_Database::get_readings( [
             'module_id'  => $module_id,
             'parameter'  => $params,
             'date_from'  => $date_from,
             'date_to'    => $date_to,
             'group_by'   => $group_by,
-            'limit'      => min( $limit, 5000 ),
+            // One more than asked for, to tell whether anything was cut.
+            'limit'      => $limit + 1,
+            'newest'     => $newest,
         ] );
+        $truncated = count( $rows ) > $limit;
+        if ( $truncated ) {
+            $rows = array_slice( $rows, $newest ? -$limit : 0, $limit );
+        }
 
         $out = [];
         foreach ( $rows as $row ) {
@@ -342,11 +352,12 @@ class NAWS_Rest_API {
         }
 
         return rest_ensure_response( [
-            'count'    => count( $out ),
-            'from'     => gmdate( 'c', $date_from ),
-            'to'       => gmdate( 'c', $date_to ),
-            'group_by' => $group_by,
-            'readings' => $out,
+            'count'     => count( $out ),
+            'from'      => gmdate( 'c', $date_from ),
+            'to'        => gmdate( 'c', $date_to ),
+            'group_by'  => $group_by,
+            'truncated' => $truncated,
+            'readings'  => $out,
         ] );
     }
 
@@ -397,9 +408,22 @@ class NAWS_Rest_API {
             'gust_max'     => 'GustStrength',
         ];
 
+        // Who each row belongs to. Never the module_id: it is a MAC address.
+        $modules = array_column( NAWS_Database::get_modules( true ), null, 'module_id' );
+        $refs    = [];
+
         $out = [];
         foreach ( $rows as $row ) {
-            $entry = [ 'date' => $row['day_date'] ];
+            $mid          = (string) ( $row['module_id'] ?? '' );
+            $module       = $modules[ $mid ] ?? null;
+            $refs[ $mid ] = $refs[ $mid ] ?? NAWS_Helpers::module_ref( $mid );
+            $entry        = [
+                'date'         => $row['day_date'],
+                'module_ref'   => $refs[ $mid ],
+                'module_name'  => $module['module_name'] ?? '',
+                'display_name' => $module ? NAWS_Helpers::display_name( $module ) : '',
+                'module_type'  => $module['module_type'] ?? '',
+            ];
             foreach ( $req_fields as $f ) {
                 $val = $row[ $f ] ?? null;
                 if ( $val === null ) {

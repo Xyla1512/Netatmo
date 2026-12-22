@@ -143,7 +143,6 @@ class NAWS_Shortcodes {
                 'var nawsFrontend = ' . wp_json_encode( [
                     'ajax_url' => admin_url( 'admin-ajax.php' ),
                     'nonce'    => wp_create_nonce( 'naws_public_nonce' ),
-                    'options'  => get_option( 'naws_settings', [] ),
                     // The three sentences frontend.js shows when something
                     // fails. They stood in the script itself, in German,
                     // which made them the only strings in the plugin that no
@@ -274,6 +273,8 @@ class NAWS_Shortcodes {
             'date_to'   => time(),
             'group_by'  => $atts['group_by'],
             'limit'     => intval( $atts['limit'] ),
+            // A period with more rows than the limit loses its oldest ones.
+            'newest'    => true,
         ] );
 
         ob_start();
@@ -887,9 +888,7 @@ class NAWS_Shortcodes {
         // The station's newest measurement, not the forecast fetch. The
         // forecast is cached for three hours, so printing its fetch time put
         // a number in the footer that looked like a clock and stood still.
-        $naws_wgt_time  = empty( $station['ts'] )
-            ? ''
-            : wp_date( get_option( 'time_format', 'H:i' ), (int) $station['ts'] );
+        $naws_wgt_time  = NAWS_Weather_State::footer_time( $station['ts'] );
 
         ob_start();
         include NAWS_PLUGIN_DIR . 'templates/weather-widget.php';

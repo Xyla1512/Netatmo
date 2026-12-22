@@ -104,55 +104,14 @@ $chart_configs = array_map(
     NAWS_Helpers::live_chart_order( array_keys( $chart_by_key ) )
 );
 
-// ── Pressure trend: value 3 hours ago vs current live reading ──
+// ── Pressure trend ──
+// The calculation lives in NAWS_Helpers, which the AJAX refresh uses too. The
+// global function stays for themes that call it, with its old return shape.
 if ( ! function_exists( 'naws_calc_pressure_trend' ) ) :
 function naws_calc_pressure_trend() {
-    global $wpdb;
-    $t_read     = $wpdb->prefix . NAWS_TABLE_READINGS;
-    $three_h_ago = time() - ( 3 * HOUR_IN_SECONDS );
-
-    // Helper: get latest reading for a parameter
-    // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- $t_read from constant; live display, no caching appropriate
-    $latest = function( $param ) use ( $wpdb, $t_read ) {
-        return $wpdb->get_var( $wpdb->prepare(
-            "SELECT value FROM {$t_read}
-             WHERE parameter = %s
-             ORDER BY recorded_at DESC LIMIT 1",
-            $param
-        ) );
-    };
-
-    // Helper: get reading closest to 3 hours ago for a parameter
-    $three_hours = function( $param ) use ( $wpdb, $t_read, $three_h_ago ) {
-        return $wpdb->get_var( $wpdb->prepare(
-            "SELECT value FROM {$t_read}
-             WHERE parameter = %s
-               AND recorded_at <= %d
-             ORDER BY recorded_at DESC LIMIT 1",
-            $param, $three_h_ago
-        ) );
-    };
-    // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
-
-    // Prefer sea-level Pressure, fallback to AbsolutePressure
-    $now_val  = $latest( 'Pressure' )       ?: $latest( 'AbsolutePressure' );
-    $then_val = $three_hours( 'Pressure' )  ?: $three_hours( 'AbsolutePressure' );
-
-    if ( ! $now_val || ! $then_val ) {
-        return array( 'trend' => 'stable', 'diff' => 0.0 );
-    }
-
-    $diff = round( floatval( $now_val ) - floatval( $then_val ), 1 );
-    if      ( $diff >  1.5 ) $trend = 'up';
-    elseif  ( $diff < -1.5 ) $trend = 'down';
-    else                     $trend = 'stable';
-
-    return array( 'trend' => $trend, 'diff' => $diff );
+    return NAWS_Helpers::pressure_trend() ?? array( 'trend' => 'stable', 'diff' => 0.0 );
 }
 endif; // naws_calc_pressure_trend
-$_pt           = naws_calc_pressure_trend();
-$pressure_trend = $_pt['trend'];
-$pressure_diff  = $_pt['diff'];
 
 // $chart_configs already built above from $sensor_chart_configs
 ?>
@@ -234,11 +193,11 @@ $pressure_diff  = $_pt['diff'];
     <?php endif; ?>
 
   <!-- Modal overlay -->
-  <div id="<?php echo esc_attr($widget_id); ?>-modal" class="naws-modal" style="display:none" role="dialog" aria-modal="true">
+  <div id="<?php echo esc_attr($widget_id); ?>-modal" class="naws-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="<?php echo esc_attr($widget_id); ?>-modal-title">
     <div class="naws-modal-backdrop"></div>
     <div class="naws-modal-box">
       <div class="naws-modal-hdr">
-        <span class="naws-modal-title"></span>
+        <span class="naws-modal-title" id="<?php echo esc_attr($widget_id); ?>-modal-title"></span>
         <button class="naws-modal-close" aria-label="<?php echo esc_attr( __( 'Close', 'xtx-integration-for-netatmo' ) ); ?>">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -255,14 +214,6 @@ $pressure_diff  = $_pt['diff'];
 <!-- Styles moved to assets/css/frontend.css (.naws-wx scope) -->
 
 <?php
-// Build pressure trend HTML server-side – no AJAX needed
-$t_icons = [
-    'up'     => '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>',
-    'down'   => '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>',
-    'stable' => '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
-];
-$t_labels  = [ 'up' => __( 'rising', 'xtx-integration-for-netatmo' ), 'down' => __( 'falling', 'xtx-integration-for-netatmo' ), 'stable' => __( 'stable', 'xtx-integration-for-netatmo' ) ];
-
 // ── i18n strings for JavaScript ──────────────────────────────────────────────
 $_i18n = [
     // The 16 compass points, N clockwise to NNW, as the windrose has them.
@@ -287,13 +238,6 @@ $_i18n = [
     'no_live_data'    => __( 'No live data available.', 'xtx-integration-for-netatmo' ),
     'sync_inactive'   => __( 'Make sure the sync function is active.', 'xtx-integration-for-netatmo' ),
 ];
-$t_sign     = $pressure_diff > 0 ? '+' : '';
-$t_diff_str = $pressure_diff !== 0.0 ? " ({$t_sign}{$pressure_diff} hPa)" : '';
-$trend_html = '<div class="naws-press-trend naws-trend-' . $pressure_trend . '">'
-    . $t_icons[ $pressure_trend ]
-    . '<span>' . $t_labels[ $pressure_trend ] . $t_diff_str . '</span>'
-    . '</div>';
-
 // Sanitize icon SVGs for JSON serialization
 $_naws_icons_safe = array_map(
     function ( $svg ) { return wp_kses( $svg, naws_svg_kses_args() ); },
@@ -311,7 +255,10 @@ echo '<script type="application/json" data-naws="live" id="' . esc_attr( $widget
         'AJAX'             => $ajax_url,
         'MODULE4_INFO'     => $module4_info,
         'I18N'             => $_i18n,
-        'PRESS_TREND_HTML' => $trend_html,
+        'PRESS_TREND_HTML' => NAWS_Helpers::pressure_trend_html(),
+        // Timestamps are written for the site, not for the visitor's clock.
+        'TZ'               => wp_timezone_string(),
+        'DATE_FMT'         => (string) get_option( 'date_format', 'd.m.Y' ),
         'CHART_CONFIGS'    => $chart_configs,
         'ICO'              => $_naws_icons_safe,
         'ICON_SET'         => NAWS_Icons::get_current_set(),

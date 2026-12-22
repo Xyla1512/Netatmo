@@ -139,6 +139,7 @@ class NAWS_Database {
             PRIMARY KEY (id),
             UNIQUE KEY uq_reading        (module_id, recorded_at, parameter),
             KEY idx_module_time          (module_id, recorded_at),
+            KEY idx_module_param_time    (module_id, parameter, recorded_at),
             KEY idx_station_time         (station_id, recorded_at),
             KEY idx_parameter            (parameter),
             KEY idx_recorded_at          (recorded_at)
@@ -181,8 +182,38 @@ class NAWS_Database {
         NAWS_Cron::schedule();
     }
 
+    /** Is the index for the latest reading per module and parameter there? */
+    private static function has_readings_index(): bool {
+        global $wpdb;
+        $table = $wpdb->prefix . NAWS_TABLE_READINGS;
+        return (bool) $wpdb->get_results( $wpdb->prepare( 'SHOW INDEX FROM `' . esc_sql( $table ) . '` WHERE Key_name = %s', 'idx_module_param_time' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- schema check; table name from constant+prefix
+    }
+
+    /**
+     * Cron callback: add the index to a table from before schema 1.6.
+     *
+     * Everything works without it, only slower. A failure is therefore logged
+     * and not repeated until the plugin is activated or migrated again.
+     */
+    public static function add_readings_index(): void {
+        global $wpdb;
+        if ( self::has_readings_index() ) {
+            return;
+        }
+        $table = $wpdb->prefix . NAWS_TABLE_READINGS;
+        if ( false === $wpdb->query( 'ALTER TABLE `' . esc_sql( $table ) . '` ADD KEY idx_module_param_time (module_id, parameter, recorded_at)' ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.NotPrepared -- DDL; table name from constant+prefix
+            NAWS_Logger::error( 'database', 'Adding the readings index failed: ' . $wpdb->last_error );
+        }
+    }
+
     private static function maybe_migrate() {
         global $wpdb;
+
+        // v1.6: on a table with years of readings the ALTER takes a while, and
+        // this method runs inside somebody's page view. WP-Cron does it.
+        if ( ! self::has_readings_index() && ! wp_next_scheduled( NAWS_Cron::HOOK_INDEX ) ) {
+            wp_schedule_single_event( time(), NAWS_Cron::HOOK_INDEX );
+        }
 
         $t_day = $wpdb->prefix . NAWS_TABLE_DAILY;
         if ( $wpdb->get_results( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t_day ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- schema check, no caching applicable
@@ -575,11 +606,20 @@ class NAWS_Database {
             // a twelfth of what fell — in the live chart, [naws_table] and
             // the REST API alike.
             'sum_params' => [ 'Rain' ],
+            // true: when 'limit' cuts, keep the newest rows. They are
+            // still returned oldest first.
+            'newest'     => false,
         ] );
 
         // ── Transient cache ──────────────────────────────────────────
+        // Only windows that somebody will ask for again are worth a
+        // transient: both ends on a five-minute mark, or ending one second
+        // before one (23:59:59). A window that ends "now" to the second was
+        // never read back, yet every page view wrote its rows to wp_options.
+        $use_cache = (int) $args['date_from'] % 300 === 0
+            && ( (int) $args['date_to'] % 300 === 0 || ( (int) $args['date_to'] + 1 ) % 300 === 0 );
         $cache_key = self::CACHE_PREFIX . 'readings_' . md5( wp_json_encode( $args ) );
-        $cached    = get_transient( $cache_key );
+        $cached    = $use_cache ? get_transient( $cache_key ) : false;
         if ( $cached !== false && is_array( $cached ) ) {
             return $cached;
         }
@@ -648,6 +688,11 @@ class NAWS_Database {
             $order  = "ORDER BY r.recorded_at ASC, r.module_id ASC, r.parameter ASC";
         }
 
+        // Cut from the other end; turned round again below.
+        if ( $args['newest'] ) {
+            $order = str_replace( ' ASC', ' DESC', $order );
+        }
+
         $sql     = "SELECT {$select} FROM {$r} r {$where_sql} {$group} {$order} {$limit_sql}";
         $results = $wpdb->get_results( $wpdb->prepare( $sql, $params ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
@@ -660,7 +705,12 @@ class NAWS_Database {
         }
 
         $results = $results ?: [];
-        set_transient( $cache_key, $results, self::TTL_READINGS );
+        if ( $args['newest'] ) {
+            $results = array_reverse( $results );
+        }
+        if ( $use_cache ) {
+            set_transient( $cache_key, $results, self::TTL_READINGS );
+        }
 
         return $results;
     }
@@ -744,9 +794,12 @@ class NAWS_Database {
      * This prevents indoor base-station temperature from polluting the summary
      * and avoids writing multiple per-module rows that the charts cannot merge.
      *
-     * @param string $date  'Y-m-d'  – defaults to yesterday
+     * @param string $date      'Y-m-d'  – defaults to yesterday
+     * @param bool   $fill_only Only write what is still empty, never replace a
+     *                          stored value (migration of old readings).
+     * @return int Rows written; with $fill_only, rows that gained something.
      */
-    public static function compute_daily_summary( $date = null ) {
+    public static function compute_daily_summary( $date = null, bool $fill_only = false ) {
         global $wpdb;
 
         if ( ! $date ) {
@@ -877,8 +930,7 @@ class NAWS_Database {
                     if ( ! empty( $noise ) ) {
                         $m4_cols['noise_avg'] = round( array_sum( $noise ) / count( $noise ), 1 );
                     }
-                    if ( ! empty( $m4_cols ) ) {
-                        self::upsert_daily_summary( $mid, $station_id, $date, $m4_cols );
+                    if ( ! empty( $m4_cols ) && self::upsert_daily_summary( $mid, $station_id, $date, $m4_cols, $fill_only ) ) {
                         $saved++;
                     }
                     continue; // NAModule4 does not contribute to the station row
@@ -921,8 +973,9 @@ class NAWS_Database {
 
             if ( empty( $cols ) ) continue;
 
-            self::upsert_daily_summary( $station_id, $station_id, $date, $cols );
-            $saved++;
+            if ( self::upsert_daily_summary( $station_id, $station_id, $date, $cols, $fill_only ) ) {
+                $saved++;
+            }
         }
 
         return $saved;
@@ -938,8 +991,10 @@ class NAWS_Database {
      * @param string $station_id  Used as both module_id and station_id (importer convention)
      * @param string $day_date    'Y-m-d'
      * @param array  $cols        Associative array of column → value (only non-null values)
+     * @param bool   $fill_only   A stored value wins over the new one.
+     * @return bool With $fill_only, whether anything was written; else true.
      */
-    private static function upsert_daily_summary( $module_id, $station_id, $day_date, $cols ) {
+    private static function upsert_daily_summary( $module_id, $station_id, $day_date, $cols, bool $fill_only = false ) {
         global $wpdb;
         $table = $wpdb->prefix . NAWS_TABLE_DAILY;
 
@@ -953,14 +1008,18 @@ class NAWS_Database {
             'wind_avg', 'gust_max', 'wind_angle',
         ];
         $cols    = array_intersect_key( $cols, array_flip( $allowed ) );
-        if ( empty( $cols ) ) return;
+        if ( empty( $cols ) ) return false;
 
         $col_keys  = array_keys( $cols );
         // %i for column identifiers (WP 6.2+); %f for values
         $col_ph    = implode( ', ', array_fill( 0, count( $cols ), '%i' ) );
         $val_ph    = implode( ', ', array_fill( 0, count( $cols ), '%f' ) );
         // ON DUPLICATE KEY UPDATE: 3 %i per column (LHS, VALUES arg, COALESCE fallback)
-        $on_dup_ph = implode( ', ', array_fill( 0, count( $cols ), '%i = COALESCE(VALUES(%i), %i)' ) );
+        // The first argument of COALESCE wins: the new value on a normal run,
+        // the stored one when only gaps are to be filled. updated_at is left
+        // to the column's ON UPDATE then, so an untouched row reports 0.
+        $on_dup_ph = implode( ', ', array_fill( 0, count( $cols ), $fill_only ? '%i = COALESCE(%i, VALUES(%i))' : '%i = COALESCE(VALUES(%i), %i)' ) );
+        $touch     = $fill_only ? '' : ', updated_at = NOW()';
 
         $on_dup_params = [];
         foreach ( $col_keys as $k ) {
@@ -980,7 +1039,7 @@ class NAWS_Database {
             "INSERT INTO {$table}
                 (module_id, station_id, day_date, created_at, {$col_ph})
              VALUES (%s, %s, %s, %s, {$val_ph})
-             ON DUPLICATE KEY UPDATE {$on_dup_ph}, updated_at = NOW()",
+             ON DUPLICATE KEY UPDATE {$on_dup_ph}{$touch}",
             $params
         ) );
 
@@ -990,6 +1049,8 @@ class NAWS_Database {
                 'day_date'   => $day_date,
             ] );
         }
+
+        return $fill_only ? (bool) $result : true;
     }
 
 
@@ -1076,13 +1137,22 @@ class NAWS_Database {
         }
 
         // Aggregated fields
-        // All 5 allowed fields have hardcoded SQL fragments — no column name interpolation
+        // Every allowed field has a hardcoded SQL fragment — no column name
+        // interpolation. wind_angle is in neither list: directions cannot be
+        // averaged as numbers (350° and 10° would give 180°).
         $agg_map = [
             'temp_min'     => 'MIN(d.temp_min)     AS temp_min',
             'temp_max'     => 'MAX(d.temp_max)     AS temp_max',
             'temp_avg'     => 'AVG(d.temp_avg)     AS temp_avg',
             'pressure_avg' => 'AVG(d.pressure_avg) AS pressure_avg',
             'rain_sum'     => 'SUM(d.rain_sum)     AS rain_sum',
+            'gust_max'     => 'MAX(d.gust_max)     AS gust_max',
+            'humidity_avg' => 'AVG(d.humidity_avg) AS humidity_avg',
+            'wind_avg'     => 'AVG(d.wind_avg)     AS wind_avg',
+            'co2_avg'      => 'AVG(d.co2_avg)      AS co2_avg',
+            'noise_avg'    => 'AVG(d.noise_avg)    AS noise_avg',
+            'indoor_temp_avg'     => 'AVG(d.indoor_temp_avg)     AS indoor_temp_avg',
+            'indoor_humidity_avg' => 'AVG(d.indoor_humidity_avg) AS indoor_humidity_avg',
         ];
         $agg_parts = [];
         foreach ( $fields as $f ) {
@@ -1093,8 +1163,7 @@ class NAWS_Database {
 
         $agg_sql = implode( ', ', $agg_parts );
 
-        // The aggregated branch knows only the five fields of $agg_map. A
-        // request made of nothing else would leave "SELECT …, FROM" behind.
+        // A field without an aggregate must not leave "SELECT …, FROM" behind.
         if ( $agg_sql === '' ) {
             return [];
         }

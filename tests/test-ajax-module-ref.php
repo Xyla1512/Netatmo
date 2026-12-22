@@ -25,6 +25,7 @@
 define( 'ABSPATH', __DIR__ );
 define( 'NAWS_TABLE_DAILY', 'naws_daily_summary' );
 define( 'ARRAY_A', 'ARRAY_A' );
+define( 'NAWS_TABLE_READINGS', 'naws_readings' );
 
 $GLOBALS['mods'] = [
     [ 'module_id' => '70:ee:50:a9:5a:08', 'module_type' => 'NAMain',    'module_name' => 'Basis',    'is_active' => 1 ],
@@ -96,6 +97,7 @@ class NAWS_Test_Wpdb {
     public $args       = [];
     public function prepare( $q, ...$a ) { $this->args = is_array( $a[0] ?? null ) ? $a[0] : $a; return $q; }
     public function get_results( $q, $mode = null ) { return []; }
+    public function get_row( $q, $mode = null ) { return null; }
 }
 $GLOBALS['wpdb'] = new NAWS_Test_Wpdb();
 

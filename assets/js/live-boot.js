@@ -55,23 +55,58 @@ var CHART_CONFIGS=NAWS_LIVE.CHART_CONFIGS;
 
 /* ── HELPERS ─────────────────────────── */
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* Timestamps are written in the site's time zone and date format. Markup from
+   a cache that predates TZ / DATE_FMT keeps the visitor's clock and dd.mm.yyyy. */
+var TZ=NAWS_LIVE.TZ||'';
+var DATE_FMT=NAWS_LIVE.DATE_FMT||'d.m.Y';
+function pad(n){return String(n).padStart(2,'0');}
+function toDate(v){ return /^\d+$/.test(String(v))?new Date(+v*1000):new Date(String(v).replace(' ','T')); }
+function parts(d){
+  // A site set to a UTC offset has no zone name, and not every Intl takes "+05:30".
+  var off=/^([+-])(\d\d):?(\d\d)$/.exec(TZ);
+  if(off){
+    var s=new Date(d.getTime()+(off[1]==='-'?-1:1)*(off[2]*60+(+off[3]))*60000);
+    return {Y:s.getUTCFullYear(),m:s.getUTCMonth()+1,d:s.getUTCDate(),H:s.getUTCHours(),i:s.getUTCMinutes()};
+  }
+  if(TZ){
+    try{
+      var o={};
+      new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'})
+        .formatToParts(d).forEach(function(x){o[x.type]=+x.value;});
+      return {Y:o.year,m:o.month,d:o.day,H:o.hour%24,i:o.minute};
+    }catch(e){ /* unknown zone: the visitor's clock */ }
+  }
+  return {Y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate(),H:d.getHours(),i:d.getMinutes()};
+}
+/* A numeric date format of the site is followed as it is. A written-out one
+   ("j. F Y") does not fit under a card: the page's language writes it in digits. */
+function fmtDate(t){
+  if(/^[djmnYy .\/-]+$/.test(DATE_FMT)){
+    var map={d:pad(t.d),j:t.d,m:pad(t.m),n:t.m,Y:t.Y,y:pad(t.Y%100)};
+    return DATE_FMT.replace(/[djmnYy]/g,function(c){return map[c];});
+  }
+  try{
+    return new Intl.DateTimeFormat(document.documentElement.lang||undefined,{timeZone:'UTC',year:'numeric',month:'2-digit',day:'2-digit'})
+      .format(new Date(Date.UTC(t.Y,t.m-1,t.d)));
+  }catch(e){ return pad(t.d)+'.'+pad(t.m)+'.'+t.Y; }
+}
 function fmt(v){
   if(!v||v==='0000-00-00 00:00:00') return '—';
-  var d=/^\d+$/.test(String(v))?new Date(+v*1000):new Date(String(v).replace(' ','T'));
+  var d=toDate(v);
   if(isNaN(d)) return String(v);
-  var p=function(n){return String(n).padStart(2,'0');};
-  return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' · '+fmtTime(p(d.getHours())+':'+p(d.getMinutes()));
+  var t=parts(d);
+  return fmtDate(t)+' · '+fmtTime(pad(t.H)+':'+pad(t.i));
 }
 function sfmt(v){
   if(!v) return '';
-  var d=/^\d+$/.test(String(v))?new Date(+v*1000):new Date(String(v).replace(' ','T'));
+  var d=toDate(v);
   if(isNaN(d)) return '';
-  var p=function(n){return String(n).padStart(2,'0');};
-  return fmtTime(p(d.getHours())+':'+p(d.getMinutes()));
+  var t=parts(d);
+  return fmtTime(pad(t.H)+':'+pad(t.i));
 }
 function hhmm(ms){
-  var d=new Date(ms); var p=function(n){return String(n).padStart(2,'0');};
-  return p(d.getHours())+':'+p(d.getMinutes());
+  var t=parts(new Date(ms));
+  return pad(t.H)+':'+pad(t.i);
 }
 // The 16 compass points in the site's language (templates/live.php passes
 // naws_label( 'compass_*' ), the same texts the windrose uses).
@@ -79,12 +114,32 @@ var C=(NAWS_I18N&&NAWS_I18N.compass&&NAWS_I18N.compass.length===16)?NAWS_I18N.co
 function cdir(deg){
   return esc(C[Math.round(((+deg%360)+360)%360/22.5)%16]);
 }
-function post(params,cb){
+/* cb runs exactly once: with the response, or with null on any failure — a
+   poll chain that waits for it must never be left hanging. An expired nonce
+   (403 or "-1") is replaced and the request repeated once. */
+function post(params,cb,retried){
+  var done=false, sent=NONCE;
+  function finish(r){ if(done) return; done=true; cb(r); }
   var xhr=new XMLHttpRequest();
   xhr.open('POST',AJAX);
   xhr.setRequestHeader('Content-Type','application/x-www-form-urlencoded');
-  xhr.onload=function(){if(xhr.status===200){try{cb(JSON.parse(xhr.responseText));}catch(e){cb(null);}}else cb(null);};
-  var body='nonce='+encodeURIComponent(NONCE);
+  xhr.timeout=20000;
+  xhr.onerror=xhr.ontimeout=xhr.onabort=function(){finish(null);};
+  xhr.onload=function(){
+    if(!retried&&(xhr.status===403||xhr.responseText==='-1')&&window.NAWS_refreshNonce){
+      if(NONCE!==sent){ post(params,cb,true); return; } // another request fetched it already
+      window.NAWS_refreshNonce(AJAX).then(function(n){
+        if(!n){ finish(null); return; }
+        NONCE=n;
+        post(params,cb,true);
+      });
+      return;
+    }
+    var r=null;
+    if(xhr.status===200){ try{r=JSON.parse(xhr.responseText);}catch(e){r=null;} }
+    finish(r);
+  };
+  var body='nonce='+encodeURIComponent(sent);
   Object.keys(params).forEach(function(k){
     var v=params[k];
     if(Array.isArray(v)) v.forEach(function(vi){body+='&'+encodeURIComponent(k)+'[]='+encodeURIComponent(vi);});
@@ -368,25 +423,44 @@ function applyCardOrder(){
   });
 }
 
-/* ── SOFT UPDATE ─────────────────────── */
+/* ── SOFT UPDATE ─────────────────────────
+   The cards are built again off-screen and compared with what is on the page,
+   node by node: only what differs is written. So sub-values, times, the trend
+   and the gauge follow along, while the card elements themselves stay — no
+   second fade-in, and the compass needle still turns instead of jumping. */
+function morph(o,n){
+  if(o.nodeName!==n.nodeName){ o.parentNode.replaceChild(n.cloneNode(true),o); return; }
+  if(o.nodeType!==1){ if(o.nodeValue!==n.nodeValue) o.nodeValue=n.nodeValue; return; }
+  Array.prototype.slice.call(o.attributes).forEach(function(a){ if(!n.hasAttribute(a.name)) o.removeAttribute(a.name); });
+  Array.prototype.slice.call(n.attributes).forEach(function(a){ if(o.getAttribute(a.name)!==a.value) o.setAttribute(a.name,a.value); });
+  morphChildren(o,n);
+}
+function morphChildren(o,n){
+  if(o.childNodes.length!==n.childNodes.length){ o.innerHTML=n.innerHTML; return; }
+  for(var i=0;i<n.childNodes.length;i++) morph(o.childNodes[i],n.childNodes[i]);
+}
 function softUpdate(rows){
-  var p=indexReadings(rows);
-  document.querySelectorAll('#'+WID+' .naws-val[data-param]').forEach(function(el){
-    var k=el.dataset.param; if(!k||!p[k]) return;
-    var nv=num(p[k].value);
-    if(el.textContent!==nv){el.textContent=nv;el.classList.remove('naws-flash');void el.offsetWidth;el.classList.add('naws-flash');}
-    var c=el.closest('.naws-card');if(c){var t=c.querySelector('.naws-time');if(t)t.textContent=fmt(p[k].recorded_at);}
+  var grid=liveEl.querySelector('.naws-grid'); if(!grid) return;
+  var tmp=document.createElement('div');
+  tmp.innerHTML=buildLive(rows);
+  var old={};
+  grid.querySelectorAll('.naws-card[data-card]').forEach(function(c){old[c.dataset.card]=c;});
+  var values=function(card){
+    return Array.prototype.map.call(card.querySelectorAll('.naws-val,.naws-wv-num'),function(e){return e.textContent;});
+  };
+  tmp.querySelectorAll('.naws-card[data-card]').forEach(function(next){
+    var card=old[next.dataset.card];
+    if(!card){ grid.appendChild(next); return; }
+    delete old[next.dataset.card];
+    var before=values(card);
+    // Only the content: class and style of the card carry its order and reveal state.
+    morphChildren(card,next);
+    card.querySelectorAll('.naws-val').forEach(function(el,i){
+      if(before[i]!==undefined&&before[i]!==el.textContent){el.classList.remove('naws-flash');void el.offsetWidth;el.classList.add('naws-flash');}
+    });
   });
-  var wv=p.WindStrength?parseFloat(p.WindStrength.value)||0:null;
-  var gv=p.GustStrength?parseFloat(p.GustStrength.value)||0:null;
-  var wDeg=p.WindAngle?parseFloat(p.WindAngle.value)||0:null;
-  var gm=p.max_wind_str?parseFloat(p.max_wind_str.value)||0:null;
-  var gauge=document.getElementById(WID+'-gauge'); if(gauge&&wv!==null) gauge.innerHTML=gaugeSVG(wv,gv||0,gm);
-  var wvEl=document.getElementById(WID+'-wv'); if(wvEl&&wv!==null) wvEl.textContent=num(wv);
-  var gvEl=document.getElementById(WID+'-gv'); if(gvEl&&gv!==null) gvEl.textContent=num(gv);
-  var gmEl=document.getElementById(WID+'-gm'); if(gmEl&&gm!==null) gmEl.textContent=num(gm);
-  var arr=document.getElementById(WID+'-arr'); if(arr&&wDeg!==null) arr.style.transform='rotate('+wDeg+'deg)';
-  var dir=document.getElementById(WID+'-dir'); if(dir&&wDeg!==null) dir.innerHTML=Math.round(wDeg)+'° &nbsp;·&nbsp; '+cdir(wDeg);
+  Object.keys(old).forEach(function(id){old[id].remove();});
+  applyCardOrder();
 }
 
 // Chart.js plugin: fill canvas background to match card color
@@ -426,19 +500,19 @@ function chartOpts(unit, type){
     scales:{
       x:{
         grid:{color:'rgba(218,240,240,.5)'},
-        ticks:{color:'#7aa0a0',font:{family:NAWS_FONT,size:fs},maxRotation:0,maxTicksLimit:12}
+        ticks:{color:'#527575',font:{family:NAWS_FONT,size:fs},maxRotation:0,maxTicksLimit:12}
       },
       y:{
         grid:{color:'rgba(218,240,240,.5)'},
         ticks:{
-          color:'#7aa0a0',font:{family:NAWS_FONT,size:fs},
+          color:'#527575',font:{family:NAWS_FONT,size:fs},
           // Steps no finer than the label shows: with 0,2 mm of rain Chart.js
           // chose 0,05/0,02 steps, which one decimal printed as 0,1 and 0,2 twice.
           // Rain in inches comes with three decimals and needs two.
           precision:unit==='in'?2:1,
           callback:function(v){var f=unit==='in'?100:10;return num(Math.round(v*f)/f);}
         },
-        title:{display:true,text:unit,color:'#a0b8b8',font:{family:NAWS_FONT,size:fs,weight:'600'}}
+        title:{display:true,text:unit,color:'#5b7878',font:{family:NAWS_FONT,size:fs,weight:'600'}}
       }
     }
   };
@@ -493,8 +567,17 @@ function renderChart(canvasId, cfg, labels, vals, animate){
 /* ── LOAD CHARTS ─────────────────────── */
 function chartCanvasId(key){ return WID+'-'+key.replace(/[^a-zA-Z0-9]/g,'-'); }
 
+/* Called once the cards are built and again every CHART_MS: a chart that
+   already stands gets new data in place, without the entrance animation. */
+var CHART_MS=10*60*1000, chartsAt=0;
+function swapData(chart, labels, vals){
+  chart.data.labels=labels;
+  chart.data.datasets[0].data=vals;
+  chart.update('none');
+}
 function loadCharts(){
   if(!CHART_CONFIGS||!CHART_CONFIGS.length) return;
+  chartsAt=Date.now();
   var now=Math.floor(Date.now()/1000);
   var dayStart=now-86400;
 
@@ -507,17 +590,27 @@ function loadCharts(){
     var ref=cfg.module_ref||cfg.module_id;
     if(ref) params.module_ref=ref;
     post(params,function(r){
-      if(!r||!r.success||!r.data||!r.data.datasets||!r.data.datasets.length) return;
-      var ds=r.data.datasets[0]; if(!ds||!ds.data||!ds.data.length) return;
-      var labels=ds.data.map(function(p){return hhmm(p.x);});
-      var vals=ds.data.map(function(p){return p.y;});
+      if(!r||!r.success||!r.data||!r.data.datasets) return;
+      var ds=r.data.datasets[0];
+      var points=(ds&&ds.data)||[];
+      // No readings in the last 24 h: a chart that stands is emptied rather
+      // than left showing an older day; one that never stood stays away.
+      if(!points.length&&!chartData[cfg.key]) return;
+      var labels=points.map(function(p){return hhmm(p.x);});
+      var vals=points.map(function(p){return p.y;});
       chartData[cfg.key]={cfg:cfg,labels:labels,vals:vals};
       if(chartsEl) chartsEl.style.display='';
+      var canvasId=chartCanvasId(cfg.key);
+      if(charts[canvasId]){
+        swapData(charts[canvasId], labels, vals);
+        if(modalKey===cfg.key&&charts[modalCanvasId]) swapData(charts[modalCanvasId], labels, vals);
+        return;
+      }
       // The chart draws itself in when the visitor gets to it, not while
       // it is still below the fold (frontend.js, NAWS_whenInView).
       // These charts keep the height of their attribute, so the canvas
-      // already takes its room while it waits.
-      var canvasId=chartCanvasId(cfg.key);
+      // already takes its room while it waits. New data for a chart that is
+      // still waiting replaces the function (NAWS_whenInView).
       window.NAWS_whenInView(document.getElementById(canvasId), function(){
         window.NAWS_releaseChartSpace(document.getElementById(canvasId));
         renderChart(canvasId, cfg, labels, vals, true);
@@ -530,26 +623,34 @@ function loadCharts(){
 var modal=document.getElementById(WID+'-modal');
 var modalTitle=modal?modal.querySelector('.naws-modal-title'):null;
 var modalCanvasId=WID+'-modal-canvas';
+var modalKey=null, modalReturn=null;
+function modalOpen(){ return !!modal&&modal.style.display==='flex'; }
 
-function openModal(cfgId, label){
+function openModal(cfgId, label, trigger){
   // cfgId is the canvas element id (WID-key-with-dashes), convert back to key
   var cfgKey=cfgId.replace(WID+'-','').replace(/-/g,'_');
   // Try exact match first, then try replacing dashes back to underscores
   var cd=chartData[cfgId]||chartData[cfgKey];
   if(!modal||!cd) return;
+  modalKey=cd.cfg.key;
+  modalReturn=trigger||document.activeElement;
   modalTitle.textContent=label||cd.cfg.label;
   modal.style.display='flex';
   document.body.style.overflow='hidden';
+  var closeBtn=modal.querySelector('.naws-modal-close');
+  if(closeBtn) closeBtn.focus();
   // destroy previous modal chart
   if(charts[modalCanvasId]){charts[modalCanvasId].destroy();delete charts[modalCanvasId];}
   // Need to re-get canvas after display:flex
   setTimeout(function(){
+    if(!modalOpen()) return;
     var opts=chartOpts(cd.cfg.unit, cd.cfg.type);
     opts.animation={duration:600,easing:'easeInOutQuart'};
     opts.maintainAspectRatio=false;
     var mEl=document.getElementById(modalCanvasId); if(!mEl) return;
     mEl.style.height='340px';
     var mCtx=mEl.getContext('2d');
+    if(charts[modalCanvasId]) charts[modalCanvasId].destroy();
     charts[modalCanvasId]=new Chart(mEl,{
       type:cd.cfg.type,
       data:{labels:cd.labels, datasets:[makeDataset(cd.cfg, cd.vals, mCtx)]},
@@ -558,17 +659,35 @@ function openModal(cfgId, label){
   },30);
 }
 function closeModal(){
-  if(!modal) return;
+  if(!modalOpen()) return;
   modal.style.display='none';
+  modalKey=null;
   document.body.style.overflow='';
   if(charts[modalCanvasId]){charts[modalCanvasId].destroy();delete charts[modalCanvasId];}
+  if(modalReturn&&modalReturn.focus) modalReturn.focus({preventScroll:true});
+  modalReturn=null;
+}
+/* While the dialog is open, Escape closes it and Tab stays inside it. */
+function modalKeys(e){
+  if(!modalOpen()) return;
+  if(e.key==='Escape'){ closeModal(); return; }
+  if(e.key!=='Tab') return;
+  var f=modal.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');
+  if(!f.length) return;
+  var first=f[0], last=f[f.length-1], at=document.activeElement;
+  if(!modal.contains(at)||(e.shiftKey?at===first:at===last)){
+    e.preventDefault();
+    (e.shiftKey?last:first).focus();
+  }
 }
 
 // Bind modal events
 if(modal){
+  // Markup cached from before the title had an id.
+  if(modalTitle){ modalTitle.id=WID+'-modal-title'; modal.setAttribute('aria-labelledby',modalTitle.id); }
   modal.querySelector('.naws-modal-backdrop').addEventListener('click', closeModal);
   modal.querySelector('.naws-modal-close').addEventListener('click', closeModal);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape') closeModal();});
+  document.addEventListener('keydown', modalKeys);
 }
 // Bind expand buttons (delegated – charts built after page load)
 document.addEventListener('click',function(e){
@@ -576,7 +695,7 @@ document.addEventListener('click',function(e){
   if(!btn) return;
   var cid=btn.dataset.chartId; // e.g. "naws-live-1-ct"
   var cfgId=cid.replace(WID+'-',''); // "ct"
-  openModal(cfgId, btn.dataset.label);
+  openModal(cfgId, btn.dataset.label, btn);
 });
 // Also click on card itself
 document.addEventListener('click',function(e){
@@ -584,7 +703,7 @@ document.addEventListener('click',function(e){
   if(!card||e.target.closest('.naws-chart-expand')) return;
   var cid=card.dataset.chartId;
   var cfgId=cid.replace(WID+'-','');
-  openModal(cfgId, card.dataset.chartLabel);
+  openModal(cfgId, card.dataset.chartLabel, card.querySelector('.naws-chart-expand'));
 });
 
 
@@ -607,54 +726,97 @@ function applyWeatherIcon(d){
   host.innerHTML = wx.markup;
 }
 
-function loadLive(){
-  post({action:'naws_get_latest'},function(r){
-    var rows = r && r.success ? liveRows(r.data) : [];
-    if(r&&r.success) applyWeatherIcon(r.data);
-    if(rows.length){
-      _liveRetries = 0;
-      var maxTs=rows.reduce(function(m,x){return x.recorded_at>m?x.recorded_at:m;},'');
-      var tsEl=document.querySelector('#'+WID+' .naws-ts'); if(tsEl) tsEl.textContent=fmt(maxTs);
-      var pulseEl=document.getElementById(WID+'-pulse');
-      if(pulseEl){
-        var ageMin=(Date.now()/1000 - parseInt(maxTs))/60;
-        if(ageMin > 30){
-          pulseEl.style.background='#e0a000';
-          pulseEl.style.animation='none';
-          pulseEl.title=NAWS_I18N.stale_data.replace('%d',Math.round(ageMin));
-        } else {
-          pulseEl.style.background='';
-          pulseEl.style.animation='';
-          pulseEl.title='';
-        }
-      }
-      if(!built){
-        liveEl.innerHTML=buildLive(rows);
-        applyCardOrder();
-        window.NAWS_revealCards(liveEl);
-        built=true;
-        loadCharts();
-      } else {
-        softUpdate(rows);
-      }
-      // Schedule next normal refresh
-      setTimeout(loadLive, RFSH);
-    } else if(!built && _liveRetries < _liveRetryMax){
-      // Data not yet available – retry quickly, don't start the normal RFSH loop yet
-      _liveRetries++;
-      setTimeout(loadLive, 5000);
+/* One timer, one request at a time. A hidden tab does not poll; when it is
+   looked at again, an overdue fetch happens at once. */
+var liveTimer=null, liveDue=0, liveBusy=false;
+var newestTs=0, staleAfter=30, failures=0;
+
+function schedule(ms){
+  clearTimeout(liveTimer);
+  liveDue=Date.now()+ms;
+  liveTimer=setTimeout(tick, ms);
+}
+function tick(){
+  if(document.hidden||liveBusy) return;
+  loadLive();
+}
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden||liveBusy||Date.now()<liveDue) return;
+  clearTimeout(liveTimer);
+  loadLive();
+});
+
+/* Amber when the newest reading is old, or when the page can no longer fetch. */
+function setPulse(){
+  var pulseEl=document.getElementById(WID+'-pulse');
+  if(!pulseEl||!newestTs) return;
+  var ageMin=(Date.now()/1000 - newestTs)/60;
+  if(ageMin > staleAfter || failures >= 2){
+    pulseEl.style.background='#e0a000';
+    pulseEl.style.animation='none';
+    pulseEl.title=NAWS_I18N.stale_data.replace('%d',Math.max(0,Math.round(ageMin)));
+  } else {
+    pulseEl.style.background='';
+    pulseEl.style.animation='';
+    pulseEl.title='';
+  }
+}
+
+function showLive(r){
+  var rows = r && r.success ? liveRows(r.data) : [];
+  if(r&&r.success){
+    applyWeatherIcon(r.data);
+    if(r.data&&r.data.stale_after) staleAfter=r.data.stale_after;
+    if(r.data&&typeof r.data.press_trend_html==='string') PRESS_TREND_HTML=r.data.press_trend_html;
+  }
+  if(rows.length){
+    _liveRetries = 0;
+    failures = 0;
+    // The rolling rain sum is computed here, not measured: it says nothing about age.
+    newestTs=rows.reduce(function(m,x){
+      return x.parameter!=='rain_rolling_24h'&&+x.recorded_at>m?+x.recorded_at:m;
+    },0);
+    var tsEl=document.querySelector('#'+WID+' .naws-ts'); if(tsEl) tsEl.textContent=fmt(newestTs);
+    setPulse();
+    if(!built){
+      liveEl.innerHTML=buildLive(rows);
+      applyCardOrder();
+      window.NAWS_revealCards(liveEl);
+      built=true;
+      loadCharts();
     } else {
-      if(!built){
-        liveEl.innerHTML='<div class="naws-error">'+NAWS_I18N.no_live_data+'<br><small>'+NAWS_I18N.sync_inactive+'</small></div>';
-        var pulseEl=document.getElementById(WID+'-pulse');
-        if(pulseEl){ pulseEl.style.background='#e57373'; pulseEl.style.animation='none'; }
-      }
-      // Continue polling even after error
-      setTimeout(loadLive, RFSH);
+      softUpdate(rows);
+      if(Date.now()-chartsAt>=CHART_MS) loadCharts();
+    }
+  } else if(built){
+    failures++;
+    setPulse();
+  } else if(_liveRetries >= _liveRetryMax){
+    liveEl.innerHTML='<div class="naws-error">'+NAWS_I18N.no_live_data+'<br><small>'+NAWS_I18N.sync_inactive+'</small></div>';
+    var pulseEl=document.getElementById(WID+'-pulse');
+    if(pulseEl){ pulseEl.style.background='#e57373'; pulseEl.style.animation='none'; }
+  }
+}
+
+function loadLive(){
+  liveBusy=true;
+  post({action:'naws_get_latest'},function(r){
+    liveBusy=false;
+    // Data not yet available on the first load: retry quickly before settling
+    // into the normal interval.
+    var quick=!built && _liveRetries < _liveRetryMax && !(r&&r.success&&liveRows(r.data).length);
+    try{
+      showLive(r);
+    } finally {
+      // Counted after showLive(): the message and the red dot wait until no
+      // quick retry is pending.
+      if(quick) _liveRetries++;
+      // Whatever happened while drawing, the next fetch still comes.
+      schedule(quick ? 5000 : RFSH);
     }
   });
 }
-loadLive();
+tick();
 
 /* ── RESPONSIVE: update chart fonts on resize ── */
 var _nawsLiveResizeTimer;

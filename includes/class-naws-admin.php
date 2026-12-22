@@ -67,6 +67,17 @@ class NAWS_Admin {
         register_setting( 'naws_settings_group', 'naws_settings', [
             'sanitize_callback' => [ $this, 'sanitize_settings' ],
         ] );
+        // Announced once the new values are stored, so listeners read them.
+        // It used to fire inside sanitize_settings(): before the option was
+        // written, and two or three times per save, because update_option()
+        // sanitizes again.
+        add_action( 'update_option_naws_settings', [ $this, 'announce_settings_saved' ], 20 );
+        add_action( 'add_option_naws_settings', [ $this, 'announce_settings_saved' ], 20 );
+    }
+
+    /** Fires the public action for listeners outside the plugin. */
+    public function announce_settings_saved() {
+        do_action( 'naws_settings_saved' );
     }
 
     /**
@@ -224,7 +235,6 @@ class NAWS_Admin {
             NAWS_Forecast::flush_cache();
         }
 
-        do_action( 'naws_settings_saved' );
         return $clean;
     }
 
@@ -394,7 +404,12 @@ class NAWS_Admin {
             // Clear re-auth flag - we now have fresh tokens
             delete_option( 'naws_auth_required' );
             delete_option( 'naws_oauth_debug' );
-            $api->sync_current_data();
+            $synced = $api->sync_current_data();
+            if ( class_exists( 'NAWS_Cron' ) ) {
+                // The errors counted so far belong to the old connection.
+                NAWS_Cron::reset_polling_state();
+                NAWS_Cron::note_direct_sync( ! is_wp_error( $synced ) );
+            }
             add_settings_error( 'naws', 'naws_oauth_ok',
                 'Successfully connected to Netatmo!', 'success' );
         }
@@ -405,7 +420,13 @@ class NAWS_Admin {
         if ( ! current_user_can( 'manage_options' ) ) wp_die( 'Unauthorized' );
 
         $input = isset( $_POST['naws_settings'] ) ? wp_unslash( $_POST['naws_settings'] ) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized in sanitize_settings()
+        $announced = did_action( 'naws_settings_saved' );
         update_option( 'naws_settings', $this->sanitize_settings( $input ) );
+        if ( did_action( 'naws_settings_saved' ) === $announced ) {
+            // Nothing changed, so WordPress stored nothing. The action has
+            // always fired on every save.
+            $this->announce_settings_saved();
+        }
 
         // sanitize_settings() reports a failed encrypt through
         // add_settings_error(), and that alone reaches nobody here: this form
@@ -480,7 +501,7 @@ class NAWS_Admin {
         $result = $api->sync_current_data();
 
         // Always reschedule cron after manual sync so it doesn't stay stuck
-        NAWS_Cron::instance()->reschedule( true );
+        NAWS_Cron::note_direct_sync( ! is_wp_error( $result ) );
 
         // Log to cron log so manual syncs are visible too, as the AJAX
         // button in NAWS_Ajax::sync_now() does.
@@ -1008,6 +1029,7 @@ class NAWS_Admin {
             'test_form' => false,
             'test_type' => false,
             'mimes'     => [ 'json' => 'application/json' ],
+            'unique_filename_callback' => [ 'NAWS_Export', 'upload_filename' ],
         ];
         $uploaded = wp_handle_upload( $file, $overrides );
         if ( isset( $uploaded['error'] ) ) {
@@ -1015,11 +1037,12 @@ class NAWS_Admin {
             exit;
         }
         $temp_path = $uploaded['file'];
+        NAWS_Export::plan_cleanup( $temp_path );
 
         // Validate JSON structure
         $validation = NAWS_Export::validate_import_file( $temp_path );
         if ( ! $validation['valid'] ) {
-            wp_delete_file( $temp_path );
+            NAWS_Export::delete_upload( $temp_path );
             wp_safe_redirect( $nonce_url( $redirect_url . '&import_error=' . rawurlencode( $validation['error'] ) ) );
             exit;
         }
@@ -1029,8 +1052,7 @@ class NAWS_Admin {
         $overwrite = ! empty( $_POST['naws_overwrite_settings'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         $meta['overwrite_settings'] = $overwrite;
 
-        set_transient( 'naws_import_temp_file', $temp_path, HOUR_IN_SECONDS );
-        set_transient( 'naws_import_meta', $meta, HOUR_IN_SECONDS );
+        NAWS_Export::store_upload( $temp_path, $meta );
 
         NAWS_Logger::info( 'export', 'Import file uploaded', [
             'type'      => $meta['export_type'],

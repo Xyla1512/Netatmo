@@ -91,11 +91,17 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
         </div>
     <?php endif; ?>
 
-    <?php if ( $oauth_debug && is_array( $oauth_debug ) ) : ?>
+    <?php if ( $oauth_debug && is_array( $oauth_debug ) ) :
+        // Records written up to 2.3.1 hold the whole response, tokens included:
+        // reduce them the way new ones are stored, never print them as they are.
+        if ( array_key_exists( 'body', $oauth_debug ) ) {
+            $oauth_debug = NAWS_API::debug_record( $oauth_debug['http_code'] ?? 0, $oauth_debug['body'] );
+        }
+        ?>
         <div class="notice notice-info is-dismissible">
             <p><strong>🔍 <?php esc_html_e( 'OAuth Debug', 'xtx-integration-for-netatmo' ); ?>:</strong>
             HTTP <?php echo esc_html( $oauth_debug['http_code'] ?? '?' ); ?> –
-            <code><?php echo esc_html( wp_json_encode( $oauth_debug['body'] ?? [] ) ); ?></code></p>
+            <code><?php echo esc_html( wp_json_encode( array_intersect_key( $oauth_debug, [ 'keys' => 1, 'error' => 1, 'error_description' => 1 ] ) ) ); ?></code></p>
         </div>
     <?php endif; ?>
 

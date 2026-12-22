@@ -2,6 +2,48 @@
 
 All notable changes to the XTX Netatmo plugin are documented here.
 
+## [Unreleased]
+
+Planned as 2.3.2.
+
+**After updating, clear your page cache once.** Pages cached by 2.3.1 or earlier still contain the plugin settings described under Security.
+
+### Security
+- **The plugin settings no longer appear in the source of public pages.** Pages with the live dashboard or the charts printed the whole `naws_settings` option into the HTML, including the encrypted Client ID and Client Secret and the place set for the forecast. Nothing on the page used it.
+- **The OAuth debug record no longer holds tokens.** After a failed connection the settings page could show Netatmo's whole answer, access and refresh token included. Only the status, the field names and the error are kept now; an old record is deleted with the update. Error messages no longer quote the raw answer either.
+- **Backups no longer contain the Netatmo Client ID and Client Secret.** They were encrypted for the site they came from and useless elsewhere. After restoring on another site, enter them again.
+- **Uploaded backup files get a random name** in the uploads folder and are deleted after the import, on deactivation, or after about 70 minutes at the latest. Before, an import that was not finished left the file there. Text from an uploaded file can no longer run as a script on the import page.
+
+### Changed
+- **REST API `/readings`**: without `from`, a request that exceeds `limit` returns the newest readings instead of the oldest. With `from` the order of paging is unchanged. The new field `truncated` tells whether anything was cut.
+- **REST API `/daily`**: every row names its module (`module_ref`, `module_name`, `display_name`, `module_type`), and all fields except the wind direction are available for `group_by` week, month and year.
+- **Darker default text colours** in the public views, the CO₂ levels included, for a contrast of at least 4.5:1. Colours you have saved under Appearance stay as they are.
+- **Old readings are no longer shown as current.** After two hours, or three fetch intervals if that is longer, the weather icon and widget, `[naws_calc]` and the number next to a sparkline stop using a value. The curve stays.
+- **Charts and cards build up once a third of them is in view** instead of when their top edge reaches the middle of the window. Until then a chart stood there empty. The heatmap keeps its own rule.
+- **The latest readings are found through an index of their own** (`module_id, parameter, recorded_at`, schema 1.6). On an existing site WP-Cron adds it in the background after the update; on large tables this can take a few minutes, and everything works meanwhile.
+- The pressure trend is left out when there is no reading from about three hours ago. It used to say "stable".
+
+### Fixed
+- **Restoring a backup turned missing values into 0** (0 °C, 0 ppm) and replaced existing values with them. A missing value stays missing and never replaces a stored one. The REST API switch and limit and your own module names are part of the backup now.
+- **Changing the fetch interval had no effect** until the next manual sync. New credentials also take effect at once.
+- **A failed nightly run marked the day as done.** The day stays open and is tried again up to four times, with growing pauses. A fetch in the minute after midnight no longer loads yesterday twice.
+- **Two token renewals at the same time could disconnect the station.** Only one process renews now, the others wait and take over its tokens. A temporary refusal by Netatmo no longer halts the history import as a lost login, and tokens that could not be stored are reported.
+- **Live dashboard:** after a network error the page stopped updating; an expired page (page cache, tab open for days) stopped as well. Minimum, maximum, rain sums, pressure trend and the 24h charts now update without a reload. The notice about outdated data was hidden for up to 24 hours on stations with a rain gauge. The page does not poll while its tab is hidden. Times follow the site's time zone and date format.
+- **Pressure trend** in the configured unit and with the site's decimal mark, always from the same module and value as the card.
+- **The heavy rain icon appeared at about 48 instead of 4 mm/h**, because a five-minute amount was compared with an hourly threshold.
+- **Yr.no forecast:** sleet was "Unknown", thunder with sleet or snow was missing, the wind direction was averaged wrongly (350° and 10° gave south), and days were cut at midnight UTC. An unusable answer no longer replaces the last good forecast, and yesterday no longer stays in the list after midnight.
+- **Sun and moon:** day, night, sun times and `[naws_sunpath]` are right in every time zone (in New Zealand the sun path showed night at noon). Moonrise and moonset now account for the Moon's parallax.
+- **Dates east of UTC+12** were a day late in the records, the month review and `[naws_calc]`. The drought index (SPI) is no longer shown from a month long past.
+- **"Migrate readings" overwrote imported daily values** and used the database server's days. It only fills gaps now, by the site's days.
+- **Warning mails that could not be sent were lost.** They are sent again with the next runs, three times at most. If the mail server refuses only some addresses, the others do not get the mail twice.
+- **Pages with two `[naws_history]`** opened both enlarged charts at once. The enlarged charts can be used with the keyboard, and the buttons keep their colours after a click under themes such as Hello Elementor.
+- **`[naws_table]` showed the oldest rows** when the period held more than `limit`. It shows the newest ones now, still oldest first.
+- **The history import counted days the database refused as stored.** It repeats the section now and stops with a message if that keeps failing.
+- **Reduced motion** (system setting) only affects the plugin's own elements, not the whole page.
+- Chart data of windows that end "now" is no longer written to the options table on every page view.
+
+German and Norwegian Bokmål translations included.
+
 ## [2.3.1]
 
 ### Added

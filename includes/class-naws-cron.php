@@ -12,6 +12,12 @@ class NAWS_Cron {
     const HOOK_FETCH   = 'naws_fetch_data';
     const HOOK_DAILY   = 'naws_daily_summary';
 
+    /** Single event: delete an uploaded import file nobody finished importing. */
+    const HOOK_IMPORT_FILE = 'naws_delete_import_file';
+
+    /** Single event: add the index of schema 1.6 to an existing readings table. */
+    const HOOK_INDEX = 'naws_add_index';
+
     // Keep backwards compat for code that used the old constant name
     const HOOK = self::HOOK_FETCH;
 
@@ -54,7 +60,11 @@ class NAWS_Cron {
         add_filter( 'cron_schedules', [ $this, 'add_schedules' ] ); // phpcs:ignore WordPress.WP.CronInterval.ChangeDetected -- intervals defined in add_schedules(), minimum 5 minutes by design
         add_action( self::HOOK_FETCH,      [ $this, 'run_fetch' ] );
         add_action( self::HOOK_DAILY,      [ $this, 'run_daily_summary' ] );
-        add_action( 'naws_settings_saved', [ $this, 'reschedule' ] );
+        add_action( self::HOOK_IMPORT_FILE, [ 'NAWS_Export', 'delete_leftover' ] );
+        add_action( self::HOOK_INDEX,      [ 'NAWS_Database', 'add_readings_index' ] );
+        // After the option is stored: base_interval() reads it from there.
+        add_action( 'update_option_naws_settings', [ $this, 'settings_updated' ], 10, 2 );
+        add_action( 'add_option_naws_settings', [ $this, 'settings_added' ], 10, 2 );
     }
 
     // ────────────────────────────────────────────────────────────────
@@ -181,8 +191,11 @@ class NAWS_Cron {
     /** How long an overdue nightly run is still waited for (seconds). */
     const DAILY_PENDING_GRACE = 3600;
 
+    /** How long before its time the nightly run is already waited for (seconds). */
+    const DAILY_PENDING_AHEAD = 120;
+
     /**
-     * Is the nightly run due but not run yet?
+     * Is the nightly run due, or about to be, but not run yet?
      *
      * The fetch (every 10 min, on xx:x1) and the nightly run (00:01) land in
      * the same WP-Cron pass every night. The fetch went first, found yesterday
@@ -190,11 +203,12 @@ class NAWS_Cron {
      * run fetched the same day again (found on dev 2026-12-10). While the
      * nightly run is due, the catch-up leaves the day to it. Overdue by more
      * than DAILY_PENDING_GRACE or not scheduled at all: the catch-up steps in.
+     * The minute from midnight to 00:01 counts too: the day is over by then.
      */
     public static function daily_run_pending( ?int $now = null ): bool {
         $now  = $now ?? time();
         $next = wp_next_scheduled( self::HOOK_DAILY );
-        return $next && $next <= $now && ( $now - $next ) < self::DAILY_PENDING_GRACE;
+        return $next && $next - $now <= self::DAILY_PENDING_AHEAD && ( $now - $next ) < self::DAILY_PENDING_GRACE;
     }
 
     /**
@@ -207,9 +221,54 @@ class NAWS_Cron {
      */
     public function reschedule( $just_synced = false ) {
         wp_clear_scheduled_hook( self::HOOK_FETCH );
-        // Reset polling state when settings change
         self::reset_polling_state();
         self::schedule( $just_synced === true ? time() + self::base_interval() : null );
+    }
+
+    /** First save: the option did not exist before. */
+    public function settings_added( $option, $value ): void {
+        $this->settings_updated( [], $value );
+    }
+
+    /**
+     * The settings were stored. Only two of them concern the schedule; a save
+     * that changes neither leaves timing and backoff alone.
+     */
+    public function settings_updated( $old, $new ): void {
+        $old = is_array( $old ) ? $old : [];
+        $new = is_array( $new ) ? $new : [];
+
+        // Other credentials may be the cure for the errors so far: end the
+        // backoff and try at once.
+        if ( self::credentials_changed( $old, $new ) ) {
+            $this->reschedule();
+            return;
+        }
+
+        $before = self::normalise_interval( $old['cron_interval'] ?? self::DEFAULT_INTERVAL );
+        $after  = self::normalise_interval( $new['cron_interval'] ?? self::DEFAULT_INTERVAL );
+        if ( $before !== $after ) {
+            // One new interval after the last fetch, not an extra one now.
+            $due = (int) self::get_polling_state()['last_attempt'] + $after * MINUTE_IN_SECONDS;
+            wp_clear_scheduled_hook( self::HOOK_FETCH );
+            self::reset_polling_state();
+            self::schedule( max( time(), $due ) );
+        }
+    }
+
+    /**
+     * Compared decrypted: every save encrypts with a new IV, so the stored
+     * strings differ even when the credentials are the same.
+     */
+    private static function credentials_changed( array $old, array $new ): bool {
+        foreach ( [ 'client_id', 'client_secret' ] as $key ) {
+            $a = $old[ $key ] ?? '';
+            $b = $new[ $key ] ?? '';
+            if ( $a !== $b && NAWS_Crypto::decrypt( $a ) !== NAWS_Crypto::decrypt( $b ) ) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Option: last time one of the plugin's cron hooks ran in a cron request. */
@@ -294,6 +353,13 @@ class NAWS_Cron {
         if ( class_exists( 'NAWS_Import_Job' ) ) {
             NAWS_Import_Job::deactivate();
         }
+        // Without the plugin nobody would delete a pending upload any more.
+        if ( class_exists( 'NAWS_Export' ) ) {
+            NAWS_Export::discard_upload();
+            NAWS_Export::delete_all_leftovers();
+        }
+        wp_unschedule_hook( self::HOOK_IMPORT_FILE );
+        wp_unschedule_hook( self::HOOK_INDEX );
     }
 
     // ────────────────────────────────────────────────────────────────
@@ -440,10 +506,42 @@ class NAWS_Cron {
     }
 
     /**
-     * Reset polling state to defaults.
+     * Forget the errors and end the backoff. When the last fetch and the last
+     * success were stays known: deleting the whole state made the dashboard
+     * say "No successful sync yet" after a successful manual sync.
      */
     public static function reset_polling_state() {
-        delete_option( self::OPT_POLLING_STATE );
+        $state = self::get_polling_state();
+        if ( ! $state['consecutive_errors'] && ! $state['current_interval'] ) {
+            return;
+        }
+        $state['consecutive_errors'] = 0;
+        $state['current_interval']   = 0;
+        update_option( self::OPT_POLLING_STATE, $state, false );
+    }
+
+    /**
+     * A sync ran outside the cron event (button, new connection): record how
+     * it went and set the next fetch one interval from now.
+     *
+     * A failed one leaves error count and backoff as they are; clearing them
+     * would turn the health display green over a broken connection.
+     */
+    public static function note_direct_sync( bool $ok ): void {
+        if ( $ok ) {
+            self::record_success();
+            update_option( 'naws_last_sync_time', time(), false );
+            self::instance()->reschedule( true );
+            return;
+        }
+        $state = self::get_polling_state();
+        $state['last_error']   = time();
+        $state['last_attempt'] = time();
+        update_option( self::OPT_POLLING_STATE, $state, false );
+
+        $minutes = self::effective_interval();
+        wp_clear_scheduled_hook( self::HOOK_FETCH );
+        wp_schedule_event( time() + $minutes * MINUTE_IN_SECONDS, 'naws_' . $minutes . '_minutes', self::HOOK_FETCH );
     }
 
     /** First hour (site-local) of the night window. */
@@ -573,30 +671,125 @@ class NAWS_Cron {
         }
 
         // ── Catchup: ensure yesterday's final summary exists ──────────────────
-        $last_run = get_option( 'naws_last_daily_summary', '' );
-        if ( $last_run !== $yesterday && ! self::daily_run_pending() ) {
-            try {
-                [ $day_start, $day_end ] = self::daily_window( $yesterday, naws_timezone() );
-                $jobs      = NAWS_Importer::build_job_list( $day_start, $day_end );
-                $ok        = 0;
-                foreach ( $jobs as $job ) {
-                    // Each module's window in the zone its values are dated in.
-                    [ $s, $e ] = self::daily_window( $yesterday, NAWS_Importer::bucket_zone( (string) $job['device_id'], (string) $job['module_type'] ) );
-                    $r = NAWS_Importer::fetch_chunk(
-                        $job['device_id'], $job['module_id'], $job['module_type'],
-                        $s, $e
-                    );
-                    if ( ! is_wp_error( $r ) ) $ok++;
-                }
-                update_option( 'naws_last_daily_summary', $yesterday, false );
+        // Not right after a failed sync: it would fail as well and use up a retry.
+        if ( ! is_wp_error( $result ) && self::catchup_due( $yesterday ) ) {
+            $run = self::fetch_daily( $yesterday );
+            if ( $run['done'] ) {
                 $this->log( 'daily', sprintf(
                     'Catchup daily summary for %s – %d module(s) fetched from API.',
-                    $yesterday, $ok
+                    $yesterday, $run['ok']
                 ) );
-            } catch ( \Throwable $e ) {
-                $this->log( 'error', 'Catchup summary (' . $yesterday . ') failed: ' . $e->getMessage() );
+            } else {
+                $this->log( 'error', 'Catchup summary (' . $yesterday . ') failed: ' . implode( '; ', $run['errors'] ) );
             }
         }
+    }
+
+    // ────────────────────────────────────────────────────────────────
+    // Daily summary: fetching and bounded retries
+    // ────────────────────────────────────────────────────────────────
+
+    /** Option: attempts at the current day's summary: date, attempts, next (timestamp). */
+    const OPT_DAILY_RETRY = 'naws_daily_retry';
+
+    /**
+     * Seconds to wait after the 1st, 2nd, ... attempt at a day that brought
+     * nothing. After the last one the day is left to the next nightly run,
+     * which fetches two days anyway (see daily_window()).
+     */
+    const DAILY_RETRY_WAITS = [ 1800, 3600, 10800, 21600 ];
+
+    /**
+     * May the day be tried (again) now? Pure.
+     *
+     * @param array $state Content of OPT_DAILY_RETRY.
+     */
+    public static function daily_retry_due( array $state, string $day, int $now ): bool {
+        if ( ( $state['date'] ?? '' ) !== $day ) {
+            return true;
+        }
+        return (int) ( $state['attempts'] ?? 0 ) <= count( self::DAILY_RETRY_WAITS )
+            && $now >= (int) ( $state['next'] ?? 0 );
+    }
+
+    /** Is yesterday still open, and is this a good moment to fetch it? */
+    private static function catchup_due( string $yesterday ): bool {
+        if ( get_option( 'naws_last_daily_summary', '' ) === $yesterday || self::daily_run_pending() ) {
+            return false;
+        }
+        $state = get_option( self::OPT_DAILY_RETRY, [] );
+        // Same limit as the history import: the day can wait, the hourly
+        // quota is shared with every other app of the account.
+        return self::daily_retry_due( is_array( $state ) ? $state : [], $yesterday, time() )
+            && NAWS_Call_Counter::count() < NAWS_Import_Job::CALL_LIMIT;
+    }
+
+    /**
+     * Fetch the daily values of all modules and mark the day as done.
+     *
+     * One module that answered is enough: the others get their values with the
+     * next nightly run, and a module that always fails must not keep the day
+     * open for ever. If all of them failed the day stays open for the catch-up.
+     *
+     * @return array { ok: int, errors: string[], done: bool }
+     */
+    private static function fetch_daily( string $yesterday ): array {
+        $ok     = 0;
+        $errors = [];
+        $state  = get_option( self::OPT_DAILY_RETRY, [] );
+        $state  = is_array( $state ) ? $state : [];
+
+        try {
+            [ $day_start, $day_end ] = self::daily_window( $yesterday, naws_timezone() );
+            $jobs = NAWS_Importer::build_job_list( $day_start, $day_end );
+
+            if ( $jobs ) {
+                // Counted before the first request, so a run that PHP kills
+                // half way is not repeated on every fetch.
+                $attempts = ( $state['date'] ?? '' ) === $yesterday ? (int) ( $state['attempts'] ?? 0 ) + 1 : 1;
+                $state    = [
+                    'date'     => $yesterday,
+                    'attempts' => $attempts,
+                    'next'     => time() + ( self::DAILY_RETRY_WAITS[ $attempts - 1 ] ?? 0 ),
+                ];
+                update_option( self::OPT_DAILY_RETRY, $state, false );
+            }
+
+            foreach ( $jobs as $job ) {
+                // Each module's window in the zone its values are dated in.
+                [ $s, $e ] = self::daily_window( $yesterday, NAWS_Importer::bucket_zone( (string) $job['device_id'], (string) $job['module_type'] ) );
+                $result = NAWS_Importer::fetch_chunk( $job['device_id'], $job['module_id'], $job['module_type'], $s, $e );
+
+                if ( ! is_wp_error( $result ) ) {
+                    $ok++;
+                    continue;
+                }
+                $errors[] = $job['module_name'] . ': ' . $result->get_error_message();
+                if ( self::affects_all_modules( $result ) ) {
+                    break;
+                }
+            }
+        } catch ( \Throwable $e ) {
+            $errors[] = $e->getMessage();
+        }
+
+        $done = $ok > 0 || ! $errors;
+        if ( $done ) {
+            update_option( 'naws_last_daily_summary', $yesterday, false );
+            if ( $state ) {
+                delete_option( self::OPT_DAILY_RETRY );
+            }
+        }
+        return [ 'ok' => $ok, 'errors' => $errors, 'done' => $done ];
+    }
+
+    /** Quota used up or connection refused: every further request would fail too. */
+    private static function affects_all_modules( WP_Error $error ): bool {
+        $data = $error->get_error_data();
+        $http = is_array( $data ) ? (int) ( $data['http'] ?? 0 ) : 0;
+        $code = is_array( $data ) && isset( $data['netatmo'] ) ? (int) $data['netatmo'] : null;
+        return NAWS_API::is_rate_limited( $http, $code )
+            || in_array( $error->get_error_code(), NAWS_Import_Job::AUTH_CODES, true );
     }
 
     // ────────────────────────────────────────────────────────────────
@@ -607,31 +800,7 @@ class NAWS_Cron {
         self::record_tick();
         $yesterday = self::local_yesterday( time(), naws_timezone() );
 
-        [ $day_start, $day_end ] = self::daily_window( $yesterday, naws_timezone() );
-
-        $jobs    = NAWS_Importer::build_job_list( $day_start, $day_end );
-        $ok      = 0;
-        $errors  = [];
-
-        foreach ( $jobs as $job ) {
-            // Each module's window in the zone its values are dated in.
-            [ $s, $e ] = self::daily_window( $yesterday, NAWS_Importer::bucket_zone( (string) $job['device_id'], (string) $job['module_type'] ) );
-            $result = NAWS_Importer::fetch_chunk(
-                $job['device_id'],
-                $job['module_id'],
-                $job['module_type'],
-                $s,
-                $e
-            );
-
-            if ( is_wp_error( $result ) ) {
-                $errors[] = $job['module_name'] . ': ' . $result->get_error_message();
-            } else {
-                $ok++;
-            }
-        }
-
-        update_option( 'naws_last_daily_summary', $yesterday, false );
+        [ 'ok' => $ok, 'errors' => $errors ] = self::fetch_daily( $yesterday );
 
         // Retention of raw readings: once a night, after the summary, and
         // before the caches go so no query keeps rows that are gone.

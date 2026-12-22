@@ -27,9 +27,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 // Dates are anchored on noon: WordPress runs PHP in UTC, so a bare date is
 // midnight UTC and wp_date() would show the day before on a site with a
-// negative UTC offset (same pattern as templates/records.php).
+// negative UTC offset. A day is formatted in UTC, or noon would already be the
+// next one east of UTC+12 (same pattern as templates/records.php).
 $naws_mr_month = static fn( string $month_ym, string $fmt ): string => wp_date( $fmt, strtotime( $month_ym . '-15 12:00:00' ) );
-$naws_mr_day   = static fn( string $ymd ): string => wp_date( naws_label( 'mr_date_format' ), strtotime( $ymd . ' 12:00:00' ) );
+$naws_mr_day   = static fn( string $ymd ): string => wp_date( naws_label( 'mr_date_format' ), strtotime( $ymd . ' 12:00:00 UTC' ), new DateTimeZone( 'UTC' ) );
 
 $naws_mr_name       = $naws_mr_month( $ym, 'F' );
 $naws_mr_name_year  = $naws_mr_month( $ym, 'F Y' );

@@ -404,7 +404,12 @@ final class NAWS_Sparkline {
             foreach ( $rows as $r ) {
                 $out[] = [ (int) $r['recorded_at'], (float) $r['value'] ];
             }
-            return [ 'from' => $from, 'to' => $to, 'rows' => $out ];
+            $f = [ 'from' => $from, 'to' => $to, 'rows' => $out ];
+            // A module that fell silent leaves its curve, but no current value.
+            if ( $out && ! NAWS_Weather_State::is_fresh( $out[ count( $out ) - 1 ][0] ) ) {
+                $f['stale'] = true;
+            }
+            return $f;
         }
 
         $today = new DateTimeImmutable( wp_date( 'Y-m-d', $now ), wp_timezone() );
@@ -563,10 +568,14 @@ final class NAWS_Sparkline {
             $tips[] = $a['band'] ? $tip . ' · ' . self::number( $base, $p[2] ) . '–' . $with( $p[3] ) : $tip;
         }
 
+        // The last point of a curve that has gone quiet is history, not "now".
+        $stale  = ! empty( $f['stale'] );
+        $latest = $stale ? '–' : $with( $last );
+
         if ( $a['band'] ) {
             $aria = sprintf( naws_label( 'sl_aria_band' ), $name, $period, $with( $mean_lo ), $with( $mean_hi ), $with( $lo ), $with( $hi ) );
         } else {
-            $aria = sprintf( naws_label( 'sl_aria_line' ), $name, $period, $with( $lo ), $with( $hi ), $with( $last ) );
+            $aria = sprintf( naws_label( 'sl_aria_line' ), $name, $period, $with( $lo ), $with( $hi ), $latest );
         }
 
         return [
@@ -575,7 +584,8 @@ final class NAWS_Sparkline {
             'band'    => (bool) $a['band'],
             'tips'    => $tips,
             'aria'    => $aria,
-            'value'   => $with( $last ),
+            'value'   => $latest,
+            'stale'   => $stale,
             'last'    => $last,
             'last_ts' => $last_ts,
             'lo'      => $lo,
@@ -874,10 +884,12 @@ final class NAWS_Sparkline {
             return [ 'name' => $name, 'value' => self::number( $a['base'], (float) $d['total'] ), 'unit' => $unit, 'sub' => $sub ];
         }
 
+        $stale = ! empty( $d['stale'] );
+
         return [
             'name'  => $name,
-            'value' => self::number( $a['base'], (float) $d['last'] ),
-            'unit'  => $d['unit'],
+            'value' => $stale ? '–' : self::number( $a['base'], (float) $d['last'] ),
+            'unit'  => $stale ? '' : $d['unit'],
             'sub'   => sprintf( naws_label( 'sl_tile_range' ), self::number( $a['base'], (float) $d['lo'] ), self::number( $a['base'], (float) $d['hi'] ) . ' ' . $d['unit'] ),
         ];
     }

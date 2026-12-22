@@ -255,7 +255,9 @@ function buildLegend(chartId, containerId){
   YEARS.forEach(function(yr){
     if(!cfg.yearData[yr]) return; // no data for this year
     var c = yearColor(yr);
-    var pill = document.createElement('span');
+    var pill = document.createElement('button');
+    pill.type = 'button';
+    pill.setAttribute('aria-pressed', cfg.hiddenYears.has(yr) ? 'false' : 'true');
     pill.className = 'naws-leg-pill' + (cfg.hiddenYears.has(yr)?' hidden':'');
     pill.dataset.year = yr;
     pill.dataset.chart = chartId;
@@ -313,19 +315,31 @@ function toggleYear(chartId, year){
     modalChart.update();
   }
 
+  // The rebuild below throws the pressed button away; without this a
+  // keyboard user would be dropped out of the legend after every toggle.
+  var active = document.activeElement;
+  var focusIn = active && active.dataset && active.dataset.chart === chartId ? active.parentNode.id : '';
+
   // Rebuild BOTH legends, no matter which one was clicked. Rebuilding only the
   // clicked container left the other one showing a stale active/inactive state
   // (e.g. year hidden from the modal, card pill still looked enabled).
   buildLegend(chartId, WID+'-leg-'+chartId);
   buildLegend(chartId, WID+'-modal-leg-'+chartId);
+  if(focusIn){
+    var again = document.getElementById(focusIn).querySelector('[data-year="'+year+'"]');
+    if(again) again.focus({preventScroll:true});
+  }
 }
 
 /* ── MODAL ───────────────────────────────── */
+var root = document.getElementById(WID);
 var modal = document.getElementById(WID+'-modal');
+var modalBox = modal.querySelector('.naws-hist-modal-box');
 var currentModalChart = null;
+var returnFocus = null;
 
 function openModal(chartId){
-  if(!modal||!CHARTS[chartId]) return;
+  if(!modal||!CHARTS[chartId]||CHARTS[chartId].failed) return;
   currentModalChart = chartId;
   var cfg = CHARTS[chartId];
 
@@ -341,7 +355,13 @@ function openModal(chartId){
   modal.style.display = 'flex';
   document.body.style.overflow = 'hidden';
 
-  setTimeout(function(){ renderChart(chartId, true); }, 30);
+  // The window itself takes the focus, not a button in it: nothing lights
+  // up for a mouse user, and the next Tab reaches the close button.
+  returnFocus = document.activeElement;
+  modalBox.setAttribute('tabindex', '-1'); // pages cached with the old markup
+  modalBox.focus({preventScroll:true});
+
+  setTimeout(function(){ if(currentModalChart===chartId) renderChart(chartId, true); }, 30);
 }
 function closeModal(){
   if(!modal) return;
@@ -349,14 +369,36 @@ function closeModal(){
   document.body.style.overflow = '';
   if(modalChart){ modalChart.destroy(); modalChart=null; }
   currentModalChart = null;
+  // A click on the card itself leaves the focus on <body>: nothing to restore.
+  if(returnFocus && returnFocus !== document.body && returnFocus.focus) returnFocus.focus({preventScroll:true});
+  returnFocus = null;
+}
+
+/* Tab stays inside the open window. */
+function trapTab(e){
+  var list = modalBox.querySelectorAll('button, [href], input, select, textarea');
+  if(!list.length) return;
+  var first = list[0], last = list[list.length-1], at = document.activeElement;
+  var outside = !modalBox.contains(at);
+  if(e.shiftKey ? (outside || at===first || at===modalBox) : (outside || at===last)){
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  }
 }
 
 modal.querySelector('.naws-hist-modal-bg').addEventListener('click', closeModal);
 modal.querySelector('.naws-hist-modal-close').addEventListener('click', closeModal);
-document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); });
+// On document, because the focus may have left the window; but only while
+// this instance's window is open.
+document.addEventListener('keydown',function(e){
+  if(currentModalChart===null) return;
+  if(e.key==='Escape') closeModal();
+  else if(e.key==='Tab') trapTab(e);
+});
 
-// Expand buttons + card click
-document.addEventListener('click', function(e){
+// Expand buttons + card click. On this widget's own element: on document,
+// every [naws_history] of the page answered and opened a window of its own.
+root.addEventListener('click', function(e){
   var btn = e.target.closest('.naws-hc-expand');
   if(btn){ openModal(btn.dataset.target); return; }
   var wrap = e.target.closest('.naws-hc-wrap');
@@ -380,7 +422,7 @@ var CHART_DEFS = ALL_CHART_DEFS.filter(function(def){
 CHART_DEFS.forEach(function(def){
   CHARTS[def.id] = {
     title:def.title, type:def.type, unit:def.unit,
-    fields:def.fields, yearData:{}, hiddenYears:new Set(), chartObj:null,
+    fields:def.fields, yearData:{}, hiddenYears:new Set(), chartObj:null, failed:0,
   };
 });
 
@@ -400,6 +442,7 @@ function checkDone(){
     loadEl.style.display = 'none';
     chartsEl.style.display = '';
     CHART_DEFS.forEach(function(def){
+      if(CHARTS[def.id].failed){ showLoadFailed(def.id); return; }
       // Each chart draws itself in when the visitor gets to it, not while
       // it is still below the fold (frontend.js, NAWS_whenInView).
       window.NAWS_holdChartSpace(document.getElementById(WID+'-'+def.id));
@@ -412,7 +455,32 @@ function checkDone(){
   }
 }
 
-CHART_DEFS.forEach(function(def){
+/* The sentence frontend.js shows for a failed request, in place of the chart. */
+function showLoadFailed(chartId){
+  var canvas = document.getElementById(WID+'-'+chartId);
+  var text = (window.nawsFrontend && window.nawsFrontend.i18n && window.nawsFrontend.i18n.js_load_failed)
+          || 'Could not load data (HTTP %s)';
+  var msg = document.createElement('div');
+  msg.className = 'naws-no-data-msg naws-error-msg';
+  msg.textContent = text.replace('%s', CHARTS[chartId].failed.status);
+  canvas.style.display = 'none';
+  canvas.parentNode.appendChild(msg);
+}
+
+/* A page from a cache, or one left open for a day, carries an expired nonce.
+   One new one is fetched for all charts together. NAWS_refreshNonce comes from
+   frontend.js; a cached older copy of that file does not have it. */
+var noncePromise = null;
+function freshNonce(){
+  if(!noncePromise){
+    noncePromise = new Promise(function(resolve){
+      resolve(typeof window.NAWS_refreshNonce === 'function' ? window.NAWS_refreshNonce(AJAX) : null);
+    }).catch(function(){ return null; });
+  }
+  return noncePromise;
+}
+
+function loadChart(def, retried){
   var body = 'nonce='+encodeURIComponent(NONCE)
     +'&action=naws_get_history_data'
     +'&year_from='+YEARS[0]
@@ -424,10 +492,22 @@ CHART_DEFS.forEach(function(def){
   var xhr=new XMLHttpRequest();
   xhr.open('POST',AJAX);
   xhr.setRequestHeader('Content-Type','application/x-www-form-urlencoded');
+  function fail(){ CHARTS[def.id].failed = {status:xhr.status}; checkDone(); }
   xhr.onload=function(){
+    // check_ajax_referer() answers a stale nonce with 403 and "-1".
+    if(xhr.status===403 || xhr.responseText==='-1'){
+      if(retried){ fail(); return; }
+      freshNonce().then(function(n){
+        if(!n){ fail(); return; }
+        NONCE = n;
+        loadChart(def, true);
+      });
+      return;
+    }
     try{
       var r=JSON.parse(xhr.responseText);
-      if(r&&r.success&&r.data&&r.data.series&&r.data.series.length){
+      if(!r||!r.success){ console.warn('naws history error', def.id, r&&r.data); fail(); return; }
+      if(r.data&&r.data.series&&r.data.series.length){
         // series = [{year, field, data:[{x:'Jan',y:val},...]}]
         r.data.series.forEach(function(s){
           var yr = s.year;
@@ -444,12 +524,13 @@ CHART_DEFS.forEach(function(def){
       } else {
         console.warn('naws history NO DATA', def.id, r&&r.data||'no data');
       }
-    }catch(e){ console.warn('naws history error',e,xhr.responseText.substr(0,300)); }
+    }catch(e){ console.warn('naws history error',e,xhr.responseText.substr(0,300)); fail(); return; }
     checkDone();
   };
-  xhr.onerror=function(){ checkDone(); };
+  xhr.onerror=fail;
   xhr.send(body);
-});
+}
+CHART_DEFS.forEach(function(def){ loadChart(def, false); });
 
 /* ── RESPONSIVE: update chart fonts on resize ── */
 var _nawsHistResizeTimer;

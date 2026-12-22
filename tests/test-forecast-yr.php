@@ -17,6 +17,7 @@
 define( 'ABSPATH', __DIR__ );
 define( 'NAWS_VERSION', 'test' );
 function get_option( $k, $d = false ) { return $d; }
+function wp_timezone() { return new DateTimeZone( 'UTC' ); }
 require_once __DIR__ . '/i18n-stubs.php';
 require_once dirname( __DIR__ ) . '/includes/class-naws-forecast.php';
 

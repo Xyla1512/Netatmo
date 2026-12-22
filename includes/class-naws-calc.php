@@ -170,7 +170,8 @@ class NAWS_Calc {
         if ( $module_id === null ) {
             return null;
         }
-        foreach ( NAWS_Database::get_latest_readings( $module_id ) as $row ) {
+        // A reading past its age limit must not be printed as the current one.
+        foreach ( NAWS_Weather_State::fresh_readings( NAWS_Database::get_latest_readings( $module_id ) ) as $row ) {
             if ( $row['parameter'] === $param ) {
                 return floatval( $row['value'] );
             }
@@ -453,7 +454,7 @@ class NAWS_Calc {
                 }
                 // date_sun_info() is used directly here because sun_times()
                 // hands back formatted strings, which cannot be subtracted.
-                $info = date_sun_info( time(), $coords['lat'], $coords['lng'] );
+                $info = NAWS_Astro::sun_info_today( $coords['lat'], $coords['lng'] );
 
                 // Polar day and polar night come back as bool true/false
                 // rather than a timestamp. Neither has a length to report.
@@ -539,10 +540,18 @@ class NAWS_Calc {
             return null;
         }
 
-        return NAWS_Climate::spi(
-            NAWS_Climate::monthly_sums( $rows, 'rain_sum' ),
-            self::window_months( $atts )
-        );
+        $sums = NAWS_Climate::monthly_sums( $rows, 'rain_sum' );
+
+        // With the gauge offline the newest complete month ages, and its index
+        // must not pass for the current one. Counted from yesterday: on the
+        // 1st the last day of the month may not be summarised yet.
+        $oldest = ( new DateTimeImmutable( wp_date( 'Y-m-d' ), new DateTimeZone( 'UTC' ) ) )
+            ->modify( '-1 day' )->modify( 'first day of previous month' )->format( 'Y-m' );
+        if ( ! $sums || max( array_keys( $sums ) ) < $oldest ) {
+            return null;
+        }
+
+        return NAWS_Climate::spi( $sums, self::window_months( $atts ) );
     }
 
     /**
@@ -679,7 +688,9 @@ class NAWS_Calc {
                 // so in words rather than showing an empty field.
                 return $date === null
                     ? __( 'not yet reached', 'xtx-integration-for-netatmo' )
-                    : wp_date( get_option( 'date_format', 'd.m.Y' ), strtotime( $date . ' 12:00:00' ) );
+                    // A calendar date, so formatted in UTC: in the site's zone
+                    // noon UTC is already the next day east of UTC+12.
+                    : wp_date( get_option( 'date_format', 'd.m.Y' ), strtotime( $date . ' 12:00:00 UTC' ), new DateTimeZone( 'UTC' ) );
         }
 
         return null;

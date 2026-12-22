@@ -173,15 +173,20 @@ class NAWS_Crypto {
      * @param string $option_name  The option key.
      * @param string $plaintext    The value to store.
      * @param bool   $autoload     WordPress autoload flag.
-     * @return bool  False when the value could not be encrypted; nothing is
-     *               written in that case and whatever is stored stays.
+     * @return bool  False when the value could not be encrypted or not be
+     *               written; whatever is stored stays in both cases.
      */
     public static function save_option( string $option_name, string $plaintext, bool $autoload = true ): bool {
         $encrypted = self::encrypt( $plaintext );
         if ( $encrypted === null ) {
             return false;
         }
-        update_option( $option_name, $encrypted, $autoload );
+        // update_option() also returns false for an unchanged value. That can
+        // only be the empty one: every ciphertext has its own random IV.
+        if ( ! update_option( $option_name, $encrypted, $autoload )
+            && ( $encrypted !== '' || \get_option( $option_name, null ) !== '' ) ) {
+            return false;
+        }
 
         // The fingerprint belongs to what is stored, not to what was merely
         // computed: it is written here, after the value reached the database.
@@ -331,6 +336,14 @@ class NAWS_Crypto {
                     \update_option( 'naws_rest_api', $rest_cfg );
                 }
             }
+        }
+
+        // 4. Up to 2.3.1 the OAuth debug record held the whole token response,
+        // so a failed write left both tokens there in plaintext. Newer records
+        // have no 'body' and stay.
+        $debug = \get_option( 'naws_oauth_debug', null );
+        if ( is_array( $debug ) && array_key_exists( 'body', $debug ) ) {
+            \delete_option( 'naws_oauth_debug' );
         }
 
         // Existing installations carry ciphertext but no fingerprint yet.

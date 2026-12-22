@@ -56,6 +56,15 @@ class NAWS_Weather_State {
     const CLOUD_FAIR   = 37.5;
     const CLOUD_PARTLY = 75.0;
 
+    /**
+     * The gauge reports every five minutes, and a stored 'Rain' value is the
+     * rain of one report. rain_heavy is a rate in mm/h.
+     */
+    const RAIN_REPORTS_PER_HOUR = 12;
+
+    /** A reading stays current at least this long (seconds). */
+    const MIN_READING_AGE = 7200;
+
     /** WMO codes grouped by what they mean for the icon. */
     const WMO_SNOW       = [ 71, 73, 75, 77, 85, 86 ];
     const WMO_RAIN       = [ 51, 53, 55, 56, 57, 61, 63, 80, 81 ];
@@ -84,13 +93,15 @@ class NAWS_Weather_State {
 
         $station = self::read_station();
 
+        // A last-known is_day is hours old and may be from before sunset.
         $is_day = $conditions['is_day'] ?? null;
-        if ( $is_day === null ) {
+        if ( $is_day === null || ! empty( $conditions['stale'] ) ) {
             $is_day = self::is_daytime();
         }
 
         return self::decide( [
-            'rain'       => $station['rain'],
+            // The amount of five minutes as a rate, to match the threshold.
+            'rain'       => $station['rain'] === null ? null : $station['rain'] * self::RAIN_REPORTS_PER_HOUR,
             'wind'       => $station['wind'],
             'temp'       => $station['temp'],
             'humidity'   => $station['humidity'],
@@ -141,6 +152,42 @@ class NAWS_Weather_State {
         return $newest;
     }
 
+    /**
+     * Drop readings too old to be called current.
+     *
+     * The latest stored value of a module with an empty battery stays the
+     * latest forever. The limit follows the fetch interval, so that a site
+     * fetching every two hours does not lose its values between two runs.
+     */
+    public static function fresh_readings( array $readings ): array {
+        return array_values( array_filter( $readings, static function ( $r ) {
+            return self::is_fresh( (int) ( $r['recorded_at'] ?? 0 ) );
+        } ) );
+    }
+
+    /** May a reading taken at $ts still be presented as the current one? */
+    public static function is_fresh( int $ts ): bool {
+        $opts     = get_option( 'naws_settings', [] );
+        $interval = max( 5, min( 120, (int) ( $opts['cron_interval'] ?? 10 ) ) );
+
+        return $ts >= time() - max( self::MIN_READING_AGE, 3 * 60 * $interval );
+    }
+
+    /**
+     * The widget footer's measurement time, '' without one. A reading from
+     * another day gets its date: the time alone would read as today's.
+     */
+    public static function footer_time( ?int $ts ): string {
+        if ( empty( $ts ) ) {
+            return '';
+        }
+        $format = get_option( 'time_format', 'H:i' );
+        if ( wp_date( 'Y-m-d', $ts ) !== wp_date( 'Y-m-d' ) ) {
+            $format = get_option( 'date_format', 'd.m.Y' ) . ' ' . $format;
+        }
+        return wp_date( $format, $ts );
+    }
+
     public static function read_station(): array {
         $out = [ 'rain' => null, 'wind' => null, 'wind_avg' => null, 'temp' => null, 'humidity' => null, 'ts' => null ];
 
@@ -165,7 +212,7 @@ class NAWS_Weather_State {
 
         $outdoor = $by_type['NAModule1'][0] ?? null;
         if ( $outdoor ) {
-            $readings = NAWS_Database::get_latest_readings( $outdoor );
+            $readings = self::fresh_readings( NAWS_Database::get_latest_readings( $outdoor ) );
             $seen     = array_merge( $seen, $readings );
             foreach ( $readings as $r ) {
                 if ( $r['parameter'] === 'Temperature' ) $out['temp']     = (float) $r['value'];
@@ -175,7 +222,7 @@ class NAWS_Weather_State {
 
         $rain_mod = $by_type['NAModule3'][0] ?? null;
         if ( $rain_mod ) {
-            $readings = NAWS_Database::get_latest_readings( $rain_mod );
+            $readings = self::fresh_readings( NAWS_Database::get_latest_readings( $rain_mod ) );
             $seen     = array_merge( $seen, $readings );
             foreach ( $readings as $r ) {
                 if ( $r['parameter'] === 'Rain' ) $out['rain'] = (float) $r['value'];
@@ -184,7 +231,7 @@ class NAWS_Weather_State {
 
         $wind_mod = $by_type['NAModule2'][0] ?? null;
         if ( $wind_mod ) {
-            $readings = NAWS_Database::get_latest_readings( $wind_mod );
+            $readings = self::fresh_readings( NAWS_Database::get_latest_readings( $wind_mod ) );
             $seen     = array_merge( $seen, $readings );
             foreach ( $readings as $r ) {
                 // 'wind' drives the storm rule and prefers the gust peak:
@@ -211,7 +258,7 @@ class NAWS_Weather_State {
      * function sun_times() builds on. Without coordinates (station never
      * synced) daytime is assumed: a sun icon is the less wrong guess.
      */
-    private static function is_daytime(): bool {
+    private static function is_daytime( ?int $now = null ): bool {
         if ( ! class_exists( 'NAWS_Astro' ) ) {
             return true;
         }
@@ -220,15 +267,23 @@ class NAWS_Weather_State {
             return true;
         }
 
-        $now  = time();
-        $info = date_sun_info( $now, $coords['lat'], $coords['lng'] );
+        $now = $now ?? time();
 
-        // Polar day/night: sunrise and sunset are booleans, not timestamps.
-        if ( ! is_int( $info['sunrise'] ) || ! is_int( $info['sunset'] ) ) {
-            return (bool) ( $info['sunrise'] ?? true );
+        // date_sun_info() answers for the UTC day of the timestamp. East or
+        // west of Greenwich the daylight that covers "now" can belong to the
+        // day before or after, so all three are asked.
+        foreach ( [ -86400, 0, 86400 ] as $offset ) {
+            $info = date_sun_info( $now + $offset, $coords['lat'], $coords['lng'] );
+            if ( is_int( $info['sunrise'] ) && is_int( $info['sunset'] )
+                && $now >= $info['sunrise'] && $now < $info['sunset'] ) {
+                return true;
+            }
         }
 
-        return $now >= $info['sunrise'] && $now < $info['sunset'];
+        // Polar day/night: sunrise and sunset are booleans, true when the sun
+        // stays up and false when it stays down.
+        $info = date_sun_info( $now, $coords['lat'], $coords['lng'] );
+        return true === $info['sunrise'];
     }
 
     /** Merge configured thresholds over the defaults, clamped. */

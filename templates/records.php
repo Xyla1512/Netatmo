@@ -65,10 +65,9 @@ $naws_rec_parts = static function ( array $entry, array $result ): array {
     return NAWS_Records::display_value( (string) $entry['param'], (float) $result['value'], (int) $entry['decimals'] );
 };
 
-// Anchored on noon: WordPress runs PHP in UTC, so strtotime('Y-m-d') is
-// midnight UTC and wp_date() would render the previous day on any site
-// with a negative UTC offset (same pattern as NAWS_Calc::raw_sum()).
-$naws_rec_day = static fn( string $ymd ): string => wp_date( $date_fmt, strtotime( $ymd . ' 12:00:00' ) );
+// A record day is a calendar date: noon UTC, formatted in UTC. In the site's
+// zone it would show the next day east of UTC+12 (as in NAWS_Calc::raw_sum()).
+$naws_rec_day = static fn( string $ymd ): string => wp_date( $date_fmt, strtotime( $ymd . ' 12:00:00 UTC' ), new DateTimeZone( 'UTC' ) );
 
 /** When it happened: a day, a month, or a span. */
 $naws_rec_when = static function ( array $entry, array $result ) use ( $date_fmt, $naws_rec_day ): string {

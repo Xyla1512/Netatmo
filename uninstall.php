@@ -35,8 +35,10 @@ foreach ( [ 'brightsky', 'dwd', 'rainviewer', 'osm' ] as $naws_source ) {
 }
 wp_unschedule_hook( 'naws_radar_refresh' );
 
-// Bookkeeping of the Netatmo request counter: worthless without the plugin.
+// Bookkeeping of the Netatmo request counter and the token renewal lock:
+// worthless without the plugin.
 delete_option( 'naws_api_calls' );
+delete_option( 'naws_token_lock' );
 
 // Background history import: the job, its lock and the cron heartbeat.
 delete_option( 'naws_import_job' );
@@ -44,3 +46,18 @@ delete_option( 'naws_station_timezones' );
 delete_option( 'naws_import_lock' );
 delete_option( 'naws_last_cron_tick' );
 wp_unschedule_hook( 'naws_import_step' );
+
+// Retry bookkeeping of the daily summary, and the clean-up of import uploads.
+// Uploads are deleted on deactivation; this is for a silent one, which skips
+// that hook. Only files with our own random name.
+delete_option( 'naws_daily_retry' );
+foreach ( (array) _get_cron_array() as $naws_hooks ) {
+    foreach ( (array) ( $naws_hooks['naws_delete_import_file'] ?? [] ) as $naws_event ) {
+        $naws_file = $naws_event['args'][0] ?? '';
+        if ( is_string( $naws_file ) && preg_match( '/^naws-import-[a-f0-9]{32}\.json$/', wp_basename( $naws_file ) ) && file_exists( $naws_file ) ) {
+            wp_delete_file( $naws_file );
+        }
+    }
+}
+wp_unschedule_hook( 'naws_delete_import_file' );
+wp_unschedule_hook( 'naws_add_index' );

@@ -294,6 +294,8 @@ $base_url   = rest_url( 'naws/v1' );
 <span class="c">// Raw values in metric units (no conversion)</span>
 <span class="k">GET</span> /readings?parameter=Temperature&amp;convert=false</div>
 
+<p class="naws-hint"><?php esc_html_e( 'If more readings match than limit allows, truncated is true. Without from you get the newest ones; with from you get the oldest ones, so you can continue with a later from. Both are sorted oldest first.', 'xtx-integration-for-netatmo' ); ?></p>
+
 <h3><?php esc_html_e( 'Grouped response', 'xtx-integration-for-netatmo' ); ?></h3>
 <p class="naws-hint"><?php esc_html_e( 'When grouping is active, each entry additionally contains min_value, max_value and data_points.', 'xtx-integration-for-netatmo' ); ?></p>
 <div class="naws-code-block">{
@@ -301,6 +303,7 @@ $base_url   = rest_url( 'naws/v1' );
   "<span class="s">from</span>": "<span class="n">2025-03-01T00:00:00+00:00</span>",
   "<span class="s">to</span>":   "<span class="n">2025-03-08T00:00:00+00:00</span>",
   "<span class="s">group_by</span>": "<span class="n">hour</span>",
+  "<span class="s">truncated</span>": <span class="n">false</span>,
   "<span class="s">readings</span>": [
     {
       "<span class="s">module_id</span>":       "<span class="n">02:00:00:xx:xx:xx</span>",
@@ -347,6 +350,8 @@ $base_url   = rest_url( 'naws/v1' );
 <span class="naws-param-tag naws-field-tag">gust_max</span>
 </p>
 
+<p class="naws-hint"><?php esc_html_e( 'Each row names its module in module_ref, module_name, display_name and module_type. The base station row also holds the outdoor, rain and wind values; every additional indoor module has rows of its own.', 'xtx-integration-for-netatmo' ); ?></p>
+
 <h3><?php esc_html_e( 'Example: monthly data for 2025', 'xtx-integration-for-netatmo' ); ?></h3>
 <div class="naws-code-block"><span class="k">GET</span> /daily?from=2025-01-01&amp;to=2025-12-31&amp;fields=temp_avg,rain_sum&amp;group_by=month</div>
 <div class="naws-code-block">{
@@ -356,9 +361,9 @@ $base_url   = rest_url( 'naws/v1' );
   "<span class="s">group_by</span>": "<span class="n">month</span>",
   "<span class="s">units</span>": { "<span class="s">temp_avg</span>": "<span class="n">°C</span>", "<span class="s">rain_sum</span>": "<span class="n">mm</span>" },
   "<span class="s">data</span>": [
-    { "<span class="s">date</span>": "<span class="n">2025-01-01</span>", "<span class="s">temp_avg</span>": <span class="n">1.8</span>, "<span class="s">rain_sum</span>": <span class="n">48.2</span> },
-    { "<span class="s">date</span>": "<span class="n">2025-02-01</span>", "<span class="s">temp_avg</span>": <span class="n">3.5</span>, "<span class="s">rain_sum</span>": <span class="n">35.1</span> },
-    { "<span class="s">date</span>": "<span class="n">2025-03-01</span>", "<span class="s">temp_avg</span>": <span class="n">8.2</span>, "<span class="s">rain_sum</span>": <span class="n">22.6</span> }
+    { "<span class="s">date</span>": "<span class="n">2025-01-01</span>", "<span class="s">module_ref</span>": "<span class="n">indoor</span>", "<span class="s">module_name</span>": "<span class="n">Indoor</span>", "<span class="s">display_name</span>": "<span class="n">Living room</span>", "<span class="s">module_type</span>": "<span class="n">NAMain</span>", "<span class="s">temp_avg</span>": <span class="n">1.8</span>, "<span class="s">rain_sum</span>": <span class="n">48.2</span> },
+    { "<span class="s">date</span>": "<span class="n">2025-02-01</span>", "<span class="s">module_ref</span>": "<span class="n">indoor</span>", "<span class="s">module_name</span>": "<span class="n">Indoor</span>", "<span class="s">display_name</span>": "<span class="n">Living room</span>", "<span class="s">module_type</span>": "<span class="n">NAMain</span>", "<span class="s">temp_avg</span>": <span class="n">3.5</span>, "<span class="s">rain_sum</span>": <span class="n">35.1</span> },
+    { "<span class="s">date</span>": "<span class="n">2025-03-01</span>", "<span class="s">module_ref</span>": "<span class="n">indoor</span>", "<span class="s">module_name</span>": "<span class="n">Indoor</span>", "<span class="s">display_name</span>": "<span class="n">Living room</span>", "<span class="s">module_type</span>": "<span class="n">NAMain</span>", "<span class="s">temp_avg</span>": <span class="n">8.2</span>, "<span class="s">rain_sum</span>": <span class="n">22.6</span> }
   ]
 }</div>
 </div>

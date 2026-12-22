@@ -89,8 +89,10 @@ $js = $src( 'assets/js/frontend.js' );
 check( 'Hochzaehlen schreibt mit der Sprache', str_contains( $js, 'el.textContent = nawsNum(start + range * eased, decimals);' ), true );
 $lv = $src( 'assets/js/live-boot.js' );
 check( 'Live: Karten mit der Sprache',        substr_count( $lv, 'esc(num(val))' ) + substr_count( $lv, 'esc(num(s.v))' ), 2 );
-check( 'Live: Aktualisierung mit der Sprache', str_contains( $lv, "var nv=num(p[k].value);" ), true );
-check( 'Live: Wind mit der Sprache',          substr_count( $lv, 'num(wv)' ) + substr_count( $lv, 'num(gv)' ) + substr_count( $lv, 'num(gm)' ), 6 );
+// Seit 2.3.2 baut die Aktualisierung die Karten ueber buildLive() neu auf und
+// uebertraegt die Unterschiede: es gibt nur noch die eine Schreibstelle.
+check( 'Live: Aktualisierung mit der Sprache', str_contains( $lv, 'tmp.innerHTML=buildLive(rows);' ), true );
+check( 'Live: Wind mit der Sprache',          substr_count( $lv, 'num(wv)' ) + substr_count( $lv, 'num(gv)' ) + substr_count( $lv, 'num(gm)' ), 3 );
 
 echo "\n" . str_repeat( '-', 74 ) . "\n";
 printf( "%d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );

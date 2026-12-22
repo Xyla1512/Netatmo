@@ -39,6 +39,10 @@ class NAWS_Forecast {
      */
     const NOW_CACHE_TTL  = 30 * MINUTE_IN_SECONDS;
 
+    /** How long an answer that could not be used is not asked for again. */
+    const MISS_TTL       = 5 * MINUTE_IN_SECONDS;
+    const GEO_MISS_TTL   = 15 * MINUTE_IN_SECONDS;
+
     /** Option holding the last successfully fetched observation. */
     const OPT_LAST_WMO   = 'naws_weather_last_wmo';
 
@@ -136,8 +140,12 @@ class NAWS_Forecast {
 
         $cached = get_transient( $cache_key );
         if ( $cached !== false && is_array( $cached ) && ! isset( $cached['error'] ) ) {
-            $cached['days'] = array_slice( $cached['days'], 0, $days );
-            return $cached;
+            // Cached before midnight, it still starts with yesterday.
+            $left = self::from_today( $cached['days'] );
+            if ( $left ) {
+                $cached['days'] = array_slice( $left, 0, $days );
+                return $cached;
+            }
         }
 
         if ( self::in_backoff( $provider ) ) {
@@ -164,8 +172,19 @@ class NAWS_Forecast {
         set_transient( $cache_key, $result, self::CACHE_TTL );
         update_option( self::OPT_LAST_FORECAST, [ 'provider' => $provider, 'data' => $result ], false );
 
-        $result['days'] = array_slice( $result['days'], 0, $days );
+        $result['days'] = array_slice( self::from_today( $result['days'] ), 0, $days );
         return $result;
+    }
+
+    /** The days from today on, by the site's calendar. */
+    private static function from_today( array $days ): array {
+        $today = wp_date( 'Y-m-d' );
+        return array_values( array_filter(
+            $days,
+            static function ( $day ) use ( $today ) {
+                return is_array( $day ) && (string) ( $day['date'] ?? '' ) >= $today;
+            }
+        ) );
     }
 
     /**
@@ -185,13 +204,7 @@ class NAWS_Forecast {
             return null;
         }
 
-        $today = wp_date( 'Y-m-d' );
-        $left  = array_values( array_filter(
-            $data['days'],
-            static function ( $day ) use ( $today ) {
-                return is_array( $day ) && (string) ( $day['date'] ?? '' ) >= $today;
-            }
-        ) );
+        $left = self::from_today( $data['days'] );
         if ( ! $left ) {
             return null;
         }
@@ -305,6 +318,9 @@ class NAWS_Forecast {
         if ( is_array( $cached ) && isset( $cached['wmo'] ) ) {
             return $cached;
         }
+        if ( is_array( $cached ) && ! empty( $cached['miss'] ) ) {
+            return self::last_known_conditions();
+        }
 
         if ( self::in_backoff( $provider ) ) {
             return self::last_known_conditions();
@@ -320,6 +336,12 @@ class NAWS_Forecast {
             : self::fetch_current_open_meteo( $location );
 
         if ( $result === null ) {
+            // A failed request has started the backoff. An answer that arrived
+            // but could not be used (unreadable, unknown symbol) is noted for
+            // these conditions only, so that the daily forecast is not paused.
+            if ( ! self::in_backoff( $provider ) ) {
+                set_transient( $cache_key, [ 'miss' => true ], self::MISS_TTL );
+            }
             return self::last_known_conditions();
         }
 
@@ -556,7 +578,7 @@ class NAWS_Forecast {
             return self::unavailable();
         }
 
-        return self::normalise( $json, $location );
+        return self::require_days( self::normalise( $json, $location ), 'open_meteo', 'Open-Meteo forecast (no days)', $response );
     }
 
     /* ==================================================================
@@ -587,7 +609,19 @@ class NAWS_Forecast {
             return self::unavailable();
         }
 
-        return self::normalise_yr( $json, $location );
+        return self::require_days( self::normalise_yr( $json, $location ), 'yr_no', 'Yr.no forecast (no days)', $response );
+    }
+
+    /**
+     * An answer without a single day from today on is a failed request: kept,
+     * it would replace the last good forecast with an empty one.
+     */
+    private static function require_days( array $result, string $provider, string $what, $response ): array {
+        if ( self::from_today( $result['days'] ) ) {
+            return $result;
+        }
+        self::start_backoff( $provider, $what, $response );
+        return self::unavailable();
     }
 
     /**
@@ -597,11 +631,15 @@ class NAWS_Forecast {
         $timeseries = $json['properties']['timeseries'] ?? [];
         $by_date    = [];
 
+        // Days and midday are those of the site's time zone; MET stamps in UTC.
+        $zone = wp_timezone();
+
         // Group hourly entries by date
         foreach ( $timeseries as $entry ) {
-            $time = $entry['time'] ?? '';
-            $date = substr( $time, 0, 10 ); // YYYY-MM-DD
-            if ( ! $date ) continue;
+            $ts = strtotime( (string) ( $entry['time'] ?? '' ) );
+            if ( false === $ts ) continue;
+            $local = ( new DateTimeImmutable( '@' . $ts ) )->setTimezone( $zone );
+            $date  = $local->format( 'Y-m-d' );
 
             $instant = $entry['data']['instant']['details'] ?? [];
             $next6   = $entry['data']['next_6_hours']  ?? [];
@@ -615,6 +653,7 @@ class NAWS_Forecast {
                     'precip'    => 0,
                     'prob'      => null,
                     'symbol'    => '',
+                    'noon_gap'  => PHP_INT_MAX,
                     'wind_dirs' => [],
                 ];
             }
@@ -647,11 +686,12 @@ class NAWS_Forecast {
                 $d['prob'] = max( $d['prob'] ?? 0.0, (float) $prob );
             }
 
-            // Symbol: use the midday (12:00) symbol, or the first available
-            $hour = (int) substr( $time, 11, 2 );
+            // Symbol: that of the entry nearest to local noon
+            $gap = abs( (int) $local->format( 'G' ) * 60 + (int) $local->format( 'i' ) - 720 );
             $sym  = $next6['summary']['symbol_code']  ?? $next12['summary']['symbol_code'] ?? $next1['summary']['symbol_code'] ?? '';
-            if ( $sym && ( $hour === 12 || empty( $d['symbol'] ) ) ) {
-                $d['symbol'] = $sym;
+            if ( $sym && $gap < $d['noon_gap'] ) {
+                $d['symbol']   = $sym;
+                $d['noon_gap'] = $gap;
             }
         }
 
@@ -678,7 +718,7 @@ class NAWS_Forecast {
                 'precip_prob'  => $d['prob'] !== null ? (int) round( $d['prob'] ) : null,
                 'wind_max'     => ! empty( $winds ) ? round( max( $winds ), 1 ) : null,
                 'gust_max'     => null,
-                'wind_dir'     => ! empty( $dirs ) ? (int) round( array_sum( $dirs ) / count( $dirs ) ) : 0,
+                'wind_dir'     => self::mean_direction( $dirs ),
                 'sunrise'      => '',
                 'sunset'       => '',
             ];
@@ -695,11 +735,26 @@ class NAWS_Forecast {
     }
 
     /**
+     * Circular mean of wind directions in degrees: 350 and 10 average to 0,
+     * not to 180. 0 when there is none.
+     */
+    private static function mean_direction( array $degrees ): int {
+        if ( ! $degrees ) {
+            return 0;
+        }
+        $sin = array_sum( array_map( static fn( $a ) => sin( deg2rad( $a ) ), $degrees ) );
+        $cos = array_sum( array_map( static fn( $a ) => cos( deg2rad( $a ) ), $degrees ) );
+        return (int) round( fmod( rad2deg( atan2( $sin, $cos ) ) + 360, 360 ) ) % 360;
+    }
+
+    /**
      * Map Yr.no symbol codes to WMO weather codes (used by wmo_description).
      */
     private static function yr_symbol_to_wmo( string $symbol ): int {
         // Strip _day/_night/_polartwilight suffix
         $base = preg_replace( '/_(?:day|night|polartwilight)$/', '', $symbol );
+        // MET spells two of them "lightssleet..." and "lightssnow..."; accept both.
+        $base = str_replace( 'lightss', 'lights', $base );
         $map  = [
             'clearsky'              => 0,
             'fair'                  => 1,
@@ -736,6 +791,12 @@ class NAWS_Forecast {
             'lightrainshowersandthunder' => 95,
             'rainshowersandthunder' => 95,
             'heavyrainshowersandthunder' => 95,
+            'lightsleetshowersandthunder' => 95,
+            'sleetshowersandthunder' => 95,
+            'heavysleetshowersandthunder' => 95,
+            'lightsnowshowersandthunder' => 95,
+            'snowshowersandthunder' => 95,
+            'heavysnowshowersandthunder' => 95,
         ];
         return $map[ $base ] ?? 3; // Default: cloudy
     }
@@ -792,7 +853,7 @@ class NAWS_Forecast {
         $cache_input = md5( $clean_city . '|' . $country );
         $cached = get_transient( self::CACHE_KEY_GEO );
         if ( $cached !== false && is_array( $cached ) && ( $cached['_hash'] ?? '' ) === $cache_input ) {
-            return $cached;
+            return empty( $cached['_missing'] ) ? $cached : self::location_not_found();
         }
 
         // Geocode via Open-Meteo (only city name, no PLZ – API doesn't support postcodes)
@@ -829,7 +890,9 @@ class NAWS_Forecast {
         $results = $json['results'] ?? [];
 
         if ( empty( $results ) ) {
-            return [ 'error' => __( 'Location not found. Please check city name and country code.', 'xtx-integration-for-netatmo' ) ];
+            // Remembered under the input, so a corrected city is looked up at once.
+            set_transient( self::CACHE_KEY_GEO, [ '_hash' => $cache_input, '_missing' => true ], self::GEO_MISS_TTL );
+            return self::location_not_found();
         }
 
         // Prefer matching country code
@@ -853,6 +916,10 @@ class NAWS_Forecast {
 
         set_transient( self::CACHE_KEY_GEO, $location, self::GEO_CACHE_TTL );
         return $location;
+    }
+
+    private static function location_not_found(): array {
+        return [ 'error' => __( 'Location not found. Please check city name and country code.', 'xtx-integration-for-netatmo' ) ];
     }
 
     private static function build_location_name( array $geo ): string {
@@ -997,6 +1064,8 @@ class NAWS_Forecast {
             65   => [ __( 'Heavy rain', 'xtx-integration-for-netatmo' ), 'rain-heavy' ],
             66   => [ __( 'Light freezing rain', 'xtx-integration-for-netatmo' ), 'freezing' ],
             67   => [ __( 'Heavy freezing rain', 'xtx-integration-for-netatmo' ), 'freezing' ],
+            68   => [ naws_label( 'wx_state_sleet' ), 'freezing' ],
+            69   => [ naws_label( 'wx_state_sleet' ), 'freezing' ],
             71   => [ __( 'Light snow', 'xtx-integration-for-netatmo' ), 'snow-light' ],
             73   => [ __( 'Snow', 'xtx-integration-for-netatmo' ), 'snow' ],
             75   => [ __( 'Heavy snow', 'xtx-integration-for-netatmo' ), 'snow-heavy' ],

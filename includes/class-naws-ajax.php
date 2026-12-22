@@ -38,6 +38,11 @@ class NAWS_Ajax {
         add_action( 'wp_ajax_naws_get_chart_data',         [ $this, 'get_chart_data' ] );
         add_action( 'wp_ajax_nopriv_naws_get_chart_data',  [ $this, 'get_chart_data' ] );
 
+        // A fresh public nonce for pages that outlived theirs (page caches,
+        // tabs left open for days).
+        add_action( 'wp_ajax_naws_refresh_nonce',          [ $this, 'refresh_nonce' ] );
+        add_action( 'wp_ajax_nopriv_naws_refresh_nonce',   [ $this, 'refresh_nonce' ] );
+
         add_action( 'wp_ajax_naws_get_latest',             [ $this, 'get_latest' ] );
         add_action( 'wp_ajax_nopriv_naws_get_latest',      [ $this, 'get_latest' ] );
 
@@ -71,6 +76,7 @@ class NAWS_Ajax {
 
         $api    = new NAWS_API();
         $result = $api->sync_current_data();
+        NAWS_Cron::note_direct_sync( ! is_wp_error( $result ) );
 
         // Log to cron log so manual syncs are visible too
         $log = get_option( 'naws_cron_log', [] );
@@ -398,23 +404,27 @@ class NAWS_Ajax {
         $date_to   = sanitize_text_field( wp_unslash( $_POST['date_to']   ?? ''  ) );
         $batch     = max( 1, intval( $_POST['batch'] ?? 30 ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- intval sanitizes
 
-        // Detect range from readings table, always exclude today (Cron handles today at 00:01)
-        $today = gmdate(  'Y-m-d' );
+        // Detect range from readings table, always exclude today (Cron handles today at 00:01).
+        // Days are the site's days, the same compute_daily_summary() uses.
+        $tz        = naws_timezone();
+        $today     = wp_date( 'Y-m-d' );
+        $yesterday = ( new DateTimeImmutable( $today . ' 00:00:00', $tz ) )->modify( '-1 day' )->format( 'Y-m-d' );
+        $is_date   = '/^\d{4}-\d{2}-\d{2}$/';
 
-        if ( ! $date_from || ! $date_to ) {
+        if ( ! preg_match( $is_date, $date_from ) || ! preg_match( $is_date, $date_to ) ) {
             $range = NAWS_Database::get_data_range();
             if ( empty( $range['date_begin'] ) ) {
                 wp_send_json_error( [ 'message' => __( 'No data found in naws_readings.', 'xtx-integration-for-netatmo' ) ] );
                 return;
             }
-            $date_from = gmdate(  'Y-m-d', $range['date_begin'] );
+            $date_from = wp_date( 'Y-m-d', (int) $range['date_begin'] );
             // date_to = yesterday at most – today is handled by the nightly cron
-            $date_to = gmdate(  'Y-m-d', strtotime( 'yesterday' ) );
+            $date_to = $yesterday;
         }
 
         // Safety: never process today
         if ( $date_to >= $today ) {
-            $date_to = gmdate(  'Y-m-d', strtotime( 'yesterday' ) );
+            $date_to = $yesterday;
         }
 
         if ( $date_from > $date_to ) {
@@ -427,21 +437,21 @@ class NAWS_Ajax {
             return;
         }
 
-        // Get distinct completed days (not today) that have readings
-        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name from constant
-        $dates = $wpdb->get_col( $wpdb->prepare(
-            "SELECT DISTINCT DATE(FROM_UNIXTIME(recorded_at)) as day
-             FROM {$r}
-             WHERE recorded_at >= UNIX_TIMESTAMP(%s)
-               AND recorded_at <= UNIX_TIMESTAMP(%s)
-               AND DATE(FROM_UNIXTIME(recorded_at)) < CURDATE()
-             ORDER BY day ASC
-             LIMIT %d",
-            $date_from . ' 00:00:00',
-            $date_to   . ' 23:59:59',
-            $batch
-        ) );
-        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+        // The next days that have readings: the first reading from the cursor
+        // on, then on from the following midnight. PHP names the day, so
+        // neither the database server's timezone nor DST can shift it.
+        $cursor = ( new DateTimeImmutable( $date_from . ' 00:00:00', $tz ) )->getTimestamp();
+        $end    = ( new DateTimeImmutable( $date_to . ' 23:59:59', $tz ) )->getTimestamp();
+        $dates  = [];
+        while ( count( $dates ) < $batch && $cursor <= $end ) {
+            $first = $wpdb->get_var( $wpdb->prepare( "SELECT MIN(recorded_at) FROM {$r} WHERE recorded_at BETWEEN %d AND %d", $cursor, $end ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name from constant
+            if ( $first === null ) {
+                break;
+            }
+            $day     = wp_date( 'Y-m-d', (int) $first );
+            $dates[] = $day;
+            $cursor  = ( new DateTimeImmutable( $day . ' 00:00:00', $tz ) )->modify( '+1 day' )->getTimestamp();
+        }
 
         if ( empty( $dates ) ) {
             wp_send_json_success( [
@@ -455,13 +465,15 @@ class NAWS_Ajax {
 
         $saved = 0;
         foreach ( $dates as $date ) {
-            $result = NAWS_Database::compute_daily_summary( $date );
+            // Fill gaps only: imported daily values are better than what is
+            // left of a day in the rolling readings.
+            $result = NAWS_Database::compute_daily_summary( $date, true );
             $saved += $result;
         }
 
         // Next batch starts after the last processed date
         $last_date = end( $dates );
-        $next_from = gmdate(  'Y-m-d', strtotime( $last_date . ' +1 day' ) );
+        $next_from = ( new DateTimeImmutable( $last_date . ' 00:00:00', $tz ) )->modify( '+1 day' )->format( 'Y-m-d' );
         $has_more  = ( $next_from <= $date_to && count( $dates ) === $batch );
 
         wp_send_json_success( [
@@ -804,9 +816,10 @@ class NAWS_Ajax {
         check_ajax_referer( 'naws_admin_nonce', 'nonce' );
         if ( ! current_user_can( 'manage_options' ) ) { wp_send_json_error( [ 'message' => 'Unauthorized.' ], 403 ); }
 
-        $date = sanitize_text_field( wp_unslash( $_POST['date'] ?? ''  ) );
+        $yesterday = NAWS_Cron::local_yesterday( time(), naws_timezone() );
+        $date      = sanitize_text_field( wp_unslash( $_POST['date'] ?? ''  ) );
         if ( ! $date ) {
-            $date = wp_date( 'Y-m-d', strtotime( 'yesterday' ) );
+            $date = $yesterday;
         }
 
         // Fetch directly from Netatmo API – same as History Import, independent of naws_readings
@@ -816,6 +829,7 @@ class NAWS_Ajax {
 
         $jobs   = NAWS_Importer::build_job_list( $day_start, $day_end );
         $ok     = 0;
+        $stored = 0;
         $errors = [];
 
         foreach ( $jobs as $job ) {
@@ -832,10 +846,15 @@ class NAWS_Ajax {
                 $errors[] = $job['module_name'] . ': ' . $result->get_error_message();
             } else {
                 $ok++;
+                $stored += (int) ( $result['inserted'] ?? 0 );
             }
         }
 
-        update_option( 'naws_last_daily_summary', $date, false );
+        // The mark means "yesterday is done". Another day, or a run that
+        // brought nothing, must not stop or trigger the catch-up.
+        if ( $stored > 0 && $date === $yesterday ) {
+            update_option( 'naws_last_daily_summary', $date, false );
+        }
 
         wp_send_json_success( [
             'message' => empty( $errors )
@@ -907,6 +926,18 @@ class NAWS_Ajax {
     // Public AJAX
     // ----------------------------------------------------------------
 
+    /**
+     * The nonce every visitor gets printed into the page anyway, fresh.
+     *
+     * No nonce check by design: it is asked for exactly when the old one has
+     * expired. It reads no input and changes nothing, and another site cannot
+     * read the answer (same-origin policy).
+     */
+    public function refresh_nonce() {
+        nocache_headers();
+        wp_send_json_success( [ 'nonce' => wp_create_nonce( 'naws_public_nonce' ) ] );
+    }
+
     public function get_chart_data() {
         check_ajax_referer( 'naws_public_nonce', 'nonce' );
         nocache_headers();
@@ -932,6 +963,7 @@ class NAWS_Ajax {
             'date_to'   => $date_to,
             'group_by'  => $group_by,
             'limit'     => 3000,
+            'newest'    => true,
         ] );
 
         // Build readable module map for dataset labels
@@ -1067,13 +1099,21 @@ class NAWS_Ajax {
         if ( $rain_module ) {
             $rolling = NAWS_Database::get_rain_rolling_24h( $rain_module );
             if ( $rolling !== null ) {
+                // The sum is as old as the newest reading in it. Stamped with
+                // the current time, a silent station never looked outdated.
+                $rain_time = 0;
+                foreach ( NAWS_Database::get_latest_readings( $rain_module ) as $row ) {
+                    if ( $row['parameter'] === 'Rain' ) {
+                        $rain_time = $row['recorded_at'];
+                    }
+                }
                 $formatted[] = [
                     'module_ref'  => $refs[ $rain_module ] ?? '',
                     'module_type' => 'NAModule3',
                     'parameter'   => 'rain_rolling_24h',
                     'value'       => NAWS_Helpers::format_value( 'Rain', $rolling ),
                     'unit'        => NAWS_Helpers::get_unit( 'Rain' ),
-                    'recorded_at' => time(),
+                    'recorded_at' => $rain_time,
                     'module_name' => isset( $module_map[ $rain_module ] ) ? NAWS_Helpers::display_name( $module_map[ $rain_module ] ) : '',
                     'icon'        => NAWS_Helpers::get_icon( 'Rain' ),
                 ];
@@ -1101,8 +1141,10 @@ class NAWS_Ajax {
         // templates/live.php accepts both, so a cached older template still
         // works until the next page load.
         wp_send_json_success( [
-            'readings'      => $formatted,
-            'weather_state' => $weather,
+            'readings'         => $formatted,
+            'weather_state'    => $weather,
+            'press_trend_html' => NAWS_Helpers::pressure_trend_html( $readings ),
+            'stale_after'      => NAWS_Helpers::stale_after_minutes(),
         ] );
     }
 

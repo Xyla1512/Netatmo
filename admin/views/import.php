@@ -242,6 +242,8 @@ foreach ( $modules as $m ) {
     ];
 }
 $_naws_rr = NAWS_Database::get_data_range();
+// Site days, as migrate_readings() reads them.
+$_naws_yesterday = ( new DateTimeImmutable( wp_date( 'Y-m-d' ), wp_timezone() ) )->modify( '-1 day' )->format( 'Y-m-d' );
 $_naws_import_i18n = [
     /* translators: 1: module name, 2: date, 3: sections done, 4: sections in total. */
     'running'        => __( '%1$s from %2$s · section %3$d of %4$d', 'xtx-integration-for-netatmo' ),
@@ -298,8 +300,8 @@ wp_add_inline_script( 'naws-admin',
     . 'const NAWS_IMPORT_I18N = ' . wp_json_encode( $_naws_import_i18n ) . ';'
     . 'const NAWS_IMPORT_STATE = ' . wp_json_encode( $naws_import_state ) . ';'
     . 'const NAWS_DATE_RANGE = ' . wp_json_encode( [
-        'from' => $_naws_rr['date_begin'] ? gmdate( 'Y-m-d', $_naws_rr['date_begin'] ) : '',
-        'to'   => gmdate( 'Y-m-d', strtotime( 'yesterday' ) ),
+        'from' => $_naws_rr['date_begin'] ? wp_date( 'Y-m-d', (int) $_naws_rr['date_begin'] ) : '',
+        'to'   => $_naws_yesterday,
     ] ) . ';',
     'before'
 );

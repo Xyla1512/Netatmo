@@ -28,6 +28,7 @@ function add_filter( ...$a ) {}
 function add_action( ...$a ) {}
 function get_option( $k, $d = false ) { return $GLOBALS['naws_test_options'][ $k ] ?? $d; }
 function delete_option( $k ) { unset( $GLOBALS['naws_test_options'][ $k ] ); return true; }
+function wp_parse_args( $a, $d = [] ) { return array_merge( $d, (array) $a ); }
 function wp_next_scheduled( $hook ) { return $GLOBALS['naws_test_events'][ $hook ]['ts'] ?? false; }
 function wp_clear_scheduled_hook( $hook ) { unset( $GLOBALS['naws_test_events'][ $hook ] ); }
 function wp_schedule_event( $ts, $rec, $hook ) { $GLOBALS['naws_test_events'][ $hook ] = [ 'ts' => $ts, 'rec' => $rec ]; return true; }

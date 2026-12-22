@@ -12,15 +12,18 @@
   --naws-text:         #427272;
   --naws-text-dark:    #2d5252;
   --naws-text-darkest: #1a3535;
-  --naws-text-muted:   #7aa0a0;
-  --naws-text-light:   #a0b8b8;
-  --naws-text-subtle:  #a0b8b8;
+  --naws-text-muted:   #527575;
+  --naws-text-light:   #5b7878;
+  --naws-text-subtle:  #5b7878;
   --naws-border:       #e0eeee;
   --naws-shadow-color: rgba(40,72,72,0.08);
   --naws-glow:         rgba(0,212,255,0.08);
 
   /* Akzent-Farben */
   --naws-primary:    #00d4ff;
+  /* The same hue, dark enough for small text on white (WCAG AA). --naws-primary
+     stays for fills, borders and gradients. */
+  --naws-primary-text: #00758d;
   --naws-accent:     #7c3aed;
   --naws-success:    #10b981;
   --naws-warning:    #f59e0b;
@@ -49,11 +52,11 @@
 
   /* Chart-Theming */
   --naws-chart-grid: rgba(218,240,240,0.4);
-  --naws-chart-tick: #7aa0a0;
+  --naws-chart-tick: #527575;
   --naws-chart-tooltip-bg: rgba(45,82,82,0.92);
   --naws-chart-tooltip-title: #a0c8c8;
   --naws-chart-tooltip-text: #ffffff;
-  --naws-chart-axis-title: #a0b8b8;
+  --naws-chart-axis-title: #5b7878;
 }
 
 /* ============================================================
@@ -75,7 +78,7 @@
   background: var(--naws-surface-2, #f8fafc); color: var(--naws-text, #427272);
   font-size: .9em; line-height: 1.4;
 }
-.naws-notice-who { opacity: .7; font-style: italic; }
+.naws-notice-who { font-style: italic; }
 
 .naws-wrap {
   font-family: var(--naws-font);
@@ -109,7 +112,7 @@
 .naws-header-title {
   font-size: 1.5rem;
   font-weight: 700;
-  background: linear-gradient(135deg, var(--naws-primary), var(--naws-accent));
+  background: linear-gradient(135deg, var(--naws-primary-text, #00758d), var(--naws-accent));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -273,7 +276,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--naws-primary);
+  color: var(--naws-primary-text, #00758d);
 }
 
 .naws-module-name {
@@ -487,11 +490,11 @@
   font-weight: 700;
 }
 
-.naws-co2-excellent { background: rgba(16,185,129,0.15); color: #10b981; }
-.naws-co2-good      { background: rgba(132,204,22,0.15);  color: #84cc16; }
-.naws-co2-fair      { background: rgba(245,158,11,0.15);  color: #f59e0b; }
-.naws-co2-poor      { background: rgba(249,115,22,0.15);  color: #f97316; }
-.naws-co2-unhealthy { background: rgba(239,68,68,0.15);   color: #ef4444; }
+.naws-co2-excellent { background: rgba(16,185,129,0.15); color: #046c4e; }
+.naws-co2-good      { background: rgba(132,204,22,0.15);  color: #3f6212; }
+.naws-co2-fair      { background: rgba(245,158,11,0.15);  color: #854d0e; }
+.naws-co2-poor      { background: rgba(249,115,22,0.15);  color: #9a3412; }
+.naws-co2-unhealthy { background: rgba(239,68,68,0.15);   color: #b91c1c; }
 
 /* ============================================================
    Wind Compass
@@ -673,7 +676,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: var(--naws-primary);
+  color: var(--naws-primary-text, #00758d);
   flex-shrink: 0;
 }
 @media (min-width: 600px) {
@@ -889,8 +892,8 @@
   transition: all var(--naws-transition);
 }
 
-.naws-tab-btn:hover { color: var(--naws-primary); }
-.naws-tab-btn.active { color: var(--naws-primary); border-bottom-color: var(--naws-primary); }
+.naws-tab-btn:hover { color: var(--naws-primary-text, #00758d); }
+.naws-tab-btn.active { color: var(--naws-primary-text, #00758d); border-bottom-color: var(--naws-primary); }
 
 .naws-tab-content { display: none; }
 .naws-tab-content.active { display: block; }
@@ -930,9 +933,28 @@
 }
 .naws-chart-reveal { animation: naws-chart-in 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
 
-/* Reduce motion if requested */
+/* Reduce motion if requested — in the plugin's own blocks only. A bare * here
+   switched off the theme's transitions on every page carrying a shortcode.
+   A new block with its own outer class belongs in all six lists. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  :is(.naws-wrap, .naws-wx, .naws-hist, .naws-hist-modal, .naws-fc-wrap, .naws-hm, .naws-hm-tip, .naws-rec,
+      .naws-otd, .naws-sun, .naws-mr, .naws-cmp, .naws-cmp-dialog, .naws-radar, .naws-wgt, .naws-weather-icon,
+      .naws-wxi, .naws-sl, .naws-sl-card, .naws-sl-tiles, .naws-sl-tip, .naws-notice),
+  :is(.naws-wrap, .naws-wx, .naws-hist, .naws-hist-modal, .naws-fc-wrap, .naws-hm, .naws-hm-tip, .naws-rec,
+      .naws-otd, .naws-sun, .naws-mr, .naws-cmp, .naws-cmp-dialog, .naws-radar, .naws-wgt, .naws-weather-icon,
+      .naws-wxi, .naws-sl, .naws-sl-card, .naws-sl-tiles, .naws-sl-tip, .naws-notice)::before,
+  :is(.naws-wrap, .naws-wx, .naws-hist, .naws-hist-modal, .naws-fc-wrap, .naws-hm, .naws-hm-tip, .naws-rec,
+      .naws-otd, .naws-sun, .naws-mr, .naws-cmp, .naws-cmp-dialog, .naws-radar, .naws-wgt, .naws-weather-icon,
+      .naws-wxi, .naws-sl, .naws-sl-card, .naws-sl-tiles, .naws-sl-tip, .naws-notice)::after,
+  :is(.naws-wrap, .naws-wx, .naws-hist, .naws-hist-modal, .naws-fc-wrap, .naws-hm, .naws-hm-tip, .naws-rec,
+      .naws-otd, .naws-sun, .naws-mr, .naws-cmp, .naws-cmp-dialog, .naws-radar, .naws-wgt, .naws-weather-icon,
+      .naws-wxi, .naws-sl, .naws-sl-card, .naws-sl-tiles, .naws-sl-tip, .naws-notice) *,
+  :is(.naws-wrap, .naws-wx, .naws-hist, .naws-hist-modal, .naws-fc-wrap, .naws-hm, .naws-hm-tip, .naws-rec,
+      .naws-otd, .naws-sun, .naws-mr, .naws-cmp, .naws-cmp-dialog, .naws-radar, .naws-wgt, .naws-weather-icon,
+      .naws-wxi, .naws-sl, .naws-sl-card, .naws-sl-tiles, .naws-sl-tip, .naws-notice) *::before,
+  :is(.naws-wrap, .naws-wx, .naws-hist, .naws-hist-modal, .naws-fc-wrap, .naws-hm, .naws-hm-tip, .naws-rec,
+      .naws-otd, .naws-sun, .naws-mr, .naws-cmp, .naws-cmp-dialog, .naws-radar, .naws-wgt, .naws-weather-icon,
+      .naws-wxi, .naws-sl, .naws-sl-card, .naws-sl-tiles, .naws-sl-tip, .naws-notice) *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
@@ -942,7 +964,7 @@
 .naws-no-data-msg {
     padding: 2rem 1rem;
     text-align: center;
-    color: var(--naws-text-muted, #64748b);
+    color: var(--naws-text-muted, #527575);
     font-size: 0.9rem;
     width: 100%;
 }
@@ -955,14 +977,14 @@
 }
 .naws-history-meta {
     font-size: 0.75rem;
-    color: var(--naws-text-muted, #64748b);
+    color: var(--naws-text-muted, #527575);
     text-align: right;
     padding: 0 0.25rem;
 }
 .naws-hist-range-btn {
     background: transparent;
     border: 1px solid var(--naws-border, rgba(255,255,255,0.1));
-    color: var(--naws-text-muted, #64748b);
+    color: var(--naws-text-muted, #527575);
     padding: 0.25rem 0.65rem;
     border-radius: 0.375rem;
     font-size: 0.75rem;
@@ -1082,7 +1104,7 @@
    ============================================================ */
 .naws-wx {
   --ink:#427272; --ink2:#2d5252; --ink3:#1a3535;
-  --muted:#7aa0a0; --light:#a0b8b8;
+  --muted:#527575; --light:#5b7878;
   --line:#e0eeee; --bg:#ffffff; --card:#ffffff; --sh:rgba(40,72,72,.08);
   font-family:var(--naws-font,inherit); color:var(--ink);
 }
@@ -1111,9 +1133,9 @@
 .naws-wx .naws-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3.5px;background:var(--ca,var(--ink));border-radius:14px 14px 0 0;}
 .naws-wx .naws-press-trend{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;font-size:11px;font-weight:700;color:var(--muted);}
 .naws-wx .naws-press-trend svg{flex-shrink:0;}
-.naws-wx .naws-trend-up{color:#3d9e74;}
+.naws-wx .naws-trend-up{color:#2f7d5b;}
 .naws-wx .naws-trend-down{color:#c0392b;}
-.naws-wx .naws-trend-stable{color:#7aa0a0;}
+.naws-wx .naws-trend-stable{color:#527575;}
 /* Per-sensor accent colors (now using configurable icon color vars) */
 .naws-wx .c-temp{--ca:var(--naws-ico-temp,#50a882)}
 .naws-wx .c-humid{--ca:var(--naws-ico-humid,#3d82bf)}
@@ -1137,7 +1159,7 @@
 /* ── Icon set: emoji — display emoji text, hide SVG styling ── */
 .naws-wx[data-icon-set="emoji"] .naws-ico{font-size:22px;line-height:1;}
 .naws-wx[data-icon-set="emoji"] .naws-ico svg{stroke:var(--ca,var(--ink));fill:none;}
-.naws-wx .naws-lbl-badge{display:block;font-size:8px;font-weight:600;letter-spacing:.08em;color:var(--accent);opacity:.8;text-transform:uppercase;line-height:1;}
+.naws-wx .naws-lbl-badge{display:block;font-size:8px;font-weight:600;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;line-height:1;}
 .naws-wx .naws-lbl{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px;line-height:1.3;min-height:2.6em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
 .naws-wx .naws-val{font-size:36px;font-weight:800;font-style:italic;color:var(--ink2);line-height:1;letter-spacing:-.03em;margin-bottom:1px;transition:color .35s;}
 @media (min-width: 600px) { .naws-wx .naws-val { font-size:44px; } }
@@ -1229,16 +1251,20 @@
   padding:14px 16px 10px;border-bottom:1px solid var(--line,#e0eeee);
 }
 @media (min-width: 600px) { .naws-wx .naws-modal-hdr { padding:16px 20px 12px; } }
-.naws-wx .naws-modal-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#7aa0a0;}
+.naws-wx .naws-modal-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#527575;}
 @media (min-width: 600px) { .naws-wx .naws-modal-title { font-size:12px; } }
 .naws-wx .naws-modal-close{
   background:none;border:1px solid #e0eeee;border-radius:8px;
-  padding:8px 10px;cursor:pointer;color:#7aa0a0;min-height:44px;min-width:44px;
+  padding:8px 10px;cursor:pointer;color:#527575;min-height:44px;min-width:44px;
   display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;
   margin-left:auto;
 }
 @media (min-width: 768px) { .naws-wx .naws-modal-close { padding:5px 8px;min-height:auto;min-width:auto; } }
-.naws-wx .naws-modal-close:hover{background:#2d5252;color:#fff;border-color:#2d5252;}
+/* A focus that came from a mouse keeps the resting look; three classes, so
+   that a theme kit's button:focus does not reach it. */
+.naws-wx .naws-modal-close:focus{background:none;color:#527575;border-color:#e0eeee;}
+.naws-wx .naws-modal-close:hover, .naws-wx .naws-modal-close:focus-visible{background:#2d5252;color:#fff;border-color:#2d5252;}
+.naws-wx .naws-modal-close:focus-visible{outline:2px solid #2d5252;outline-offset:2px;}
 .naws-wx .naws-modal-body{padding:12px 14px 14px;flex:1;overflow:hidden;min-height:0;}
 @media (min-width: 600px) { .naws-wx .naws-modal-body { padding:16px 20px 20px; } }
 .naws-wx .naws-modal-body canvas{width:100%!important;max-height:50vh;}
@@ -1284,22 +1310,22 @@
 .naws-fc-wrap .naws-fc-card-today { border-color: var(--naws-fc-today-border, #427272); box-shadow: 0 2px 12px rgba(45,82,82,.18); }
 .naws-fc-wrap .naws-fc-card-today::before { height: 4px; background: var(--naws-fc-today-bar, #3d9e74); }
 .naws-fc-wrap .naws-fc-day { font-weight: 800; font-size: 13px; color: var(--naws-text-dark, #2d5252); }
-.naws-fc-wrap .naws-fc-card-today .naws-fc-day { color: var(--naws-fc-today-day, #3d9e74); }
-.naws-fc-wrap .naws-fc-date { font-size: 10px; color: var(--naws-text-muted, #7aa0a0); margin-bottom: 4px; }
+.naws-fc-wrap .naws-fc-card-today .naws-fc-day { color: var(--naws-fc-today-day, #2f7d5b); }
+.naws-fc-wrap .naws-fc-date { font-size: 10px; color: var(--naws-text-muted, #527575); margin-bottom: 4px; }
 .naws-fc-wrap .naws-fc-svg { width: 36px; height: 36px; margin: 2px 0; }
 @media (min-width: 600px) { .naws-fc-wrap .naws-fc-svg { width: 44px; height: 44px; } }
 .naws-fc-wrap .naws-fc-svg svg { width: 100%; height: 100%; }
-.naws-fc-wrap .naws-fc-cond { font-size: 10px; color: var(--naws-text-muted, #7aa0a0); font-weight: 600; min-height: 2.4em; line-height: 1.2; display: flex; align-items: center; }
+.naws-fc-wrap .naws-fc-cond { font-size: 10px; color: var(--naws-text-muted, #527575); font-weight: 600; min-height: 2.4em; line-height: 1.2; display: flex; align-items: center; }
 .naws-fc-wrap .naws-fc-temps { margin: 4px 0; }
 .naws-fc-wrap .naws-fc-tmax { font-size: 20px; font-weight: 800; font-style: italic; color: var(--naws-text-dark, #2d5252); }
 @media (min-width: 600px) { .naws-fc-wrap .naws-fc-tmax { font-size: 22px; } }
-.naws-fc-wrap .naws-fc-sep { font-size: 13px; color: var(--naws-text-muted, #7aa0a0); margin: 0 2px; }
-.naws-fc-wrap .naws-fc-tmin { font-size: 14px; font-weight: 600; color: var(--naws-text-muted, #7aa0a0); }
-.naws-fc-wrap .naws-fc-tunit { font-size: 10px; color: var(--naws-text-muted, #7aa0a0); }
-.naws-fc-wrap .naws-fc-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; font-size: 10px; color: var(--naws-text-muted, #7aa0a0); padding-top: 6px; border-top: 1px solid var(--naws-border, #e0eeee); width: 100%; }
-.naws-fc-wrap .naws-fc-gust { font-size: 9px; color: var(--naws-text-light, #a0b8b8); margin-top: 3px; }
-.naws-fc-wrap .naws-fc-footer { text-align: center; margin-top: 8px; font-size: 10px; color: var(--naws-text-light, #a0b8b8); }
-.naws-fc-wrap .naws-fc-error { text-align: center; padding: 40px 20px; color: var(--naws-text-muted, #7aa0a0); font-style: italic; }
+.naws-fc-wrap .naws-fc-sep { font-size: 13px; color: var(--naws-text-muted, #527575); margin: 0 2px; }
+.naws-fc-wrap .naws-fc-tmin { font-size: 14px; font-weight: 600; color: var(--naws-text-muted, #527575); }
+.naws-fc-wrap .naws-fc-tunit { font-size: 10px; color: var(--naws-text-muted, #527575); }
+.naws-fc-wrap .naws-fc-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; font-size: 10px; color: var(--naws-text-muted, #527575); padding-top: 6px; border-top: 1px solid var(--naws-border, #e0eeee); width: 100%; }
+.naws-fc-wrap .naws-fc-gust { font-size: 9px; color: var(--naws-text-light, #5b7878); margin-top: 3px; }
+.naws-fc-wrap .naws-fc-footer { text-align: center; margin-top: 8px; font-size: 10px; color: var(--naws-text-light, #5b7878); }
+.naws-fc-wrap .naws-fc-error { text-align: center; padding: 40px 20px; color: var(--naws-text-muted, #527575); font-style: italic; }
 
 /* ============================================================
    History Charts (extracted from history.php)
@@ -1307,7 +1333,7 @@
 .naws-hist,
 .naws-hist-modal {
   --ink:#427272; --ink2:#2d5252; --ink3:#1a3535;
-  --muted:#7aa0a0; --light:#a0b8b8;
+  --muted:#527575; --light:#5b7878;
   --line:#e0eeee; --bg:#ffffff; --card:#ffffff; --sh:rgba(40,72,72,.08);
   font-family:var(--naws-font,inherit); color:var(--ink);
 }
@@ -1319,7 +1345,7 @@
 @media (min-width: 600px) { .naws-hist-hdr { padding:15px 24px; } }
 .naws-hist-title { font-size:16px; font-weight:800; font-style:italic; color:var(--naws-header-text,#fff); }
 @media (min-width: 600px) { .naws-hist-title { font-size:18px; } }
-.naws-hist-range { font-size:12px; font-weight:600; color:color-mix(in srgb,var(--naws-header-text,#fff) 60%,transparent); }
+.naws-hist-range { font-size:12px; font-weight:600; color:color-mix(in srgb,var(--naws-header-text,#fff) 75%,transparent); }
 .naws-hist-body {
   background:var(--bg); border:1.5px solid var(--line);
   border-top:none; border-radius:0 0 16px 16px; padding:14px;
@@ -1379,7 +1405,7 @@
 .naws-hist .naws-hc-expand:hover, .naws-hist .naws-hc-expand:focus { background:var(--naws-expand-hover-bg,#2d5252); color:var(--naws-expand-hover-icon,#fff); border-color:var(--naws-expand-hover-bg,#2d5252); }
 .naws-leg-rain-total {
   display: inline-block; margin-left: 5px;
-  font-size: 10px; font-weight: 700; opacity: .75; letter-spacing: .03em;
+  font-size: 10px; font-weight: 700; letter-spacing: .03em;
 }
 .naws-leg-pill {
   display:inline-flex; align-items:center; gap:3px;
@@ -1388,7 +1414,27 @@
   transition:opacity .2s, border-color .2s; user-select:none;
   line-height:1.1;
 }
-@media (min-width: 768px) { .naws-leg-pill { padding:3px 10px 3px 7px; font-size:10px; gap:5px; } }
+/* In the history block the pills are buttons; two classes, so that a theme's
+   button styles (Hello Elementor paints button:hover red) do not reach them.
+   Fill and border colour come inline from history-boot.js, per year. */
+.naws-hist .naws-leg-pill, .naws-hist-modal .naws-leg-pill {
+  padding:3px 8px 3px 5px; border:1.5px solid transparent; border-radius:14px;
+  background:transparent; color:inherit; box-shadow:none; text-shadow:none;
+  font-family:inherit; font-size:9px; font-style:inherit; font-weight:700; line-height:1.1;
+  letter-spacing:normal; text-transform:none; text-decoration:none;
+  width:auto; min-width:0; min-height:0; margin:0;
+}
+.naws-hist .naws-leg-pill:hover, .naws-hist-modal .naws-leg-pill:hover,
+.naws-hist .naws-leg-pill:focus, .naws-hist-modal .naws-leg-pill:focus {
+  color:inherit; box-shadow:none; text-decoration:none;
+}
+.naws-hist .naws-leg-pill:focus-visible, .naws-hist-modal .naws-leg-pill:focus-visible {
+  outline:2px solid var(--ink,#427272); outline-offset:2px;
+}
+@media (min-width: 768px) {
+  .naws-leg-pill { padding:3px 10px 3px 7px; font-size:10px; gap:5px; }
+  .naws-hist .naws-leg-pill, .naws-hist-modal .naws-leg-pill { padding:3px 10px 3px 7px; font-size:10px; }
+}
 .naws-leg-pill.hidden { opacity:.35; }
 .naws-leg-pill-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
 @media (min-width: 768px) { .naws-leg-pill-dot { width:10px; height:10px; } }
@@ -1419,7 +1465,7 @@
 @media (min-width: 600px) { .naws-hist-modal-hdr { padding:16px 22px 12px; gap:12px; } }
 .naws-hist-modal-title {
   font-size:12px; font-weight:700; text-transform:uppercase;
-  letter-spacing:.09em; color:#7aa0a0;
+  letter-spacing:.09em; color:#527575;
   flex:1 1 auto; min-width:0; overflow-wrap:anywhere;
 }
 /* Same rule as the card legend: below the chart, full width, wrapping.
@@ -1430,15 +1476,21 @@
   padding:0 14px 14px; max-height:26vh; overflow-y:auto;
 }
 @media (min-width: 600px) { .naws-hist-modal-leg { padding:0 22px 18px; } }
-.naws-hist-modal-close {
+.naws-hist-modal .naws-hist-modal-close {
   background:none; border:1px solid #e0eeee; border-radius:8px;
-  padding:8px 10px; cursor:pointer; color:#7aa0a0;
+  padding:8px 10px; cursor:pointer; color:#527575;
   min-height:44px; min-width:44px;
   display:flex; align-items:center; justify-content:center; transition:background .15s,color .15s;
   margin-left:auto;
 }
-@media (min-width: 768px) { .naws-hist-modal-close { padding:5px 8px; min-height:auto; min-width:auto; } }
-.naws-hist-modal-close:hover { background:#2d5252; color:#fff; border-color:#2d5252; }
+@media (min-width: 768px) { .naws-hist-modal .naws-hist-modal-close { padding:5px 8px; min-height:auto; min-width:auto; } }
+/* Own hover and focus with two classes, as for the expand button. A focus that
+   came from a mouse keeps the resting look. */
+.naws-hist-modal .naws-hist-modal-close:focus { background:transparent; color:#527575; border-color:#e0eeee; }
+.naws-hist-modal .naws-hist-modal-close:hover,
+.naws-hist-modal .naws-hist-modal-close:focus-visible { background:#2d5252; color:#fff; border-color:#2d5252; }
+.naws-hist-modal .naws-hist-modal-close:focus-visible { outline:2px solid #2d5252; outline-offset:2px; }
+.naws-hist-modal .naws-hist-modal-box:focus { outline:none; }
 .naws-hist-modal-body { padding:12px 14px 14px; flex:1; overflow:hidden; min-height:0; }
 @media (min-width: 600px) { .naws-hist-modal-body { padding:16px 22px 22px; } }
 .naws-hist-modal-body canvas { width:100%!important; height:clamp(200px, 50vh, 420px)!important; }
@@ -1678,14 +1730,14 @@
   border: 1px solid var(--naws-border, #e0eeee);
   border-radius: var(--naws-radius-sm, 10px);
 }
-.naws-rec-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--naws-rec-label, var(--naws-text-muted, #7aa0a0)); }
+.naws-rec-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--naws-rec-label, var(--naws-text-muted, #527575)); }
 .naws-rec-value { font-size: 22px; font-weight: 640; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--naws-rec-value, var(--naws-text-darkest, #1a3535)); }
-.naws-rec-unit  { font-size: 13px; font-weight: 500; color: var(--naws-rec-label, var(--naws-text-muted, #7aa0a0)); }
-.naws-rec-when  { font-size: 12px; color: var(--naws-rec-label, var(--naws-text-muted, #7aa0a0)); }
-.naws-rec-foot  { margin: 12px 0 0; font-size: 12px; color: var(--naws-rec-label, var(--naws-text-muted, #7aa0a0)); }
+.naws-rec-unit  { font-size: 13px; font-weight: 500; color: var(--naws-rec-label, var(--naws-text-muted, #527575)); }
+.naws-rec-when  { font-size: 12px; color: var(--naws-rec-label, var(--naws-text-muted, #527575)); }
+.naws-rec-foot  { margin: 12px 0 0; font-size: 12px; color: var(--naws-rec-label, var(--naws-text-muted, #527575)); }
 
 .naws-rec-table, .naws-otd-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.naws-rec-table th, .naws-otd-table th { text-align: left; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--naws-rec-label, var(--naws-text-muted, #7aa0a0)); padding: 6px 8px; border-bottom: 1px solid var(--naws-border, #e0eeee); }
+.naws-rec-table th, .naws-otd-table th { text-align: left; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--naws-rec-label, var(--naws-text-muted, #527575)); padding: 6px 8px; border-bottom: 1px solid var(--naws-border, #e0eeee); }
 .naws-rec-table td, .naws-otd-table td { padding: 8px; border-bottom: 1px solid var(--naws-border, #e0eeee); }
 .naws-otd-unit { font-weight: 400; text-transform: none; letter-spacing: 0; }
 .naws-otd-record { font-weight: 640; color: var(--naws-rec-value, var(--naws-text-darkest, #1a3535)); background: var(--naws-rec-tile-bg, var(--naws-surface-2, #f8fafc)); }
@@ -1710,8 +1762,8 @@
 .naws-sun-done  { fill: none; stroke: var(--naws-warning, #f59e0b); stroke-width: 3; stroke-linecap: round; }
 .naws-sun-disc  { fill: var(--naws-warning, #f59e0b); }
 .naws-sun-disc--night { opacity: .45; }
-.naws-sun-label { fill: var(--naws-text-muted, #7aa0a0); font-variant-numeric: tabular-nums; }
-.naws-sun-text  { margin: 6px 0 0; font-size: 12px; color: var(--naws-text-muted, #7aa0a0); }
+.naws-sun-label { fill: var(--naws-text-muted, #527575); font-variant-numeric: tabular-nums; }
+.naws-sun-text  { margin: 6px 0 0; font-size: 12px; color: var(--naws-text-muted, #527575); }
 
 /* ══════════════════════════════════════════════════════════════════
    [naws_heatmap] — Kalenderraster des Tagesdurchschnitts
@@ -1786,7 +1838,7 @@
 .naws-hm .naws-hm-grid th {
     font-weight: 500;
     font-size: 11px;
-    color: var(--naws-text-muted, #7aa0a0);
+    color: var(--naws-text-muted, #527575);
     padding: 0;
     background: var(--naws-surface, #fff);
 }
@@ -1895,7 +1947,7 @@
     gap: 8px;
     margin-top: 2px;
     font-size: 11px;
-    color: var(--naws-text-muted, #7aa0a0);
+    color: var(--naws-text-muted, #527575);
 }
 .naws-hm-legend-bar { flex: 1; height: 8px; border-radius: 4px; }
 
@@ -1914,7 +1966,7 @@
 .naws-hm-empty {
     padding: 10px 0;
     font-size: 13px;
-    color: var(--naws-text-muted, #7aa0a0);
+    color: var(--naws-text-muted, #527575);
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -1942,7 +1994,7 @@
 .naws-wr-switch { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 8px; }
 .naws-wr-switch[hidden] { display: none; }
 .naws-wr-group  { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-.naws-wr .naws-wr-btn { background: var(--naws-surface-2, #f8fafc); color: var(--naws-text-muted, #7aa0a0); border-color: var(--naws-border, #e0eeee); font-size: 11px; padding: 3px 10px; box-shadow: none; }
+.naws-wr .naws-wr-btn { background: var(--naws-surface-2, #f8fafc); color: var(--naws-text-muted, #527575); border-color: var(--naws-border, #e0eeee); font-size: 11px; padding: 3px 10px; box-shadow: none; }
 .naws-wr .naws-wr-btn:hover,
 .naws-wr .naws-wr-btn:focus { background: var(--naws-surface-2, #f8fafc); color: var(--naws-wr-switch, #1c5cab); border-color: var(--naws-wr-switch, #1c5cab); }
 .naws-wr .naws-wr-btn.is-active,
@@ -1950,12 +2002,12 @@
 .naws-wr .naws-wr-btn.is-active:hover,
 .naws-wr .naws-wr-btn.is-active:focus { background: var(--naws-wr-switch, #1c5cab); color: #fff; border-color: var(--naws-wr-switch, #1c5cab); }
 .naws-wr .naws-wr-btn:focus-visible { outline: 2px solid var(--naws-wr-switch, #1c5cab); outline-offset: 2px; box-shadow: none; }
-.naws-wr-meta   { margin: 0 0 6px; font-size: 12px; color: var(--naws-text-muted, #7aa0a0); }
-.naws-wr-empty  { margin: 0; font-size: 13px; color: var(--naws-text-muted, #7aa0a0); }
+.naws-wr-meta   { margin: 0 0 6px; font-size: 12px; color: var(--naws-text-muted, #527575); }
+.naws-wr-empty  { margin: 0; font-size: 13px; color: var(--naws-text-muted, #527575); }
 .naws-wr-figure { margin: 0; }
 .naws-wr-svg    { display: block; width: 100%; height: auto; font-family: inherit; }
 .naws-wr-ring   { fill: none; stroke: var(--naws-wr-grid, #dbe3ea); stroke-width: 1; }
-.naws-wr-ringlbl { font-size: 11.5px; fill: var(--naws-text-muted, #7aa0a0); paint-order: stroke; stroke: var(--naws-surface, #fff); stroke-width: 4px; stroke-linejoin: round; }
+.naws-wr-ringlbl { font-size: 11.5px; fill: var(--naws-text-muted, #527575); paint-order: stroke; stroke: var(--naws-surface, #fff); stroke-width: 4px; stroke-linejoin: round; }
 .naws-wr-seg    { stroke: var(--naws-surface, #fff); stroke-width: 2; stroke-linejoin: round; }
 .naws-wr-b1 { fill: var(--naws-wr-b1, #86b6ef); background: var(--naws-wr-b1, #86b6ef); }
 .naws-wr-b2 { fill: var(--naws-wr-b2, #5598e7); background: var(--naws-wr-b2, #5598e7); }
@@ -1967,27 +2019,27 @@
 .naws-wr-hover .naws-wr-sector:not(.is-on) { opacity: .4; }
 .naws-wr-dir    { fill: var(--naws-text-dark, #2d5252); text-anchor: middle; dominant-baseline: central; font-size: 14.5px; font-weight: 600; }
 .naws-wr-dir--p { fill: var(--naws-text-darkest, #1a3535); font-size: 17px; font-weight: 700; }
-.naws-wr-dir--i { fill: var(--naws-text-muted, #7aa0a0); font-size: 12px; font-weight: 400; }
+.naws-wr-dir--i { fill: var(--naws-text-muted, #527575); font-size: 12px; font-weight: 400; }
 .naws-wr-share  { fill: var(--naws-text, #427272); dominant-baseline: central; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .naws-wr-hub    { fill: var(--naws-wr-calm, #e9eff5); stroke: var(--naws-border, #e0eeee); }
-.naws-wr-hublbl { fill: var(--naws-text-muted, #7aa0a0); text-anchor: middle; font-size: 10.5px; }
+.naws-wr-hublbl { fill: var(--naws-text-muted, #527575); text-anchor: middle; font-size: 10.5px; }
 .naws-wr-hubval { fill: var(--naws-text-darkest, #1a3535); text-anchor: middle; font-size: 13px; font-variant-numeric: tabular-nums; }
-.naws-wr-caption { margin-top: 4px; font-size: 12px; color: var(--naws-text-muted, #7aa0a0); }
+.naws-wr-caption { margin-top: 4px; font-size: 12px; color: var(--naws-text-muted, #527575); }
 .naws-wr-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px 16px; margin: 10px 0 0; }
 .naws-wr-summary > div { margin: 0; }
-.naws-wr-summary dt { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--naws-text-muted, #7aa0a0); }
+.naws-wr-summary dt { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--naws-text-muted, #527575); }
 .naws-wr-summary dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; color: var(--naws-text-darkest, #1a3535); font-variant-numeric: tabular-nums; }
-.naws-wr-summary dd small { display: block; font-size: 12px; font-weight: 400; color: var(--naws-text-muted, #7aa0a0); }
+.naws-wr-summary dd small { display: block; font-size: 12px; font-weight: 400; color: var(--naws-text-muted, #527575); }
 .naws-wr-legend { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
 .naws-wr-legend li { display: flex; align-items: center; gap: 8px; }
-.naws-wr-legend li.is-none { color: var(--naws-text-muted, #7aa0a0); }
+.naws-wr-legend li.is-none { color: var(--naws-text-muted, #527575); }
 .naws-wr-legend em { margin-left: auto; font-style: normal; color: var(--naws-text, #427272); font-variant-numeric: tabular-nums; }
 .naws-wr-sw     { display: inline-block; width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
 .naws-wr-table  { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-.naws-wr-table caption { text-align: left; padding: 4px 0; color: var(--naws-text-muted, #7aa0a0); font-size: 12px; }
+.naws-wr-table caption { text-align: left; padding: 4px 0; color: var(--naws-text-muted, #527575); font-size: 12px; }
 .naws-wr-table th, .naws-wr-table td { padding: 4px 6px; text-align: right; border-top: 1px solid var(--naws-border, #e0eeee); font-variant-numeric: tabular-nums; }
 .naws-wr-table th[scope="row"], .naws-wr-table thead th:first-child { text-align: left; }
-.naws-wr-table th[scope="row"] small { font-weight: 400; color: var(--naws-text-muted, #7aa0a0); }
+.naws-wr-table th[scope="row"] small { font-weight: 400; color: var(--naws-text-muted, #527575); }
 .naws-wr-sr     { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .naws-wr-tip {
   position: absolute;
@@ -2091,10 +2143,10 @@
 .naws-sl-card .naws-sl { --naws-sl-ring:var(--naws-surface, #fff); }
 .naws-sl-tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(max(190px, calc((100% - 24px) / 3)), 1fr)); gap:12px; }
 .naws-sl-tile { padding:12px 14px 10px; }
-.naws-sl-tile-name { font-size:.78rem; font-weight:500; letter-spacing:.04em; text-transform:uppercase; color:var(--naws-text-muted, #7aa0a0); }
+.naws-sl-tile-name { font-size:.78rem; font-weight:500; letter-spacing:.04em; text-transform:uppercase; color:var(--naws-text-muted, #527575); }
 .naws-sl-tile-val { margin-top:2px; font-size:1.55rem; font-weight:500; line-height:1.15; font-variant-numeric:tabular-nums; color:var(--naws-text-dark, #2d5252); }
-.naws-sl-tile-val small { margin-left:.15em; font-size:.85rem; font-weight:400; color:var(--naws-text-muted, #7aa0a0); }
-.naws-sl-tile-sub { margin-top:2px; font-size:.8rem; font-variant-numeric:tabular-nums; color:var(--naws-text-muted, #7aa0a0); }
+.naws-sl-tile-val small { margin-left:.15em; font-size:.85rem; font-weight:400; color:var(--naws-text-muted, #527575); }
+.naws-sl-tile-sub { margin-top:2px; font-size:.8rem; font-variant-numeric:tabular-nums; color:var(--naws-text-muted, #527575); }
 .naws-sl-tile-plot, .naws-sl-month-plot { line-height:0; }
 .naws-sl-tile-plot { margin-top:8px; }
 .naws-sl-tile-plot .naws-sl, .naws-sl-month-plot .naws-sl { display:flex; width:100%; }
@@ -2102,11 +2154,11 @@
 .naws-sl-month { padding:14px 16px 10px; }
 .naws-sl-month-row { display:grid; grid-template-columns:7.5em 1fr; gap:12px; align-items:center; }
 .naws-sl-month-row + .naws-sl-month-row { margin-top:6px; }
-.naws-sl-month-k { font-size:.85rem; color:var(--naws-text-muted, #7aa0a0); }
+.naws-sl-month-k { font-size:.85rem; color:var(--naws-text-muted, #527575); }
 .naws-sl-month-k b { display:block; font-size:1rem; font-weight:500; font-variant-numeric:tabular-nums; color:var(--naws-text-dark, #2d5252); }
 .naws-sl-month-plot .naws-sl svg { width:100%; height:40px; }
 .naws-sl-month-row--band .naws-sl-month-plot .naws-sl svg { height:64px; }
-.naws-sl-month-axis { display:grid; grid-template-columns:7.5em 1fr; gap:12px; margin-top:4px; font-size:.74rem; color:var(--naws-text-muted, #7aa0a0); }
+.naws-sl-month-axis { display:grid; grid-template-columns:7.5em 1fr; gap:12px; margin-top:4px; font-size:.74rem; color:var(--naws-text-muted, #527575); }
 .naws-sl-month-axis > div:last-child { display:flex; justify-content:space-between; }
 @media (max-width:520px) { .naws-sl-month-row, .naws-sl-month-axis { grid-template-columns:1fr; gap:4px; } .naws-sl-month-axis > div:first-child { display:none; } }
 
@@ -2151,7 +2203,7 @@
 /* Each service colours rain its own way: DWD from cyan through green and yellow to red, RainViewer (scheme 2) from light blue to red. */
 .naws-radar-legend--dwd i { background: linear-gradient(90deg, #33ffff, #019934, #99cc01, #ffff01, #ff8901, #fe0000); }
 .naws-radar-legend--rainviewer i { background: linear-gradient(90deg, #9be7ff, #2f80ed, #f2c94c, #eb5757); }
-.naws-radar-attr { margin: 4px 0 0; font-size: .75em; opacity: .75; }
+.naws-radar-attr { margin: 4px 0 0; font-size: .75em; }
 /* Zoom (+ / -) around the station; drag moves the zoomed map. The station dot keeps its size. */
 .naws-radar-stage { transition: transform .2s ease; }
 .naws-radar--dragging .naws-radar-stage { transition: none; }
@@ -2173,20 +2225,20 @@
 .naws-mr-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
 .naws-mr-nav .naws-mr-month { flex: 1 1 auto; text-align: center; font-size: 1.1rem; font-weight: 600; color: var(--naws-text-dark, #2d5252); }
 h3.naws-mr-month { margin: 0 0 10px; font-size: 1.1rem; font-weight: 600; color: var(--naws-text-dark, #2d5252); }
-.naws-mr .naws-mr-step { flex: 0 0 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; line-height: 1; border-radius: 8px; color: var(--naws-text-muted, #7aa0a0); text-decoration: none; }
+.naws-mr .naws-mr-step { flex: 0 0 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; line-height: 1; border-radius: 8px; color: var(--naws-text-muted, #527575); text-decoration: none; }
 .naws-mr .naws-mr-step--none { display: block; }
 .naws-mr .naws-mr-step:hover, .naws-mr .naws-mr-step:focus-visible { color: var(--naws-text-dark, #2d5252); text-decoration: none; background: var(--naws-tile-bg, rgba(122, 160, 160, .12)); }
-.naws-mr .naws-mr-step:focus-visible { outline: 2px solid var(--naws-text-muted, #7aa0a0); outline-offset: 2px; }
+.naws-mr .naws-mr-step:focus-visible { outline: 2px solid var(--naws-text-muted, #527575); outline-offset: 2px; }
 .naws-mr .naws-mr-head { margin: 0 0 12px; font-size: 1.25rem; line-height: 1.25; color: var(--naws-text-dark, #2d5252); }
 .naws-mr .naws-mr-head:focus { outline: none; }
 .naws-mr-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 /* Tiles take the colours of the "Records" tab; empty = base theme (2.2.2). */
 .naws-mr-tile { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 10px; background: var(--naws-rec-tile-bg, var(--naws-surface-2, #f8fafc)); border: 1px solid var(--naws-border, #e0eeee); border-radius: var(--naws-radius-sm, 10px); }
-.naws-mr-tile-name { font-size: .78rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--naws-rec-label, var(--naws-text-muted, #7aa0a0)); }
+.naws-mr-tile-name { font-size: .78rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--naws-rec-label, var(--naws-text-muted, #527575)); }
 .naws-mr-tile-val { margin-top: 2px; font-size: 1.55rem; font-weight: 500; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--naws-rec-value, var(--naws-text-dark, #2d5252)); }
-.naws-mr-tile-val small { margin-left: .15em; font-size: .85rem; font-weight: 400; color: var(--naws-rec-label, var(--naws-text-muted, #7aa0a0)); }
-.naws-mr-mark { margin-left: .2em; font-size: .8rem; color: var(--naws-rec-label, var(--naws-text-muted, #7aa0a0)); }
-.naws-mr-tile-sub { font-size: .8rem; font-variant-numeric: tabular-nums; color: var(--naws-rec-label, var(--naws-text-muted, #7aa0a0)); }
+.naws-mr-tile-val small { margin-left: .15em; font-size: .85rem; font-weight: 400; color: var(--naws-rec-label, var(--naws-text-muted, #527575)); }
+.naws-mr-mark { margin-left: .2em; font-size: .8rem; color: var(--naws-rec-label, var(--naws-text-muted, #527575)); }
+.naws-mr-tile-sub { font-size: .8rem; font-variant-numeric: tabular-nums; color: var(--naws-rec-label, var(--naws-text-muted, #527575)); }
 .naws-mr-incomplete { font-style: italic; }
 .naws-mr-prev-year { font-size: .8rem; font-variant-numeric: tabular-nums; color: var(--naws-text, #427272); }
 .naws-mr-tile-sub + .naws-mr-prev-year, .naws-mr-tile-val + .naws-mr-prev-year { margin-top: 6px; }
@@ -2199,14 +2251,16 @@ h3.naws-mr-month { margin: 0 0 10px; font-size: 1.1rem; font-weight: 600; color:
 .naws-cmp { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; margin: 0 0 24px; padding: 14px 16px 12px; background: var(--naws-card-bg, #fff); border: 1px solid var(--naws-border, #dde9e9); border-radius: 12px; }
 .naws-cmp-title { grid-column: 1; margin: 0 0 6px; font-size: 1rem; font-weight: 600; color: var(--naws-text-dark, #2d5252); }
 .naws-cmp-canvas { grid-column: 1 / -1; position: relative; width: 100%; margin-top: 6px; }
-.naws-cmp .naws-cmp-expand { grid-column: 2; justify-self: end; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--naws-border, #dde9e9); border-radius: 8px; background: transparent; color: var(--naws-text-muted, #7aa0a0); cursor: pointer; }
-.naws-cmp .naws-cmp-expand:hover, .naws-cmp .naws-cmp-expand:focus-visible { color: var(--naws-text-dark, #2d5252); background: var(--naws-tile-bg, rgba(122, 160, 160, .12)); border-color: var(--naws-text-muted, #7aa0a0); }
-.naws-cmp .naws-cmp-expand:focus-visible { outline: 2px solid var(--naws-text-muted, #7aa0a0); outline-offset: 2px; }
+.naws-cmp .naws-cmp-expand { grid-column: 2; justify-self: end; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--naws-border, #dde9e9); border-radius: 8px; background: transparent; color: var(--naws-text-muted, #527575); cursor: pointer; }
+.naws-cmp .naws-cmp-expand:focus { color: var(--naws-text-muted, #527575); background: transparent; border-color: var(--naws-border, #dde9e9); }
+.naws-cmp .naws-cmp-expand:hover, .naws-cmp .naws-cmp-expand:focus-visible { color: var(--naws-text-dark, #2d5252); background: var(--naws-tile-bg, rgba(122, 160, 160, .12)); border-color: var(--naws-text-muted, #527575); }
+.naws-cmp .naws-cmp-expand:focus-visible { outline: 2px solid var(--naws-text-muted, #527575); outline-offset: 2px; }
 .naws-cmp-dialog { width: min(1200px, 94vw); max-width: none; padding: 18px 20px 16px; border: 0; border-radius: 12px; background: var(--naws-card-bg, #fff); color: var(--naws-text-dark, #2d5252); }
 .naws-cmp-dialog::backdrop { background: rgba(20, 40, 40, .55); }
 .naws-cmp-dialog-title { margin: 0 40px 8px 0; font-weight: 600; }
 .naws-cmp-dialog-canvas { position: relative; height: min(70vh, 640px); }
-.naws-cmp-dialog .naws-cmp-close { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: transparent; font-size: 1.6rem; line-height: 1; color: var(--naws-text-muted, #7aa0a0); cursor: pointer; }
+.naws-cmp-dialog .naws-cmp-close { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: transparent; font-size: 1.6rem; line-height: 1; color: var(--naws-text-muted, #527575); cursor: pointer; }
+.naws-cmp-dialog .naws-cmp-close:focus { color: var(--naws-text-muted, #527575); background: transparent; }
 .naws-cmp-dialog .naws-cmp-close:hover, .naws-cmp-dialog .naws-cmp-close:focus-visible { color: var(--naws-text-dark, #2d5252); background: var(--naws-tile-bg, rgba(122, 160, 160, .12)); }
 /* Pictograms (since 2.2.0): colourful, so the line-icon rules must not
    repaint them — .naws-card-icon svg and the emoji set rule in [naws_live]

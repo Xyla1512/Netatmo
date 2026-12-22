@@ -17,6 +17,18 @@ class NAWS_API {
     /** Longest wait we are willing to sit out inside a single request. */
     const RETRY_WAIT_MAX = 15;
 
+    /** Row in wp_options that lets only one process renew the token at a time. */
+    const TOKEN_LOCK = 'naws_token_lock';
+
+    /** Longer than the slowest renewal: 3 x 30 s timeout + 3 s + 6 s pause. */
+    const TOKEN_LOCK_TTL = 180;
+
+    /** Seconds to wait for another process that is renewing the token. */
+    const TOKEN_LOCK_WAIT = 10;
+
+    /** Renew this long before the token really expires. */
+    const TOKEN_BUFFER = 900;
+
     /**
      * Option: per rain gauge, the newest timestamp up to which the stored
      * `Rain` series is complete. See fill_rain_ticks().
@@ -68,27 +80,64 @@ class NAWS_API {
             'timeout' => 30,
         ] );
 
-        return $this->handle_token_response( $response );
+        // Let a renewal that is under way store its tokens first, so that this
+        // login is the last word. If it hangs, store anyway: someone is
+        // sitting in front of this, and the renewal checks before it writes.
+        $lock = $this->wait_for_token_lock();
+        try {
+            return $this->handle_token_response( $response );
+        } finally {
+            self::release_token_lock( $lock );
+        }
     }
 
-/**
+    /**
      * Refresh access token using refresh_token.
-     * Retries up to 3 times on transient network errors (not on auth errors).
+     *
+     * Cron, import, manual sync and watchdog can all get here at the same
+     * moment. Netatmo may rotate the refresh token, so a second request with
+     * the old one would be told invalid_grant. Only one process therefore
+     * asks; the others wait for it and take over what it stored.
      */
     public function refresh_access_token() {
         if ( empty( $this->refresh_token ) ) {
-            return new WP_Error(
-                'no_refresh_token',
-                'No refresh token available. Please re-authenticate via Settings.'
-            );
+            return self::no_refresh_token_error();
         }
 
+        $lock = $this->wait_for_token_lock();
+        if ( '' === $lock ) {
+            return self::refresh_busy_error();
+        }
+
+        try {
+            $stored = self::read_stored_tokens();
+            if ( null !== $stored ) {
+                if ( $this->adopt_if_renewed( $stored ) ) {
+                    return true;
+                }
+                if ( '' === $stored['refresh'] ) {
+                    self::forget_cached_options();
+                    return self::no_refresh_token_error();
+                }
+                $this->refresh_token = $stored['refresh'];
+            }
+            return $this->request_refresh();
+        } finally {
+            self::release_token_lock( $lock );
+        }
+    }
+
+    /**
+     * Ask Netatmo for a new token. Only called while holding the token lock.
+     * Retries up to 3 times on transient network errors (not on auth errors).
+     */
+    private function request_refresh() {
         $max_attempts = 3;
         $last_error   = null;
 
         for ( $attempt = 1; $attempt <= $max_attempts; $attempt++ ) {
             if ( $attempt > 1 ) {
-                sleep( ( $attempt - 1 ) * 3 );
+                $this->pause( ( $attempt - 1 ) * 3 );
             }
 
             $response = wp_remote_post( self::TOKEN_URL, [
@@ -114,9 +163,19 @@ class NAWS_API {
                 continue;
             }
 
-            if ( isset( $body['error'] ) ) {
-                $msg = $body['error_description'] ?? $body['error'];
-                if ( in_array( $body['error'], [ 'invalid_grant', 'invalid_token' ], true ) ) {
+            // A 429 from a proxy may come without a JSON body.
+            if ( isset( $body['error'] ) || 429 === (int) $http_code ) {
+                if ( in_array( $body['error'] ?? '', [ 'invalid_grant', 'invalid_token' ], true ) ) {
+                    // Only the token that was refused may be thrown away. A
+                    // newer one (a new login, or a process that took the lock
+                    // over) is good, and an unreadable database proves nothing.
+                    $stored = self::read_stored_tokens();
+                    if ( null === $stored ) {
+                        return self::refresh_busy_error();
+                    }
+                    if ( $stored['refresh'] !== $this->refresh_token ) {
+                        return $this->yield_to_stored( $stored );
+                    }
                     delete_option( 'naws_access_token' );
                     delete_option( 'naws_refresh_token' );
                     delete_option( 'naws_token_expiry' );
@@ -125,13 +184,215 @@ class NAWS_API {
                         'Refresh token expired or revoked. Please re-authenticate in Settings.'
                     );
                 }
-                return new WP_Error( 'netatmo_auth_error', $msg );
+                return self::token_error( (int) $http_code, $body );
+            }
+
+            // Reconnected or disconnected while Netatmo was answering: that
+            // decision stands and must not be overwritten. If the database
+            // cannot be read, store: this token cannot be fetched again.
+            $stored = self::read_stored_tokens();
+            if ( null !== $stored && $stored['refresh'] !== $this->refresh_token ) {
+                return $this->yield_to_stored( $stored );
             }
 
             return $this->handle_token_response( $response );
         }
 
         return $last_error ?? new WP_Error( 'refresh_failed', 'Token refresh failed after 3 attempts.' );
+    }
+
+    /** Wait between attempts; a method so that tests need not sit it out. */
+    protected function pause( int $seconds ): void {
+        sleep( $seconds );
+    }
+
+    /**
+     * Get the token lock, waiting up to TOKEN_LOCK_WAIT seconds for it.
+     *
+     * @return string  The owner's mark for release_token_lock(), '' if the
+     *                 lock stayed taken.
+     */
+    private function wait_for_token_lock(): string {
+        for ( $waited = 0; ; $waited++ ) {
+            $lock = self::acquire_token_lock();
+            if ( '' !== $lock || $waited >= self::TOKEN_LOCK_WAIT ) {
+                return $lock;
+            }
+            $this->pause( 1 );
+        }
+    }
+
+    /**
+     * Same pattern as NAWS_Import_Job::acquire_lock(): INSERT IGNORE on the
+     * unique option_name is atomic, and the row is never read through
+     * get_option(), so no object cache gets in the way. The value also names
+     * the owner, so a process that overran the TTL cannot release the lock of
+     * the one that took over.
+     */
+    private static function acquire_token_lock(): string {
+        global $wpdb;
+        $now  = time();
+        $mine = $now . '|' . bin2hex( random_bytes( 8 ) );
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- atomic lock row, must bypass the options cache
+        $insert = "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')";
+        if ( 1 === (int) $wpdb->query( $wpdb->prepare( $insert, self::TOKEN_LOCK, $mine ) ) ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- $insert is a fixed string with placeholders
+            return $mine;
+        }
+        $held = (string) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::TOKEN_LOCK ) );
+        // abs(): a lock from the future (clock set back) must not block either.
+        if ( '' !== $held && abs( $now - (int) $held ) > self::TOKEN_LOCK_TTL ) {
+            // Delete only the stale row we saw, so two takers cannot both succeed.
+            self::release_token_lock( $held );
+            if ( 1 === (int) $wpdb->query( $wpdb->prepare( $insert, self::TOKEN_LOCK, $mine ) ) ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- see above
+                return $mine;
+            }
+        }
+        // phpcs:enable
+        return '';
+    }
+
+    /** Remove the lock row, but only while it still carries this mark. */
+    private static function release_token_lock( string $mark ): void {
+        if ( '' === $mark ) {
+            return;
+        }
+        global $wpdb;
+        $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", self::TOKEN_LOCK, $mark ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- lock row, see acquire_token_lock()
+    }
+
+    /**
+     * The tokens as they are in the database right now. get_option() would
+     * answer from this request's cache, which predates the other process.
+     *
+     * @return array{access:string,refresh:string,expiry:int}|null  Null when
+     *         the database could not be read, which is not "no tokens".
+     */
+    private static function read_stored_tokens(): ?array {
+        global $wpdb;
+        $rows = $wpdb->get_results( $wpdb->prepare( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name IN (%s, %s, %s)", 'naws_access_token', 'naws_refresh_token', 'naws_token_expiry' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- must see what another process just wrote
+        if ( ! is_array( $rows ) || '' !== (string) $wpdb->last_error ) {
+            return null;
+        }
+        $values = [];
+        foreach ( $rows as $row ) {
+            $values[ $row->option_name ] = $row->option_value;
+        }
+        return [
+            'access'  => NAWS_Crypto::decrypt( $values['naws_access_token'] ?? '' ),
+            'refresh' => NAWS_Crypto::decrypt( $values['naws_refresh_token'] ?? '' ),
+            'expiry'  => (int) ( $values['naws_token_expiry'] ?? 0 ),
+        ];
+    }
+
+    /** Take over the stored tokens if another process renewed them. */
+    private function adopt_if_renewed( array $stored ): bool {
+        if ( '' === $stored['access'] || '' === $stored['refresh']
+            || $stored['expiry'] <= time() + self::TOKEN_BUFFER
+            || ( $stored['access'] === $this->access_token && $stored['expiry'] <= $this->token_expiry ) ) {
+            return false;
+        }
+        $this->access_token  = $stored['access'];
+        $this->refresh_token = $stored['refresh'];
+        $this->token_expiry  = $stored['expiry'];
+        self::forget_cached_options();
+        return true;
+    }
+
+    /** Someone else changed the stored tokens meanwhile: theirs count. */
+    private function yield_to_stored( array $stored ) {
+        if ( $this->adopt_if_renewed( $stored ) ) {
+            return true;
+        }
+        self::forget_cached_options();
+        return '' === $stored['refresh'] ? self::no_refresh_token_error() : self::refresh_busy_error();
+    }
+
+    /** Later get_option() calls of this request shall see the new state too. */
+    private static function forget_cached_options(): void {
+        foreach ( [ 'alloptions', 'notoptions', 'naws_access_token', 'naws_refresh_token', 'naws_token_expiry', 'naws_auth_required' ] as $key ) {
+            wp_cache_delete( $key, 'options' );
+        }
+    }
+
+    private static function no_refresh_token_error(): WP_Error {
+        return new WP_Error(
+            'no_refresh_token',
+            'No refresh token available. Please re-authenticate via Settings.'
+        );
+    }
+
+    /** Temporary: not in NAWS_Import_Job::AUTH_CODES, so callers try again. */
+    private static function refresh_busy_error(): WP_Error {
+        return new WP_Error(
+            'token_refresh_busy',
+            'The Netatmo token is being renewed by another process. The next run will try again.'
+        );
+    }
+
+    /**
+     * What may be kept of a token response for support: the status, which
+     * fields came, and the error. Never a value - a successful answer carries
+     * both tokens. Pure.
+     *
+     * @param int|string $http_code HTTP status.
+     * @param mixed      $body      Decoded response body.
+     */
+    public static function debug_record( $http_code, $body ): array {
+        $body   = is_array( $body ) ? $body : [];
+        $record = [
+            'http_code' => (int) $http_code,
+            'keys'      => array_keys( $body ),
+        ];
+        if ( isset( $body['error'] ) ) {
+            $record['error'] = substr( self::error_text( $body['error'] ), 0, 200 );
+        }
+        if ( isset( $body['error_description'] ) && is_string( $body['error_description'] ) ) {
+            $record['error_description'] = substr( $body['error_description'], 0, 200 );
+        }
+        return $record;
+    }
+
+    /** Netatmo's `error`: an OAuth string, or an object with code and message. */
+    private static function error_text( $error ): string {
+        if ( ! is_array( $error ) ) {
+            return is_scalar( $error ) ? (string) $error : 'Unknown error';
+        }
+        $text = isset( $error['message'] ) && is_string( $error['message'] ) ? $error['message'] : 'Unknown error';
+        return isset( $error['code'] ) && is_scalar( $error['code'] ) ? sprintf( '%s (Netatmo code %d)', $text, $error['code'] ) : $text;
+    }
+
+    /**
+     * The error for a token request Netatmo refused.
+     *
+     * 'netatmo_auth_error' is in NAWS_Import_Job::AUTH_CODES and halts the
+     * import until someone logs in again, so a used-up quota or an outage must
+     * not carry it. Those get their own code and the data that
+     * NAWS_Import_Job::classify_error() reads.
+     */
+    private static function token_error( int $http_code, $body ): WP_Error {
+        $body    = is_array( $body ) ? $body : [];
+        $error   = $body['error'] ?? '';
+        $netatmo = is_array( $error ) && isset( $error['code'] ) && is_scalar( $error['code'] ) ? (int) $error['code'] : null;
+
+        if ( isset( $body['error_description'] ) && is_string( $body['error_description'] ) ) {
+            $msg = $body['error_description'];
+        } elseif ( null !== $netatmo ) {
+            $msg = substr( self::error_text( $error ), 0, -1 ) . sprintf( ', HTTP %d)', $http_code );
+        } elseif ( '' !== $error ) {
+            $msg = self::error_text( $error );
+        } else {
+            $msg = sprintf( 'Netatmo answered HTTP %d without details.', $http_code );
+        }
+
+        if ( 'too_many_requests' === $error || self::is_rate_limited( $http_code, $netatmo ) ) {
+            return new WP_Error( 'token_request_failed', $msg, [ 'http' => 429, 'netatmo' => $netatmo ] );
+        }
+        if ( $http_code >= 500 || 27 === $netatmo || in_array( $error, [ 'temporarily_unavailable', 'server_error' ], true ) ) {
+            // An outage reported with 401 or 403 is still one; those two
+            // numbers would be read as a lost login.
+            return new WP_Error( 'token_request_failed', $msg, [ 'http' => max( $http_code, 503 ), 'netatmo' => $netatmo ] );
+        }
+        return new WP_Error( 'netatmo_auth_error', $msg, [ 'http' => $http_code, 'netatmo' => $netatmo ] );
     }
 
     /**
@@ -144,33 +405,34 @@ class NAWS_API {
         }
 
         $http_code = wp_remote_retrieve_response_code( $response );
-        $raw_body  = wp_remote_retrieve_body( $response );
-        $body      = json_decode( $raw_body, true );
+        $body      = json_decode( wp_remote_retrieve_body( $response ), true );
 
         // Store debug info (helpful for support, auto-cleared on success)
-        update_option( 'naws_oauth_debug', [
-            'http_code' => $http_code,
-            'body'      => $body,
-            'time'      => time(),
-        ] );
+        update_option( 'naws_oauth_debug', self::debug_record( $http_code, $body ) + [ 'time' => time() ] );
 
         if ( isset( $body['error'] ) ) {
-            $msg = $body['error_description'] ?? $body['error'];
-            return new WP_Error( 'netatmo_auth_error', $msg );
+            return self::token_error( (int) $http_code, $body );
         }
 
         if ( empty( $body['access_token'] ) ) {
+            // Not the raw answer: this message reaches the cron log and mails,
+            // and a cut-off answer can still contain a token.
             return new WP_Error( 'invalid_response',
                 sprintf(
-                    'Invalid response from Netatmo (HTTP %d). Raw: %s',
+                    'Invalid response from Netatmo (HTTP %d). Fields: %s',
                     $http_code,
-                    substr( $raw_body, 0, 200 )
+                    is_array( $body ) && $body ? implode( ', ', array_keys( $body ) ) : 'none (no JSON)'
                 )
             );
         }
 
         $this->access_token  = $body['access_token'];
         $this->token_expiry  = time() + intval( $body['expires_in'] ?? 10800 );
+
+        // The cache of this request may predate the wait for the lock. If the
+        // rows were deleted meanwhile, update_option() would still see the old
+        // value, send an UPDATE that hits no row, and store nothing.
+        self::forget_cached_options();
 
         // Netatmo ALWAYS returns a refresh_token on initial authorization.
         // On refresh_token grants it may or may not rotate it - keep old one if missing.
@@ -184,6 +446,15 @@ class NAWS_API {
             $stored_ok = false;
         }
 
+        // The expiry only once both tokens are stored: it would promise three
+        // hours of validity for a token that is not there, and ensure_token()
+        // would sit out those hours before trying again. false from
+        // update_option() can also mean "unchanged", hence the second look.
+        if ( $stored_ok && ! update_option( 'naws_token_expiry', $this->token_expiry )
+            && (int) get_option( 'naws_token_expiry', 0 ) !== $this->token_expiry ) {
+            $stored_ok = false;
+        }
+
         // The refresh token cannot be fetched again, so a failure here is
         // worth remembering past this request - the settings page turns it
         // into a sentence. It is cleared as soon as a write succeeds.
@@ -191,11 +462,8 @@ class NAWS_API {
             error_log( 'NAWS Crypto: could not store the Netatmo tokens encrypted' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
             update_option( 'naws_crypto_write_failed', time(), false );
 
-            // No expiry either: it would promise three hours of validity for a
-            // token that was never stored, and ensure_token() would sit out
-            // those hours before trying again. The debug record stays for the
-            // same reason - a write that failed is when someone needs to read
-            // it. Reporting this as an error is what keeps the OAuth return
+            // The debug record stays: a write that failed is when someone
+            // needs to read it. Reporting this as an error is what keeps the OAuth return
             // from putting a green "connected" next to the red notice.
             return new WP_Error( 'crypto_write_failed',
                 'Connected to Netatmo, but the tokens could not be stored encrypted. See the encryption notice on the settings page.'
@@ -203,8 +471,6 @@ class NAWS_API {
         }
 
         delete_option( 'naws_crypto_write_failed' );
-
-        update_option( 'naws_token_expiry',  $this->token_expiry );
 
         // Clear debug log on success
         delete_option( 'naws_oauth_debug' );
@@ -226,12 +492,17 @@ class NAWS_API {
 
         // Proactive renewal: refresh 15 minutes BEFORE the token actually expires
         // This avoids race conditions where cron fires just as the token expires
-        $buffer = 15 * MINUTE_IN_SECONDS;
-        if ( ! empty( $this->access_token ) && time() < ( $this->token_expiry - $buffer ) ) {
+        if ( ! empty( $this->access_token ) && time() < ( $this->token_expiry - self::TOKEN_BUFFER ) ) {
             return true;
         }
 
-        return $this->refresh_access_token();
+        $result = $this->refresh_access_token();
+
+        // Another process is still renewing, but ours is good for a while yet.
+        if ( is_wp_error( $result ) && 'token_refresh_busy' === $result->get_error_code() && $this->is_authenticated() ) {
+            return true;
+        }
+        return $result;
     }
 
     // ----------------------------------------------------------------
@@ -450,7 +721,10 @@ class NAWS_API {
             // Error 3 = expired token. Refresh and start over once; not a
             // server fault, so it must not consume one of the retries.
             if ( 3 === $error_code && ! $_retry ) {
-                $this->refresh_access_token();
+                // Without a new token the second try would only be told 403,
+                // which the import takes for a lost login and halts on.
+                $refresh = $this->refresh_access_token();
+                if ( is_wp_error( $refresh ) ) return $refresh;
                 return $this->get_measure( $device_id, $module_id, $types, $date_begin, $date_end, $scale, $optimize, $limit, $real_time, true );
             }
 

@@ -24,6 +24,7 @@ define( 'ABSPATH', __DIR__ );
 define( 'NAWS_PLUGIN_DIR', dirname( __DIR__ ) . '/' );
 define( 'NAWS_TABLE_READINGS', 'naws_readings' );
 define( 'HOUR_IN_SECONDS', 3600 );
+define( 'ARRAY_A', 'ARRAY_A' );
 
 $GLOBALS['opts'] = [];
 $GLOBALS['forecast_calls'] = 0;
@@ -51,9 +52,11 @@ function wp_json_encode( $d ) { return json_encode( $d ); }
 function wp_kses( $s, $a ) { return $s; }
 function wp_date( $f, $t = null ) { return gmdate( $f, $t ?? time() ); }
 function get_bloginfo( $k ) { return 'Testseite'; }
+function wp_timezone_string() { return 'Europe/Berlin'; }
 
 class NAWS_Database {
     public static function get_modules( $active_only = false ) { return $GLOBALS['mods']; }
+    public static function get_latest_readings( $module_id = null ) { return []; }
 }
 class NAWS_Colors {
     public static function get( $k ) { return '#000000'; }
@@ -91,6 +94,7 @@ class NAWS_Test_Wpdb {
     public $prefix = 'wp_';
     public function prepare( $q, ...$a ) { return $q; }
     public function get_var( $q ) { return null; }
+    public function get_row( $q, $mode = null ) { return null; }
 }
 $GLOBALS['wpdb'] = new NAWS_Test_Wpdb();
 

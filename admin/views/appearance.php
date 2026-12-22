@@ -1072,7 +1072,7 @@ $icon_color_keys = [
                         $naws_wgt_scheme = $naws_wgt_scheme_now;
                         $naws_wgt_spark  = ! empty( $naws_wgt_opts['wgt_sparklines'] ) ? NAWS_Sparkline::widget_set() : [];
                         $naws_wgt_place = (string) ( $naws_prev_fc['location_name'] ?? '' );
-                        $naws_wgt_time  = empty( $naws_prev_fc['fetched_at'] ) ? '' : wp_date( get_option( 'time_format', 'H:i' ), (int) $naws_prev_fc['fetched_at'] );
+                        $naws_wgt_time  = NAWS_Weather_State::footer_time( $naws_prev_station['ts'] );
                         include NAWS_PLUGIN_DIR . 'templates/weather-widget.php';
                     }
                     ?>

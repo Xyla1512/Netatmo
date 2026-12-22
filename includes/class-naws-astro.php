@@ -208,7 +208,7 @@ class NAWS_Astro {
         $tz        = wp_timezone();
 
         // date_sun_info() returns UTC unix timestamps
-        $info = date_sun_info( $timestamp, $lat, $lng );
+        $info = self::sun_info_today( $lat, $lng, $timestamp );
 
         $fmt = function( $ts ) use ( $tz ) {
             if ( ! $ts || $ts === true || $ts === false ) return '--:--';
@@ -221,6 +221,38 @@ class NAWS_Astro {
             'rise' => $fmt( $info['sunrise'] ),
             'set'  => $fmt( $info['sunset']  ),
         ];
+    }
+
+    /**
+     * date_sun_info() for the site's calendar day of $now.
+     *
+     * The day wanted is the one whose solar noon belongs to the site's date.
+     */
+    public static function sun_info_today( float $lat, float $lng, ?int $now = null ): array {
+        $noon = new DateTime( 'now', wp_timezone() );
+        $noon->setTimestamp( $now ?? time() );
+        $noon->setTime( 12, 0, 0 );
+        return date_sun_info( self::sun_day( $lat, $lng, $noon->getTimestamp() ), $lat, $lng );
+    }
+
+    /**
+     * The timestamp to hand date_sun_info() for the day around $noon.
+     *
+     * PHP answers for the UTC day of a timestamp, and local noon at UTC+13 is
+     * still the day before there. Of the three neighbouring days the one whose
+     * solar noon is closest to $noon is meant.
+     */
+    private static function sun_day( float $lat, float $lng, int $noon ): int {
+        $best = $noon;
+        $gap  = PHP_INT_MAX;
+        foreach ( [ 0, -86400, 86400 ] as $offset ) {
+            $distance = abs( date_sun_info( $noon + $offset, $lat, $lng )['transit'] - $noon );
+            if ( $distance < $gap ) {
+                $best = $noon + $offset;
+                $gap  = $distance;
+            }
+        }
+        return $best;
     }
 
     /**
@@ -242,7 +274,7 @@ class NAWS_Astro {
      */
     public static function sun_path( float $lat, float $lng, ?int $now = null, ?int $day = null ): ?array {
         $now = $now ?? time();
-        $day = $day ?? $now;
+        $day = self::sun_day( $lat, $lng, $day ?? $now );
 
         $today = date_sun_info( $day, $lat, $lng );
         if ( ! is_int( $today['sunrise'] ) || ! is_int( $today['sunset'] ) || ! is_int( $today['transit'] ) ) {
@@ -575,7 +607,11 @@ class NAWS_Astro {
             sin( deg2rad( $lat ) ) * sin( $dec )
             + cos( deg2rad( $lat ) ) * cos( $dec ) * cos( $HA )
         );
-        return rad2deg( $alt ) - 0.5667; // correct for refraction + semi-diameter
+        // Meeus ch. 15: the Moon rises and sets when its geocentric altitude is
+        // h0 = 0.7275 * parallax - 34' (parallax about 0.95°, so h0 is about
+        // +0.125°). Subtracting it puts the event at zero.
+        $parallax = rad2deg( asin( 6378.14 / self::_moon_distance_km( $jd ) ) );
+        return rad2deg( $alt ) - ( 0.7275 * $parallax - 0.5667 );
     }
 
     // ── Supermoon ────────────────────────────────────────────────────────────

@@ -22,6 +22,12 @@ class NAWS_Colors {
     const OPTION_KEY = 'naws_appearance';
 
     /**
+     * The default accent (#00d4ff) as a text colour: 1.8:1 on white is not
+     * readable, this has 5.3:1. An accent an owner saved is used for text too.
+     */
+    const PRIMARY_TEXT = '#00758d';
+
+    /**
      * All color defaults, grouped logically.
      * Keys map 1:1 to form field names and CSS variable suffixes.
      */
@@ -33,8 +39,9 @@ class NAWS_Colors {
         'theme_text'          => '#427272',
         'theme_text_dark'     => '#2d5252',
         'theme_text_darkest'  => '#1a3535',
-        'theme_text_muted'    => '#7aa0a0',
-        'theme_text_light'    => '#a0b8b8',
+        // Small text: both at least 4.5:1 on white and on theme_surface_alt.
+        'theme_text_muted'    => '#527575',
+        'theme_text_light'    => '#5b7878',
         'theme_border'        => '#e0eeee',
         'theme_shadow'        => '#28484814', // rgba(40,72,72,0.08) as 8-digit hex
         // The pointer of the live dashboard's compass. Since 2.0.2 it sits
@@ -123,11 +130,11 @@ class NAWS_Colors {
 
         // ── Gruppe 5: Chart-Theming ────────────────────────────────────
         'chart_grid'              => '#daf0f066', // rgba(218,240,240,0.4)
-        'chart_tick'              => '#7aa0a0',
+        'chart_tick'              => '#527575',
         'chart_tooltip_bg'        => '#2d5252eb', // rgba(45,82,82,0.92)
         'chart_tooltip_title'     => '#a0c8c8',
         'chart_tooltip_text'      => '#ffffff',
-        'chart_axis_title'        => '#a0b8b8',
+        'chart_axis_title'        => '#5b7878',
         // The expand button on the cards of [naws_live] and [naws_history]
         // (since 2.1.3): arrow (its frame is the arrow, lightly mixed), and
         // background and arrow on hover. One set for both blocks; the live
@@ -250,7 +257,7 @@ class NAWS_Colors {
         'forecast_bar'          => '#427272',
         'forecast_today_bar'    => '#3d9e74',
         'forecast_today_border' => '#427272',
-        'forecast_today_day'    => '#3d9e74',
+        'forecast_today_day'    => '#2f7d5b',
         // [naws_radar] (since 2.1.3)
         'radar_station'     => '#c0392b',
         'radar_time_bg'     => '#2d5252',
@@ -396,12 +403,22 @@ class NAWS_Colors {
         $css .= "  --naws-text-darkest: {$c['theme_text_darkest']};\n";
         $css .= "  --naws-text-muted: {$c['theme_text_muted']};\n";
         $css .= "  --naws-text-light: {$c['theme_text_light']};\n";
+        // The unit on the [naws_current] cards; it has no field of its own.
+        $css .= "  --naws-text-subtle: {$c['theme_text_light']};\n";
         $css .= "  --naws-border: {$c['theme_border']};\n";
         $css .= "  --naws-shadow-color: {$c['theme_shadow']};\n";
         $css .= "  --naws-compass-needle: {$c['theme_compass_needle']};\n";
 
         // Akzent-Farben
         $css .= "  --naws-primary: {$c['accent_primary']};\n";
+        $saved = get_option( self::OPTION_KEY, [] );
+        // Own accent, or own (possibly dark) backgrounds: text stays as it was.
+        $keep = is_array( $saved ) && ! empty( $saved['accent_primary'] );
+        foreach ( [ 'theme_bg', 'theme_surface', 'theme_surface_alt' ] as $key ) {
+            $keep = $keep || strtolower( $c[ $key ] ) !== self::DEFAULTS[ $key ];
+        }
+        $text  = $keep ? $c['accent_primary'] : self::PRIMARY_TEXT;
+        $css .= "  --naws-primary-text: {$text};\n";
         $css .= "  --naws-accent: {$c['accent_secondary']};\n";
         $css .= "  --naws-success: {$c['accent_success']};\n";
         $css .= "  --naws-warning: {$c['accent_warning']};\n";

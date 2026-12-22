@@ -6,7 +6,8 @@
  *  1. Weather data only  – naws_daily_summary rows
  *  2. Full backup        – daily_summary + modules + settings + display prefs
  *
- * Sensitive data (API tokens, keys) is NEVER included in exports.
+ * Sensitive data (API tokens, keys, the Netatmo Client ID and Secret) is
+ * NEVER included in exports.
  *
  * @package NAWS
  * @since   1.3.0
@@ -45,6 +46,19 @@ class NAWS_Export {
         'wind_avg', 'gust_max', 'wind_angle',
     ];
 
+    /** The measured values among DAILY_COLUMNS; NULL means "not measured". */
+    const VALUE_COLUMNS = [
+        'temp_min', 'temp_max', 'temp_avg', 'pressure_avg', 'rain_sum',
+        'humidity_avg', 'indoor_temp_avg', 'indoor_humidity_avg',
+        'co2_avg', 'noise_avg', 'wind_avg', 'gust_max', 'wind_angle',
+    ];
+
+    /** Netatmo app credentials inside naws_settings: they stay on this site. */
+    const CREDENTIAL_KEYS = [ 'client_id', 'client_secret' ];
+
+    /** Seconds an uploaded import file stays usable. */
+    const UPLOAD_TTL = HOUR_IN_SECONDS;
+
     /** Columns to include from naws_modules (excluding auto-generated). */
     const MODULE_COLUMNS = [
         'module_id', 'station_id', 'module_name', 'module_type',
@@ -82,7 +96,7 @@ class NAWS_Export {
             $rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
                 $wpdb->prepare(
                     // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- {$table} is $wpdb->prefix + constant; columns are hardcoded literals
-                    "SELECT module_id, station_id, day_date, temp_min, temp_max, temp_avg, pressure_avg, rain_sum, humidity_avg, indoor_temp_avg, indoor_humidity_avg, co2_avg, noise_avg, wind_avg, gust_max, wind_angle FROM {$table} ORDER BY day_date ASC LIMIT %d OFFSET %d",
+                    "SELECT module_id, station_id, day_date, temp_min, temp_max, temp_avg, pressure_avg, rain_sum, humidity_avg, indoor_temp_avg, indoor_humidity_avg, co2_avg, noise_avg, wind_avg, gust_max, wind_angle FROM {$table} ORDER BY day_date ASC, id ASC LIMIT %d OFFSET %d",
                     self::BATCH_SIZE,
                     $offset
                 ),
@@ -135,6 +149,9 @@ class NAWS_Export {
         $modules  = $wpdb->get_results( "SELECT module_id, station_id, module_name, module_type, data_types, last_seen, firmware, battery_vp, rf_status, is_active, latitude, longitude FROM {$table_modules} ORDER BY module_id", ARRAY_A );
         fwrite( $out, ',"modules":' . wp_json_encode( $modules ?: [] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
 
+        // Names the owner gave the modules (kept apart from Netatmo's own)
+        fwrite( $out, ',"module_display_names":' . wp_json_encode( (object) NAWS_Database::get_display_names() ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+
         // Settings (strip sensitive data)
         $settings = self::get_exportable_settings();
         fwrite( $out, ',"settings":' . wp_json_encode( $settings ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
@@ -152,7 +169,7 @@ class NAWS_Export {
             $rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
                 $wpdb->prepare(
                     // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- {$table_daily} is $wpdb->prefix + constant; columns are hardcoded literals
-                    "SELECT module_id, station_id, day_date, temp_min, temp_max, temp_avg, pressure_avg, rain_sum, humidity_avg, indoor_temp_avg, indoor_humidity_avg, co2_avg, noise_avg, wind_avg, gust_max, wind_angle FROM {$table_daily} ORDER BY day_date ASC LIMIT %d OFFSET %d",
+                    "SELECT module_id, station_id, day_date, temp_min, temp_max, temp_avg, pressure_avg, rain_sum, humidity_avg, indoor_temp_avg, indoor_humidity_avg, co2_avg, noise_avg, wind_avg, gust_max, wind_angle FROM {$table_daily} ORDER BY day_date ASC, id ASC LIMIT %d OFFSET %d",
                     self::BATCH_SIZE,
                     $offset
                 ),
@@ -248,6 +265,7 @@ class NAWS_Export {
         $data     = json_decode( $contents, true );
 
         if ( ! $data || empty( $data['daily_summary'] ) ) {
+            self::discard_upload( $file_path );
             return [ 'imported' => 0, 'skipped' => 0, 'total' => 0, 'offset' => 0, 'done' => true, 'error' => 'No data found.' ];
         }
 
@@ -265,41 +283,28 @@ class NAWS_Export {
                 continue;
             }
 
-            // Upsert: INSERT ... ON DUPLICATE KEY UPDATE
-            // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from constant
+            // Upsert: INSERT ... ON DUPLICATE KEY UPDATE. A value missing from
+            // the backup is written as NULL, never as 0, and never replaces
+            // one that is already stored.
+            $params  = [ $clean['module_id'], $clean['station_id'], $clean['day_date'] ];
+            $values  = [];
+            $updates = [];
+            foreach ( self::VALUE_COLUMNS as $col ) {
+                $values[]  = self::placeholder( $clean[ $col ], '%f', $params );
+                $updates[] = "{$col} = COALESCE(VALUES({$col}), {$col})";
+            }
+            $columns = implode( ', ', self::VALUE_COLUMNS );
+            $values  = implode( ', ', $values );
+            $updates = implode( ', ', $updates );
+
+            // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders,PluginCheck.Security.DirectDB.UnescapedDBParameter -- table and column names from constants; $values holds only placeholders and NULL
             $result = $wpdb->query( $wpdb->prepare(
-                "INSERT INTO {$table}
-                    (module_id, station_id, day_date, temp_min, temp_max, temp_avg,
-                     pressure_avg, rain_sum, humidity_avg, indoor_temp_avg,
-                     indoor_humidity_avg, co2_avg, noise_avg, wind_avg, gust_max, wind_angle)
-                 VALUES (%s, %s, %s, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f)
-                 ON DUPLICATE KEY UPDATE
-                    temp_min = VALUES(temp_min), temp_max = VALUES(temp_max),
-                    temp_avg = VALUES(temp_avg), pressure_avg = VALUES(pressure_avg),
-                    rain_sum = VALUES(rain_sum), humidity_avg = VALUES(humidity_avg),
-                    indoor_temp_avg = VALUES(indoor_temp_avg),
-                    indoor_humidity_avg = VALUES(indoor_humidity_avg),
-                    co2_avg = VALUES(co2_avg), noise_avg = VALUES(noise_avg),
-                    wind_avg = VALUES(wind_avg), gust_max = VALUES(gust_max),
-                    wind_angle = VALUES(wind_angle)",
-                $clean['module_id'],
-                $clean['station_id'],
-                $clean['day_date'],
-                $clean['temp_min'],
-                $clean['temp_max'],
-                $clean['temp_avg'],
-                $clean['pressure_avg'],
-                $clean['rain_sum'],
-                $clean['humidity_avg'],
-                $clean['indoor_temp_avg'],
-                $clean['indoor_humidity_avg'],
-                $clean['co2_avg'],
-                $clean['noise_avg'],
-                $clean['wind_avg'],
-                $clean['gust_max'],
-                $clean['wind_angle'],
+                "INSERT INTO {$table} (module_id, station_id, day_date, {$columns})
+                 VALUES (%s, %s, %s, {$values})
+                 ON DUPLICATE KEY UPDATE {$updates}",
+                $params
             ) );
-            // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders,PluginCheck.Security.DirectDB.UnescapedDBParameter
 
             if ( false === $result ) {
                 $skipped++;
@@ -315,6 +320,9 @@ class NAWS_Export {
         // Flush caches after last batch
         if ( $done ) {
             self::flush_caches();
+            // Here and not only in the browser's cleanup call: that one never
+            // comes when the tab is closed.
+            self::discard_upload( $file_path );
         }
 
         return [
@@ -358,36 +366,59 @@ class NAWS_Export {
                 $clean = self::sanitize_module_row( $mod );
                 if ( null === $clean ) continue;
 
-                // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from constant
-                $result = $wpdb->query( $wpdb->prepare(
-                    "INSERT INTO {$table}
-                        (module_id, station_id, module_name, module_type, data_types,
-                         last_seen, firmware, battery_vp, rf_status, is_active, latitude, longitude)
-                     VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %d, %f, %f)
-                     ON DUPLICATE KEY UPDATE
-                        station_id = VALUES(station_id), module_name = VALUES(module_name),
-                        module_type = VALUES(module_type), data_types = VALUES(data_types),
-                        last_seen = VALUES(last_seen), firmware = VALUES(firmware),
-                        battery_vp = VALUES(battery_vp), rf_status = VALUES(rf_status),
-                        is_active = VALUES(is_active), latitude = VALUES(latitude),
-                        longitude = VALUES(longitude)",
+                // Values Netatmo does not report for a module (battery of the
+                // base station, position) are NULL; same rule as above.
+                $params = [
                     $clean['module_id'],
                     $clean['station_id'],
                     $clean['module_name'],
                     $clean['module_type'],
                     $clean['data_types'],
-                    $clean['last_seen'],
-                    $clean['firmware'],
-                    $clean['battery_vp'],
-                    $clean['rf_status'],
                     $clean['is_active'],
-                    $clean['latitude'],
-                    $clean['longitude'],
+                ];
+                $values = [];
+                foreach ( [ 'last_seen', 'firmware', 'battery_vp', 'rf_status' ] as $col ) {
+                    $values[] = self::placeholder( $clean[ $col ], '%d', $params );
+                }
+                foreach ( [ 'latitude', 'longitude' ] as $col ) {
+                    $values[] = self::placeholder( $clean[ $col ], '%f', $params );
+                }
+                $values = implode( ', ', $values );
+
+                // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders,PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name from constant; $values holds only placeholders and NULL
+                $result = $wpdb->query( $wpdb->prepare(
+                    "INSERT INTO {$table}
+                        (module_id, station_id, module_name, module_type, data_types, is_active,
+                         last_seen, firmware, battery_vp, rf_status, latitude, longitude)
+                     VALUES (%s, %s, %s, %s, %s, %d, {$values})
+                     ON DUPLICATE KEY UPDATE
+                        station_id = VALUES(station_id), module_name = VALUES(module_name),
+                        module_type = VALUES(module_type), data_types = VALUES(data_types),
+                        is_active = VALUES(is_active),
+                        last_seen = COALESCE(VALUES(last_seen), last_seen),
+                        firmware = COALESCE(VALUES(firmware), firmware),
+                        battery_vp = COALESCE(VALUES(battery_vp), battery_vp),
+                        rf_status = COALESCE(VALUES(rf_status), rf_status),
+                        latitude = COALESCE(VALUES(latitude), latitude),
+                        longitude = COALESCE(VALUES(longitude), longitude)",
+                    $params
                 ) );
-                // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders,PluginCheck.Security.DirectDB.UnescapedDBParameter
 
                 if ( false !== $result ) {
                     $modules_imported++;
+                }
+            }
+        }
+
+        // ── Import the owner's module names ─────────────────────────
+        // Missing ones are always filled in; existing ones are a setting and
+        // give way only when settings are to be overwritten.
+        if ( ! empty( $data['module_display_names'] ) && is_array( $data['module_display_names'] ) ) {
+            $local_names = NAWS_Database::get_display_names();
+            foreach ( $data['module_display_names'] as $module_id => $name ) {
+                if ( is_string( $name ) && '' !== $name && ( $overwrite_settings || ! isset( $local_names[ $module_id ] ) ) ) {
+                    NAWS_Database::set_display_name( (string) $module_id, $name );
                 }
             }
         }
@@ -398,17 +429,12 @@ class NAWS_Export {
         if ( $overwrite_settings ) {
             // Plugin settings
             if ( ! empty( $data['settings']['naws_settings'] ) && is_array( $data['settings']['naws_settings'] ) ) {
-                // Merge with existing to preserve client_id/secret + tokens
-                $existing = get_option( 'naws_settings', [] );
-                $imported = $data['settings']['naws_settings'];
-
-                // Preserve local credentials (user must re-auth on new instance anyway)
-                $preserve_keys = [ 'client_id', 'client_secret' ];
-                foreach ( $preserve_keys as $key ) {
-                    if ( ! empty( $existing[ $key ] ) && empty( $imported[ $key ] ) ) {
-                        $imported[ $key ] = $existing[ $key ];
-                    }
-                }
+                // The merge in sanitize_settings() keeps every stored key the
+                // import does not carry, the local credentials among them.
+                $imported = self::drop_foreign_credentials(
+                    $data['settings']['naws_settings'],
+                    (array) get_option( 'naws_settings', [] )
+                );
 
                 // Sanitize through the admin handler
                 $sanitized = NAWS_Admin::instance()->sanitize_settings( $imported );
@@ -416,12 +442,22 @@ class NAWS_Export {
                 $settings_imported = true;
             }
 
-            // REST API settings (not the key itself)
-            if ( isset( $data['settings']['naws_rest_enabled'] ) ) {
-                update_option( 'naws_rest_enabled', (int) $data['settings']['naws_rest_enabled'] );
-            }
-            if ( isset( $data['settings']['naws_rest_rate_limit'] ) ) {
-                update_option( 'naws_rest_rate_limit', max( 1, (int) $data['settings']['naws_rest_rate_limit'] ) );
+            // REST API settings: only the switch and the limit, merged into the
+            // raw option so the local key stays exactly as it is stored. The
+            // naws_rest_enabled / naws_rest_rate_limit of files from 2.3.1 and
+            // earlier are ignored: nothing ever set them, so they always said
+            // "off" and would switch a running API off.
+            if ( isset( $data['settings']['naws_rest_api'] ) && is_array( $data['settings']['naws_rest_api'] ) ) {
+                $rest_in = $data['settings']['naws_rest_api'];
+                $rest    = get_option( NAWS_Rest_API::OPT, [] );
+                $rest    = is_array( $rest ) ? $rest : [];
+                if ( isset( $rest_in['enabled'] ) ) {
+                    $rest['enabled'] = ! empty( $rest_in['enabled'] );
+                }
+                if ( isset( $rest_in['rate_limit'] ) && is_numeric( $rest_in['rate_limit'] ) ) {
+                    $rest['rate_limit'] = max( 1, min( 600, (int) $rest_in['rate_limit'] ) );
+                }
+                update_option( NAWS_Rest_API::OPT, $rest );
             }
 
             // Display settings
@@ -492,12 +528,7 @@ class NAWS_Export {
      * Cast numeric values in a daily_summary row to proper types.
      */
     private static function cast_daily_row( $row ) {
-        $numeric = [
-            'temp_min', 'temp_max', 'temp_avg', 'pressure_avg', 'rain_sum',
-            'humidity_avg', 'indoor_temp_avg', 'indoor_humidity_avg',
-            'co2_avg', 'noise_avg', 'wind_avg', 'gust_max', 'wind_angle',
-        ];
-        foreach ( $numeric as $col ) {
+        foreach ( self::VALUE_COLUMNS as $col ) {
             if ( isset( $row[ $col ] ) && '' !== $row[ $col ] ) {
                 $row[ $col ] = round( (float) $row[ $col ], 4 );
             } else {
@@ -532,16 +563,11 @@ class NAWS_Export {
             'day_date'   => sanitize_text_field( $row['day_date'] ),
         ];
 
-        // Numeric columns: cast to float or 0 if null/missing
-        $numeric = [
-            'temp_min', 'temp_max', 'temp_avg', 'pressure_avg', 'rain_sum',
-            'humidity_avg', 'indoor_temp_avg', 'indoor_humidity_avg',
-            'co2_avg', 'noise_avg', 'wind_avg', 'gust_max', 'wind_angle',
-        ];
-        foreach ( $numeric as $col ) {
-            $clean[ $col ] = isset( $row[ $col ] ) && '' !== $row[ $col ] && null !== $row[ $col ]
+        // Missing or unusable stays null: 0 is a reading (0 mm, 0 degrees).
+        foreach ( self::VALUE_COLUMNS as $col ) {
+            $clean[ $col ] = isset( $row[ $col ] ) && is_numeric( $row[ $col ] )
                 ? (float) $row[ $col ]
-                : 0;
+                : null;
         }
 
         return $clean;
@@ -571,8 +597,8 @@ class NAWS_Export {
             'battery_vp'  => isset( $row['battery_vp'] ) ? intval( $row['battery_vp'] ) : null,
             'rf_status'   => isset( $row['rf_status'] )  ? intval( $row['rf_status'] ) : null,
             'is_active'   => isset( $row['is_active'] )  ? intval( $row['is_active'] ) : 1,
-            'latitude'    => isset( $row['latitude'] )   ? (float) $row['latitude']  : 0,
-            'longitude'   => isset( $row['longitude'] )  ? (float) $row['longitude'] : 0,
+            'latitude'    => isset( $row['latitude'] )   ? (float) $row['latitude']  : null,
+            'longitude'   => isset( $row['longitude'] )  ? (float) $row['longitude'] : null,
         ];
     }
 
@@ -582,17 +608,129 @@ class NAWS_Export {
     private static function get_exportable_settings() {
         $settings = get_option( 'naws_settings', [] );
 
-        // Remove sensitive keys from settings array (client credentials are kept)
-        $strip_from_settings = [ 'forecast_auto_name' ];
+        // Client ID and Secret are encrypted with this site's AUTH_KEY: worth
+        // nothing elsewhere, and a secret has no business in a file.
+        $strip_from_settings = array_merge( [ 'forecast_auto_name' ], self::CREDENTIAL_KEYS );
         foreach ( $strip_from_settings as $key ) {
             unset( $settings[ $key ] );
         }
 
+        $rest = get_option( NAWS_Rest_API::OPT, [] );
+
         return [
-            'naws_settings'        => $settings,
-            'naws_rest_enabled'    => get_option( 'naws_rest_enabled', 0 ),
-            'naws_rest_rate_limit' => get_option( 'naws_rest_rate_limit', 60 ),
+            'naws_settings' => $settings,
+            'naws_rest_api' => [
+                'enabled'    => ! empty( $rest['enabled'] ),
+                'rate_limit' => (int) ( $rest['rate_limit'] ?? NAWS_Rest_API::DEFAULT_RATE_LIMIT ),
+            ],
         ];
+    }
+
+    /**
+     * Take the Netatmo credentials out of imported settings.
+     *
+     * Files up to 2.3.1 carry Client ID and Secret, encrypted with the
+     * AUTH_KEY of the site they came from. They never replace local ones. Only
+     * where this site has none at all (reinstalled, same wp-config.php) and
+     * both really decrypt here are they kept.
+     */
+    private static function drop_foreign_credentials( array $imported, array $local ): array {
+        $usable = true;
+        foreach ( self::CREDENTIAL_KEYS as $key ) {
+            if ( ! empty( $local[ $key ] )
+                || empty( $imported[ $key ] )
+                || ! is_string( $imported[ $key ] )
+                || '' === NAWS_Crypto::decrypt( $imported[ $key ] )
+            ) {
+                $usable = false;
+                break;
+            }
+        }
+        return $usable ? $imported : array_diff_key( $imported, array_flip( self::CREDENTIAL_KEYS ) );
+    }
+
+    /**
+     * NULL for a missing value, else the placeholder with its value added to
+     * $params: $wpdb->prepare() would turn a null into 0 or ''.
+     */
+    private static function placeholder( $value, string $type, array &$params ): string {
+        if ( null === $value ) {
+            return 'NULL';
+        }
+        $params[] = $value;
+        return $type;
+    }
+
+    // ================================================================
+    // Uploaded import file
+    // ================================================================
+
+    /**
+     * File name for the upload (unique_filename_callback of
+     * wp_handle_upload()). uploads/ is public, so the name must not be
+     * guessable.
+     */
+    public static function upload_filename(): string {
+        return 'naws-import-' . bin2hex( random_bytes( 16 ) ) . '.json';
+    }
+
+    /**
+     * Have WP-Cron delete the upload if nothing else does. Called before the
+     * file is read: a file too big for PHP's memory limit ends the request.
+     */
+    public static function plan_cleanup( string $path ): void {
+        wp_schedule_single_event( time() + self::UPLOAD_TTL + 10 * MINUTE_IN_SECONDS, NAWS_Cron::HOOK_IMPORT_FILE, [ $path ] );
+    }
+
+    /** Delete an upload and its planned clean-up. */
+    public static function delete_upload( string $path ): void {
+        if ( file_exists( $path ) ) {
+            wp_delete_file( $path );
+        }
+        wp_clear_scheduled_hook( NAWS_Cron::HOOK_IMPORT_FILE, [ $path ] );
+    }
+
+    /** Remember an uploaded file for the chunked import; replaces an earlier one. */
+    public static function store_upload( string $path, array $meta ): void {
+        self::discard_upload();
+        set_transient( 'naws_import_temp_file', $path, self::UPLOAD_TTL );
+        set_transient( 'naws_import_meta', $meta, self::UPLOAD_TTL );
+    }
+
+    /**
+     * Delete the current upload with its transients and clean-up event.
+     *
+     * @param string|null $only Do so only if this is the current upload.
+     */
+    public static function discard_upload( ?string $only = null ): void {
+        $path = get_transient( 'naws_import_temp_file' );
+        if ( null !== $only && $only !== $path ) {
+            return;
+        }
+        if ( is_string( $path ) && '' !== $path ) {
+            self::delete_upload( $path );
+        }
+        delete_transient( 'naws_import_temp_file' );
+        delete_transient( 'naws_import_meta' );
+    }
+
+    /** Delete every upload that still waits for its clean-up event. */
+    public static function delete_all_leftovers(): void {
+        foreach ( (array) _get_cron_array() as $hooks ) {
+            foreach ( (array) ( $hooks[ NAWS_Cron::HOOK_IMPORT_FILE ] ?? [] ) as $event ) {
+                self::delete_leftover( $event['args'][0] ?? null );
+            }
+        }
+    }
+
+    /** WP-Cron: delete an upload whose import was never finished. */
+    public static function delete_leftover( $path ): void {
+        if ( is_string( $path )
+            && preg_match( '/^naws-import-[a-f0-9]{32}\.json$/', wp_basename( $path ) )
+            && file_exists( $path )
+        ) {
+            wp_delete_file( $path );
+        }
     }
 
     /**

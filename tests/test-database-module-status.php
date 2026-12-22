@@ -23,7 +23,8 @@ define( 'DAY_IN_SECONDS', 86400 );
 define( 'NAWS_TABLE_MODULES',  'naws_modules' );
 define( 'NAWS_TABLE_READINGS', 'naws_readings' );
 define( 'NAWS_TABLE_DAILY',    'naws_daily_summary' );
-define( 'NAWS_DB_VERSION',     '1.5' );
+define( 'NAWS_DB_VERSION',     '1.6' );
+function wp_next_scheduled( $h )            { return 1; }
 
 $GLOBALS['naws_test_transients'] = [];
 $GLOBALS['naws_test_options']    = [];
@@ -45,7 +46,7 @@ class NAWS_Logger {
     public static function warning( ...$a ) {}
     public static function info( ...$a ) {}
 }
-class NAWS_Cron { public static function schedule() {} }
+class NAWS_Cron { const HOOK_INDEX = 'naws_add_index'; public static function schedule() {} }
 class WP_Error { public function __construct( ...$a ) {} }
 
 /** Ein wpdb, der Upsert und update() festhaelt und SHOW COLUMNS beantwortet. */
@@ -137,7 +138,7 @@ check( 'CREATE TABLE nennt alle fuenf Spalten',
 $alters = array_values( array_filter( $wpdb->raw, fn( $q ) => str_contains( $q, 'naws_modules' ) && str_contains( $q, 'ADD COLUMN' ) ) );
 check( 'fuenf ALTER auf naws_modules, wenn alle fehlen', count( $alters ), 5 );
 check( 'ALTER-Reihenfolge nach rf_status', str_contains( $alters[0] ?? '', 'ADD COLUMN battery_percent TINYINT UNSIGNED DEFAULT NULL AFTER rf_status' ), true );
-check( 'db_version wird 1.5',               $GLOBALS['naws_test_options']['naws_db_version'] ?? '', '1.5' );
+check( 'db_version wird 1.6',               $GLOBALS['naws_test_options']['naws_db_version'] ?? '', '1.6' );
 $wpdb->raw = []; $wpdb->columns = [ 'id', 'module_id', 'rf_status', 'battery_percent', 'wifi_status', 'reachable', 'last_status_store', 'last_message', 'is_active' ];
 NAWS_Database::install();
 $alters = array_filter( $wpdb->raw, fn( $q ) => str_contains( $q, 'naws_modules' ) && str_contains( $q, 'ADD COLUMN' ) );

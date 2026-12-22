@@ -253,7 +253,12 @@ class NAWS_Importer {
             $cols = self::map_to_columns( $class, $vals );
             if ( empty( $cols ) ) continue;
 
-            self::upsert_by_station( $row_key, $station_id, $day_date, $cols, $allowed_min, $allowed_max );
+            // Not a skipped day but a lost one: the caller must try the section
+            // again instead of moving on. Days already stored are simply
+            // written once more then.
+            if ( ! self::upsert_by_station( $row_key, $station_id, $day_date, $cols, $allowed_min, $allowed_max ) ) {
+                return new WP_Error( 'db_write_failed', "The daily values of {$day_date} could not be stored in the database. See the plugin log." );
+            }
             $inserted++;
         }
 
@@ -485,11 +490,11 @@ class NAWS_Importer {
      * All modules write to the SAME row – so Temp, Pressure and Rain
      * end up in one row per day instead of three separate rows.
      */
-    private static function upsert_by_station( $module_id, $station_id, $day_date, $cols, $min_date = null, $max_date = null ) {
+    private static function upsert_by_station( $module_id, $station_id, $day_date, $cols, $min_date = null, $max_date = null ): bool {
         // Hard date-range guard: reject days outside the requested window
         // This is the final safety net regardless of any upstream filter issues
-        if ( $min_date !== null && $day_date < $min_date ) return;
-        if ( $max_date !== null && $day_date > $max_date ) return;
+        if ( $min_date !== null && $day_date < $min_date ) return true;
+        if ( $max_date !== null && $day_date > $max_date ) return true;
 
         global $wpdb;
         $table = $wpdb->prefix . NAWS_TABLE_DAILY;
@@ -504,7 +509,7 @@ class NAWS_Importer {
             'wind_avg', 'gust_max', 'wind_angle',
         ];
         $cols    = array_intersect_key( $cols, array_flip( $allowed ) );
-        if ( empty( $cols ) ) return;
+        if ( empty( $cols ) ) return true;
 
         $col_keys  = array_keys( $cols );
         // %i for column identifiers (WP 6.2+); %f for values
@@ -539,7 +544,9 @@ class NAWS_Importer {
                 'station_id' => $station_id,
                 'day_date'   => $day_date,
             ] );
+            return false;
         }
+        return true;
     }
 
     private static function get_station_id( $module_id ) {

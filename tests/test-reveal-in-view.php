@@ -2,7 +2,7 @@
 /**
  * Prueft, dass Aufbau-Animationen erst laufen, wenn der Besucher sie sieht:
  * die Diagramme von [naws_live] und [naws_history] und die Kacheln warten
- * auf NAWS_whenInView (frontend.js), nach derselben Regel wie die Heatmap.
+ * auf NAWS_whenInView (frontend.js), bis ein Drittel von ihnen zu sehen ist.
  *
  *   php tests/test-reveal-in-view.php
  *
@@ -27,7 +27,25 @@ echo "\nfrontend.js: NAWS_whenInView\n" . str_repeat( '-', 74 ) . "\n";
 preg_match( '/window\.NAWS_whenInView = function\(el, fn\) \{(.*?)\n    \};/s', $front, $m );
 $fn = $m[1] ?? '';
 check( 'Hilfsfunktion vorhanden',                          $fn !== '', true );
-check( 'wartet, bis die Oberkante die Bildschirmmitte erreicht', str_contains( $fn, 'r.top > window.innerHeight / 2' ), true );
+// Mit Zahlen statt am Quelltext: Fenster 900 hoch, Diagramm 200 hoch.
+$js = <<<'JS'
+const run = (top, height, end) => {
+  let ran = false;
+  const window = { innerHeight: 900, pageYOffset: end ? 4100 : 0, matchMedia: () => ({ matches: false }),
+    addEventListener() {}, removeEventListener() {}, requestAnimationFrame: f => f() };
+  const document = { documentElement: { scrollHeight: 5000 } };
+  /*FN*/
+  window.NAWS_whenInView({ getBoundingClientRect: () => ({ top, height, bottom: top + height }) }, () => { ran = true; });
+  return ran;
+};
+console.log(JSON.stringify([ run(650,200), run(833,200), run(840,200), run(890,200), run(950,200), run(-150,200), run(-250,200), run(590,3000), run(650,3000), run(890,200,true) ]));
+JS;
+$tmp = tempnam( sys_get_temp_dir(), 'naws' );
+file_put_contents( $tmp, str_replace( '/*FN*/', $m[0] ?? '', $js ) );
+$got = json_decode( (string) shell_exec( 'node ' . escapeshellarg( $tmp ) ), true );
+unlink( $tmp );
+check( 'startet, sobald ein Drittel zu sehen ist (hohe Elemente: ein Drittel des Fensters)', $got,
+    [ true, true, false, false, false, false, false, true, false, true ] );
 check( 'oder bis das Seitenende erreicht ist',             str_contains( $fn, 'scrollHeight' ), true );
 check( 'unsichtbar (Reiter, Hoehe 0) zaehlt nicht',         str_contains( $fn, 'r.height === 0' ), true );
 check( 'prueft beim Scrollen und bei Groessenaenderung',    str_contains( $fn, "addEventListener('scroll'" ) && str_contains( $fn, "addEventListener('resize'" ), true );

@@ -183,7 +183,8 @@ $_naws_import_meta_raw = get_transient( 'naws_import_meta' );
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- transient validated server-side on upload
 $_naws_import_ready    = ( $_naws_import_file && $_naws_import_meta_raw && isset( $_GET['import_ready'] ) );
 $_naws_import_ready_js = $_naws_import_ready ? 'true' : 'false';
-$_naws_import_meta_js  = $_naws_import_ready ? wp_json_encode( $_naws_import_meta_raw ) : 'null';
+// JSON_HEX_TAG: a "<!--<script" in the uploaded file must not derail the page.
+$_naws_import_meta_js  = $_naws_import_ready ? wp_json_encode( $_naws_import_meta_raw, JSON_HEX_TAG | JSON_HEX_AMP ) : 'null';
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only, no data written
 $_naws_overwrite_js    = wp_json_encode(
     isset( $_GET['overwrite_settings'] ) ? '1'
@@ -222,8 +223,15 @@ function log(msg, type) {
     type = type || 'info';
     const colors = {ok:'#10b981', error:'#ef4444', info:'#94a3b8', warn:'#f59e0b'};
     const ts = new Date().toLocaleTimeString();
-    logEl.insertAdjacentHTML('beforeend',
-        '<div style="color:' + (colors[type]||'#94a3b8') + '"><span style="color:#334155">' + ts + '</span>  ' + msg + '</div>');
+    // As text, never as HTML: messages quote the uploaded file.
+    const row  = document.createElement('div');
+    const time = document.createElement('span');
+    row.style.color  = colors[type] || '#94a3b8';
+    time.style.color = '#334155';
+    time.textContent = ts;
+    row.appendChild(time);
+    row.appendChild(document.createTextNode('  ' + msg));
+    logEl.appendChild(row);
     logEl.scrollTop = logEl.scrollHeight;
 }
 

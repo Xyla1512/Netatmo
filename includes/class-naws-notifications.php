@@ -21,6 +21,9 @@ final class NAWS_Notifications {
     const LOG_MAX        = 50;
     const MAX_RECIPIENTS = 20;
     const LOCK_TTL       = 120;
+    /** Key in the state option for changes whose mail failed; no rule id starts with "_". */
+    const RETRY_KEY      = '_retry';
+    const MAX_RETRIES    = 3;
 
     /** The display units from the plugin settings, always all three keys. */
     public static function units(): array {
@@ -154,11 +157,17 @@ final class NAWS_Notifications {
         $locked = false;
         try {
             $settings = self::get_settings();
-            if ( empty( $settings['enabled'] ) ) {
-                return; // master switch off: no evaluation, no mail, state kept
-            }
             $state    = get_option( self::STATE_KEY, [] );
             $state    = is_array( $state ) ? $state : [];
+            if ( empty( $settings['enabled'] ) ) {
+                // Master switch off: no evaluation, no mail, state kept. Unsent
+                // mail goes, it would be old news when switched on again.
+                if ( isset( $state[ self::RETRY_KEY ] ) ) {
+                    unset( $state[ self::RETRY_KEY ] );
+                    update_option( self::STATE_KEY, $state, false );
+                }
+                return;
+            }
             if ( ! self::any_enabled( $settings ) && ! $state ) {
                 return;
             }
@@ -169,17 +178,30 @@ final class NAWS_Notifications {
             $ctx['interval'] = self::interval();
             $snapshot        = ( $ctx['sync'] ?? 'ok' ) === 'ok' ? self::snapshot() : [ 'modules' => [] ];
             $result          = NAWS_Notify_Rules::evaluate( $snapshot, $settings, $state, time(), $ctx );
+            // Saved before sending: a run that dies in wp_mail() must not mail twice.
             update_option( self::STATE_KEY, $result['state'], false );
-            if ( $result['events'] ) {
-                $mail = self::compose( $result['events'] );
-                $to   = self::recipients();
-                $sent = self::send( $to, $mail['subject'], $mail['body'] );
+            $events = array_merge( self::unsent( $state, $settings, $result['events'] ), $result['events'] );
+            if ( $events ) {
+                $mail    = self::compose( $events );
+                $to      = self::recipients();
+                $refused = false;
+                try {
+                    $sent = self::send( $to, $mail['subject'], $mail['body'], $refused );
+                } catch ( \Throwable $e ) {
+                    // Some mail plugins throw instead of returning false. Their
+                    // message may name an address, the error log must not.
+                    NAWS_Logger::error( 'notify', 'Sending failed: ' . preg_replace( '/[^\s<>(),;:]+@[^\s<>(),;:]+/', '[address]', $e->getMessage() ) );
+                    $sent = false;
+                }
+                if ( ! $sent && ! $refused ) {
+                    self::keep_unsent( $result['state'], $events );
+                }
                 self::log( [
                     'time'    => time(),
                     'subject' => $mail['subject'],
                     'to'      => $to,
                     'sent'    => $sent,
-                    'events'  => array_map( static fn( $e ) => [ 'rule' => $e['rule'], 'kind' => $e['kind'], 'module_name' => $e['module_name'], 'value' => $e['value'] ], $result['events'] ),
+                    'events'  => array_map( static fn( $e ) => [ 'rule' => $e['rule'], 'kind' => $e['kind'], 'module_name' => $e['module_name'], 'value' => $e['value'] ], $events ),
                 ] );
             }
         } catch ( \Throwable $e ) {
@@ -188,6 +210,38 @@ final class NAWS_Notifications {
             if ( $locked ) {
                 self::unlock();
             }
+        }
+    }
+
+    /**
+     * Changes of earlier runs that still wait for their mail: those of rules
+     * still switched on, and not repeated by this run.
+     */
+    private static function unsent( array $state, array $settings, array $new ): array {
+        $key  = static fn( $e ) => $e['rule'] . '|' . $e['module_id'] . '|' . $e['kind'];
+        $seen = array_map( $key, $new );
+        $out  = [];
+        foreach ( (array) ( $state[ self::RETRY_KEY ] ?? [] ) as $e ) {
+            if ( is_array( $e ) && isset( $e['rule'], $e['module_id'], $e['kind'] )
+                && ! empty( $settings['rules'][ $e['rule'] ]['enabled'] ) && ! in_array( $key( $e ), $seen, true ) ) {
+                $out[] = $e;
+            }
+        }
+        return $out;
+    }
+
+    /** Remember a failed mail's changes for the next run, MAX_RETRIES times at most. */
+    private static function keep_unsent( array $state, array $events ): void {
+        $keep = [];
+        foreach ( $events as $e ) {
+            $e['tries'] = (int) ( $e['tries'] ?? 0 ) + 1;
+            if ( $e['tries'] <= self::MAX_RETRIES ) {
+                $keep[] = $e;
+            }
+        }
+        if ( $keep ) {
+            $state[ self::RETRY_KEY ] = $keep;
+            update_option( self::STATE_KEY, $state, false );
         }
     }
 
@@ -418,13 +472,37 @@ final class NAWS_Notifications {
         return wp_date( (string) get_option( 'date_format', 'd.m.Y' ) . ', ' . (string) get_option( 'time_format', 'H:i' ), $ts );
     }
 
-    public static function send( array $to, string $subject, string $body ): bool {
+    /**
+     * @param bool $refused Set when the server refused addresses but took the
+     *                      mail for the others: sending it again would reach
+     *                      those a second time.
+     */
+    public static function send( array $to, string $subject, string $body, bool &$refused = false ): bool {
+        $refused = false;
         if ( ! $to ) {
             NAWS_Logger::error( 'notify', 'No recipient for: ' . $subject );
             return false;
         }
-        $ok = (bool) wp_mail( $to, $subject, $body );
-        if ( ! $ok ) {
+        // PHPMailer's "recipients failed" is its only STOP_CONTINUE (1) error
+        // after the delivery; connect, login and data errors are STOP_CRITICAL.
+        // The code, not the message: that one is translated. The subject check
+        // leaves out another mail sent from inside ours.
+        // With a single recipient nobody else got the mail: that one may be repeated.
+        $listen = static function ( $error ) use ( $to, $subject, &$refused ) {
+            $data = (array) $error->get_error_data();
+            if ( count( $to ) > 1 && 1 === ( $data['phpmailer_exception_code'] ?? null ) && str_contains( (string) ( $data['subject'] ?? '' ), $subject ) ) {
+                $refused = true;
+            }
+        };
+        add_action( 'wp_mail_failed', $listen );
+        try {
+            $ok = (bool) wp_mail( $to, $subject, $body );
+        } finally {
+            remove_action( 'wp_mail_failed', $listen );
+        }
+        if ( $refused ) {
+            NAWS_Logger::error( 'notify', 'The mail server refused some addresses; not sent again. Check the recipients of: ' . $subject );
+        } elseif ( ! $ok ) {
             NAWS_Logger::error( 'notify', 'wp_mail() returned false for: ' . $subject );
         }
         return $ok;

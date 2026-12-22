@@ -54,7 +54,7 @@ $KEYS = [
     'forecast_bar'          => [ '#427272', '--naws-fc-bar' ],
     'forecast_today_bar'    => [ '#3d9e74', '--naws-fc-today-bar' ],
     'forecast_today_border' => [ '#427272', '--naws-fc-today-border' ],
-    'forecast_today_day'    => [ '#3d9e74', '--naws-fc-today-day' ],
+    'forecast_today_day'    => [ '#2f7d5b', '--naws-fc-today-day' ],
 ];
 
 echo "\nNAWS_Colors: Vorgaben, Gruppe, Reiter, CSS\n" . str_repeat( '-', 74 ) . "\n";
@@ -96,7 +96,7 @@ check( 'jede Hex-Farbe steht nur noch als Rueckfall in var()', $hex[0], [] );
 check( 'Balken ueber jeder Karte',   str_contains( $block, 'height: 3.5px; background: var(--naws-fc-bar, #427272);' ), true );
 check( 'Heute: Balken',              str_contains( $block, '.naws-fc-wrap .naws-fc-card-today::before { height: 4px; background: var(--naws-fc-today-bar, #3d9e74); }' ), true );
 check( 'Heute: Rahmen',              str_contains( $block, '.naws-fc-wrap .naws-fc-card-today { border-color: var(--naws-fc-today-border, #427272);' ), true );
-check( 'Heute: Wochentag',           str_contains( $block, '.naws-fc-wrap .naws-fc-card-today .naws-fc-day { color: var(--naws-fc-today-day, #3d9e74); }' ), true );
+check( 'Heute: Wochentag',           str_contains( $block, '.naws-fc-wrap .naws-fc-card-today .naws-fc-day { color: var(--naws-fc-today-day, #2f7d5b); }' ), true );
 check( 'Karte: Hintergrund und Rahmen aus dem Theme', str_contains( $block, 'background: var(--naws-surface, #ffffff); border: 1.5px solid var(--naws-border, #e0eeee); border-radius: 14px;' ), true );
 
 echo "\nErscheinungsbild: eigener Reiter mit Vorschau\n" . str_repeat( '-', 74 ) . "\n";

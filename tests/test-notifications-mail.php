@@ -26,8 +26,20 @@ function is_email( $e )                      { return (bool) preg_match( '/^[^@\
 function absint( $v )                        { return abs( (int) $v ); }
 function admin_url( $p = '' )                { return 'https://x.de/wp-admin/' . $p; }
 function wp_date( $f, $t = null )            { return gmdate( $f, $t ?? time() ); }
-function wp_mail( $to, $subject, $body )     { $GLOBALS['naws_test_mails'][] = [ $to, $subject, $body ]; return $GLOBALS['naws_test_mail_ok'] ?? true; }
-function add_action( ...$a )                 {}
+function wp_mail( $to, $subject, $body ) {
+    $GLOBALS['naws_test_mails'][] = [ $to, $subject, $body ];
+    $f = $GLOBALS['naws_test_fail'] ?? null;
+    if ( ! $f ) { return $GLOBALS['naws_test_mail_ok'] ?? true; }
+    if ( ! empty( $f['throw'] ) ) { throw new Exception( 'SMTP Error: The following recipients failed: ' . implode( ', ', $to ) ); }
+    if ( empty( $f['silent'] ) ) {
+        $data = [ 'to' => $to, 'subject' => $f['subject'] ?? ( $f['prefix'] ?? '' ) . $subject, 'phpmailer_exception_code' => $f['code'] ];
+        foreach ( $GLOBALS['naws_test_hooks']['wp_mail_failed'] ?? [] as $cb ) { $cb( new WP_Error( $data ) ); }
+    }
+    return false;
+}
+function add_action( $h, $cb, ...$a )        { $GLOBALS['naws_test_hooks'][ $h ][] = $cb; }
+function remove_action( $h, $cb, ...$a )     { $GLOBALS['naws_test_hooks'][ $h ] = array_values( array_filter( $GLOBALS['naws_test_hooks'][ $h ] ?? [], static fn( $c ) => $c !== $cb ) ); }
+class WP_Error { private $d; public function __construct( $d ) { $this->d = $d; } public function get_error_data() { return $this->d; } }
 function get_locale()                        { return 'de_DE'; }
 function determine_locale()                  { return $GLOBALS['naws_test_user_locale'] ?? 'de_DE'; }
 function switch_to_locale( $l )              { $GLOBALS['naws_test_locale_calls'][] = 'switch:' . $l; return true; }
@@ -157,6 +169,70 @@ $GLOBALS['naws_test_options'][ NAWS_Notifications::LOCK_KEY ] = time() - 500;
 $GLOBALS['naws_test_options'][ NAWS_Notifications::STATE_KEY ] = [];
 NAWS_Notifications::on_failed( 'x', 3 );
 check( 'verwaister Lock (>120 s) wird uebernommen', [ count( $GLOBALS['naws_test_mails'] ), isset( $GLOBALS['naws_test_options'][ NAWS_Notifications::LOCK_KEY ] ) ], [ 2, false ] );
+
+echo "\nGescheiterte Mail: neuer Versuch in den naechsten Laeufen\n" . str_repeat( '-', 74 ) . "\n";
+$reset = function () {
+    $GLOBALS['naws_test_options'][ NAWS_Notifications::STATE_KEY ] = [];
+    $GLOBALS['naws_test_options'][ NAWS_Notifications::LOG_KEY ]   = [];
+    $GLOBALS['naws_test_options'][ NAWS_Notifications::OPTION_KEY ] = [ 'recipients' => [ 'f@x.de' ], 'rules' => [ 'sync_failed' => [ 'enabled' => 1 ] ] ];
+    $GLOBALS['naws_test_mails'] = [];
+    unset( $GLOBALS['naws_test_options'][ NAWS_Notifications::LOCK_KEY ] );
+};
+$reset(); $GLOBALS['naws_test_mail_ok'] = false;
+NAWS_Notifications::on_failed( 'x', 3 );
+$GLOBALS['naws_test_mail_ok'] = true;
+NAWS_Notifications::on_failed( 'x', 4 );
+check( 'naechster Lauf schickt die Warnung erneut', [ count( $GLOBALS['naws_test_mails'] ), $GLOBALS['naws_test_mails'][1][1] ?? null ], [ 2, '[Wetterstation & Garten] Netatmo: Fetch failing (3)' ] );
+NAWS_Notifications::on_failed( 'x', 5 );
+check( 'nach Erfolg keine weitere Mail', [ count( $GLOBALS['naws_test_mails'] ), array_keys( $GLOBALS['naws_test_options'][ NAWS_Notifications::STATE_KEY ] ) ], [ 2, [ 'sync_failed|site' ] ] );
+$reset(); $GLOBALS['naws_test_mail_ok'] = false;
+for ( $i = 3; $i < 13; $i++ ) { NAWS_Notifications::on_failed( 'x', $i ); }
+check( 'kaputte Mail: ein Versand und drei Wiederholungen, dann Schluss', [ count( $GLOBALS['naws_test_mails'] ), array_keys( $GLOBALS['naws_test_options'][ NAWS_Notifications::STATE_KEY ] ) ], [ 4, [ 'sync_failed|site' ] ] );
+$reset();
+NAWS_Notifications::on_failed( 'x', 3 );
+$GLOBALS['naws_test_mail_ok'] = true;
+NAWS_Notifications::on_synced( 1 );
+check( 'Wiederholung und Entwarnung in einer Mail', [ count( $GLOBALS['naws_test_mails'] ), $GLOBALS['naws_test_mails'][1][1] ?? null, $GLOBALS['naws_test_options'][ NAWS_Notifications::STATE_KEY ] ], [ 2, '[Wetterstation & Garten] Netatmo: 1 warning, 1 all-clear', [] ] );
+$reset(); $GLOBALS['naws_test_mail_ok'] = false;
+NAWS_Notifications::on_failed( 'x', 3 );
+$GLOBALS['naws_test_mail_ok'] = true;
+$GLOBALS['naws_test_options'][ NAWS_Notifications::OPTION_KEY ]['enabled'] = 0;
+NAWS_Notifications::on_failed( 'x', 4 );
+$GLOBALS['naws_test_options'][ NAWS_Notifications::OPTION_KEY ]['enabled'] = 1;
+NAWS_Notifications::on_failed( 'x', 5 );
+check( 'Schalter aus verwirft Unversendetes', count( $GLOBALS['naws_test_mails'] ), 1 );
+$GLOBALS['naws_test_mail_ok'] = true;
+
+echo "\nAbgelehnte Adressen (wp_mail_failed)\n" . str_repeat( '-', 74 ) . "\n";
+$both = [ 'a@x.de', 'bad@x.de' ];
+$case = function ( $fail, $rcpt = null ) use ( $reset, $both ) {
+    $reset();
+    $GLOBALS['naws_test_options'][ NAWS_Notifications::OPTION_KEY ]['recipients'] = $rcpt ?? $both;
+    NAWS_Logger::$errors = [];
+    $GLOBALS['naws_test_fail'] = $fail;
+    for ( $i = 3; $i < 10; $i++ ) { NAWS_Notifications::on_failed( 'x', $i ); }
+    $GLOBALS['naws_test_fail'] = null;
+};
+$to   = fn() => array_column( $GLOBALS['naws_test_mails'], 0 );
+$kept = fn() => isset( $GLOBALS['naws_test_options'][ NAWS_Notifications::STATE_KEY ]['_retry'] );
+$case( [ 'code' => 1 ] );
+check( 'Code 1: eine Mail an alle, kein zweiter Versuch', [ $to(), $kept() ], [ [ $both ], false ] );
+check( 'Code 1: Hinweis im Protokoll, ohne Adresse', [ str_contains( implode( ' ', NAWS_Logger::$errors ), 'refused' ), str_contains( implode( ' ', NAWS_Logger::$errors ), '@' ) ], [ true, false ] );
+$case( [ 'code' => 1 ], [ 'a@x.de' ] );
+check( 'Code 1 bei nur einem Empfaenger: niemand hat sie, also erneut', count( $to() ), 4 );
+$case( [ 'code' => 2 ] );
+check( 'Code 2: als Ganzes noch dreimal an alle', $to(), [ $both, $both, $both, $both ] );
+$case( [ 'code' => null ] );
+check( 'Fehler ohne Code: erneut', count( $to() ), 4 );
+$case( [ 'silent' => true ] );
+check( 'kein Hook (ersetztes wp_mail): erneut', count( $to() ), 4 );
+$case( [ 'code' => 1, 'subject' => 'Passwort zuruecksetzen' ] );
+check( 'fremde Mail waehrend unserer wird ignoriert', count( $to() ), 4 );
+$case( [ 'code' => 1, 'prefix' => '[Staging] ' ] );
+check( 'Betreff mit Vorsatz eines Filters zaehlt als unserer', count( $to() ), 1 );
+check( 'Lauscher ist danach wieder weg', $GLOBALS['naws_test_hooks']['wp_mail_failed'] ?? [], [] );
+$case( [ 'throw' => true ] );
+check( 'Ausnahme: erneut, Lauscher weg, keine Adresse im Protokoll', [ count( $to() ), $GLOBALS['naws_test_hooks']['wp_mail_failed'] ?? [], str_contains( implode( ' ', NAWS_Logger::$errors ), '@' ) ], [ 4, [], false ] );
 
 echo "\nSchnappschuss\n" . str_repeat( '-', 74 ) . "\n";
 $GLOBALS['naws_test_deleted'] = []; NAWS_Database::$flushed = 0;

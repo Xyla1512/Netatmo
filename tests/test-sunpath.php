@@ -12,12 +12,13 @@
  * @package NAWS
  */
 define( 'ABSPATH', __DIR__ );
+date_default_timezone_set( 'UTC' ); // as WordPress does
 
 $GLOBALS['naws_test_options'] = [ 'naws_settings' => [], 'time_format' => 'H:i', 'timezone_string' => 'Europe/Berlin' ];
 function get_option( $k, $d = false ) { return $GLOBALS['naws_test_options'][ $k ] ?? $d; }
 function esc_html( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES, 'UTF-8' ); }
 function esc_attr( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES, 'UTF-8' ); }
-function wp_timezone() { return new DateTimeZone( 'Europe/Berlin' ); }
+function wp_timezone() { return new DateTimeZone( $GLOBALS['naws_test_tz'] ?? 'Europe/Berlin' ); }
 function wp_date( $fmt, $ts = null ) { $d = new DateTime( 'now', wp_timezone() ); $d->setTimestamp( $ts ?? time() ); return $d->format( $fmt ); }
 function sanitize_text_field( $s ) { return is_string( $s ) ? trim( $s ) : $s; }
 function esc_sql( $s ) { return addslashes( (string) $s ); }
@@ -127,6 +128,42 @@ check( 'ohne Titel keine Ueberschrift',        str_contains( $night_html, '<h3' 
 
 check( 'ohne Koordinaten nichts',              render_sun( [ 'title' => 'x' ], null, gmmktime( 10, 0, 0, 9, 5, 2026 ) ), '' );
 check( 'Polartag: nichts',                     render_sun( [ 'title' => 'x' ], [ 'lat' => 78.22, 'lng' => 15.63 ], gmmktime( 12, 0, 0, 6, 21, 2026 ) ), '' );
+
+echo "\nDer Kalendertag der Site, weit weg von Greenwich\n" . str_repeat( '-', 74 ) . "\n";
+
+$places = [
+    'Pacific/Auckland'    => [ -36.85, 174.76 ], // UTC+13 in summer
+    'Pacific/Kiritimati'  => [ 1.87, -157.4 ],   // UTC+14
+    'America/Los_Angeles' => [ 34.05, -118.24 ],
+    'Europe/Berlin'       => [ 52.52, 13.41 ],
+];
+foreach ( $places as $tz => [ $plat, $plng ] ) {
+    // Both halves of the year and Berlin's and Los Angeles' DST switch days.
+    foreach ( [ '2026-01-15', '2026-03-08', '2026-03-29', '2026-07-15', '2026-10-25', '2026-11-01' ] as $date ) {
+        $at    = static fn( string $clock ): int => ( new DateTime( "$date $clock", new DateTimeZone( $tz ) ) )->getTimestamp();
+        $local = static fn( int $ts ): string => ( new DateTime( '@' . $ts ) )->setTimezone( new DateTimeZone( $tz ) )->format( 'Y-m-d' );
+        $mid   = NAWS_Astro::sun_path( $plat, $plng, $at( '13:00' ), $at( '12:00' ) );
+        check( "$tz $date: 13:00 ist Tag", $mid['progress'] !== null, true );
+        check( "$tz $date: Auf- und Untergang dieses Tages", [ $local( $mid['sunrise'] ), $local( $mid['sunset'] ) ], [ $date, $date ] );
+        foreach ( [ '03:00', '23:00' ] as $clock ) {
+            $n = NAWS_Astro::sun_path( $plat, $plng, $at( $clock ), $at( '12:00' ) );
+            check( "$tz $date: $clock ist Nacht", [ $n['progress'], $n['night_progress'] > 0 && $n['night_progress'] < 1 ], [ null, true ] );
+        }
+        if ( $tz === 'Europe/Berlin' ) {
+            $plain = date_sun_info( $at( '12:00' ), $plat, $plng );
+            check( "Berlin $date unveraendert", [ $mid['sunrise'], $mid['sunset'] ], [ $plain['sunrise'], $plain['sunset'] ] );
+        }
+    }
+    $GLOBALS['naws_test_tz'] = $tz;
+    $html = render_sun( [ 'title' => '' ], [ 'lat' => $plat, 'lng' => $plng ], ( new DateTime( '2026-01-15 13:00', new DateTimeZone( $tz ) ) )->getTimestamp() );
+    check( "$tz: Template zeigt mittags die Sonne", str_contains( $html, 'class="naws-sun-done"' ), true );
+}
+$eve = ( new DateTime( '2026-07-15 19:00', new DateTimeZone( 'America/Los_Angeles' ) ) )->getTimestamp();
+$la  = NAWS_Astro::sun_path( 34.05, -118.24, $eve, $eve - 7 * 3600 );
+check( 'Los Angeles, 19:00 im Juli: noch Tag', $la['progress'] > 0.9, true );
+// Polar day and night, asked with a far-east local noon.
+check( 'Polartag bleibt null',   NAWS_Astro::sun_path( 78.22, 15.63, gmmktime( 23, 0, 0, 6, 20, 2026 ), gmmktime( 23, 0, 0, 6, 20, 2026 ) ), null );
+check( 'Polarnacht bleibt null', NAWS_Astro::sun_path( 78.22, 15.63, gmmktime( 22, 0, 0, 12, 20, 2026 ), gmmktime( 22, 0, 0, 12, 20, 2026 ) ), null );
 
 echo "\n" . str_repeat( '-', 74 ) . "\n";
 printf( "%d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );

@@ -92,10 +92,11 @@ $_naws_total_history_charts = count( $_naws_history_charts );
 <!-- Modal -->
 <div id="<?php echo esc_attr($widget_id); ?>-modal" class="naws-hist-modal" style="display:none">
   <div class="naws-hist-modal-bg"></div>
-  <div class="naws-hist-modal-box">
+  <div class="naws-hist-modal-box" role="dialog" aria-modal="true" tabindex="-1"
+       aria-labelledby="<?php echo esc_attr($widget_id); ?>-modal-title">
     <div class="naws-hist-modal-hdr">
-      <span class="naws-hist-modal-title"></span>
-      <button class="naws-hist-modal-close">
+      <span class="naws-hist-modal-title" id="<?php echo esc_attr($widget_id); ?>-modal-title"></span>
+      <button type="button" class="naws-hist-modal-close" aria-label="<?php echo esc_attr( __( 'Close', 'xtx-integration-for-netatmo' ) ); ?>">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>

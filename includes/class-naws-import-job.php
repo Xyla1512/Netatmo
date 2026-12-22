@@ -39,6 +39,9 @@ class NAWS_Import_Job {
 
     private static $instance = null;
 
+    /** Value of the lock row this request holds, '' without one. */
+    private static $lock_mark = '';
+
     public static function instance() {
         if ( null === self::$instance ) {
             self::$instance = new self();
@@ -608,28 +611,38 @@ class NAWS_Import_Job {
     private static function acquire_lock(): bool {
         global $wpdb;
         $now = time();
+        self::$lock_mark = '';
         // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- atomic lock row, must bypass the options cache
         $insert = "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')";
         if ( 1 === (int) $wpdb->query( $wpdb->prepare( $insert, self::LOCK, (string) $now ) ) ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- $insert is a fixed string with placeholders
+            self::$lock_mark = (string) $now;
             return true;
         }
         $held = (int) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::LOCK ) );
         if ( $held && $now - $held > self::LOCK_TTL ) {
             // Delete only the stale row we saw, so two takers cannot both succeed.
             $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", self::LOCK, (string) $held ) );
-            return 1 === (int) $wpdb->query( $wpdb->prepare( $insert, self::LOCK, (string) $now ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- see above
+            if ( 1 === (int) $wpdb->query( $wpdb->prepare( $insert, self::LOCK, (string) $now ) ) ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- see above
+                self::$lock_mark = (string) $now;
+                return true;
+            }
         }
         // phpcs:enable
         return false;
     }
 
+    /** Only while the row still carries our mark: after the TTL another request may hold it. */
     private static function release_lock(): void {
         global $wpdb;
-        $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s", self::LOCK ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- lock row, see acquire_lock()
+        if ( '' !== self::$lock_mark ) {
+            $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", self::LOCK, self::$lock_mark ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- lock row, see acquire_lock()
+            self::$lock_mark = '';
+        }
     }
 
     public static function deactivate(): void {
+        global $wpdb;
         wp_clear_scheduled_hook( self::HOOK );
-        self::release_lock();
+        $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s", self::LOCK ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- lock row, see acquire_lock()
     }
 }

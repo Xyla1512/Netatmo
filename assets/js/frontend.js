@@ -1,6 +1,43 @@
 /**
  * XTX Netatmo - Frontend JS
  */
+/*
+ * A new public nonce, for a page that outlived the one printed into it (page
+ * cache, tab left open overnight). Resolves to the nonce or to null; callers
+ * that ask at the same time share one request. Outside the closure below so
+ * that every boot script of the plugin can use it.
+ */
+(function () {
+    'use strict';
+    var pending = null;
+    window.NAWS_refreshNonce = function (ajaxUrl) {
+        if (pending) { return pending; }
+        var url = ajaxUrl || (window.nawsFrontend && window.nawsFrontend.ajax_url);
+        if (!url) { return Promise.resolve(null); }
+        var request = new Promise(function (resolve) {
+            var xhr = new XMLHttpRequest();
+            var fail = function () { resolve(null); };
+            xhr.open('POST', url);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.timeout = 15000;
+            xhr.onerror = xhr.ontimeout = xhr.onabort = fail;
+            xhr.onload = function () {
+                var nonce = null;
+                try {
+                    var json = JSON.parse(xhr.responseText);
+                    if (json && json.success && json.data && typeof json.data.nonce === 'string') { nonce = json.data.nonce; }
+                } catch (e) { nonce = null; }
+                if (nonce && window.nawsFrontend) { window.nawsFrontend.nonce = nonce; }
+                resolve(nonce);
+            };
+            xhr.send('action=naws_refresh_nonce');
+        });
+        pending = request;
+        request.then(function () { pending = null; });
+        return request;
+    };
+})();
+
 (function($) {
     'use strict';
 
@@ -10,8 +47,7 @@
         var el = document.querySelector('[data-naws-ajax]');
         window.nawsFrontend = {
             ajax_url: (el ? el.dataset.nawsAjax : '') || (window.ajaxurl || ''),
-            nonce:    (el ? el.dataset.nawsNonce : '') || '',
-            options:  {}
+            nonce:    (el ? el.dataset.nawsNonce : '') || ''
         };
     }
 
@@ -46,22 +82,38 @@
     /* ============================================================
        Utility: AJAX with retry logic for transient network errors
        ============================================================ */
-    function nawsAjaxPost(data, onSuccess, onFail, retries) {
+    function nawsAjaxPost(data, onSuccess, onFail, retries, renewed) {
         retries = (typeof retries === 'number') ? retries : 2;
+        // An expired nonce answers 403 with -1: fetch a new one, try once more.
+        function renew(xhr) {
+            window.NAWS_refreshNonce(nawsFrontend.ajax_url).then(function(nonce) {
+                if (nonce) {
+                    data.nonce = nonce;
+                    nawsAjaxPost(data, onSuccess, onFail, retries, true);
+                } else if (onFail) {
+                    onFail(xhr);
+                }
+            });
+        }
         $.post(nawsFrontend.ajax_url, data, function(resp) {
+            if (!renewed && (resp === -1 || resp === '-1')) { renew({ status: 403 }); return; }
             onSuccess(resp);
         }).fail(function(xhr) {
-            if (retries > 0 && (xhr.status === 0 || xhr.status >= 500)) {
+            if (!renewed && (xhr.status === 403 || xhr.responseText === '-1')) {
+                renew(xhr);
+            } else if (retries > 0 && (xhr.status === 0 || xhr.status >= 500)) {
                 // Retry with exponential backoff (500ms, 1500ms)
                 var delay = (3 - retries) * 1000 + 500;
                 setTimeout(function() {
-                    nawsAjaxPost(data, onSuccess, onFail, retries - 1);
+                    nawsAjaxPost(data, onSuccess, onFail, retries - 1, renewed);
                 }, delay);
             } else if (onFail) {
                 onFail(xhr);
             }
         });
     }
+    // NAWS_YearCompare below lives outside this closure.
+    window.NAWS_ajaxPost = nawsAjaxPost;
 
     /**
      * Show a user-facing error message inside a chart wrapper.
@@ -120,10 +172,10 @@
        Build-up animations wait until the visitor can see them
        ============================================================ */
     /**
-     * Calls fn once el is in view, by the rule [naws_heatmap] uses for its
-     * wave: the top edge has reached the middle of the window — or the page
-     * is scrolled to its end, so an element low on a short page, whose top
-     * never gets that far, still starts. Checked on scroll, on resize and,
+     * Calls fn once a third of el is in view (of an element taller than the
+     * window: a third of the window), so that the build-up is seen but no
+     * empty chart is — or once the page is scrolled to its end, so an element
+     * low on a short page still starts. Checked on scroll, on resize and,
      * for an element in a tab or accordion, when it becomes visible. Until
      * then a chart is simply not built yet and a card holds its first frame.
      * A second call for an element that is still waiting replaces its fn,
@@ -142,7 +194,8 @@
             const r = el.getBoundingClientRect();
             if (r.bottom <= 0 || r.top >= window.innerHeight || r.height === 0) { return; }
             const atEnd = window.pageYOffset + window.innerHeight >= document.documentElement.scrollHeight - 2;
-            if (r.top > window.innerHeight / 2 && !atEnd) { return; }
+            const seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+            if (seen < Math.min(r.height, window.innerHeight) / 3 && !atEnd) { return; }
             window.removeEventListener('scroll', onChange);
             window.removeEventListener('resize', onChange);
             if (io) { io.disconnect(); io = null; }
@@ -354,7 +407,7 @@
             // Read chart theme colors from CSS custom properties
             var cs = getComputedStyle(this.wrap || document.documentElement);
             const gridColor  = cs.getPropertyValue('--naws-chart-grid').trim() || 'rgba(218,240,240,0.4)';
-            const tickColor  = cs.getPropertyValue('--naws-chart-tick').trim() || '#7aa0a0';
+            const tickColor  = cs.getPropertyValue('--naws-chart-tick').trim() || '#527575';
             const tooltipBg  = cs.getPropertyValue('--naws-chart-tooltip-bg').trim() || 'rgba(45,82,82,0.92)';
             const tooltipClr = cs.getPropertyValue('--naws-chart-tooltip-text').trim() || '#ffffff';
 
@@ -619,7 +672,7 @@ window.NAWS_YearCompare.prototype = {
             const to   = Math.floor(new Date(year + '-12-31 23:59:59').getTime() / 1000);
 
             return new Promise(resolve => {
-                $.post(nawsFrontend.ajax_url, {
+                window.NAWS_ajaxPost({
                     action:    'naws_get_chart_data',
                     nonce:     nawsFrontend.nonce,
                     module_id: self.moduleId,
@@ -629,7 +682,7 @@ window.NAWS_YearCompare.prototype = {
                     group_by:  'day'
                 }, function(resp) {
                     resolve({ year, data: resp.success ? (resp.data.datasets[0]?.data || []) : [] });
-                }).fail(() => resolve({ year, data: [] }));
+                }, () => resolve({ year, data: [] }));
             });
         });
 
@@ -642,7 +695,7 @@ window.NAWS_YearCompare.prototype = {
     render: function(yearData) {
         var ycs = getComputedStyle(this.wrap || document.documentElement);
         const gridClr  = ycs.getPropertyValue('--naws-chart-grid').trim() || 'rgba(218,240,240,0.4)';
-        const tickClr  = ycs.getPropertyValue('--naws-chart-tick').trim() || '#7aa0a0';
+        const tickClr  = ycs.getPropertyValue('--naws-chart-tick').trim() || '#527575';
         const palette  = ['#00d4ff','#f59e0b','#10b981','#ef4444','#8b5cf6','#ec4899','#14b8a6','#f97316'];
 
         // Normalise all points to a "day of year" x-axis (0..364)
