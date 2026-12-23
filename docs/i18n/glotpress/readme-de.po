@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - XTX Integration for Netatmo - Stable Readme (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-15 13:05:45+0000\n"
+"PO-Revision-Date: 2026-12-23 10:05:53+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -20,6 +20,10 @@ msgstr "Verbindet sich mit der Netatmo-API, speichert alle Sensordaten lokal und
 #, gp-priority: high
 msgid "XTX Integration for Netatmo"
 msgstr "XTX Integration for Netatmo"
+
+#. Found in faq paragraph.
+msgid "Yes. The Export/Import feature lets you download weather data, module configs and settings as JSON. Ideal for migrating to a new WordPress installation. The Netatmo Client ID and Client Secret are not part of the file; enter them again on the new site."
+msgstr "Ja. Mit der Export/Import-Funktion lädst du Wetterdaten, Modul-Konfigurationen und Einstellungen als JSON herunter. Ideal für den Umzug auf eine neue WordPress-Installation. Client ID und Client Secret von Netatmo sind nicht in der Datei enthalten; gib sie auf der neuen Website neu ein."
 
 #. Found in description list item.
 msgid "<strong>Data sent:</strong> The tile numbers of the map section around your station, plus a User-Agent header with the plugin name and version and the address of your site. Fetched once per map section and kept on your server."
@@ -236,10 +240,6 @@ msgstr "<code>[naws_current]</code> – Aktuelle Messwerte eines oder aller Modu
 #. Found in faq paragraph.
 msgid "Open-Meteo (global, default) and Yr.no / MET Norway (optimized for Northern Europe). Both are free and require no API key."
 msgstr "Open-Meteo (weltweit, Standard) und Yr.no / MET Norway (auf Nordeuropa optimiert). Beide sind kostenlos und brauchen keinen API-Schlüssel."
-
-#. Found in faq paragraph.
-msgid "Yes. The Export/Import feature lets you download weather data, module configs and all settings as JSON. Ideal for migrating to a new WordPress installation."
-msgstr "Ja. Über Export/Import lädst du Wetterdaten, Modulkonfiguration und alle Einstellungen als JSON herunter. Ideal für den Umzug auf eine neue WordPress-Installation."
 
 #. Found in faq paragraph.
 msgid "Yes. The Appearance page offers 130+ configurable colors with live preview, 4 icon sets, per-sensor colors, chart theming and year comparison palettes."
@@ -593,6 +593,66 @@ msgstr "Jahresvergleichsdiagramme für Temperatur und Niederschlag"
 msgid "Live dashboard with sensor cards and 24h trend charts"
 msgstr "Live-Dashboard mit Sensorkacheln und 24-Stunden-Verläufen"
 
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid "After updating, clear your page cache once: pages cached by older versions still contain the settings named in the first line."
+msgstr "Leere nach dem Update einmal deinen Seitencache: Seiten, die ältere Versionen in den Cache geschrieben haben, enthalten noch die in der ersten Zeile genannten Einstellungen."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Changed: a new database index finds the latest readings much faster on large tables. WP-Cron adds it in the background after the update."
+msgstr "Changed: Ein neuer Datenbankindex findet die neuesten Messwerte auf großen Tabellen deutlich schneller. WP-Cron legt ihn nach dem Update im Hintergrund an."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Changed: darker default text colours for better contrast (saved colours stay), old readings are no longer shown as current, and charts build up once a third of them is in view."
+msgstr "Changed: dunklere Standard-Textfarben für besseren Kontrast (gespeicherte Farben bleiben), alte Messwerte gelten nicht mehr als aktuell, und Diagramme bauen sich auf, sobald ein Drittel von ihnen zu sehen ist."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Changed: REST API – <code>/readings</code> without <code>from</code> returns the newest readings when <code>limit</code> is exceeded and reports it in <code>truncated</code>; <code>/daily</code> names the module in every row."
+msgstr "Changed: REST-API – <code>/readings</code> ohne <code>from</code> liefert bei überschrittenem <code>limit</code> die neuesten Messwerte und meldet das in <code>truncated</code>; <code>/daily</code> nennt in jeder Zeile das Modul."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fix: <code>[naws_table]</code> shows the newest rows when there are more than <code>limit</code>; two <code>[naws_history]</code> on one page no longer open both enlarged charts."
+msgstr "Fix: <code>[naws_table]</code> zeigt die neuesten Zeilen, wenn es mehr als <code>limit</code> sind; zwei <code>[naws_history]</code> auf einer Seite öffnen nicht mehr beide großen Diagramme."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fix: sun, moon and dates are right in every time zone. Warning mails that could not be sent are tried again."
+msgstr "Fix: Sonne, Mond und Datumsangaben stimmen in jeder Zeitzone. Warn-Mails, die nicht verschickt werden konnten, werden erneut versucht."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fix: the heavy rain icon appears from 4 mm/h, not from about 48. Yr.no forecast: sleet, thunder with sleet or snow, wind direction and day limits."
+msgstr "Fix: Das Symbol für starken Regen erscheint ab 4 mm/h statt erst ab etwa 48. Vorhersage von Yr.no: Schneeregen, Gewitter mit Schneeregen oder Schnee, Windrichtung und Tagesgrenzen."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fix: the live dashboard keeps updating after a network error and on cached pages; minimum, maximum, rain sums, pressure trend and the 24h charts update without a reload."
+msgstr "Fix: Das Live-Dashboard aktualisiert sich auch nach einem Netzfehler und auf Seiten aus dem Cache weiter; Tiefst- und Höchstwerte, Regensummen, Drucktrend und die 24-h-Verläufe erneuern sich ohne Neuladen."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fix: a changed fetch interval takes effect at once, a failed nightly run is tried again, and two token renewals at the same time no longer disconnect the station."
+msgstr "Fix: Ein geändertes Abrufintervall gilt sofort, ein gescheiterter Nachtlauf wird wiederholt, und zwei gleichzeitige Token-Erneuerungen trennen die Station nicht mehr."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fix: restoring a backup turned missing values into 0. \"Migrate readings\" and the history import no longer overwrite or lose daily values."
+msgstr "Fix: Beim Wiederherstellen einer Sicherung wurden fehlende Werte zu 0. „Rohwerte migrieren“ und der Verlauf-Import überschreiben oder verlieren keine Tageswerte mehr."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Security: uploaded backup files get a random name and are always deleted again; text from such a file can no longer run as a script on the import page."
+msgstr "Security: Hochgeladene Sicherungsdateien bekommen einen zufälligen Namen und werden immer wieder gelöscht; Text aus einer solchen Datei kann auf der Importseite nicht mehr als Skript laufen."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Security: pages with the live dashboard or the charts no longer print the plugin settings (including the encrypted Client ID and Client Secret) into their source code. The OAuth debug record no longer holds tokens, and backups no longer contain the Client ID and Client Secret."
+msgstr "Security: Seiten mit dem Live-Dashboard oder den Diagrammen geben die Plugin-Einstellungen (samt verschlüsselter Client ID und verschlüsseltem Client Secret) nicht mehr in ihrem Quelltext aus. Das OAuth-Debug-Protokoll enthält keine Tokens mehr, und Sicherungen enthalten Client ID und Client Secret nicht mehr."
+
 #. Found in changelog list item.
 #, gp-priority: low
 msgid "Fix: a long outage of Bright Sky, or of the DWD map server standing in for it, is logged once a day instead of every 20 minutes."
@@ -672,36 +732,6 @@ msgstr "Fix: Regenradar – „dwd request failed (no response)“ alle zwanzig 
 #, gp-priority: low
 msgid "Added: <code>[naws_heatmap type=\"rain\"]</code> — daily precipitation as a heatmap, in the same calendar grid as the temperature heatmap. Dry days have a colour of their own, wet days run from light blue at 0.1 mm to deep violet at 30 mm and more. The colours are on a new Appearance tab."
 msgstr "Added: <code>[naws_heatmap type=\"rain\"]</code> – der tägliche Niederschlag als Heatmap, im selben Kalenderraster wie die Temperatur-Heatmap. Trockene Tage haben eine eigene Farbe, nasse Tage laufen von Hellblau bei 0,1 mm bis Tiefviolett ab 30 mm. Die Farben stehen in einem neuen Reiter unter Erscheinungsbild."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Fix: the wind card's compass points are translated, <code>[naws_table]</code> grouped by day shows seven calendar days in local time in a stable order, <code>[naws_current]</code> shows its values without JavaScript, and SVG symbols keep their viewBox."
-msgstr "Fix: Die Himmelsrichtungen der Windkachel sind übersetzt, <code>[naws_table]</code> zeigt nach Tagen gruppiert sieben Kalendertage in Ortszeit in fester Reihenfolge, <code>[naws_current]</code> zeigt seine Werte auch ohne JavaScript, und SVG-Symbole behalten ihre viewBox."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Fix: moon — the supermoon date was off and lunar eclipses were misclassified; full moons are now computed after Meeus and eclipses come from NASA's canon."
-msgstr "Fix: Mond – das Datum des Supermonds stimmte nicht und Mondfinsternisse waren falsch eingeordnet; Vollmonde werden jetzt nach Meeus berechnet, Finsternisse stammen aus dem Katalog der NASA."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Fix: Yr.no forecast — rain of the first two or three days was about six times too high, the last day repeated the day before, and the precipitation probability showed a fixed 0 % (MET Norway gives one only for the Nordic countries; without it no figure is shown)."
-msgstr "Fix: Vorhersage mit Yr.no – die Regenmengen der ersten zwei, drei Tage waren etwa sechsfach zu hoch, der letzte Tag wiederholte den Vortag, und die Regenwahrscheinlichkeit stand fest auf 0 % (MET Norway liefert sie nur für die nordischen Länder; fehlt sie, wird keine Zahl gezeigt)."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Changed: the plugin's own pictograms instead of emoji on the site, the same on every device. WordPress no longer fetches emoji images from s.w.org for them, so nothing reaches another server from the visitor's browser."
-msgstr "Changed: eigene Symbole des Plugins statt Emojis auf der Website, auf allen Geräten gleich. WordPress lädt dafür keine Emoji-Bilder mehr von s.w.org, sodass vom Browser der Besucher nichts an einen fremden Server geht."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: <code>[naws_compare]</code> — two daily series from any modules in one chart over months and years, e.g. indoor against outdoor humidity. A builder on the Shortcodes page writes the shortcode and shows a live preview."
-msgstr "Added: <code>[naws_compare]</code> – zwei Tagesreihen beliebiger Module in einem Diagramm über Monate und Jahre, etwa Luftfeuchte innen gegen außen. Ein Baukasten auf der Shortcode-Seite schreibt den Kurzbefehl und zeigt eine Live-Vorschau."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Added: <code>[naws_month_review]</code> — a month in review: mean, highest and lowest temperature, rain and the strongest gust, each against the same month in earlier years, with a headline for what stands out. Visitors page through the months without reloading."
-msgstr "Added: <code>[naws_month_review]</code> – ein Monatsrückblick: Mittel, Höchst- und Tiefstwert, Regen und stärkste Böe, jeweils neben demselben Monat der Vorjahre, mit einem Kopfsatz für das, was auffällt. Besucher blättern ohne Neuladen durch die Monate."
 
 #. Found in changelog paragraph.
 #, gp-priority: low

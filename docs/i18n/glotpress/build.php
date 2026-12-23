@@ -47,9 +47,9 @@ $anker = [
     1   => 'Connects to the Netatmo API',
     62  => 'Which forecast providers',
     77  => '/wp-content/plugins/',
-    11  => 'MET Norway',
+    12  => 'MET Norway',
     105 => 'Authenticate via OAuth2',
-    29  => 'Full Netatmo Integration',
+    30  => 'Full Netatmo Integration',
     138 => 'Key Features',
     145 => 'Live dashboard with sensor cards',
 ];
