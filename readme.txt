@@ -3,7 +3,7 @@ Contributors: xylaender
 Tags: netatmo, weather, weather station, temperature, chart
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -112,7 +112,7 @@ Yes. The Appearance page offers 130+ configurable colors with live preview, 4 ic
 
 = Can I back up my weather data? =
 
-Yes. The Export/Import feature lets you download weather data, module configs and all settings as JSON. Ideal for migrating to a new WordPress installation.
+Yes. The Export/Import feature lets you download weather data, module configs and settings as JSON. Ideal for migrating to a new WordPress installation. The Netatmo Client ID and Client Secret are not part of the file; enter them again on the new site.
 
 = Which forecast providers are supported? =
 
@@ -133,6 +133,21 @@ Open XTX Netatmo → Notifications and press "Send test mail". If the page repor
 7. Export / Import page for backups
 
 == Changelog ==
+
+= 2.3.2 =
+After updating, clear your page cache once: pages cached by older versions still contain the settings named in the first line.
+
+* Security: pages with the live dashboard or the charts no longer print the plugin settings (including the encrypted Client ID and Client Secret) into their source code. The OAuth debug record no longer holds tokens, and backups no longer contain the Client ID and Client Secret.
+* Security: uploaded backup files get a random name and are always deleted again; text from such a file can no longer run as a script on the import page.
+* Fix: restoring a backup turned missing values into 0. "Migrate readings" and the history import no longer overwrite or lose daily values.
+* Fix: a changed fetch interval takes effect at once, a failed nightly run is tried again, and two token renewals at the same time no longer disconnect the station.
+* Fix: the live dashboard keeps updating after a network error and on cached pages; minimum, maximum, rain sums, pressure trend and the 24h charts update without a reload.
+* Fix: the heavy rain icon appears from 4 mm/h, not from about 48. Yr.no forecast: sleet, thunder with sleet or snow, wind direction and day limits.
+* Fix: sun, moon and dates are right in every time zone. Warning mails that could not be sent are tried again.
+* Fix: `[naws_table]` shows the newest rows when there are more than `limit`; two `[naws_history]` on one page no longer open both enlarged charts.
+* Changed: REST API – `/readings` without `from` returns the newest readings when `limit` is exceeded and reports it in `truncated`; `/daily` names the module in every row.
+* Changed: darker default text colours for better contrast (saved colours stay), old readings are no longer shown as current, and charts build up once a third of them is in view.
+* Changed: a new database index finds the latest readings much faster on large tables. WP-Cron adds it in the background after the update.
 
 = 2.3.1 =
 * Changed: in Germany the rain radar fetches the data of the Deutscher Wetterdienst through Bright Sky (api.brightsky.dev): one request instead of up to 13 slow images from the DWD map server, which stays as automatic fallback. New setting "Radar source" (Automatic, Bright Sky, DWD map server only, RainViewer). Please check your privacy policy; the readme names what is sent.
@@ -158,26 +173,18 @@ Open XTX Netatmo → Notifications and press "Send test mail". If the page repor
 * Added: `[naws_heatmap type="rain"]` — daily precipitation as a heatmap, in the same calendar grid as the temperature heatmap. Dry days have a colour of their own, wet days run from light blue at 0.1 mm to deep violet at 30 mm and more. The colours are on a new Appearance tab.
 * Fix: rain radar — "dwd request failed (no response)" every twenty minutes. The German weather service often needs more than 15 seconds for one image; requests to maps.dwd.de now wait up to 30 seconds within a time budget per run, the log names the actual problem, and a slow service is only logged after three failed runs in a row.
 
-= 2.2.0 =
-* Added: `[naws_month_review]` — a month in review: mean, highest and lowest temperature, rain and the strongest gust, each against the same month in earlier years, with a headline for what stands out. Visitors page through the months without reloading.
-* Added: `[naws_compare]` — two daily series from any modules in one chart over months and years, e.g. indoor against outdoor humidity. A builder on the Shortcodes page writes the shortcode and shows a live preview.
-* Changed: the plugin's own pictograms instead of emoji on the site, the same on every device. WordPress no longer fetches emoji images from s.w.org for them, so nothing reaches another server from the visitor's browser.
-* Fix: Yr.no forecast — rain of the first two or three days was about six times too high, the last day repeated the day before, and the precipitation probability showed a fixed 0 % (MET Norway gives one only for the Nordic countries; without it no figure is shown).
-* Fix: moon — the supermoon date was off and lunar eclipses were misclassified; full moons are now computed after Meeus and eclipses come from NASA's canon.
-* Fix: the wind card's compass points are translated, `[naws_table]` grouped by day shows seven calendar days in local time in a stable order, `[naws_current]` shows its values without JavaScript, and SVG symbols keep their viewBox.
-
 Older versions: the complete changelog since 1.0.0 is kept in [CHANGELOG.md](https://github.com/Xyla1512/Netatmo/blob/main/CHANGELOG.md) on GitHub.
 
 == Upgrade Notice ==
+
+= 2.3.2 =
+Security and bug fix release. Please clear your page cache once after updating: cached pages may still contain plugin settings. If you use the REST API: /readings without "from" now returns the newest readings when the limit is exceeded.
 
 = 2.3.1 =
 The rain radar in Germany now fetches its data through Bright Sky (api.brightsky.dev) — please check your privacy policy. Settings in tabs, an accordion on the Shortcodes page and your own order for the 24h charts.
 
 = 2.3.0 =
 The history import now runs in the background with daily values and stays within Netatmo's new limit of 100 calls per hour (from March 2027). A server cron job is recommended; the import page shows how. The nightly run is on time again.
-
-= 2.2.2 =
-Fix: the month review follows your colour settings, and the error log keeps real errors instead of a line after every sync. Nothing to reconfigure.
 
 == Privacy & External Services ==
 

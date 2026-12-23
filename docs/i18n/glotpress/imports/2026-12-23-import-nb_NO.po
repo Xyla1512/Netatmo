@@ -1,0 +1,14 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XTX Integration for Netatmo\n"
+"Language: nb_NO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Each row names its module in module_ref, module_name, display_name and module_type. The base station row also holds the outdoor, rain and wind values; every additional indoor module has rows of its own."
+msgstr "Hver rad oppgir modulen i module_ref, module_name, display_name og module_type. Raden for basisstasjonen inneholder også verdiene for ute, regn og vind; hver ekstra innemodul har egne rader."
+
+msgid "If more readings match than limit allows, truncated is true. Without from you get the newest ones; with from you get the oldest ones, so you can continue with a later from. Both are sorted oldest first."
+msgstr "Hvis flere målinger passer enn limit tillater, er truncated true. Uten from får du de nyeste, med from de eldste, slik at du kan fortsette med en senere from. Begge er sortert med de eldste først."

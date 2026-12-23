@@ -1,5 +1,5 @@
 {
-    "aktualisiert": "2026-12-15",
+    "aktualisiert": "2026-12-23",
     "vorhaben": [
         {
             "id": "import-hintergrund",
@@ -41,6 +41,27 @@
             "titel": "Übersichtlichere Verwaltung, Verläufe in eigener Reihenfolge",
             "satz": "Die Einstellungen haben unter der API-Verbindung für jeden Bereich einen eigenen Reiter, die Shortcode-Seite klappt jeden Shortcode einzeln auf. Die 24-h-Verläufe im Live-Dashboard lassen sich wie die Kacheln selbst sortieren, und die Basisstation bekommt einen Verlauf der Luftfeuchte.",
             "ab": "2.3.1",
+            "bild": null
+        },
+        {
+            "id": "sicherheit-einstellungen",
+            "titel": "Einstellungen und Zugangsdaten besser geschützt",
+            "satz": "Öffentliche Seiten enthalten die Einstellungen des Plugins nicht mehr im Quelltext, das Protokoll der Anmeldung speichert keine Tokens, und Sicherungen kommen ohne die Netatmo-Zugangsdaten aus. Nach dem Update bitte einmal den Seitencache leeren.",
+            "ab": "2.3.2",
+            "bild": null
+        },
+        {
+            "id": "live-ohne-neuladen",
+            "titel": "Live-Dashboard bleibt aktuell",
+            "satz": "Tiefst- und Höchstwerte, Regensummen, Drucktrend und die 24-h-Verläufe erneuern sich ohne Neuladen, auch nach einem Netzfehler und auf Seiten aus dem Cache. Veraltete Messwerte zeigt das Plugin nicht mehr als aktuell an.",
+            "ab": "2.3.2",
+            "bild": null
+        },
+        {
+            "id": "abruf-zuverlaessig",
+            "titel": "Abruf und Wiederherstellung zuverlässiger",
+            "satz": "Ein gescheiterter Tagesabschluss wird nachgeholt, ein geändertes Abrufintervall gilt sofort, und Warn-Mails werden bei einem Fehler erneut verschickt. Beim Wiederherstellen einer Sicherung werden fehlende Werte nicht mehr zu 0. Auf großen Datenbanken findet das Plugin die neuesten Messwerte deutlich schneller.",
+            "ab": "2.3.2",
             "bild": null
         },
         {
