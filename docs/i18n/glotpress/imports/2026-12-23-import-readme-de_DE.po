@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XTX Integration for Netatmo - Stable Readme\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Yes. The Export/Import feature lets you download weather data, module configs and settings as JSON. Ideal for migrating to a new WordPress installation. The Netatmo Client ID and Client Secret are not part of the file; enter them again on the new site."
+msgstr "Ja. Mit der Export/Import-Funktion lädst du Wetterdaten, Modul-Konfigurationen und Einstellungen als JSON herunter. Ideal für den Umzug auf eine neue WordPress-Installation. Client ID und Client Secret von Netatmo sind nicht in der Datei enthalten; gib sie auf der neuen Website neu ein."
+
+msgid "After updating, clear your page cache once: pages cached by older versions still contain the settings named in the first line."
+msgstr "Leere nach dem Update einmal deinen Seitencache: Seiten, die ältere Versionen in den Cache geschrieben haben, enthalten noch die in der ersten Zeile genannten Einstellungen."
+
+msgid "Changed: a new database index finds the latest readings much faster on large tables. WP-Cron adds it in the background after the update."
+msgstr "Changed: Ein neuer Datenbankindex findet die neuesten Messwerte auf großen Tabellen deutlich schneller. WP-Cron legt ihn nach dem Update im Hintergrund an."
+
+msgid "Changed: darker default text colours for better contrast (saved colours stay), old readings are no longer shown as current, and charts build up once a third of them is in view."
+msgstr "Changed: dunklere Standard-Textfarben für besseren Kontrast (gespeicherte Farben bleiben), alte Messwerte gelten nicht mehr als aktuell, und Diagramme bauen sich auf, sobald ein Drittel von ihnen zu sehen ist."
+
+msgid "Changed: REST API – <code>/readings</code> without <code>from</code> returns the newest readings when <code>limit</code> is exceeded and reports it in <code>truncated</code>; <code>/daily</code> names the module in every row."
+msgstr "Changed: REST-API – <code>/readings</code> ohne <code>from</code> liefert bei überschrittenem <code>limit</code> die neuesten Messwerte und meldet das in <code>truncated</code>; <code>/daily</code> nennt in jeder Zeile das Modul."
+
+msgid "Fix: <code>[naws_table]</code> shows the newest rows when there are more than <code>limit</code>; two <code>[naws_history]</code> on one page no longer open both enlarged charts."
+msgstr "Fix: <code>[naws_table]</code> zeigt die neuesten Zeilen, wenn es mehr als <code>limit</code> sind; zwei <code>[naws_history]</code> auf einer Seite öffnen nicht mehr beide großen Diagramme."
+
+msgid "Fix: sun, moon and dates are right in every time zone. Warning mails that could not be sent are tried again."
+msgstr "Fix: Sonne, Mond und Datumsangaben stimmen in jeder Zeitzone. Warn-Mails, die nicht verschickt werden konnten, werden erneut versucht."
+
+msgid "Fix: the heavy rain icon appears from 4 mm/h, not from about 48. Yr.no forecast: sleet, thunder with sleet or snow, wind direction and day limits."
+msgstr "Fix: Das Symbol für starken Regen erscheint ab 4 mm/h statt erst ab etwa 48. Vorhersage von Yr.no: Schneeregen, Gewitter mit Schneeregen oder Schnee, Windrichtung und Tagesgrenzen."
+
+msgid "Fix: the live dashboard keeps updating after a network error and on cached pages; minimum, maximum, rain sums, pressure trend and the 24h charts update without a reload."
+msgstr "Fix: Das Live-Dashboard aktualisiert sich auch nach einem Netzfehler und auf Seiten aus dem Cache weiter; Tiefst- und Höchstwerte, Regensummen, Drucktrend und die 24-h-Verläufe erneuern sich ohne Neuladen."
+
+msgid "Fix: a changed fetch interval takes effect at once, a failed nightly run is tried again, and two token renewals at the same time no longer disconnect the station."
+msgstr "Fix: Ein geändertes Abrufintervall gilt sofort, ein gescheiterter Nachtlauf wird wiederholt, und zwei gleichzeitige Token-Erneuerungen trennen die Station nicht mehr."
+
+msgid "Fix: restoring a backup turned missing values into 0. \"Migrate readings\" and the history import no longer overwrite or lose daily values."
+msgstr "Fix: Beim Wiederherstellen einer Sicherung wurden fehlende Werte zu 0. „Rohwerte migrieren“ und der Verlauf-Import überschreiben oder verlieren keine Tageswerte mehr."
+
+msgid "Security: uploaded backup files get a random name and are always deleted again; text from such a file can no longer run as a script on the import page."
+msgstr "Security: Hochgeladene Sicherungsdateien bekommen einen zufälligen Namen und werden immer wieder gelöscht; Text aus einer solchen Datei kann auf der Importseite nicht mehr als Skript laufen."
+
+msgid "Security: pages with the live dashboard or the charts no longer print the plugin settings (including the encrypted Client ID and Client Secret) into their source code. The OAuth debug record no longer holds tokens, and backups no longer contain the Client ID and Client Secret."
+msgstr "Security: Seiten mit dem Live-Dashboard oder den Diagrammen geben die Plugin-Einstellungen (samt verschlüsselter Client ID und verschlüsseltem Client Secret) nicht mehr in ihrem Quelltext aus. Das OAuth-Debug-Protokoll enthält keine Tokens mehr, und Sicherungen enthalten Client ID und Client Secret nicht mehr."
