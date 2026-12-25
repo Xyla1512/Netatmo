@@ -1,0 +1,23 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XTX Integration for Netatmo - Stable Readme\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Free Netatmo WordPress plugin: show your weather station as a live dashboard with charts and a 5-day forecast, stored in your own database."
+msgstr "Kostenloses Netatmo-WordPress-Plugin: zeigt deine Wetterstation als Live-Dashboard mit Diagrammen und 5-Tage-Vorhersage, in deiner eigenen Datenbank."
+
+msgid "<strong>XTX Integration for Netatmo</strong> is a free, open-source Netatmo WordPress plugin. It brings the data of your own Netatmo weather station onto your website: a live dashboard, history charts, records and a 5-day forecast. Readings are stored in your own database, and the plugin loads nothing from other servers in your visitors' browsers."
+msgstr "<strong>XTX Integration for Netatmo</strong> ist ein kostenloses Open-Source-Plugin, das Netatmo in WordPress einbindet. Es bringt die Daten deiner eigenen Netatmo-Wetterstation auf deine Website: Live-Dashboard, Verlaufsdiagramme, Rekorde und eine 5-Tage-Vorhersage. Die Messwerte liegen in deiner eigenen Datenbank, und im Browser deiner Besucher lädt das Plugin nichts von fremden Servern."
+
+msgid "See it running on a real station: <a href=\"https://netatmo.frank-neumann.de/en/live-demo/\">live demo</a>. Setup guide, feature overview and FAQ: <a href=\"https://netatmo.frank-neumann.de/en/\">netatmo.frank-neumann.de</a>."
+msgstr "So läuft es an einer echten Station: <a href=\"https://netatmo.frank-neumann.de/en/live-demo/\">Live-Demo</a>. Einrichtung, Funktionsübersicht und häufige Fragen: <a href=\"https://netatmo.frank-neumann.de/en/\">netatmo.frank-neumann.de</a>."
+
+msgid "XTX Integration for Netatmo is an independent project. It is not made by, affiliated with or endorsed by Netatmo."
+msgstr "XTX Integration for Netatmo ist ein unabhängiges Projekt. Es stammt nicht von Netatmo, ist nicht mit Netatmo verbunden und wird nicht von Netatmo unterstützt."
+
+msgid "Improved plugin description."
+msgstr "Plugin-Beschreibung verbessert."
