@@ -2,6 +2,11 @@
 
 All notable changes to the XTX Netatmo plugin are documented here.
 
+## [2.3.3]
+
+### Changed
+- Improved plugin description.
+
 ## [2.3.2]
 
 **After updating, clear your page cache once.** Pages cached by 2.3.1 or earlier still contain the plugin settings described under Security.

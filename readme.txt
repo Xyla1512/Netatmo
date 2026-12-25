@@ -3,16 +3,18 @@ Contributors: xylaender
 Tags: netatmo, weather, weather station, temperature, chart
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 2.3.2
+Stable tag: 2.3.3
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Connects to the Netatmo API, stores all sensor data locally and displays live dashboards, animated charts, history and weather forecasts.
+Free Netatmo WordPress plugin: show your weather station as a live dashboard with charts and a 5-day forecast, stored in your own database.
 
 == Description ==
 
-**XTX Integration for Netatmo** connects your Netatmo hardware to WordPress. It reads all sensor data via the official Netatmo API, stores readings in your local database and displays them with beautiful live dashboards, animated charts and weather forecasts.
+**XTX Integration for Netatmo** is a free, open-source Netatmo WordPress plugin. It brings the data of your own Netatmo weather station onto your website: a live dashboard, history charts, records and a 5-day forecast. Readings are stored in your own database, and the plugin loads nothing from other servers in your visitors' browsers.
+
+See it running on a real station: [live demo](https://netatmo.frank-neumann.de/en/live-demo/). Setup guide, feature overview and FAQ: [netatmo.frank-neumann.de](https://netatmo.frank-neumann.de/en/).
 
 = Key Features =
 
@@ -64,6 +66,8 @@ Connects to the Netatmo API, stores all sensor data locally and displays live da
 * `[naws_table]` – Readings as a table over a period, grouped by hour, day, week, month or year (`module_id`, `parameters`, `period`, `limit`, `group_by`, `title`)
 * `[naws_weather_widget]` – Compact forecast widget for a sidebar (`days` 3 or 5, `width` 250–500, `scheme` light, dark or transparent, `sparklines` 0 or 1)
 * `[naws_weather_icon]` – Just the animated icon for the current weather state (`size`); renders nothing when the state is unknown
+
+XTX Integration for Netatmo is an independent project. It is not made by, affiliated with or endorsed by Netatmo.
 
 == Installation ==
 
@@ -134,6 +138,9 @@ Open XTX Netatmo → Notifications and press "Send test mail". If the page repor
 
 == Changelog ==
 
+= 2.3.3 =
+* Improved plugin description.
+
 = 2.3.2 =
 After updating, clear your page cache once: pages cached by older versions still contain the settings named in the first line.
 
@@ -169,22 +176,18 @@ After updating, clear your page cache once: pages cached by older versions still
 * Fix: the tiles of `[naws_month_review]` ignored the colour settings. The month review now follows the base theme and the colours of the "Records" tab on the Appearance page.
 * Fix: the error log filled up with "All NAWS caches flushed." after every sync and pushed out real errors within a day and a half. The line is no longer written; stored ones are removed.
 
-= 2.2.1 =
-* Added: `[naws_heatmap type="rain"]` — daily precipitation as a heatmap, in the same calendar grid as the temperature heatmap. Dry days have a colour of their own, wet days run from light blue at 0.1 mm to deep violet at 30 mm and more. The colours are on a new Appearance tab.
-* Fix: rain radar — "dwd request failed (no response)" every twenty minutes. The German weather service often needs more than 15 seconds for one image; requests to maps.dwd.de now wait up to 30 seconds within a time budget per run, the log names the actual problem, and a slow service is only logged after three failed runs in a row.
-
 Older versions: the complete changelog since 1.0.0 is kept in [CHANGELOG.md](https://github.com/Xyla1512/Netatmo/blob/main/CHANGELOG.md) on GitHub.
 
 == Upgrade Notice ==
+
+= 2.3.3 =
+Improved plugin description, no code changes. Coming from 2.3.1 or earlier? Please clear your page cache once after updating: cached pages may still contain plugin settings.
 
 = 2.3.2 =
 Security and bug fix release. Please clear your page cache once after updating: cached pages may still contain plugin settings. If you use the REST API: /readings without "from" now returns the newest readings when the limit is exceeded.
 
 = 2.3.1 =
 The rain radar in Germany now fetches its data through Bright Sky (api.brightsky.dev) — please check your privacy policy. Settings in tabs, an accordion on the Shortcodes page and your own order for the 24h charts.
-
-= 2.3.0 =
-The history import now runs in the background with daily values and stays within Netatmo's new limit of 100 calls per hour (from March 2027). A server cron job is recommended; the import page shows how. The nightly run is on time again.
 
 == Privacy & External Services ==
 
