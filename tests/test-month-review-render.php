@@ -106,7 +106,7 @@ check( 'Platzhalter haelt den Platz', str_contains( $html, 'naws-mr-step naws-mr
 check( 'Zurueck-Link springt ueber Luecken (Oktober 2025)', str_contains( $html, 'href="/wetter/?naws_month=2025-10"' ), true );
 check( 'Rekord-Stern mit Textalternative', str_contains( $html, 'Record since records began' ), true );
 check( 'Tendenz abwaerts mit Textalternative', str_contains( $html, 'Less than the average of earlier years' ), true );
-check( 'Wurzel mit data-Vertrag', str_contains( $html, '<section class="naws-mr" data-naws-mr data-month="2026-10" data-years="5" data-title="" data-ajax="https://example.test/wp-admin/admin-ajax.php" data-nonce="nonce123">' ), true );
+check( 'Wurzel mit data-Vertrag', str_contains( $html, '<section class="naws-mr" data-naws-mr data-month="2026-10" data-years="5" data-title="" data-ajax="https://example.test/wp-admin/admin-ajax.php?naws_lang=en_US" data-nonce="nonce123">' ), true );
 check( 'Kopfsatz-Ueberschrift fokussierbar', str_contains( $html, '<h3 class="naws-mr-head" tabindex="-1">' ), true );
 check( 'austauschbarer Inhalt', str_contains( $html, '<div class="naws-mr-body">' ), true );
 check( 'Regenwert mit Einheit',    str_contains( $html, '39.6 <small>mm</small>' ), true );

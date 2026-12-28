@@ -127,6 +127,11 @@ check( 'Auswahl in Aufrufreihenfolge',          strpos( $some, 'naws-rec-wettest
 check( 'ohne Zeilen nichts',                    render( 'records.php', [ 'year' => '', 'records' => '', 'layout' => 'cards', 'title' => 'x' ], [] ), '' );
 check( 'ohne berechenbaren Rekord nichts',      render( 'records.php', [ 'year' => '', 'records' => '', 'layout' => 'cards', 'title' => 'x' ], [ [ 'day_date' => '2025-01-01', 'pressure_avg' => 1000.0 ] ] ), '' );
 
+$today = wp_date( 'Y-m-d' );
+$live  = render( 'records.php', [ 'year' => '', 'records' => 'coldest_day', 'layout' => 'cards', 'title' => '' ], array_merge( $year, [ [ 'day_date' => $today, 'temp_min' => -40.0, 'temp_max' => -40.0, 'temp_avg' => -40.0 ] ] ) );
+check( 'the running day is not the coldest day', str_contains( $live, '-40' ), false );
+check( 'the tile is there all the same',         str_contains( $live, 'naws-rec-coldest_day' ), true );
+
 echo "\ntemplates/on-this-day.php\n" . str_repeat( '-', 74 ) . "\n";
 
 $otd_rows = [

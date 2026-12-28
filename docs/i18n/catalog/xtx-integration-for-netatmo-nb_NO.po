@@ -45,7 +45,7 @@ msgid "%1$d km, %2$s, last shown %3$s, %4$s"
 msgstr "%1$d km, %2$s, sist vist %3$s, %4$s"
 
 #. translators: 1: number of modules, 2: error messages.
-#: includes/class-naws-ajax.php:864
+#: includes/class-naws-ajax.php:867
 msgid "%1$d module processed — errors: %2$s"
 msgid_plural "%1$d modules processed — errors: %2$s"
 msgstr[0] "%1$d modul behandlet — feil: %2$s"
@@ -126,7 +126,7 @@ msgid "%1$s on %2$s was also the wettest day since records began."
 msgstr "%1$s den %2$s var også den våteste dagen siden målingene startet."
 
 #. translators: 1: first day, 2: last day.
-#: includes/class-naws-labels.php:304
+#: includes/class-naws-labels.php:303
 msgid "%1$s to %2$s"
 msgstr "%1$s til %2$s"
 
@@ -136,17 +136,17 @@ msgid "%1$s · %2$s"
 msgstr "%1$s · %2$s"
 
 #. translators: 1: what is measured, 2: period such as "24 hours", 3: the total with its unit.
-#: includes/class-naws-labels.php:349
+#: includes/class-naws-labels.php:346
 msgid "%1$s, last %2$s: %3$s in total"
 msgstr "%1$s, siste %2$s: totalt %3$s"
 
 #. translators: 1: what is measured, 2: period such as "30 days", 3 and 4: lowest and highest daily mean, 5 and 6: lowest low and highest high; each value carries its unit.
-#: includes/class-naws-labels.php:350
+#: includes/class-naws-labels.php:347
 msgid "%1$s, last %2$s: daily means from %3$s to %4$s, range %5$s to %6$s"
 msgstr "%1$s, siste %2$s: døgnmiddel fra %3$s til %4$s, spenn %5$s til %6$s"
 
 #. translators: 1: what is measured, 2: period such as "24 hours", 3: lowest value, 4: highest value, 5: latest value; each value carries its unit.
-#: includes/class-naws-labels.php:348
+#: includes/class-naws-labels.php:345
 msgid "%1$s, last %2$s: from %3$s to %4$s, latest %5$s"
 msgstr "%1$s, siste %2$s: fra %3$s til %4$s, sist %5$s"
 
@@ -196,7 +196,7 @@ msgid "%d error(s) in the last hour"
 msgstr "%d feil den siste timen"
 
 #. translators: %d: number of frost days
-#: includes/class-naws-labels.php:538
+#: includes/class-naws-labels.php:536
 msgid "%d frost day"
 msgid_plural "%d frost days"
 msgstr[0] "%d frostdag"
@@ -218,12 +218,12 @@ msgstr[1] "%d ugyldige adresser ble forkastet."
 
 #. translators: %d: minutes.
 #. translators: %d: number of minutes.
-#: admin/views/import.php:268 includes/class-naws-labels.php:368
+#: admin/views/import.php:268 includes/class-naws-labels.php:365
 msgid "%d min"
 msgstr "%d min"
 
 #. translators: %d: number of modules.
-#: includes/class-naws-ajax.php:862
+#: includes/class-naws-ajax.php:865
 msgid "%d module processed."
 msgid_plural "%d modules processed."
 msgstr[0] "%d modul behandlet."
@@ -235,7 +235,7 @@ msgid "%d modules"
 msgstr "%d moduler"
 
 #. translators: %d: number of days with rain
-#: includes/class-naws-labels.php:535
+#: includes/class-naws-labels.php:533
 msgid "%d rain day"
 msgid_plural "%d rain days"
 msgstr[0] "%d regndag"
@@ -247,7 +247,7 @@ msgid "%d readings deleted."
 msgstr "%d målinger slettet."
 
 #. translators: %d: number of summer days
-#: includes/class-naws-labels.php:541
+#: includes/class-naws-labels.php:539
 msgid "%d summer day"
 msgid_plural "%d summer days"
 msgstr[0] "%d sommerdag"
@@ -282,14 +282,16 @@ msgid "%s h"
 msgstr "%s t"
 
 #. translators: %s: minutes longer than yesterday, e.g. "3 min".
-#: includes/class-naws-labels.php:365
+#: includes/class-naws-labels.php:362
 msgid "%s longer than yesterday"
 msgstr "%s lengre enn i går"
 
 #. translators: %s: number of readings.
-#: includes/class-naws-labels.php:315
-msgid "%s readings"
-msgstr "%s målinger"
+#: includes/class-naws-labels.php:542
+msgid "%s reading"
+msgid_plural "%s readings"
+msgstr[0] "%s måling"
+msgstr[1] "%s målinger"
 
 #. translators: %s: number of rows, already formatted.
 #: admin/views/export.php:44
@@ -297,12 +299,12 @@ msgid "%s rows"
 msgstr "%s rader"
 
 #. translators: %s: minutes shorter than yesterday, e.g. "3 min".
-#: includes/class-naws-labels.php:364
+#: includes/class-naws-labels.php:361
 msgid "%s shorter than yesterday"
 msgstr "%s kortere enn i går"
 
 #. translators: %s is a temperature that already carries its unit, e.g. "6 °C".
-#: includes/class-naws-helpers.php:874
+#: includes/class-naws-helpers.php:890
 msgid "%s · computed from min and max"
 msgstr "%s · beregnet fra min og maks"
 
@@ -316,7 +318,7 @@ msgstr "(%1$s: %2$d)"
 msgid "(from %1$d of %2$d days)"
 msgstr "(fra %1$d av %2$d dager)"
 
-#: includes/class-naws-labels.php:473
+#: includes/class-naws-labels.php:470
 msgid "(none)"
 msgstr "(ingen)"
 
@@ -352,7 +354,7 @@ msgstr "10 mm"
 msgid "10 °C"
 msgstr "10 °C"
 
-#: admin/views/appearance.php:597
+#: admin/views/appearance.php:598
 msgid "15 colors for the year lines in the history chart."
 msgstr "15 farger for årslinjene i historikkdiagrammet."
 
@@ -376,7 +378,7 @@ msgstr "20 mm"
 msgid "20 °C"
 msgstr "20 °C"
 
-#: includes/class-naws-colors.php:868
+#: includes/class-naws-colors.php:896
 msgid "24h Chart Colors"
 msgstr "24t-diagramfarger"
 
@@ -384,7 +386,7 @@ msgstr "24t-diagramfarger"
 msgid "25 °C"
 msgstr "25 °C"
 
-#: admin/views/appearance.php:996 includes/class-naws-labels.php:48
+#: admin/views/appearance.php:997 includes/class-naws-labels.php:48
 msgid "3 days"
 msgstr "3 dager"
 
@@ -404,7 +406,7 @@ msgstr "30 °C"
 msgid "35 °C and above"
 msgstr "35 °C og over"
 
-#: admin/views/appearance.php:997 includes/class-naws-labels.php:49
+#: admin/views/appearance.php:998 includes/class-naws-labels.php:49
 msgid "5 days"
 msgstr "5 dager"
 
@@ -472,7 +474,7 @@ msgstr "En fast måned som ÅÅÅÅ-MM. En fast måned har ingen bla-linje."
 msgid "A fixed range as YYYY-MM-DD, both days included. Only from runs to today, only to starts at the first reading. Turns the switcher off."
 msgstr "Et fast tidsrom som ÅÅÅÅ-MM-DD, begge dager inkludert. Bare from går til i dag, bare to starter ved første måling. Slår av velgeren."
 
-#: includes/class-naws-labels.php:431
+#: includes/class-naws-labels.php:428
 msgid "A gust at or above the threshold."
 msgstr "Et vindkast på eller over terskelen."
 
@@ -480,7 +482,7 @@ msgstr "Et vindkast på eller over terskelen."
 msgid "A key in the query string is no longer accepted: it would be written down by access logs, the Referer header, browser history and every proxy in between. Older calls of the form ?api_key=… now answer with 401."
 msgstr "En nøkkel i spørringsstrengen godtas ikke lenger: den ville havnet i tilgangslogger, i Referer-hodet, i nettleserloggen og i hver mellomtjener underveis. Eldre kall på formen ?api_key=… svarer nå med 401."
 
-#: includes/class-naws-labels.php:426
+#: includes/class-naws-labels.php:423
 msgid "A module is unreachable or has not reported to the base station for longer than the set minutes."
 msgstr "En modul er utilgjengelig eller har ikke rapportert til basestasjonen på lengre tid enn de angitte minuttene."
 
@@ -549,7 +551,7 @@ msgstr "Flere attributter"
 msgid "Additional indoor module"
 msgstr "Tilleggsmodul (innendørs)"
 
-#: includes/class-naws-labels.php:467
+#: includes/class-naws-labels.php:464
 msgid "Adjust rules"
 msgstr "Juster regler"
 
@@ -561,7 +563,7 @@ msgstr "Etter hver henting sjekker utvidelsen reglene som er slått på nedenfor
 msgid "After saving your Client ID and Secret, click the button below to authorize:"
 msgstr "Lagre Client ID og Secret, og klikk deretter på knappen under for å autorisere:"
 
-#: includes/class-naws-helpers.php:328 includes/class-naws-helpers.php:410 includes/class-naws-labels.php:397 templates/live.php:226
+#: includes/class-naws-helpers.php:328 includes/class-naws-helpers.php:410 includes/class-naws-labels.php:394 templates/live.php:226
 msgid "Air Pressure"
 msgstr "Lufttrykk"
 
@@ -581,7 +583,7 @@ msgstr "Alle diagrammer er skjult. Aktiver minst ett diagram i innstillingene."
 msgid "All available parameters for [naws_value]"
 msgstr "Alle tilgjengelige parametere for [naws_value]"
 
-#: includes/class-naws-labels.php:462
+#: includes/class-naws-labels.php:459
 msgid "All clear"
 msgstr "Friskmelding"
 
@@ -678,7 +680,7 @@ msgid "As a command:"
 msgstr "Som kommando:"
 
 #. translators: %s: time of the newest radar image
-#: includes/class-naws-labels.php:494
+#: includes/class-naws-labels.php:491
 msgid "As of %s"
 msgstr "Per %s"
 
@@ -758,7 +760,7 @@ msgstr "Stolpe over hver dag"
 msgid "Base"
 msgstr "Basis"
 
-#: includes/class-naws-colors.php:865
+#: includes/class-naws-colors.php:893
 msgid "Base Theme"
 msgstr "Basistema"
 
@@ -770,7 +772,7 @@ msgstr "Basis-URL"
 msgid "Base colors for background, surfaces, text and borders. Applied to all shortcodes."
 msgstr "Grunnfarger for bakgrunn, overflater, tekst og rammer. Gjelder alle shortcodes."
 
-#: admin/views/import.php:33 admin/views/live-settings.php:85 includes/class-naws-helpers.php:1096
+#: admin/views/import.php:33 admin/views/live-settings.php:85 includes/class-naws-helpers.php:1112
 msgid "Base station (Indoor)"
 msgstr "Basestasjon (innendørs)"
 
@@ -778,7 +780,7 @@ msgstr "Basestasjon (innendørs)"
 msgid "Base station (indoor)"
 msgstr "Basestasjon (innendørs)"
 
-#: includes/class-naws-labels.php:412
+#: includes/class-naws-labels.php:409
 msgid "Base station not reporting"
 msgstr "Basestasjonen rapporterer ikke"
 
@@ -791,7 +793,7 @@ msgstr "Parti: %1$d importert, %2$d hoppet over (rader %3$d–%4$d)"
 msgid "Battery"
 msgstr "Batteri"
 
-#: includes/class-naws-labels.php:409
+#: includes/class-naws-labels.php:406
 msgid "Battery low"
 msgstr "Lavt batteri"
 
@@ -815,12 +817,12 @@ msgstr "Beaufort 4 · laber bris"
 msgid "Beaufort 5 and above · fresh breeze"
 msgstr "Beaufort 5 og over · frisk bris"
 
-#: admin/views/appearance.php:1010 includes/class-naws-labels.php:60
+#: admin/views/appearance.php:1011 includes/class-naws-labels.php:60
 msgid "Between 250 and 500 pixels. Icon, figures and spacing grow with it — at 500 pixels the weather icon is 96 pixels instead of 64. Where the column is narrower than the setting, the widget shrinks with it rather than overflowing."
 msgstr "Mellom 250 og 500 piksler. Ikon, tall og avstander vokser trinnløst med — ved 500 piksler er værikonet 96 piksler i stedet for 64. Er spalten smalere enn den innstilte verdien, krymper widgeten med i stedet for å flyte over."
 
 #. translators: %d: Beaufort number.
-#: includes/class-naws-labels.php:318
+#: includes/class-naws-labels.php:316
 msgid "Bft %d"
 msgstr "Bft %d"
 
@@ -844,7 +846,7 @@ msgstr "Bright Sky"
 msgid "CO2"
 msgstr "CO2"
 
-#: includes/class-naws-helpers.php:329 includes/class-naws-helpers.php:411 includes/class-naws-labels.php:398 templates/live.php:70
+#: includes/class-naws-helpers.php:329 includes/class-naws-helpers.php:411 includes/class-naws-labels.php:395 templates/live.php:70
 #: templates/live.php:89 templates/live.php:227
 msgid "CO₂"
 msgstr "CO₂"
@@ -853,7 +855,7 @@ msgstr "CO₂"
 msgid "CO₂ Base"
 msgstr "CO₂ basis"
 
-#: admin/views/live-settings.php:75 includes/class-naws-helpers.php:91 includes/class-naws-helpers.php:1076 includes/class-naws-labels.php:67
+#: admin/views/live-settings.php:75 includes/class-naws-helpers.php:91 includes/class-naws-helpers.php:1092 includes/class-naws-labels.php:67
 #: includes/class-naws-labels.php:83
 msgid "CO₂ Concentration"
 msgstr "CO₂-konsentrasjon"
@@ -862,7 +864,7 @@ msgstr "CO₂-konsentrasjon"
 msgid "CO₂ concentration"
 msgstr "CO₂-konsentrasjon"
 
-#: includes/class-naws-labels.php:421
+#: includes/class-naws-labels.php:418
 msgid "CO₂ high"
 msgstr "Høyt CO₂"
 
@@ -878,14 +880,16 @@ msgstr "Legger til en CSS-klasse i wrapper-elementet."
 msgid "Call the API from a server (PHP, Python, cURL), not from a visitor's browser. A key in JavaScript on a public page sits in the page source, where every visitor can read it."
 msgstr "Kall API-et fra en server (PHP, Python, cURL), ikke fra besøkendes nettleser. En nøkkel i JavaScript på en offentlig side står i kildekoden, der alle besøkende kan lese den."
 
-#: includes/class-naws-labels.php:313
+#: includes/class-naws-labels.php:312
 msgid "Calm"
 msgstr "Vindstille"
 
 #. translators: 1: number of readings, 2: wind speed with unit, e.g. "1 km/h".
-#: includes/class-naws-labels.php:325
-msgid "Calm the whole time: %1$s readings, all below %2$s."
-msgstr "Vindstille hele tiden: %1$s målinger, alle under %2$s."
+#: includes/class-naws-labels.php:548
+msgid "Calm the whole time: %1$s reading, below %2$s."
+msgid_plural "Calm the whole time: %1$s readings, all below %2$s."
+msgstr[0] "Vindstille hele tiden: %1$s måling, under %2$s."
+msgstr[1] "Vindstille hele tiden: %1$s målinger, alle under %2$s."
 
 #: admin/views/import.php:109
 msgid "Cancel import"
@@ -895,7 +899,7 @@ msgstr "Avbryt import"
 msgid "Card Background"
 msgstr "Kortbakgrunn"
 
-#: includes/class-naws-colors.php:869
+#: includes/class-naws-colors.php:897
 msgid "Chart Theming"
 msgstr "Diagramtema"
 
@@ -939,7 +943,7 @@ msgstr "By / postnummer"
 msgid "Clean line icons with thin strokes — the classic look."
 msgstr "Rene linjeikoner med tynne streker — det klassiske utseendet."
 
-#: includes/class-naws-labels.php:381
+#: includes/class-naws-labels.php:378
 msgid "Clear"
 msgstr "Klart"
 
@@ -947,7 +951,7 @@ msgstr "Klart"
 msgid "Clear error log"
 msgstr "Tøm feilloggen"
 
-#: includes/class-naws-labels.php:382
+#: includes/class-naws-labels.php:379
 msgid "Clear night"
 msgstr "Klar natt"
 
@@ -991,11 +995,11 @@ msgstr "Kaldeste natt"
 msgid "Collapse all"
 msgstr "Skjul alle"
 
-#: admin/views/appearance.php:677
+#: admin/views/appearance.php:678
 msgid "Colour scale for [naws_heatmap type=\"rain\"]. A dry day (0 mm) has its own colour; the stops are millimetres per day and values in between are interpolated. They stay in millimetres even when the display unit is inches. Days without a reading use the grey from the temperature scale."
 msgstr "Fargeskala for [naws_heatmap type=\"rain\"]. En tørr dag (0 mm) har sin egen farge; stoppunktene er millimeter per døgn, verdier imellom interpoleres. De forblir i millimeter selv når visningsenheten er tommer. Dager uten måling bruker den grå fargen fra temperaturskalaen."
 
-#: admin/views/appearance.php:635
+#: admin/views/appearance.php:636
 msgid "Colour scale for [naws_heatmap]. The stops are degrees Celsius; values in between are interpolated. They stay in Celsius even when the display unit is Fahrenheit, because the colour is taken from the stored value."
 msgstr "Fargeskala for [naws_heatmap]. Stoppunktene er grader Celsius; verdier imellom interpoleres. De forblir i Celsius selv når visningsenheten er Fahrenheit, fordi fargen hentes fra den lagrede verdien."
 
@@ -1011,23 +1015,23 @@ msgstr "Fargeskjema: light, dark eller transparent. Mørk er kortet i mørke far
 msgid "Colourful pictograms in emoji style — the same on every device."
 msgstr "Fargerike symboler i emoji-stil – like på alle enheter."
 
-#: admin/views/appearance.php:776
+#: admin/views/appearance.php:777
 msgid "Colours for [naws_forecast]: the thin bar above each day, and the bar, frame and weekday of today. Texts, frames and the background of the cards follow the base theme. The defaults are the colours the forecast has always used."
 msgstr "Farger for [naws_forecast]: den smale stolpen over hver dag, og stolpe, ramme og ukedag for i dag. Tekster, rammer og bakgrunnen til kortene følger basistemaet. Standardverdiene er fargene varselet alltid har brukt."
 
-#: admin/views/appearance.php:823
+#: admin/views/appearance.php:824
 msgid "Colours for [naws_radar]: the station dot, the time label with its forecast tag and the control bar below the map. The map itself is always grey so that the rain stands out; the rain colours are those of the radar service."
 msgstr "Farger for [naws_radar]: stasjonspunktet, tidsmerket med prognosemerket og kontrollfeltet under kartet. Selve kartet er alltid grått slik at regnet trer fram; regnfargene er radartjenestens egne."
 
-#: admin/views/appearance.php:911
+#: admin/views/appearance.php:912
 msgid "Colours for [naws_records] and [naws_on_this_day]. A field left empty follows the base theme: the block takes Card Background, the tiles and the record cells take Alternate Background."
 msgstr "Farger for [naws_records] og [naws_on_this_day]. Et tomt felt følger basistemaet: blokken får kortbakgrunnen, flisene og rekordcellene får den alternative bakgrunnen."
 
-#: admin/views/appearance.php:867
+#: admin/views/appearance.php:868
 msgid "Colours for [naws_sparkline] and the curves in the sidebar widget. One line colour serves every quantity; the dark scheme of the widget uses the two colours \"on dark ground\". The area under a line is the line colour, lightly filled."
 msgstr "Farger for [naws_sparkline] og kurvene i sidefelt-widgeten. Én linjefarge gjelder for alle måleverdier; widgetens mørke fargeskjema bruker de to fargene «på mørk bakgrunn». Flaten under en linje er linjefargen, svakt fylt."
 
-#: admin/views/appearance.php:719
+#: admin/views/appearance.php:720
 msgid "Colours for [naws_windrose]: one class per Beaufort step from the centre outwards, the rings behind the rays, the hub that carries the calm share, and the active button of the period switcher — the other buttons borrow that colour when the mouse is over them. Pick one hue that gets darker step by step; the rose is read by length first and by colour second."
 msgstr "Farger for [naws_windrose]: én klasse per Beaufort-trinn fra midten og utover, ringene bak strålene, navet som bærer andelen vindstille, og den aktive knappen i periodevelgeren — de andre knappene låner denne fargen når musepekeren er over dem. Velg én fargetone som blir mørkere trinn for trinn; rosen leses først etter lengde og deretter etter farge."
 
@@ -1063,7 +1067,7 @@ msgstr "Kommaseparert: legend, summary, table. Tabellen ligger alltid i siden fo
 msgid "Compact info bar with calculated values (feels like, dew point) and astronomical data (rise/set, moon phase, supermoon, lunar eclipse)."
 msgstr "Kompakt infolinje med beregnede verdier (følt temperatur, duggpunkt) og astronomiske data (opp-/nedgang, månefase, supermåne, måneformørkelse)."
 
-#: admin/views/appearance.php:983 includes/class-naws-labels.php:46
+#: admin/views/appearance.php:984 includes/class-naws-labels.php:46
 msgid "Compact weather widget for narrow columns. Shows the icon and outdoor temperature, rain and wind below that, then the forecast. Placed with the [naws_weather_widget] shortcode."
 msgstr "Kompakt værwidget for smale spalter. Viser ikon og utetemperatur, under det regn og vind, deretter varselet. Settes inn med kortkoden [naws_weather_widget]."
 
@@ -1140,7 +1144,7 @@ msgstr "Landskode"
 msgid "Credentials"
 msgstr "Tilgangsdata"
 
-#: includes/class-naws-labels.php:415
+#: includes/class-naws-labels.php:412
 msgid "Credentials expired"
 msgstr "Påloggingen er utløpt"
 
@@ -1197,40 +1201,40 @@ msgstr "Nedbør per døgn"
 msgid "Daily Summary"
 msgstr "Daglig sammendrag"
 
-#: includes/class-naws-labels.php:340
+#: includes/class-naws-labels.php:337
 msgid "Daily high"
 msgstr "Døgnets høyeste"
 
-#: includes/class-naws-labels.php:339
+#: includes/class-naws-labels.php:336
 msgid "Daily low"
 msgstr "Døgnets laveste"
 
-#: includes/class-naws-labels.php:346
+#: includes/class-naws-labels.php:343
 msgid "Daily mean CO2"
 msgstr "Døgnmiddel CO2"
 
-#: includes/class-naws-labels.php:341
+#: includes/class-naws-labels.php:338
 msgid "Daily mean humidity"
 msgstr "Døgnmiddel for luftfuktighet"
 
-#: includes/class-naws-labels.php:347
+#: includes/class-naws-labels.php:344
 msgid "Daily mean noise"
 msgstr "Døgnmiddel støy"
 
 #. translators: %s: a short date, e.g. "9/16".
-#: includes/class-naws-labels.php:357
+#: includes/class-naws-labels.php:354
 msgid "Daily mean on %s"
 msgstr "Døgnmiddel %s"
 
-#: includes/class-naws-labels.php:342
+#: includes/class-naws-labels.php:339
 msgid "Daily mean pressure"
 msgstr "Døgnmiddel for lufttrykk"
 
-#: includes/class-naws-labels.php:338
+#: includes/class-naws-labels.php:335
 msgid "Daily mean temperature"
 msgstr "Døgnmiddeltemperatur"
 
-#: includes/class-naws-labels.php:344
+#: includes/class-naws-labels.php:341
 msgid "Daily mean wind"
 msgstr "Døgnmiddel for vind"
 
@@ -1284,7 +1288,7 @@ msgid "Day"
 msgstr "Dag"
 
 #. translators: %s: the day length, e.g. "13:19".
-#: includes/class-naws-labels.php:363
+#: includes/class-naws-labels.php:360
 msgid "Day length %s"
 msgstr "Daglengde %s"
 
@@ -1375,7 +1379,7 @@ msgstr "Duggpunkt"
 msgid "Dew point"
 msgstr "Duggpunkt"
 
-#: includes/class-naws-labels.php:322
+#: includes/class-naws-labels.php:320
 msgid "Direction"
 msgstr "Retning"
 
@@ -1532,7 +1536,7 @@ msgstr "Feil ved oppdatering."
 
 #. translators: %s: error message.
 #. translators: %s: the error message of the failed fetch
-#: admin/views/export.php:207 admin/views/import.php:275 includes/class-naws-labels.php:468
+#: admin/views/export.php:207 admin/views/import.php:275 includes/class-naws-labels.php:465
 msgid "Error: %s"
 msgstr "Feil: %s"
 
@@ -1540,7 +1544,7 @@ msgstr "Feil: %s"
 msgid "Errors and warnings from the database, the Netatmo connection and the weather services. A sync can reach Netatmo and still fail here, for example when the database refuses the data."
 msgstr "Feil og advarsler fra databasen, Netatmo-tilkoblingen og værtjenestene. En synkronisering kan nå Netatmo og likevel mislykkes her, for eksempel når databasen ikke tar imot dataene."
 
-#: includes/class-naws-labels.php:440
+#: includes/class-naws-labels.php:437
 msgid "Errors in a row"
 msgstr "Feil på rad"
 
@@ -1577,7 +1581,7 @@ msgstr "Eksempel: månedsdata for 2025"
 msgid "Examples"
 msgstr "Eksempler"
 
-#: includes/class-naws-helpers.php:1016
+#: includes/class-naws-helpers.php:1032
 msgid "Excellent"
 msgstr "Utmerket"
 
@@ -1643,7 +1647,7 @@ msgstr "Eksportert %1$s fra %2$s"
 msgid "Feb"
 msgstr "Feb"
 
-#: includes/class-naws-labels.php:414
+#: includes/class-naws-labels.php:411
 msgid "Fetch failing"
 msgstr "Henting feiler"
 
@@ -1671,7 +1675,7 @@ msgstr "Filtrer på en bestemt modul-ID (valgfritt)"
 msgid "First Quarter"
 msgstr "Første kvarter"
 
-#: includes/class-naws-forecast.php:1055 includes/class-naws-labels.php:386
+#: includes/class-naws-forecast.php:1055 includes/class-naws-labels.php:383
 msgid "Fog"
 msgstr "Tåke"
 
@@ -1687,7 +1691,7 @@ msgstr "Skrift"
 msgid "Font Family"
 msgstr "Skriftfamilie"
 
-#: includes/class-naws-colors.php:875
+#: includes/class-naws-colors.php:903
 msgid "Forecast"
 msgstr "Varsel"
 
@@ -1716,7 +1720,7 @@ msgid "From"
 msgstr "Fra"
 
 #. translators: 1: start date and time, 2: end date and time
-#: includes/class-naws-labels.php:466
+#: includes/class-naws-labels.php:463
 msgid "From %1$s to %2$s"
 msgstr "Fra %1$s til %2$s"
 
@@ -1768,7 +1772,7 @@ msgstr "Gå til oversikt"
 msgid "Go to Settings"
 msgstr "Gå til innstillinger"
 
-#: includes/class-naws-helpers.php:1017
+#: includes/class-naws-helpers.php:1033
 msgid "Good"
 msgstr "God"
 
@@ -1804,20 +1808,20 @@ msgstr "Gruppering: raw (ingen), hour, day, week, month"
 msgid "Growing degree days"
 msgstr "Veksstgraddager"
 
-#: admin/views/live-settings.php:117 includes/class-naws-helpers.php:102 includes/class-naws-helpers.php:1089 includes/class-naws-labels.php:78
+#: admin/views/live-settings.php:117 includes/class-naws-helpers.php:102 includes/class-naws-helpers.php:1105 includes/class-naws-labels.php:78
 msgid "Gust Direction"
 msgstr "Vindkastretning"
 
-#: admin/views/live-settings.php:115 includes/class-naws-helpers.php:101 includes/class-naws-helpers.php:1088 includes/class-naws-labels.php:76
+#: admin/views/live-settings.php:115 includes/class-naws-helpers.php:101 includes/class-naws-helpers.php:1104 includes/class-naws-labels.php:76
 msgid "Gust Speed"
 msgstr "Vindkasthastighet"
 
-#: admin/views/appearance.php:40 admin/views/appearance.php:464 includes/class-naws-helpers.php:334 includes/class-naws-labels.php:403
+#: admin/views/appearance.php:40 admin/views/appearance.php:464 includes/class-naws-helpers.php:334 includes/class-naws-labels.php:400
 #: templates/forecast.php:116 templates/live.php:76 templates/live.php:232 templates/windrose.php:94
 msgid "Gusts"
 msgstr "Vindkast"
 
-#: includes/class-naws-labels.php:300
+#: includes/class-naws-labels.php:299
 msgid "Gusts, 10-minute peak"
 msgstr "Vindkast, 10-minutters topp"
 
@@ -1870,11 +1874,11 @@ msgstr "Fyringsgraddager"
 msgid "Heating limit (°C)"
 msgstr "Fyringsgrense (°C)"
 
-#: includes/class-naws-colors.php:871
+#: includes/class-naws-colors.php:899
 msgid "Heatmap Scale"
 msgstr "Heatmap-skala"
 
-#: includes/class-naws-colors.php:872
+#: includes/class-naws-colors.php:900
 msgid "Heatmap Scale: precipitation"
 msgstr "Heatmap-skala: nedbør"
 
@@ -1882,7 +1886,7 @@ msgstr "Heatmap-skala: nedbør"
 msgid "Heavy freezing rain"
 msgstr "Kraftig underkjølt regn"
 
-#: includes/class-naws-forecast.php:1064 includes/class-naws-labels.php:388
+#: includes/class-naws-forecast.php:1064 includes/class-naws-labels.php:385
 msgid "Heavy rain"
 msgstr "Kraftig regn"
 
@@ -1923,7 +1927,7 @@ msgid "Hide this notice"
 msgstr "Skjul denne meldingen"
 
 #. translators: %s: the highest value, without unit, e.g. "24.5".
-#: includes/class-naws-labels.php:355
+#: includes/class-naws-labels.php:352
 msgid "High %s"
 msgstr "Høyest %s"
 
@@ -1940,7 +1944,7 @@ msgid "History Import"
 msgstr "Historieimport"
 
 #. translators: %s: date and time
-#: includes/class-naws-labels.php:454
+#: includes/class-naws-labels.php:451
 msgid "Hold running since %s"
 msgstr "Ventetid løper siden %s"
 
@@ -2004,7 +2008,7 @@ msgstr "Ikonfarger"
 msgid "Icon and outdoor temperature, rain and wind below that, then the forecast. Width adjustable between 250 and 500 pixels, with the contents scaling to match. A missing add-on module drops its value entirely. Rendered on page load and does not refresh by itself — the time in the footer shows its age."
 msgstr "Ikon og utetemperatur, under det regn og vind, deretter varselet. Bredden kan stilles mellom 250 og 500 piksler, og innholdet skalerer med. Mangler en tilleggsmodul, faller verdien bort uten erstatning. Bygges ved sidelasting og oppdateres ikke av seg selv — klokkeslettet i bunnlinjen viser alderen."
 
-#: includes/class-naws-colors.php:866
+#: includes/class-naws-colors.php:894
 msgid "Icons"
 msgstr "Ikoner"
 
@@ -2106,7 +2110,7 @@ msgstr "Individuelle farger for hvert sensorikon. Disse fargene brukes også for
 msgid "Indoor Temperature"
 msgstr "Innetemperatur"
 
-#: admin/views/live-settings.php:69 includes/class-naws-helpers.php:1100
+#: admin/views/live-settings.php:69 includes/class-naws-helpers.php:1116
 msgid "Indoor module (NAModule4)"
 msgstr "Innendørsmodul (NAModule4)"
 
@@ -2178,11 +2182,11 @@ msgstr "Siste kvarter"
 msgid "Last Seen"
 msgstr "Sist sett"
 
-#: includes/class-naws-labels.php:439
+#: includes/class-naws-labels.php:436
 msgid "Last message"
 msgstr "Siste melding"
 
-#: includes/class-naws-labels.php:438
+#: includes/class-naws-labels.php:435
 msgid "Last report"
 msgstr "Siste rapport"
 
@@ -2271,27 +2275,27 @@ msgstr "Live-dashbord — rekkefølge på kortene"
 msgid "Live Dashboard — Chart Order"
 msgstr "Live-dashbord — rekkefølge på grafene"
 
-#: includes/class-naws-colors.php:867
+#: includes/class-naws-colors.php:895
 msgid "Live dashboard: wind"
 msgstr "Live-dashbord: vind"
 
-#: admin/views/appearance.php:800
+#: admin/views/appearance.php:801
 msgid "Live preview — forecast"
 msgstr "Live-forhåndsvisning – varsel"
 
-#: admin/views/appearance.php:701
+#: admin/views/appearance.php:702
 msgid "Live preview — precipitation scale"
 msgstr "Forhåndsvisning — nedbørsskala"
 
-#: admin/views/appearance.php:847
+#: admin/views/appearance.php:848
 msgid "Live preview — rain radar"
 msgstr "Forhåndsvisning — nedbørsradar"
 
-#: admin/views/appearance.php:935
+#: admin/views/appearance.php:936
 msgid "Live preview — records"
 msgstr "Forhåndsvisning — rekorder"
 
-#: admin/views/appearance.php:891
+#: admin/views/appearance.php:892
 msgid "Live preview — sparkline"
 msgstr "Forhåndsvisning — sparkline"
 
@@ -2299,7 +2303,7 @@ msgstr "Forhåndsvisning — sparkline"
 msgid "Live preview — wind cards"
 msgstr "Forhåndsvisning — vindkort"
 
-#: admin/views/appearance.php:743
+#: admin/views/appearance.php:744
 msgid "Live preview — wind rose"
 msgstr "Forhåndsvisning — vindrose"
 
@@ -2344,12 +2348,12 @@ msgid "Longest wet spell"
 msgstr "Lengste regnperiode"
 
 #. translators: 1: lowest value, 2: highest value with its unit, e.g. "Low 16.3 · High 24.5 °C".
-#: includes/class-naws-labels.php:352
+#: includes/class-naws-labels.php:349
 msgid "Low %1$s · High %2$s"
 msgstr "Lavest %1$s · Høyest %2$s"
 
 #. translators: %s: the lowest value, without unit, e.g. "16.3".
-#: includes/class-naws-labels.php:354
+#: includes/class-naws-labels.php:351
 msgid "Low %s"
 msgstr "Lavest %s"
 
@@ -2365,7 +2369,7 @@ msgstr "Måneformørkelse"
 msgid "MM-DD or YYYY-MM-DD; the year only decides which years count as earlier. Anything else is today."
 msgstr "MM-DD eller ÅÅÅÅ-MM-DD; året avgjør bare hvilke år som regnes som tidligere. Alt annet er i dag."
 
-#: includes/class-naws-labels.php:308
+#: includes/class-naws-labels.php:307
 msgid "Main direction"
 msgstr "Hovedretning"
 
@@ -2386,7 +2390,7 @@ msgid "Manual purge"
 msgstr "Manuell opprydding"
 
 #. translators: %s: "OpenStreetMap", linked to its copyright page
-#: includes/class-naws-labels.php:511
+#: includes/class-naws-labels.php:508
 msgid "Map: © %s contributors"
 msgstr "Kart: © %s-bidragsytere"
 
@@ -2403,7 +2407,7 @@ msgstr "Hovedbryter"
 msgid "Max"
 msgstr "Maks"
 
-#: includes/class-naws-database.php:1207 includes/class-naws-helpers.php:104 includes/class-naws-helpers.php:106 includes/class-naws-helpers.php:1085
+#: includes/class-naws-database.php:1207 includes/class-naws-helpers.php:104 includes/class-naws-helpers.php:106 includes/class-naws-helpers.php:1101
 #: includes/class-naws-labels.php:73
 msgid "Max Temperature (day)"
 msgstr "Maks. temperatur (døgn)"
@@ -2464,7 +2468,7 @@ msgstr "Migrer rådata → dagsoversikt"
 msgid "Min"
 msgstr "Min"
 
-#: includes/class-naws-database.php:1206 includes/class-naws-helpers.php:103 includes/class-naws-helpers.php:105 includes/class-naws-helpers.php:1084
+#: includes/class-naws-database.php:1206 includes/class-naws-helpers.php:103 includes/class-naws-helpers.php:105 includes/class-naws-helpers.php:1100
 #: includes/class-naws-labels.php:70
 msgid "Min Temperature (day)"
 msgstr "Min. temperatur (døgn)"
@@ -2493,7 +2497,7 @@ msgstr "Modul-ID (MAC)"
 msgid "Module MAC (empty = all modules)"
 msgstr "Modul-MAC (tom = alle moduler)"
 
-#: includes/class-naws-labels.php:413
+#: includes/class-naws-labels.php:410
 msgid "Module not reporting"
 msgstr "Modulen rapporterer ikke"
 
@@ -2535,7 +2539,7 @@ msgstr "man"
 msgid "Monday"
 msgstr "mandag"
 
-#: templates/heatmap.php:85
+#: templates/heatmap.php:87
 msgid "Month"
 msgstr "Måned"
 
@@ -2564,7 +2568,7 @@ msgid "More than the average of earlier years"
 msgstr "Mer enn gjennomsnittet for tidligere år"
 
 #. translators: %s: the wettest window with its amount, e.g. "14:00–14:30 · 0.6 mm".
-#: includes/class-naws-labels.php:353
+#: includes/class-naws-labels.php:350
 msgid "Most: %s"
 msgstr "Mest: %s"
 
@@ -2687,7 +2691,7 @@ msgstr "Ingen by er angitt. Angi en by i innstillingene for værvarsel."
 msgid "No data available yet."
 msgstr "Ingen data tilgjengelig ennå."
 
-#: includes/class-naws-shortcodes.php:159 templates/heatmap.php:78
+#: includes/class-naws-shortcodes.php:159 templates/heatmap.php:80
 msgid "No data for this period."
 msgstr "Ingen data for denne perioden."
 
@@ -2747,7 +2751,7 @@ msgstr "Ingen moduler å importere."
 msgid "No notifications sent yet."
 msgstr "Ingen varsler sendt ennå."
 
-#: includes/class-naws-helpers.php:867 includes/class-naws-helpers.php:892
+#: includes/class-naws-helpers.php:883 includes/class-naws-helpers.php:908
 msgid "No reading"
 msgstr "Ingen måling"
 
@@ -2767,7 +2771,7 @@ msgstr "Ingen tilstand kan fastslås nå — verken stasjonsmålinger eller vars
 msgid "No successful sync yet"
 msgstr "Ingen vellykket sync ennå"
 
-#: includes/class-naws-labels.php:324
+#: includes/class-naws-labels.php:322
 msgid "No wind readings in this period."
 msgstr "Ingen vindmålinger i denne perioden."
 
@@ -2775,7 +2779,7 @@ msgstr "Ingen vindmålinger i denne perioden."
 msgid "Noise Base"
 msgstr "Støy basis"
 
-#: admin/views/live-settings.php:93 includes/class-naws-helpers.php:93 includes/class-naws-helpers.php:1078 includes/class-naws-labels.php:68
+#: admin/views/live-settings.php:93 includes/class-naws-helpers.php:93 includes/class-naws-helpers.php:1094 includes/class-naws-labels.php:68
 msgid "Noise Level"
 msgstr "Støynivå"
 
@@ -2804,7 +2808,7 @@ msgstr "Ennå ikke koblet til Netatmo."
 msgid "Notes"
 msgstr "Merknader"
 
-#: admin/views/appearance.php:1068 includes/class-naws-labels.php:61
+#: admin/views/appearance.php:1069 includes/class-naws-labels.php:61
 msgid "Nothing displayable right now — neither station readings nor forecast are available. The widget would output nothing."
 msgstr "Ingenting kan vises nå — verken stasjonsmålinger eller varsel foreligger. Widgeten ville ikke vist noe."
 
@@ -2912,7 +2916,7 @@ msgstr "Utefuktighet"
 msgid "Outdoor Humidity (Annual Mean)"
 msgstr "Utendørs luftfuktighet (årsgjennomsnitt)"
 
-#: admin/views/import.php:32 admin/views/live-settings.php:98 includes/class-naws-helpers.php:1097
+#: admin/views/import.php:32 admin/views/live-settings.php:98 includes/class-naws-helpers.php:1113
 msgid "Outdoor Module"
 msgstr "Utendørsmodul"
 
@@ -2940,7 +2944,7 @@ msgstr "Outline"
 msgid "Outside Germany RainViewer is always used. A [naws_radar] with its own source attribute overrides this setting."
 msgstr "Utenfor Tyskland brukes alltid RainViewer. En [naws_radar] med eget source-attributt overstyrer denne innstillingen."
 
-#: includes/class-naws-forecast.php:1054 includes/class-naws-labels.php:385
+#: includes/class-naws-forecast.php:1054 includes/class-naws-labels.php:382
 msgid "Overcast"
 msgstr "Overskyet"
 
@@ -2968,12 +2972,12 @@ msgstr "Parametere:"
 msgid "Partial"
 msgstr "Delvis"
 
-#: includes/class-naws-forecast.php:1053 includes/class-naws-labels.php:384
+#: includes/class-naws-forecast.php:1053 includes/class-naws-labels.php:381
 msgid "Partly cloudy"
 msgstr "Delvis skyet"
 
 #. translators: %s: the most rain in one window with its unit, e.g. "0.6 mm".
-#: includes/class-naws-labels.php:356
+#: includes/class-naws-labels.php:353
 msgid "Peak %s"
 msgstr "Topp %s"
 
@@ -3001,7 +3005,7 @@ msgstr "Avspillingsknapp"
 msgid "Play button – symbol"
 msgstr "Avspillingsknapp – symbol"
 
-#: includes/class-naws-labels.php:481
+#: includes/class-naws-labels.php:478
 msgid "Play or pause the rain radar"
 msgstr "Spill av eller pause nedbørsradaren"
 
@@ -3013,7 +3017,7 @@ msgstr "Velg en gyldig periode."
 msgid "Please click \"Connect to Netatmo\" below and reauthorize the app. This one-time step saves the refresh token permanently."
 msgstr "Klikk på \"Koble til Netatmo\" under og autoriser appen på nytt. Dette engangssteget lagrer refresh-token permanent."
 
-#: includes/class-naws-labels.php:469
+#: includes/class-naws-labels.php:466
 msgid "Please connect to Netatmo again under XTX Netatmo → Settings."
 msgstr "Koble til Netatmo på nytt under XTX Netatmo → Innstillinger."
 
@@ -3021,11 +3025,11 @@ msgstr "Koble til Netatmo på nytt under XTX Netatmo → Innstillinger."
 msgid "Please enter at least 30 days."
 msgstr "Skriv inn minst 30 dager."
 
-#: includes/class-naws-helpers.php:1019
+#: includes/class-naws-helpers.php:1035
 msgid "Poor"
 msgstr "Dårlig"
 
-#: includes/class-naws-labels.php:411
+#: includes/class-naws-labels.php:408
 msgid "Poor Wi-Fi at the base station"
 msgstr "Dårlig Wi-Fi ved basestasjonen"
 
@@ -3033,7 +3037,7 @@ msgstr "Dårlig Wi-Fi ved basestasjonen"
 msgid "Possible values"
 msgstr "Verdier"
 
-#: includes/class-naws-helpers.php:96 includes/class-naws-helpers.php:415 includes/class-naws-helpers.php:1081 includes/class-naws-labels.php:400
+#: includes/class-naws-helpers.php:96 includes/class-naws-helpers.php:415 includes/class-naws-helpers.php:1097 includes/class-naws-labels.php:397
 #: templates/forecast.php:108 templates/live.php:229
 msgid "Precipitation"
 msgstr "Nedbør"
@@ -3054,11 +3058,11 @@ msgstr "Lufttrykk"
 msgid "Pressure (Annual Mean)"
 msgstr "Lufttrykk"
 
-#: admin/views/live-settings.php:91 includes/class-naws-helpers.php:95 includes/class-naws-helpers.php:1080 includes/class-naws-labels.php:66
+#: admin/views/live-settings.php:91 includes/class-naws-helpers.php:95 includes/class-naws-helpers.php:1096 includes/class-naws-labels.php:66
 msgid "Pressure (absolute)"
 msgstr "Lufttrykk (abs.)"
 
-#: admin/views/live-settings.php:90 includes/class-naws-helpers.php:94 includes/class-naws-helpers.php:1079 includes/class-naws-labels.php:65
+#: admin/views/live-settings.php:90 includes/class-naws-helpers.php:94 includes/class-naws-helpers.php:1095 includes/class-naws-labels.php:65
 msgid "Pressure (relative)"
 msgstr "Lufttrykk (rel.)"
 
@@ -3105,16 +3109,16 @@ msgid "Radar source"
 msgstr "Radarkilde"
 
 #. translators: 1: "Deutscher Wetterdienst", linked to dwd.de; 2: "Bright Sky", linked to brightsky.dev
-#: includes/class-naws-labels.php:508
+#: includes/class-naws-labels.php:505
 msgid "Radar: %1$s via %2$s"
 msgstr "Radar: %1$s via %2$s"
 
 #. translators: %s: "Deutscher Wetterdienst", linked to dwd.de
-#: includes/class-naws-labels.php:505
+#: includes/class-naws-labels.php:502
 msgid "Radar: %s"
 msgstr "Radar: %s"
 
-#: includes/class-naws-labels.php:436
+#: includes/class-naws-labels.php:433
 msgid "Radio"
 msgstr "Radio"
 
@@ -3122,7 +3126,7 @@ msgstr "Radio"
 msgid "Rain"
 msgstr "Regn"
 
-#: includes/class-naws-labels.php:445
+#: includes/class-naws-labels.php:442
 msgid "Rain (24 h)"
 msgstr "Regn (24 t)"
 
@@ -3134,11 +3138,11 @@ msgstr "Nedbør (nå)"
 msgid "Rain (hourly)"
 msgstr "Nedbør (per time)"
 
-#: includes/class-naws-labels.php:446
+#: includes/class-naws-labels.php:443
 msgid "Rain (last hour)"
 msgstr "Regn (siste time)"
 
-#: admin/views/import.php:35 admin/views/live-settings.php:122 includes/class-naws-helpers.php:1099
+#: admin/views/import.php:35 admin/views/live-settings.php:122 includes/class-naws-helpers.php:1115
 msgid "Rain Gauge"
 msgstr "Regnmåler"
 
@@ -3154,7 +3158,7 @@ msgstr "Nedbørsøyler på mørk bakgrunn"
 msgid "Rain gauge"
 msgstr "Regnmåler"
 
-#: includes/class-naws-labels.php:433
+#: includes/class-naws-labels.php:430
 msgid "Rain has fallen in the last hour, at or above the threshold. No all-clear: showers within an hour count as one rain."
 msgstr "Det har regnet den siste timen, på eller over terskelen. Ingen friskmelding: byger innen én time regnes som ett regn."
 
@@ -3165,20 +3169,20 @@ msgid_plural "Rain in %d days"
 msgstr[0] "Nedbør på %d døgn"
 msgstr[1] "Nedbør på %d døgn"
 
-#: includes/class-naws-labels.php:419
+#: includes/class-naws-labels.php:416
 msgid "Rain in 24 hours"
 msgstr "Regn på 24 timer"
 
-#: includes/class-naws-labels.php:343
+#: includes/class-naws-labels.php:340
 msgid "Rain per day"
 msgstr "Nedbør per døgn"
 
-#: admin/views/settings.php:554 includes/class-naws-admin.php:610 includes/class-naws-colors.php:876 includes/class-naws-labels.php:502
+#: admin/views/settings.php:554 includes/class-naws-admin.php:610 includes/class-naws-colors.php:904 includes/class-naws-labels.php:499
 msgid "Rain radar"
 msgstr "Nedbørsradar"
 
 #. translators: %s: name of the place the radar is centred on
-#: includes/class-naws-labels.php:477
+#: includes/class-naws-labels.php:474
 msgid "Rain radar around %s"
 msgstr "Nedbørsradar rundt %s"
 
@@ -3194,7 +3198,7 @@ msgstr "Mellomlageret for nedbørsradaren er tømt."
 msgid "Rain showers"
 msgstr "Regnbyger"
 
-#: includes/class-naws-labels.php:420
+#: includes/class-naws-labels.php:417
 msgid "Rain starting"
 msgstr "Regn begynner"
 
@@ -3252,7 +3256,7 @@ msgstr "Mottakere"
 msgid "Record since records began"
 msgstr "Rekord siden målingene startet"
 
-#: includes/class-naws-colors.php:877 includes/class-naws-labels.php:117
+#: includes/class-naws-colors.php:905 includes/class-naws-labels.php:117
 msgid "Records"
 msgstr "Rekorder"
 
@@ -3357,7 +3361,7 @@ msgstr "Romtemperatur (°C)"
 msgid "Rule"
 msgstr "Regel"
 
-#: includes/class-naws-labels.php:472
+#: includes/class-naws-labels.php:469
 msgid "Rules switched on:"
 msgstr "Regler som er slått på:"
 
@@ -3374,11 +3378,11 @@ msgstr "Kjøres én gang per natt, etter dagssammendraget. Bare råmålingene fo
 msgid "SPI data basis: %1$d complete months of gap-free rain measurement (%2$d full years). It computes from 24 months on; the customary reference is about 30 years — below that the index is a tendency rather than a measurement."
 msgstr "Datagrunnlag for SPI: %1$d fullstendige måneder med sammenhengende nedbørmåling (%2$d hele år). Den regner fra 24 måneder; vanlig referanse er rundt 30 år — under det er indeksen mer en tendens enn en måling."
 
-#: includes/class-naws-labels.php:351
+#: includes/class-naws-labels.php:348
 msgid "Sample sparkline in the chosen colours"
 msgstr "Eksempel på sparkline i de valgte fargene"
 
-#: admin/views/appearance.php:751
+#: admin/views/appearance.php:752
 msgid "Sample wind rose in the chosen colours"
 msgstr "Eksempel på vindrose i de valgte fargene"
 
@@ -3402,7 +3406,7 @@ msgstr "Lagre påloggingsopplysninger"
 msgid "Save Notifications"
 msgstr "Lagre varsler"
 
-#: admin/views/appearance.php:966 admin/views/appearance.php:1082 admin/views/live-settings.php:392 admin/views/rest-api-docs.php:88
+#: admin/views/appearance.php:967 admin/views/appearance.php:1083 admin/views/live-settings.php:392 admin/views/rest-api-docs.php:88
 #: admin/views/settings.php:616
 msgid "Save Settings"
 msgstr "Lagre innstillinger"
@@ -3415,7 +3419,7 @@ msgstr "Lagret"
 msgid "Saving…"
 msgstr "Lagrer …"
 
-#: includes/class-naws-labels.php:309
+#: includes/class-naws-labels.php:308
 msgid "Second direction"
 msgstr "Nest vanligste retning"
 
@@ -3495,7 +3499,7 @@ msgstr "Innstillingsdeler"
 msgid "Shadow"
 msgstr "Skygge"
 
-#: includes/class-naws-labels.php:323
+#: includes/class-naws-labels.php:321
 msgid "Share"
 msgstr "Andel"
 
@@ -3551,7 +3555,7 @@ msgstr "Viser de nåværende måleverdiene på et annet WordPress-nettsted. Lim 
 msgid "Shows the current weather state as an animated icon. Deliberately without a visible caption — the state is carried by the aria-label for screen readers. If the icon sits on the same page as the live dashboard it refreshes along with that page's polling cycle. When no state can be determined, nothing is output."
 msgstr "Viser gjeldende værtilstand som et animert ikon. Bevisst uten synlig tekst — tilstanden ligger i aria-label for skjermlesere. Står ikonet på samme side som live-dashbordet, oppdateres det sammen med dets hentesyklus. Kan ingen tilstand fastslås, vises ingenting."
 
-#: admin/views/appearance.php:982 includes/class-naws-labels.php:45
+#: admin/views/appearance.php:983 includes/class-naws-labels.php:45
 msgid "Sidebar widget"
 msgstr "Sidefelt-widget"
 
@@ -3565,7 +3569,7 @@ msgid "Since %1$s · %2$s with readings"
 msgstr "Siden %1$s · %2$s med målinger"
 
 #. translators: %s: date and time
-#: includes/class-naws-labels.php:465
+#: includes/class-naws-labels.php:462
 msgid "Since: %s"
 msgstr "Siden: %s"
 
@@ -3573,11 +3577,11 @@ msgstr "Siden: %s"
 msgid "Size in pixels, width 20–600 and height 10–200. Left out, the curve is 4.6 × 1.05 em and grows with the text."
 msgstr "Størrelse i piksler, bredde 20–600 og høyde 10–200. Utelatt er kurven 4,6 × 1,05 em og vokser med teksten."
 
-#: includes/class-naws-labels.php:390
+#: includes/class-naws-labels.php:387
 msgid "Sleet or hail"
 msgstr "Sludd eller hagl"
 
-#: includes/class-naws-forecast.php:1070 includes/class-naws-labels.php:389
+#: includes/class-naws-forecast.php:1070 includes/class-naws-labels.php:386
 msgid "Snow"
 msgstr "Snø"
 
@@ -3601,7 +3605,7 @@ msgstr "Fylte ikoner for et dristigere, moderne utseende."
 msgid "Source"
 msgstr "Kilde: Open-Meteo.com"
 
-#: includes/class-naws-colors.php:874
+#: includes/class-naws-colors.php:902
 msgid "Sparkline"
 msgstr "Sparkline"
 
@@ -3693,7 +3697,7 @@ msgstr "Lagret kryptert"
 msgid "Stored radars"
 msgstr "Lagrede radarer"
 
-#: includes/class-naws-labels.php:392
+#: includes/class-naws-labels.php:389
 msgid "Storm"
 msgstr "Storm"
 
@@ -3701,15 +3705,15 @@ msgstr "Storm"
 msgid "Storm from"
 msgstr "Storm fra"
 
-#: includes/class-naws-labels.php:138 includes/class-naws-labels.php:312
+#: includes/class-naws-labels.php:138 includes/class-naws-labels.php:311
 msgid "Strongest gust"
 msgstr "Sterkeste vindkast"
 
-#: includes/class-naws-labels.php:345
+#: includes/class-naws-labels.php:342
 msgid "Strongest gust per day"
 msgstr "Sterkeste vindkast per døgn"
 
-#: includes/class-naws-labels.php:311
+#: includes/class-naws-labels.php:310
 msgid "Strongest wind"
 msgstr "Sterkeste vind"
 
@@ -3725,12 +3729,12 @@ msgstr "Sommerdager"
 msgid "Sun"
 msgstr "søn"
 
-#: includes/class-naws-labels.php:361
+#: includes/class-naws-labels.php:358
 msgid "Sun path"
 msgstr "Solbane"
 
 #. translators: 1: sunrise time, 2: sunset time, 3: day length.
-#: includes/class-naws-labels.php:362
+#: includes/class-naws-labels.php:359
 msgid "Sun path: sunrise %1$s, sunset %2$s, day length %3$s."
 msgstr "Solbane: soloppgang %1$s, solnedgang %2$s, daglengde %3$s."
 
@@ -3791,11 +3795,11 @@ msgstr "Temp."
 msgid "Temp. Base"
 msgstr "Temp. basis"
 
-#: includes/class-naws-helpers.php:408 includes/class-naws-labels.php:406 templates/live.php:236
+#: includes/class-naws-helpers.php:408 includes/class-naws-labels.php:403 templates/live.php:236
 msgid "Temp. Max"
 msgstr "Temp. maks"
 
-#: includes/class-naws-helpers.php:407 includes/class-naws-labels.php:405 templates/live.php:235
+#: includes/class-naws-helpers.php:407 includes/class-naws-labels.php:402 templates/live.php:235
 msgid "Temp. Min"
 msgstr "Temp. min"
 
@@ -3805,7 +3809,7 @@ msgstr "Temp. ute"
 
 #: admin/views/appearance.php:144 admin/views/live-settings.php:73 admin/views/settings.php:359 includes/class-naws-helpers.php:90
 #: includes/class-naws-helpers.php:322 includes/class-naws-helpers.php:326 includes/class-naws-helpers.php:406 includes/class-naws-helpers.php:413
-#: includes/class-naws-helpers.php:1075 includes/class-naws-labels.php:82 includes/class-naws-labels.php:395 templates/live.php:224
+#: includes/class-naws-helpers.php:1091 includes/class-naws-labels.php:82 includes/class-naws-labels.php:392 templates/live.php:224
 msgid "Temperature"
 msgstr "Temperatur"
 
@@ -3813,7 +3817,7 @@ msgstr "Temperatur"
 msgid "Temperature Min / Max"
 msgstr "Temperatur min / maks"
 
-#: includes/class-naws-labels.php:470
+#: includes/class-naws-labels.php:467
 msgid "Test mail"
 msgstr "Test-e-post"
 
@@ -3858,11 +3862,11 @@ msgstr "5-dagers værvarselet bruker et gratis vær-API. Velg om posisjonen skal
 msgid "The <strong>left toggle</strong> activates/deactivates the entire module. The <strong>middle toggle</strong> shows/hides the tile in the dashboard. The <strong>Trend</strong> switch next to it toggles the 24h chart. Click the module name to expand/collapse."
 msgstr "Den <strong>venstre bryteren</strong> aktiverer/deaktiverer hele modulen. Den <strong>midtre bryteren</strong> viser/skjuler kachelen i dashbordet. Bryteren <strong>Graf</strong> ved siden av slår av/på 24t-diagrammet. Klikk på modulnavnet for å utvide/skjule."
 
-#: includes/class-naws-labels.php:434
+#: includes/class-naws-labels.php:431
 msgid "The CO₂ of the base station or an indoor module is at or above the threshold."
 msgstr "CO₂-nivået i basestasjonen eller en innemodul er på eller over terskelen."
 
-#: includes/class-naws-labels.php:428
+#: includes/class-naws-labels.php:425
 msgid "The Netatmo connection needs a new login under Settings."
 msgstr "Netatmo-tilkoblingen trenger ny pålogging under Innstillinger."
 
@@ -3870,7 +3874,7 @@ msgstr "Netatmo-tilkoblingen trenger ny pålogging under Innstillinger."
 msgid "The PHP openssl extension is missing on this server. Credentials cannot be stored encrypted, so they are not stored at all."
 msgstr "PHP-utvidelsen openssl mangler på denne serveren. Tilgangsdata kan ikke lagres kryptert, og lagres derfor ikke i det hele tatt."
 
-#: includes/class-naws-labels.php:424
+#: includes/class-naws-labels.php:421
 msgid "The Wi-Fi of the base station is at or below the chosen level for 30 minutes."
 msgstr "Wi-Fi-signalet til basestasjonen er på eller under valgt nivå i 30 minutter."
 
@@ -3878,11 +3882,11 @@ msgstr "Wi-Fi-signalet til basestasjonen er på eller under valgt nivå i 30 min
 msgid "The WordPress salts have changed since the credentials were stored, so they can no longer be read. Please connect to Netatmo again."
 msgstr "WordPress-saltene er endret siden tilgangsdataene ble lagret, så de kan ikke leses lenger. Koble til Netatmo på nytt."
 
-#: includes/class-naws-labels.php:425
+#: includes/class-naws-labels.php:422
 msgid "The base station is unreachable or has not reported to Netatmo for longer than the set minutes."
 msgstr "Basestasjonen er utilgjengelig eller har ikke rapportert til Netatmo på lengre tid enn de angitte minuttene."
 
-#: includes/class-naws-labels.php:422
+#: includes/class-naws-labels.php:419
 msgid "The battery of a module is below the threshold. Applies to every active module."
 msgstr "Batteriet i en modul er under terskelen. Gjelder alle aktive moduler."
 
@@ -3964,11 +3968,11 @@ msgstr "Månedsoppsummeringen trenger minst én fullført måned med data."
 msgid "The most rain fell on %1$s: %2$s"
 msgstr "Mest regn falt den %1$s: %2$s"
 
-#: includes/class-naws-labels.php:430
+#: includes/class-naws-labels.php:427
 msgid "The outdoor temperature is at or above the threshold."
 msgstr "Utetemperaturen er på eller over terskelen."
 
-#: includes/class-naws-labels.php:429
+#: includes/class-naws-labels.php:426
 msgid "The outdoor temperature is at or below the threshold."
 msgstr "Utetemperaturen er på eller under terskelen."
 
@@ -3976,27 +3980,27 @@ msgstr "Utetemperaturen er på eller under terskelen."
 msgid "The period must end yesterday at the latest, and \"From\" must not be after \"To\"."
 msgstr "Perioden må slutte senest i går, og «Fra» kan ikke være etter «Til»."
 
-#: includes/class-naws-labels.php:423
+#: includes/class-naws-labels.php:420
 msgid "The radio signal from a module to the base station is at or below the chosen level for 30 minutes."
 msgstr "Radiosignalet fra en modul til basestasjonen er på eller under valgt nivå i 30 minutter."
 
-#: includes/class-naws-labels.php:432
+#: includes/class-naws-labels.php:429
 msgid "The rain of the last 24 hours is at or above the threshold. No all-clear: one mail per rain event."
 msgstr "Regnet de siste 24 timene er på eller over terskelen. Ingen friskmelding: én e-post per regnhendelse."
 
-#: includes/class-naws-labels.php:489
+#: includes/class-naws-labels.php:486
 msgid "The rain radar is being prepared. It will appear in a moment."
 msgstr "Nedbørsradaren forberedes. Den vises om et øyeblikk."
 
-#: includes/class-naws-labels.php:513
+#: includes/class-naws-labels.php:510
 msgid "The rain radar is switched off. Admins can switch it on under Settings → Rain radar. Only you see this note."
 msgstr "Nedbørsradaren er slått av. Administratorer kan slå den på under Innstillinger → Nedbørsradar. Bare du ser dette notatet."
 
-#: includes/class-naws-labels.php:491
+#: includes/class-naws-labels.php:488
 msgid "The rain radar is temporarily unavailable."
 msgstr "Nedbørsradaren er midlertidig utilgjengelig."
 
-#: includes/class-naws-labels.php:515
+#: includes/class-naws-labels.php:512
 msgid "The rain radar needs the station coordinates or a forecast location. Only you see this note."
 msgstr "Nedbørsradaren trenger stasjonens koordinater eller et varselsted. Bare du ser dette notatet."
 
@@ -4083,7 +4087,7 @@ msgid "This day in earlier years"
 msgstr "Denne dagen i tidligere år"
 
 #. translators: %s: the site name
-#: includes/class-naws-labels.php:471
+#: includes/class-naws-labels.php:468
 msgid "This mail was sent by hand from %s to check the delivery."
 msgstr "Denne e-posten ble sendt manuelt fra %s for å sjekke leveringen."
 
@@ -4100,11 +4104,11 @@ msgstr "Dette nettstedet har allerede gjort %d Netatmo-kall siste time – impor
 msgid "This site already made many Netatmo calls in the last hour – the import waits."
 msgstr "Dette nettstedet har allerede gjort mange Netatmo-kall siste time – importen venter."
 
-#: admin/views/appearance.php:999 includes/class-naws-labels.php:50
+#: admin/views/appearance.php:1000 includes/class-naws-labels.php:50
 msgid "Three days gives each column 77 pixels, five gives only 46. On narrow sidebars three reads considerably better."
 msgstr "Tre dager gir hver kolonne 77 piksler, fem gir bare 46. I smale sidefelt er tre merkbart lettere å lese."
 
-#: includes/class-naws-labels.php:427
+#: includes/class-naws-labels.php:424
 msgid "Three fetches in a row have failed."
 msgstr "Tre hentinger på rad har feilet."
 
@@ -4116,7 +4120,7 @@ msgstr "Terskel"
 msgid "Thu"
 msgstr "tor"
 
-#: includes/class-naws-forecast.php:1078 includes/class-naws-labels.php:391
+#: includes/class-naws-forecast.php:1078 includes/class-naws-labels.php:388
 msgid "Thunderstorm"
 msgstr "Tordenvær"
 
@@ -4140,7 +4144,7 @@ msgstr "Tidsmerke – bakgrunn"
 msgid "Time label – text"
 msgstr "Tidsmerke – tekst"
 
-#: includes/class-naws-labels.php:483
+#: includes/class-naws-labels.php:480
 msgid "Time of the radar image"
 msgstr "Tidspunkt for radarbildet"
 
@@ -4200,12 +4204,12 @@ msgstr "Verktøytips tittel"
 msgid "Total"
 msgstr "Total"
 
-#: admin/views/live-settings.php:128 includes/class-naws-database.php:1210 includes/class-naws-helpers.php:98 includes/class-naws-helpers.php:1083
+#: admin/views/live-settings.php:128 includes/class-naws-database.php:1210 includes/class-naws-helpers.php:98 includes/class-naws-helpers.php:1099
 #: includes/class-naws-labels.php:81
 msgid "Total last 24h"
 msgstr "Total siste 24t"
 
-#: admin/views/live-settings.php:127 includes/class-naws-helpers.php:97 includes/class-naws-helpers.php:1082 includes/class-naws-labels.php:80
+#: admin/views/live-settings.php:127 includes/class-naws-helpers.php:97 includes/class-naws-helpers.php:1098 includes/class-naws-labels.php:80
 msgid "Total last hour"
 msgstr "Total siste time"
 
@@ -4238,7 +4242,7 @@ msgstr "Type"
 msgid "Ultra-thin, geometric icons for a reduced style."
 msgstr "Ultratynne, geometriske ikoner for en redusert stil."
 
-#: includes/class-naws-helpers.php:1020
+#: includes/class-naws-helpers.php:1036
 msgid "Unhealthy"
 msgstr "Usunt"
 
@@ -4301,7 +4305,7 @@ msgid "Warmest night"
 msgstr "Varmeste natt"
 
 #. translators: %s: date and time
-#: includes/class-naws-labels.php:453
+#: includes/class-naws-labels.php:450
 msgid "Warning since %s"
 msgstr "Varsel siden %s"
 
@@ -4318,7 +4322,7 @@ msgstr "Voksende månesigd"
 msgid "Waxing Gibbous"
 msgstr "Voksende måne"
 
-#: includes/class-naws-labels.php:410
+#: includes/class-naws-labels.php:407
 msgid "Weak radio link to the base station"
 msgstr "Svakt radiosignal til basestasjonen"
 
@@ -4398,11 +4402,11 @@ msgstr "Hvilken stasjon som leses, med modul- eller stasjons-ID."
 msgid "Why?"
 msgstr "Hvorfor?"
 
-#: includes/class-naws-helpers.php:1054 includes/class-naws-labels.php:437
+#: includes/class-naws-helpers.php:1070 includes/class-naws-labels.php:434
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: admin/views/appearance.php:1003 includes/class-naws-labels.php:51
+#: admin/views/appearance.php:1004 includes/class-naws-labels.php:51
 msgid "Width"
 msgstr "Bredde"
 
@@ -4419,32 +4423,32 @@ msgid "Width on the page, in px or %"
 msgstr "Bredde på siden, i px eller %"
 
 #: admin/views/appearance.php:39 admin/views/appearance.php:147 admin/views/appearance.php:463 includes/class-naws-helpers.php:333
-#: includes/class-naws-labels.php:44 includes/class-naws-labels.php:402 templates/live.php:75 templates/live.php:231
+#: includes/class-naws-labels.php:44 includes/class-naws-labels.php:399 templates/live.php:75 templates/live.php:231
 #: templates/windrose.php:94
 msgid "Wind"
 msgstr "Vind og vindkast"
 
-#: admin/views/appearance.php:447 includes/class-naws-helpers.php:416 includes/class-naws-labels.php:401 templates/live.php:230
+#: admin/views/appearance.php:447 includes/class-naws-helpers.php:416 includes/class-naws-labels.php:398 templates/live.php:230
 msgid "Wind &amp; Gusts"
 msgstr "Vind &amp; vindkast"
 
-#: admin/views/appearance.php:414 includes/class-naws-helpers.php:417 includes/class-naws-labels.php:404 templates/live.php:234
+#: admin/views/appearance.php:414 includes/class-naws-helpers.php:417 includes/class-naws-labels.php:401 templates/live.php:234
 msgid "Wind Direction"
 msgstr "Vindretning"
 
-#: admin/views/live-settings.php:116 includes/class-naws-helpers.php:100 includes/class-naws-helpers.php:1087 includes/class-naws-labels.php:77
+#: admin/views/live-settings.php:116 includes/class-naws-helpers.php:100 includes/class-naws-helpers.php:1103 includes/class-naws-labels.php:77
 msgid "Wind Direction (compass)"
 msgstr "Vindretning (kompass)"
 
-#: admin/views/import.php:36 admin/views/live-settings.php:110 includes/class-naws-helpers.php:1098
+#: admin/views/import.php:36 admin/views/live-settings.php:110 includes/class-naws-helpers.php:1114
 msgid "Wind Gauge"
 msgstr "Vindmåler"
 
-#: includes/class-naws-colors.php:873
+#: includes/class-naws-colors.php:901
 msgid "Wind Rose"
 msgstr "Vindrose"
 
-#: admin/views/live-settings.php:114 admin/views/settings.php:368 includes/class-naws-helpers.php:99 includes/class-naws-helpers.php:1086
+#: admin/views/live-settings.php:114 admin/views/settings.php:368 includes/class-naws-helpers.php:99 includes/class-naws-helpers.php:1102
 #: includes/class-naws-labels.php:75
 msgid "Wind Speed"
 msgstr "Vindhastighet"
@@ -4453,7 +4457,7 @@ msgstr "Vindhastighet"
 msgid "Wind direction"
 msgstr "Vindretning"
 
-#: includes/class-naws-labels.php:320
+#: includes/class-naws-labels.php:318
 msgid "Wind force (Beaufort)"
 msgstr "Vindstyrke (Beaufort)"
 
@@ -4470,11 +4474,13 @@ msgid "Wind rose"
 msgstr "Vindrose"
 
 #. translators: 1: period, 2: number of readings, 3: main direction, 4: its share.
-#: includes/class-naws-labels.php:298
-msgid "Wind rose, %1$s: %2$s readings, main direction %3$s (%4$s)."
-msgstr "Vindrose, %1$s: %2$s målinger, hovedretning %3$s (%4$s)."
+#: includes/class-naws-labels.php:545
+msgid "Wind rose, %1$s: %2$s reading, main direction %3$s (%4$s)."
+msgid_plural "Wind rose, %1$s: %2$s readings, main direction %3$s (%4$s)."
+msgstr[0] "Vindrose, %1$s: %2$s måling, hovedretning %3$s (%4$s)."
+msgstr[1] "Vindrose, %1$s: %2$s målinger, hovedretning %3$s (%4$s)."
 
-#: includes/class-naws-labels.php:299
+#: includes/class-naws-labels.php:298
 msgid "Wind, 10-minute mean"
 msgstr "Vind, 10-minutters middel"
 
@@ -4510,12 +4516,7 @@ msgstr "Innstillinger"
 msgid "Year"
 msgstr "År"
 
-#. translators: %d: a calendar year, e.g. 2026.
-#: admin/views/appearance.php:617
-msgid "Year %d"
-msgstr "År %d"
-
-#: includes/class-naws-colors.php:870
+#: includes/class-naws-colors.php:898
 msgid "Year Comparison Palette"
 msgstr "Årssammenligningspalett"
 
@@ -4544,11 +4545,11 @@ msgstr "Nettstedet ditt har få besøkende akkurat nå – WordPress arbeider ba
 msgid "Yr.no / MET Norway (accurate for Northern Europe)"
 msgstr "Yr.no / MET Norge (nøyaktig for Nord-Europa)"
 
-#: includes/class-naws-labels.php:485
+#: includes/class-naws-labels.php:482
 msgid "Zoom in on the rain radar"
 msgstr "Zoom inn på nedbørsradaren"
 
-#: includes/class-naws-labels.php:487
+#: includes/class-naws-labels.php:484
 msgid "Zoom out of the rain radar"
 msgstr "Zoom ut på nedbørsradaren"
 
@@ -4584,7 +4585,7 @@ msgstr "og kopier Client ID og Secret hit."
 msgid "and dew-point spread up to"
 msgstr "og duggpunktavstand opptil"
 
-#: includes/class-naws-labels.php:366
+#: includes/class-naws-labels.php:363
 msgid "as long as yesterday"
 msgstr "like lang som i går"
 
@@ -4596,12 +4597,12 @@ msgstr "auto (Bright Sky i Tyskland, ellers RainViewer), brightsky, dwd (bare DW
 msgid "automatic"
 msgstr "automatisk"
 
-#: includes/class-naws-labels.php:459
+#: includes/class-naws-labels.php:456
 msgid "base station silent"
 msgstr "basestasjonen er stille"
 
 #. translators: %s: wind speed with unit, e.g. "1 km/h".
-#: includes/class-naws-labels.php:314
+#: includes/class-naws-labels.php:313
 msgid "below %s"
 msgstr "under %s"
 
@@ -4609,11 +4610,11 @@ msgstr "under %s"
 msgid "cards or table"
 msgstr "fliser eller tabell"
 
-#: includes/class-naws-labels.php:372
+#: includes/class-naws-labels.php:369
 msgid "cold"
 msgstr "kaldt"
 
-#: includes/class-naws-labels.php:373
+#: includes/class-naws-labels.php:370
 msgid "cool"
 msgstr "kjølig"
 
@@ -4656,15 +4657,15 @@ msgid "everything"
 msgstr "alt"
 
 #. translators: %d: number of days the raw readings are kept.
-#: includes/class-naws-labels.php:303
+#: includes/class-naws-labels.php:302
 msgid "everything kept (last %d days)"
 msgstr "alt som er beholdt (siste %d dager)"
 
-#: admin/views/shortcodes.php:349 admin/views/shortcodes.php:363 includes/class-naws-labels.php:302
+#: admin/views/shortcodes.php:349 admin/views/shortcodes.php:363 includes/class-naws-labels.php:301
 msgid "everything recorded"
 msgstr "alt som er registrert"
 
-#: includes/class-naws-labels.php:378
+#: includes/class-naws-labels.php:375
 msgid "extremely hot"
 msgstr "ekstremt hett"
 
@@ -4672,7 +4673,7 @@ msgstr "ekstremt hett"
 msgid "failed"
 msgstr "mislyktes"
 
-#: includes/class-naws-helpers.php:997
+#: includes/class-naws-helpers.php:1013
 msgid "falling"
 msgstr "synkende"
 
@@ -4696,7 +4697,7 @@ msgstr "fra param"
 msgid "from the radar setting"
 msgstr "fra radarinnstillingen"
 
-#: includes/class-naws-labels.php:377
+#: includes/class-naws-labels.php:374
 msgid "hot"
 msgstr "hett"
 
@@ -4754,7 +4755,7 @@ msgid "list view"
 msgstr "listevisning"
 
 #. translators: 1: longest day of the year, 2: shortest day of the year.
-#: includes/class-naws-labels.php:367
+#: includes/class-naws-labels.php:364
 msgid "longest day %1$s, shortest %2$s"
 msgstr "lengste dag %1$s, korteste %2$s"
 
@@ -4770,7 +4771,7 @@ msgstr "måneder"
 msgid "no data"
 msgstr "ingen data"
 
-#: includes/class-naws-labels.php:460
+#: includes/class-naws-labels.php:457
 msgid "no fetch"
 msgstr "ingen henting"
 
@@ -4778,7 +4779,7 @@ msgstr "ingen henting"
 msgid "no second series"
 msgstr "ingen andre serie"
 
-#: includes/class-naws-labels.php:457
+#: includes/class-naws-labels.php:454
 msgid "no value yet"
 msgstr "ingen verdi ennå"
 
@@ -4838,11 +4839,11 @@ msgstr "forsinket med %s"
 msgid "patchy"
 msgstr "mangelfull"
 
-#: includes/class-naws-labels.php:375
+#: includes/class-naws-labels.php:372
 msgid "pleasant"
 msgstr "behagelig"
 
-#: includes/class-naws-labels.php:374
+#: includes/class-naws-labels.php:371
 msgid "pleasantly cool"
 msgstr "behagelig kjølig"
 
@@ -4862,12 +4863,12 @@ msgstr "lufttrykk over to dager, med siste verdi etter"
 msgid "rain of the last day as bars, 120 × 24 pixels"
 msgstr "nedbør det siste døgnet som søyler, 120 × 24 piksler"
 
-#: includes/class-naws-labels.php:458
+#: includes/class-naws-labels.php:455
 msgid "reading outdated"
 msgstr "måling utdatert"
 
 #. translators: %s: a date.
-#: includes/class-naws-labels.php:307
+#: includes/class-naws-labels.php:306
 msgid "readings from %s"
 msgstr "målinger fra %s"
 
@@ -4875,7 +4876,7 @@ msgstr "målinger fra %s"
 msgid "record for this day"
 msgstr "rekord for denne dagen"
 
-#: includes/class-naws-helpers.php:996
+#: includes/class-naws-helpers.php:1012
 msgid "rising"
 msgstr "stigende"
 
@@ -4883,7 +4884,7 @@ msgstr "stigende"
 msgid "rows"
 msgstr "rader"
 
-#: includes/class-naws-labels.php:456
+#: includes/class-naws-labels.php:453
 msgid "rule off"
 msgstr "regel av"
 
@@ -4895,7 +4896,7 @@ msgstr "sendt"
 msgid "shorter, for very narrow columns"
 msgstr "kortere, for svært smale spalter"
 
-#: includes/class-naws-helpers.php:998
+#: includes/class-naws-helpers.php:1014
 msgid "stable"
 msgstr "stabil"
 
@@ -4907,7 +4908,7 @@ msgstr "summer (gdd)"
 msgid "sums (hdd, cdd, gdd)"
 msgstr "summer (hdd, cdd, gdd)"
 
-#: includes/class-naws-labels.php:455
+#: includes/class-naws-labels.php:452
 msgid "suspended"
 msgstr "satt på vent"
 
@@ -4923,7 +4924,7 @@ msgstr "temperatur de siste 24 timene, på størrelse med et ord"
 msgid "temperature, humidity, CO₂, noise"
 msgstr "temperatur, luftfuktighet, CO₂, støy"
 
-#: includes/class-naws-labels.php:305
+#: includes/class-naws-labels.php:304
 msgid "the first reading"
 msgstr "første måling"
 
@@ -4964,7 +4965,7 @@ msgid "three tiles over two days"
 msgstr "tre fliser over to døgn"
 
 #. translators: %s: the threshold with its unit
-#: includes/class-naws-labels.php:464
+#: includes/class-naws-labels.php:461
 msgid "threshold %s"
 msgstr "terskel %s"
 
@@ -4984,11 +4985,11 @@ msgstr "ukjent"
 msgid "uses the backend setting"
 msgstr "bruker innstillingen fra administrasjonen"
 
-#: includes/class-naws-labels.php:371
+#: includes/class-naws-labels.php:368
 msgid "very cold"
 msgstr "svært kaldt"
 
-#: includes/class-naws-labels.php:376
+#: includes/class-naws-labels.php:373
 msgid "warm"
 msgstr "varmt"
 
@@ -5089,7 +5090,7 @@ msgstr "🖥️ Live-dashbord"
 msgid "🧩 Layout Shortcodes"
 msgstr "🧩 Layout-shortcodes"
 
-#: includes/class-naws-helpers.php:895
+#: includes/class-naws-helpers.php:911
 msgctxt "a day without precipitation"
 msgid "Dry"
 msgstr "Tørt"
@@ -5125,12 +5126,12 @@ msgid "Feels like"
 msgstr "Følt temperatur"
 
 #: includes/class-naws-helpers.php:323 includes/class-naws-helpers.php:327 includes/class-naws-helpers.php:409 includes/class-naws-helpers.php:414
-#: includes/class-naws-labels.php:396 templates/live.php:225
+#: includes/class-naws-labels.php:393 templates/live.php:225
 msgctxt "card_humidity"
 msgid "Humidity"
 msgstr "Luftfuktighet"
 
-#: includes/class-naws-helpers.php:330 includes/class-naws-helpers.php:412 includes/class-naws-labels.php:399 templates/live.php:228
+#: includes/class-naws-helpers.php:330 includes/class-naws-helpers.php:412 includes/class-naws-labels.php:396 templates/live.php:228
 msgctxt "card_noise"
 msgid "Noise"
 msgstr "Støynivå"
@@ -5146,12 +5147,12 @@ msgid "Noise"
 msgstr "Støy"
 
 #. translators: %s is a clock time such as 06:12. Add a suffix if your language uses one; German renders "06:12 Uhr".
-#: includes/class-naws-helpers.php:1246
+#: includes/class-naws-helpers.php:1262
 msgctxt "clock time"
 msgid "%s"
 msgstr "%s"
 
-#: includes/class-naws-helpers.php:1018
+#: includes/class-naws-helpers.php:1034
 msgctxt "co2_fair"
 msgid "Fair"
 msgstr "Forhøyet"
@@ -5411,58 +5412,58 @@ msgctxt "month review tile: rainfall"
 msgid "Rain"
 msgstr "Regn"
 
-#: includes/class-naws-labels.php:463
+#: includes/class-naws-labels.php:460
 msgctxt "notification mail"
 msgid "Module"
 msgstr "Modul"
 
-#: includes/class-naws-labels.php:461
+#: includes/class-naws-labels.php:458
 msgctxt "notification mail"
 msgid "Warning"
 msgstr "Varsel"
 
-#: includes/class-naws-labels.php:435
+#: includes/class-naws-labels.php:432
 msgctxt "notification measure"
 msgid "Battery"
 msgstr "Batteri"
 
-#: includes/class-naws-labels.php:447
+#: includes/class-naws-labels.php:444
 msgctxt "notification measure"
 msgid "CO₂"
 msgstr "CO₂"
 
-#: includes/class-naws-labels.php:444
+#: includes/class-naws-labels.php:441
 msgctxt "notification measure"
 msgid "Gust"
 msgstr "Vindkast"
 
-#: includes/class-naws-labels.php:442 includes/class-naws-labels.php:443
+#: includes/class-naws-labels.php:439 includes/class-naws-labels.php:440
 msgctxt "notification measure"
 msgid "Temperature"
 msgstr "Temperatur"
 
-#: includes/class-naws-labels.php:416
+#: includes/class-naws-labels.php:413
 msgctxt "notification rule"
 msgid "Frost"
 msgstr "Frost"
 
-#: includes/class-naws-labels.php:418
+#: includes/class-naws-labels.php:415
 msgctxt "notification rule"
 msgid "Gust"
 msgstr "Vindkast"
 
-#: includes/class-naws-labels.php:417
+#: includes/class-naws-labels.php:414
 msgctxt "notification rule"
 msgid "Heat"
 msgstr "Hete"
 
-#: includes/class-naws-labels.php:452
+#: includes/class-naws-labels.php:449
 msgctxt "notification status"
 msgid "ok"
 msgstr "ok"
 
 #: admin/views/live-settings.php:74 admin/views/live-settings.php:89 admin/views/live-settings.php:105 includes/class-naws-helpers.php:92
-#: includes/class-naws-helpers.php:1077 includes/class-naws-labels.php:74
+#: includes/class-naws-helpers.php:1093 includes/class-naws-labels.php:74
 msgctxt "param_humidity"
 msgid "Humidity"
 msgstr "Luftfuktighet"
@@ -5517,32 +5518,32 @@ msgctxt "quantity in the comparison chart"
 msgid "Wind"
 msgstr "Vind"
 
-#: includes/class-naws-labels.php:449
+#: includes/class-naws-labels.php:446
 msgctxt "radio level"
 msgid "medium or worse"
 msgstr "middels eller dårligere"
 
-#: includes/class-naws-labels.php:448
+#: includes/class-naws-labels.php:445
 msgctxt "radio level"
 msgid "weak"
 msgstr "svakt"
 
-#: includes/class-naws-labels.php:500
+#: includes/class-naws-labels.php:497
 msgctxt "rain intensity"
 msgid "heavy"
 msgstr "kraftig"
 
-#: includes/class-naws-labels.php:496
+#: includes/class-naws-labels.php:493
 msgctxt "rain intensity"
 msgid "light"
 msgstr "lett"
 
-#: includes/class-naws-labels.php:498
+#: includes/class-naws-labels.php:495
 msgctxt "rain intensity"
 msgid "moderate"
 msgstr "moderat"
 
-#: includes/class-naws-labels.php:479
+#: includes/class-naws-labels.php:476
 msgctxt "rain radar frame"
 msgid "Forecast"
 msgstr "Prognose"
@@ -5603,73 +5604,73 @@ msgctxt "short date"
 msgid "%2$s %1$s"
 msgstr "%1$s. %2$s"
 
-#: includes/class-naws-helpers.php:1050
+#: includes/class-naws-helpers.php:1066
 msgctxt "signal strength"
 msgid "Excellent"
 msgstr "Svært god"
 
-#: includes/class-naws-helpers.php:1048
+#: includes/class-naws-helpers.php:1064
 msgctxt "signal strength"
 msgid "Fair"
 msgstr "Middels"
 
-#: includes/class-naws-helpers.php:1049
+#: includes/class-naws-helpers.php:1065
 msgctxt "signal strength"
 msgid "Good"
 msgstr "God"
 
-#: includes/class-naws-helpers.php:1047
+#: includes/class-naws-helpers.php:1063
 msgctxt "signal strength"
 msgid "Weak"
 msgstr "Svak"
 
-#: includes/class-naws-helpers.php:1054
+#: includes/class-naws-helpers.php:1070
 msgctxt "signal type"
 msgid "Radio"
 msgstr "Radio"
 
-#: includes/class-naws-labels.php:333
+#: includes/class-naws-labels.php:330
 msgctxt "sparkline"
 msgid "CO2"
 msgstr "CO2"
 
-#: includes/class-naws-labels.php:336
+#: includes/class-naws-labels.php:333
 msgctxt "sparkline"
 msgid "Gusts"
 msgstr "Vindkast"
 
-#: includes/class-naws-labels.php:331
+#: includes/class-naws-labels.php:328
 msgctxt "sparkline"
 msgid "Humidity"
 msgstr "Luftfuktighet"
 
-#: includes/class-naws-labels.php:334
+#: includes/class-naws-labels.php:331
 msgctxt "sparkline"
 msgid "Noise"
 msgstr "Støy"
 
-#: includes/class-naws-labels.php:332
+#: includes/class-naws-labels.php:329
 msgctxt "sparkline"
 msgid "Pressure"
 msgstr "Lufttrykk"
 
-#: includes/class-naws-labels.php:337
+#: includes/class-naws-labels.php:334
 msgctxt "sparkline"
 msgid "Rain"
 msgstr "Nedbør"
 
-#: includes/class-naws-labels.php:330
+#: includes/class-naws-labels.php:327
 msgctxt "sparkline"
 msgid "Temperature"
 msgstr "Temperatur"
 
-#: includes/class-naws-labels.php:335
+#: includes/class-naws-labels.php:332
 msgctxt "sparkline"
 msgid "Wind"
 msgstr "Vind"
 
 #. translators: PHP date format for the short dates on the month block's axis; German "j.n.", English "n/j".
-#: includes/class-naws-labels.php:358
+#: includes/class-naws-labels.php:355
 msgctxt "sparkline month axis date format"
 msgid "n/j"
 msgstr "j.n."
@@ -5704,7 +5705,7 @@ msgctxt "unit_rain"
 msgid "Rain"
 msgstr "Nedbør"
 
-#: admin/views/appearance.php:993 includes/class-naws-labels.php:47
+#: admin/views/appearance.php:994 includes/class-naws-labels.php:47
 msgctxt "wgt_days_label"
 msgid "Forecast days"
 msgstr "Varseldager"
@@ -5729,69 +5730,69 @@ msgctxt "widget colour scheme"
 msgid "Transparent"
 msgstr "Gjennomsiktig"
 
-#: includes/class-naws-labels.php:451
+#: includes/class-naws-labels.php:448
 msgctxt "wifi level"
 msgid "average or worse"
 msgstr "middels eller dårligere"
 
-#: includes/class-naws-labels.php:450
+#: includes/class-naws-labels.php:447
 msgctxt "wifi level"
 msgid "poor"
 msgstr "dårlig"
 
-#: includes/class-naws-labels.php:310
+#: includes/class-naws-labels.php:309
 msgctxt "wind rose"
 msgid "Mean"
 msgstr "Middel"
 
-#: includes/class-naws-labels.php:316
+#: includes/class-naws-labels.php:314
 msgctxt "wind rose"
 msgid "Readings"
 msgstr "Målinger"
 
 #. translators: %s: wind speed with unit, e.g. "29 km/h".
-#: includes/class-naws-labels.php:319
+#: includes/class-naws-labels.php:317
 msgctxt "wind rose legend"
 msgid "from %s"
 msgstr "fra %s"
 
-#: includes/class-naws-labels.php:321
+#: includes/class-naws-labels.php:319
 msgctxt "wind rose legend"
 msgid "none"
 msgstr "ingen"
 
 #. translators: %s: a date.
-#: includes/class-naws-labels.php:317
+#: includes/class-naws-labels.php:315
 msgctxt "wind rose peak date"
 msgid "on %s"
 msgstr "den %s"
 
-#: includes/class-naws-labels.php:301
+#: includes/class-naws-labels.php:300
 msgctxt "wind rose period"
 msgid "this year"
 msgstr "i år"
 
-#: includes/class-naws-labels.php:327
+#: includes/class-naws-labels.php:324
 msgctxt "wind rose switcher"
 msgid "Measure"
 msgstr "Måleverdi"
 
-#: includes/class-naws-labels.php:326
+#: includes/class-naws-labels.php:323
 msgctxt "wind rose switcher"
 msgid "Period"
 msgstr "Periode"
 
-#: includes/class-naws-labels.php:306
+#: includes/class-naws-labels.php:305
 msgctxt "wind rose switcher"
 msgid "all"
 msgstr "alt"
 
-#: includes/class-naws-labels.php:383
+#: includes/class-naws-labels.php:380
 msgctxt "wx_state_fair"
 msgid "Fair"
 msgstr "Lettskyet"
 
-#: includes/class-naws-labels.php:387
+#: includes/class-naws-labels.php:384
 msgctxt "wx_state_rain"
 msgid "Rain"
 msgstr "Regn"

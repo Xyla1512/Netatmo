@@ -84,10 +84,10 @@ function makePage(opt) {
     root.dataset = { nonce: 'old', years: '2024,2025' };
     el(root, 'div', 'naws-hist-loading');
     const charts = el(root, 'div', '', W + '-charts');
-    const wrap = el(charts, 'div', 'naws-hc-wrap'); wrap.dataset.chart = 'temp_avg';
+    const wrap = el(charts, 'div', 'naws-hc-wrap'); wrap.dataset.chart = opt.def ? opt.def.id : 'temp_avg';
     const btn = el(wrap, 'button', 'naws-hc-expand'); btn.dataset.target = 'temp_avg';
-    el(wrap, 'canvas', '', W + '-temp_avg');
-    el(wrap, 'div', 'naws-hc-legend', W + '-leg-temp_avg');
+    el(wrap, 'canvas', '', W + '-' + wrap.dataset.chart);
+    el(wrap, 'div', 'naws-hc-legend', W + '-leg-' + wrap.dataset.chart);
     const modal = el(body, 'div', 'naws-hist-modal', W + '-modal'); modal.style.display = 'none';
     el(modal, 'div', 'naws-hist-modal-bg');
     const box = el(modal, 'div', 'naws-hist-modal-box');
@@ -97,7 +97,7 @@ function makePage(opt) {
     el(box, 'div', 'naws-hist-modal-leg');
     const data = el(body, 'script', '');
     data.attrs.type = 'application/json'; data.dataset.naws = 'history';
-    data.textContent = JSON.stringify({ WID: W, AJAX: '/ajax', PALETTE: ['#111111', '#222222'], MONTHS: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), CHART_THEME: {}, DEFS: [{ id: 'temp_avg', title: 'T', type: 'line', unit: 'C', fields: ['temp_avg'], moduleId: '' }] });
+    data.textContent = JSON.stringify({ WID: W, AJAX: '/ajax', PALETTE: ['#111111', '#222222'], MONTHS: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), CHART_THEME: {}, LBL_MIN: 'Min', LBL_MAX: 'Max', DEFS: [Object.assign({ id: 'temp_avg', title: 'T', type: 'line', unit: 'C', fields: ['temp_avg'], moduleId: '' }, opt.def || {})] });
   });
   const window = {
     innerWidth: 1000, addEventListener() {},
@@ -116,7 +116,7 @@ function makePage(opt) {
       });
     }
   }
-  function Chart(ctx, cfg) { log.charts++; this.data = cfg.data; this.destroy = () => {}; this.update = () => {}; }
+  function Chart(ctx, cfg) { log.charts++; (log.sets = log.sets || []).push(cfg.data.datasets); this.data = cfg.data; this.destroy = () => {}; this.update = () => {}; }
   new Function('window', 'document', 'XMLHttpRequest', 'Chart', 'getComputedStyle', 'nawsFrontend', 'setTimeout', 'console', src)(
     window, doc, XHR, Chart, () => ({ fontFamily: 'x' }), undefined, f => f(), { warn() {} });
   return { doc, byId, log, fire, body };
@@ -186,6 +186,16 @@ const errs = p => p.body.querySelectorAll('.naws-error-msg').map(e => e.textCont
   out.failedNoModal = p.byId['h1-modal'].style.display;
   p = makePage({ reply: () => ({ status: 200, text: JSON.stringify({ success: true, data: { series: [] } }) }) }); await wait();
   out.emptyIsNoError = errs(p).length;
+  // a year with one day so far: a line needs two points, so show the point
+  const pts = n => Array.from({ length: n }, (_, i) => ({ x: '01-0' + (i + 1), y: i }));
+  const reply = s => () => ({ status: 200, text: JSON.stringify({ success: true, data: { series: s } }) });
+  const radii = q => (q.log.sets || [[]])[0].map(d => d.pointRadius > 0);
+  p = makePage({ reply: reply([{ year: 2024, field: 'temp_avg', data: pts(3) }, { year: 2025, field: 'temp_avg', data: pts(1) }]) }); await wait();
+  out.single = radii(p);
+  p = makePage({ reply: reply([{ year: 2024, field: 'temp_avg', data: pts(3) }, { year: 2025, field: 'temp_avg', data: [{ x: '01-01', y: 1 }, { x: '01-02', y: null }] }]) }); await wait();
+  out.singleGap = radii(p);
+  p = makePage({ def: { id: 'temp_minmax', type: 'minmax', fields: ['temp_min', 'temp_max'] }, reply: reply([].concat(...['temp_min', 'temp_max'].map(f => [{ year: 2024, field: f, data: pts(3) }, { year: 2025, field: f, data: pts(1) }]))) }); await wait();
+  out.singleMinMax = radii(p);
   console.log(JSON.stringify(out));
 })();
 JS;
@@ -217,6 +227,9 @@ check( 'no new nonce: message, no retry',          $r['noNonce'], [ 1, [ $msg( 4
 check( 'helper missing: message',                  $r['noHelper'], [ $msg( 403 ) ] );
 check( 'network error: message instead of canvas', $r['network'], [ 0, [ $msg( 0 ) ], '', 'none' ] );
 check( 'failed chart opens no empty window',       $r['failedNoModal'], 'none' );
+check( 'one day in the year: drawn as a point',    $r['single'], [ false, true ] );
+check( 'days without a value do not count',        $r['singleGap'], [ false, true ] );
+check( 'the same for minimum and maximum',         $r['singleMinMax'], [ false, false, true, true ] );
 check( 'no data is not a load error',              $r['emptyIsNoError'], 0 );
 
 echo "\n" . str_repeat( '-', 74 ) . "\n";

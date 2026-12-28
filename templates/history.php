@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 $widget_id  = 'naws-hist-' . wp_unique_id();
 $nonce      = wp_create_nonce('naws_public_nonce');
-$ajax_url   = admin_url('admin-ajax.php');
+$ajax_url   = NAWS_Helpers::public_ajax_url();
 // MIN()/MAX() always return a row – on an empty table both columns are NULL,
 // so check the values, not just the row (passing null to substr() is
 // deprecated as of PHP 8.1).

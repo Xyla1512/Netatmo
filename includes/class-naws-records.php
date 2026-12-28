@@ -37,39 +37,47 @@ final class NAWS_Records {
      * param   what NAWS_Helpers::get_unit()/format_value() convert with;
      *         'delta' for a temperature difference, null for a day count
      * label   the naws_label() key
+     * whole_day  the running day does not count: its first readings would
+     *         already make a "coldest day" or "warmest night". A new high,
+     *         low, gust or rain sum holds whatever the day still brings.
      */
     public static function catalogue(): array {
         return [
             'hottest_day'        => [ 'kind' => 'extreme', 'field' => 'temp_max', 'dir' => 'max', 'param' => 'Temperature',  'decimals' => 1, 'label' => 'rec_hottest_day' ],
             'coldest_night'      => [ 'kind' => 'extreme', 'field' => 'temp_min', 'dir' => 'min', 'param' => 'Temperature',  'decimals' => 1, 'label' => 'rec_coldest_night' ],
-            'warmest_night'      => [ 'kind' => 'extreme', 'field' => 'temp_min', 'dir' => 'max', 'param' => 'Temperature',  'decimals' => 1, 'label' => 'rec_warmest_night' ],
-            'coldest_day'        => [ 'kind' => 'extreme', 'field' => 'temp_max', 'dir' => 'min', 'param' => 'Temperature',  'decimals' => 1, 'label' => 'rec_coldest_day' ],
-            'widest_range'       => [ 'kind' => 'extreme', 'field' => 'range',    'dir' => 'max', 'param' => 'delta',        'decimals' => 1, 'label' => 'rec_widest_range' ],
-            'warmest_month'      => [ 'kind' => 'month',   'field' => 'temp_avg', 'agg' => 'avg', 'dir' => 'max', 'param' => 'Temperature', 'decimals' => 1, 'label' => 'rec_warmest_month' ],
-            'coldest_month'      => [ 'kind' => 'month',   'field' => 'temp_avg', 'agg' => 'avg', 'dir' => 'min', 'param' => 'Temperature', 'decimals' => 1, 'label' => 'rec_coldest_month' ],
+            'warmest_night'      => [ 'kind' => 'extreme', 'field' => 'temp_min', 'dir' => 'max', 'param' => 'Temperature',  'decimals' => 1, 'label' => 'rec_warmest_night', 'whole_day' => true ],
+            'coldest_day'        => [ 'kind' => 'extreme', 'field' => 'temp_max', 'dir' => 'min', 'param' => 'Temperature',  'decimals' => 1, 'label' => 'rec_coldest_day', 'whole_day' => true ],
+            'widest_range'       => [ 'kind' => 'extreme', 'field' => 'range',    'dir' => 'max', 'param' => 'delta',        'decimals' => 1, 'label' => 'rec_widest_range', 'whole_day' => true ],
+            'warmest_month'      => [ 'kind' => 'month',   'field' => 'temp_avg', 'agg' => 'avg', 'dir' => 'max', 'param' => 'Temperature', 'decimals' => 1, 'label' => 'rec_warmest_month', 'whole_day' => true ],
+            'coldest_month'      => [ 'kind' => 'month',   'field' => 'temp_avg', 'agg' => 'avg', 'dir' => 'min', 'param' => 'Temperature', 'decimals' => 1, 'label' => 'rec_coldest_month', 'whole_day' => true ],
             'wettest_day'        => [ 'kind' => 'extreme', 'field' => 'rain_sum', 'dir' => 'max', 'param' => 'Rain',         'decimals' => 1, 'label' => 'rec_wettest_day' ],
             'wettest_month'      => [ 'kind' => 'month',   'field' => 'rain_sum', 'agg' => 'sum', 'dir' => 'max', 'param' => 'Rain',        'decimals' => 1, 'label' => 'rec_wettest_month' ],
-            'longest_dry_spell'  => [ 'kind' => 'streak',  'field' => 'rain_sum', 'op' => '<',  'threshold' => self::RAIN_DAY_MM, 'param' => null, 'decimals' => 0, 'label' => 'rec_longest_dry_spell' ],
-            'longest_wet_spell'  => [ 'kind' => 'streak',  'field' => 'rain_sum', 'op' => '>=', 'threshold' => self::RAIN_DAY_MM, 'param' => null, 'decimals' => 0, 'label' => 'rec_longest_wet_spell' ],
+            'longest_dry_spell'  => [ 'kind' => 'streak',  'field' => 'rain_sum', 'op' => '<',  'threshold' => self::RAIN_DAY_MM, 'param' => null, 'decimals' => 0, 'label' => 'rec_longest_dry_spell', 'whole_day' => true ],
+            'longest_wet_spell'  => [ 'kind' => 'streak',  'field' => 'rain_sum', 'op' => '>=', 'threshold' => self::RAIN_DAY_MM, 'param' => null, 'decimals' => 0, 'label' => 'rec_longest_wet_spell', 'whole_day' => true ],
             'strongest_gust'     => [ 'kind' => 'extreme', 'field' => 'gust_max', 'dir' => 'max', 'param' => 'GustStrength', 'decimals' => 1, 'label' => 'rec_strongest_gust' ],
-            'longest_frost'      => [ 'kind' => 'streak',  'dayclass' => 'frost_days',  'param' => null, 'decimals' => 0, 'label' => 'rec_longest_frost' ],
-            'longest_heat_wave'  => [ 'kind' => 'streak',  'dayclass' => 'hot_days',    'param' => null, 'decimals' => 0, 'label' => 'rec_longest_heat_wave' ],
-            'longest_summer_run' => [ 'kind' => 'streak',  'dayclass' => 'summer_days', 'param' => null, 'decimals' => 0, 'label' => 'rec_longest_summer_run' ],
+            'longest_frost'      => [ 'kind' => 'streak',  'dayclass' => 'frost_days',  'param' => null, 'decimals' => 0, 'label' => 'rec_longest_frost', 'whole_day' => true ],
+            'longest_heat_wave'  => [ 'kind' => 'streak',  'dayclass' => 'hot_days',    'param' => null, 'decimals' => 0, 'label' => 'rec_longest_heat_wave', 'whole_day' => true ],
+            'longest_summer_run' => [ 'kind' => 'streak',  'dayclass' => 'summer_days', 'param' => null, 'decimals' => 0, 'label' => 'rec_longest_summer_run', 'whole_day' => true ],
         ];
     }
 
     /**
      * One record over the given daily rows (ascending by day_date).
      *
+     * @param string|null $today The running day (Y-m-d, site time), kept out of the
+     *                    'whole_day' records; null counts every row.
      * @return array|null extreme: [value, date]; month: [value, month];
      *                    streak: [value (days), from, to]; null when no row
      *                    carries what the record needs — or for a key the
      *                    catalogue does not know.
      */
-    public static function compute( array $rows, string $key ): ?array {
+    public static function compute( array $rows, string $key, ?string $today = null ): ?array {
         $entry = self::catalogue()[ $key ] ?? null;
         if ( $entry === null ) {
             return null;
+        }
+        if ( $today !== null && ! empty( $entry['whole_day'] ) ) {
+            $rows = array_filter( $rows, static fn( $row ) => substr( (string) ( $row['day_date'] ?? '' ), 0, 10 ) < $today );
         }
         switch ( $entry['kind'] ) {
             case 'extreme':
@@ -88,13 +96,14 @@ final class NAWS_Records {
      * @param array $keys Subset in display order; empty = the whole catalogue.
      *                    Unknown keys are skipped, not reported: a typo in a
      *                    shortcode costs one tile, not the page.
+     * @param string|null $today See compute().
      */
-    public static function all( array $rows, array $keys = [] ): array {
+    public static function all( array $rows, array $keys = [], ?string $today = null ): array {
         $wanted = $keys === [] ? array_keys( self::catalogue() ) : $keys;
         $out    = [];
         foreach ( $wanted as $key ) {
             $key    = (string) $key;
-            $result = self::compute( $rows, $key );
+            $result = self::compute( $rows, $key, $today );
             if ( $result !== null ) {
                 $out[ $key ] = $result;
             }

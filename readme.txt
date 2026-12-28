@@ -3,7 +3,7 @@ Contributors: xylaender
 Tags: netatmo, weather, weather station, temperature, chart
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 2.3.3
+Stable tag: 2.3.4
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -138,6 +138,13 @@ Open XTX Netatmo → Notifications and press "Send test mail". If the page repor
 
 == Changelog ==
 
+= 2.3.4 =
+* Fix: on 1 January the heatmap was empty all day. The old year now stays selected until the first day of the new year is over, and the history charts show a single day as a point.
+* Fix: the records no longer count the running day for the coldest day, warmest night, widest range, months and runs of days. Minutes after midnight its first reading could be the "coldest day" on record.
+* Fix: on pages in another language than the site, content loaded later (pressure trend, chart legends, heatmap tooltips, month review) stays in the language of the page.
+* Fix: the year comparison under Appearance names the right year next to each color.
+* Fix: "1 reading" instead of "1 readings" in the wind rose, and a German default title for the history charts.
+
 = 2.3.3 =
 * Improved plugin description.
 
@@ -172,22 +179,18 @@ After updating, clear your page cache once: pages cached by older versions still
 * Fix: the nightly run fired at 23:01 in winter, fetched the wrong day and fetched it twice. It runs at 00:01 local time again, takes yesterday in the site's time zone, and only once.
 * Fix: parts of the admin (REST API page, import tools, restore log, some labels) were German whatever the language. They are English now and translated into German and Norwegian Bokmål.
 
-= 2.2.2 =
-* Fix: the tiles of `[naws_month_review]` ignored the colour settings. The month review now follows the base theme and the colours of the "Records" tab on the Appearance page.
-* Fix: the error log filled up with "All NAWS caches flushed." after every sync and pushed out real errors within a day and a half. The line is no longer written; stored ones are removed.
-
 Older versions: the complete changelog since 1.0.0 is kept in [CHANGELOG.md](https://github.com/Xyla1512/Netatmo/blob/main/CHANGELOG.md) on GitHub.
 
 == Upgrade Notice ==
+
+= 2.3.4 =
+Fixes the heatmap on 1 January, records that counted the running day, and mixed languages on multilingual sites. Coming from 2.3.1 or earlier? Please clear your page cache once after updating.
 
 = 2.3.3 =
 Improved plugin description, no code changes. Coming from 2.3.1 or earlier? Please clear your page cache once after updating: cached pages may still contain plugin settings.
 
 = 2.3.2 =
 Security and bug fix release. Please clear your page cache once after updating: cached pages may still contain plugin settings. If you use the REST API: /readings without "from" now returns the newest readings when the limit is exceeded.
-
-= 2.3.1 =
-The rain radar in Germany now fetches its data through Bright Sky (api.brightsky.dev) — please check your privacy policy. Settings in tabs, an accordion on the Shortcodes page and your own order for the 24h charts.
 
 == Privacy & External Services ==
 

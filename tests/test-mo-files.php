@@ -239,6 +239,18 @@ $plural_formen = [
         'de_DE' => [ '%1$d Modul verarbeitet — Fehler: %2$s', '%1$d Module verarbeitet — Fehler: %2$s' ],
         'nb_NO' => [ '%1$d modul behandlet — feil: %2$s', '%1$d moduler behandlet — feil: %2$s' ],
     ],
+    "%s reading\0%s readings" => [
+        'de_DE' => [ '%s Messung', '%s Messungen' ],
+        'nb_NO' => [ '%s måling', '%s målinger' ],
+    ],
+    "Wind rose, %1\$s: %2\$s reading, main direction %3\$s (%4\$s).\0Wind rose, %1\$s: %2\$s readings, main direction %3\$s (%4\$s)." => [
+        'de_DE' => [ 'Windrose, %1$s: %2$s Messung, Hauptrichtung %3$s (%4$s).', 'Windrose, %1$s: %2$s Messungen, Hauptrichtung %3$s (%4$s).' ],
+        'nb_NO' => [ 'Vindrose, %1$s: %2$s måling, hovedretning %3$s (%4$s).', 'Vindrose, %1$s: %2$s målinger, hovedretning %3$s (%4$s).' ],
+    ],
+    "Calm the whole time: %1\$s reading, below %2\$s.\0Calm the whole time: %1\$s readings, all below %2\$s." => [
+        'de_DE' => [ 'Die ganze Zeit Windstille: %1$s Messung, unter %2$s.', 'Die ganze Zeit Windstille: %1$s Messungen, alle unter %2$s.' ],
+        'nb_NO' => [ 'Vindstille hele tiden: %1$s måling, under %2$s.', 'Vindstille hele tiden: %1$s målinger, alle under %2$s.' ],
+    ],
 ];
 
 foreach ( $plural_formen as $plural_original => $je_sprache ) {

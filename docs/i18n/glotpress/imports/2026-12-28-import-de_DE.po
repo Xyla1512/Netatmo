@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XTX Integration for Netatmo\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. translators: %s: number of readings.
+msgid "%s reading"
+msgid_plural "%s readings"
+msgstr[0] "%s Messung"
+msgstr[1] "%s Messungen"
+
+#. translators: 1: period, 2: number of readings, 3: main direction, 4: its share.
+msgid "Wind rose, %1$s: %2$s reading, main direction %3$s (%4$s)."
+msgid_plural "Wind rose, %1$s: %2$s readings, main direction %3$s (%4$s)."
+msgstr[0] "Windrose, %1$s: %2$s Messung, Hauptrichtung %3$s (%4$s)."
+msgstr[1] "Windrose, %1$s: %2$s Messungen, Hauptrichtung %3$s (%4$s)."
+
+#. translators: 1: number of readings, 2: wind speed with unit, e.g. "1 km/h".
+msgid "Calm the whole time: %1$s reading, below %2$s."
+msgid_plural "Calm the whole time: %1$s readings, all below %2$s."
+msgstr[0] "Die ganze Zeit Windstille: %1$s Messung, unter %2$s."
+msgstr[1] "Die ganze Zeit Windstille: %1$s Messungen, alle unter %2$s."
+
+msgid "Historical Weather Data"
+msgstr "Historische Wetterdaten"

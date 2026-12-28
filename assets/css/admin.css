@@ -1185,7 +1185,7 @@
 .naws-pv-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0;}
 .naws-pv-history-bars{padding:0.75rem 1rem;display:flex;flex-direction:column;gap:0.25rem;max-height:320px;overflow-y:auto;}
 .naws-pv-history-row{display:flex;align-items:center;gap:0.5rem;}
-.naws-pv-history-label{font-size:0.72rem;font-weight:600;color:#646970;width:36px;text-align:right;flex-shrink:0;}
+.naws-pv-history-label{font-size:0.72rem;font-weight:600;color:#646970;min-width:36px;text-align:right;flex-shrink:0;}
 .naws-pv-history-bar{height:14px;border-radius:4px;transition:background 0.15s,width 0.3s;min-width:20px;}
 .naws-palette-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;padding:1rem;}
 .naws-palette-item label{display:block;font-weight:600;margin-bottom:0.3rem;color:var(--naws-admin-text,#1d2327);}

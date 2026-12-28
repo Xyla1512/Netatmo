@@ -593,6 +593,7 @@ $icon_color_keys = [
         <!-- ============================================================
              Tab 4: Jahresvergleich-Palette
              ============================================================ -->
+        <?php $naws_year_labels = NAWS_Colors::history_year_labels( NAWS_Database::get_daily_data_range() ); ?>
         <div class="naws-appearance-pane<?php echo esc_attr( $naws_pane_class( 'history' ) ); ?>" data-pane="history">
             <p class="description"><?php esc_html_e( '15 colors for the year lines in the history chart.', 'xtx-integration-for-netatmo' ); ?></p>
 
@@ -603,7 +604,7 @@ $icon_color_keys = [
                     $width = max(25, wp_rand(40, 95));
                 ?>
                 <div class="naws-pv-history-row">
-                    <span class="naws-pv-history-label"><?php echo esc_html( 2024 - $i + 1 ); ?></span>
+                    <span class="naws-pv-history-label"><?php echo esc_html( $naws_year_labels[ $i ] ); ?></span>
                     <div class="naws-pv-history-bar" id="naws-pv-bar-<?php echo esc_attr( $key ); ?>" style="width:<?php echo esc_attr( $width ); ?>%; background:<?php echo esc_attr( $colors[ $key ] ); ?>;"></div>
                 </div>
                 <?php endfor; ?>
@@ -614,7 +615,7 @@ $icon_color_keys = [
                     $key = "history_year_{$i}";
                 ?>
                     <div class="naws-palette-item">
-                        <label for="naws-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( sprintf( /* translators: %d: a calendar year, e.g. 2026. */ __( 'Year %d', 'xtx-integration-for-netatmo' ), $i ) ); ?></label>
+                        <label for="naws-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $naws_year_labels[ $i ] ); ?></label>
                         <input type="text"
                                id="naws-<?php echo esc_attr( $key ); ?>"
                                name="naws_appearance[<?php echo esc_attr( $key ); ?>]"

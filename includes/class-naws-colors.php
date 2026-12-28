@@ -624,6 +624,34 @@ class NAWS_Colors {
     }
 
     /**
+     * The calendar years each of the 15 palette colors stands for.
+     *
+     * Same sum as yearColor() in history-boot.js and the dots of the heatmap:
+     * the oldest year with data takes color 1, every later year the next one.
+     * Past 15 years the colors repeat, so a slot then names every year with
+     * data that uses it.
+     *
+     * @param array|null $range Row of NAWS_Database::get_daily_data_range().
+     * @return array<int, string> Keys 1 to 15, e.g. "2027" or "2010 / 2025".
+     */
+    public static function history_year_labels( ?array $range ): array {
+        $first = ! empty( $range['date_begin'] ) ? (int) substr( $range['date_begin'], 0, 4 ) : (int) gmdate( 'Y' );
+        $last  = ! empty( $range['date_end'] ) ? (int) substr( $range['date_end'], 0, 4 ) : (int) gmdate( 'Y' );
+        if ( $first < 2000 || $first > $last ) {
+            $first = $last; // same guard as templates/history.php
+        }
+        $labels = [];
+        for ( $i = 1; $i <= 15; $i++ ) {
+            $years = [ $first + $i - 1 ];
+            for ( $y = $first + $i + 14; $y <= $last; $y += 15 ) {
+                $years[] = $y;
+            }
+            $labels[ $i ] = implode( ' / ', $years );
+        }
+        return $labels;
+    }
+
+    /**
      * Get chart theming colors (grid, tick, tooltip etc.).
      * Returns associative array.
      */

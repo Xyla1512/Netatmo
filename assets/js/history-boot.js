@@ -181,7 +181,7 @@ function buildDataset(chartId, year, data, type){
     borderColor: c,
     backgroundColor: bg,
     borderWidth: type==='bar' ? 1.5 : 2,
-    pointRadius: 0, pointHoverRadius: 4,
+    pointRadius: loneRadius(data), pointBackgroundColor: c, pointHoverRadius: 4,
     tension: 0.35,
     fill: false,
     borderRadius: type==='bar' ? 4 : 0,
@@ -190,6 +190,11 @@ function buildDataset(chartId, year, data, type){
     hidden: CHARTS[chartId] ? CHARTS[chartId].hiddenYears.has(year) : false,
     parsing: { xAxisKey:'x', yAxisKey:'y' },
   };
+}
+
+// A line needs two points. With one value so far (1 January) show the point.
+function loneRadius(data){
+  return (data||[]).filter(function(d){ return d && d.y !== null && d.y !== undefined; }).length === 1 ? 4 : 0;
 }
 
 /* ── RENDER CHART ───────────────────────── */
@@ -222,14 +227,14 @@ function renderChart(chartId, isModal){
         borderColor:'rgba('+ri+','+gi+','+bi+',.55)',
         backgroundColor:'rgba('+ri+','+gi+','+bi+',.06)',
         borderWidth:1.5, borderDash:[4,3],
-        pointRadius:0, pointHoverRadius:3, tension:0.35, fill:false,
+        pointRadius:loneRadius(yd.values_min), pointBackgroundColor:'rgba('+ri+','+gi+','+bi+',.55)', pointHoverRadius:3, tension:0.35, fill:false,
         parsing:{xAxisKey:'x',yAxisKey:'y'},
         hidden: cfg.hiddenYears.has(yr),
       });
       datasets.push({
         label: yr+' '+NAWS_HIST.LBL_MAX, data: yd.values_max||[],
         borderColor:c, backgroundColor:'rgba('+ri+','+gi+','+bi+',.12)',
-        borderWidth:2, pointRadius:0, pointHoverRadius:4, tension:0.35, fill:false,
+        borderWidth:2, pointRadius:loneRadius(yd.values_max), pointBackgroundColor:c, pointHoverRadius:4, tension:0.35, fill:false,
         parsing:{xAxisKey:'x',yAxisKey:'y'},
         hidden: cfg.hiddenYears.has(yr),
       });

@@ -141,7 +141,7 @@ class NAWS_Shortcodes {
         if ( ! $localized ) {
             wp_add_inline_script( 'naws-frontend',
                 'var nawsFrontend = ' . wp_json_encode( [
-                    'ajax_url' => admin_url( 'admin-ajax.php' ),
+                    'ajax_url' => NAWS_Helpers::public_ajax_url(),
                     'nonce'    => wp_create_nonce( 'naws_public_nonce' ),
                     // The three sentences frontend.js shows when something
                     // fails. They stood in the script itself, in German,

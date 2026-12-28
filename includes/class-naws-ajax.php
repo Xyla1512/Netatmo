@@ -596,6 +596,7 @@ class NAWS_Ajax {
     public function get_history_data() {
         check_ajax_referer( 'naws_public_nonce', 'nonce' );
         nocache_headers();
+        $this->use_page_locale();
         global $wpdb;
 
         $table      = $wpdb->prefix . NAWS_TABLE_DAILY;
@@ -713,6 +714,7 @@ class NAWS_Ajax {
     public function get_heatmap_data() {
         check_ajax_referer( 'naws_public_nonce', 'nonce' );
         nocache_headers();
+        $this->use_page_locale();
 
         $year = isset( $_POST['year'] ) ? (int) $_POST['year'] : 0; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cast to int
 
@@ -794,6 +796,7 @@ class NAWS_Ajax {
     public function get_month_review() {
         check_ajax_referer( 'naws_public_nonce', 'nonce' );
         nocache_headers();
+        $this->use_page_locale();
 
         $month = NAWS_Month_Review::valid_month( isset( $_POST['month'] ) ? sanitize_text_field( wp_unslash( $_POST['month'] ) ) : '' );
         $years = isset( $_POST['years'] ) ? (int) $_POST['years'] : NAWS_Month_Review::YEARS_DEFAULT; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cast to int
@@ -938,9 +941,27 @@ class NAWS_Ajax {
         wp_send_json_success( [ 'nonce' => wp_create_nonce( 'naws_public_nonce' ) ] );
     }
 
+    /**
+     * Answer in the language of the page that asks, see
+     * NAWS_Helpers::public_ajax_url().
+     *
+     * Pages cached before the update send no language and get what they
+     * always got. switch_to_locale() refuses a language that is not
+     * installed, so a made-up value changes nothing. It also drops the loaded
+     * translations; ours are read again at once, because WordPress on its own
+     * would open the language pack only and not the shipped copy behind it.
+     */
+    private function use_page_locale(): void {
+        $locale = isset( $_GET['naws_lang'] ) ? sanitize_text_field( wp_unslash( $_GET['naws_lang'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- every caller has checked the nonce
+        if ( preg_match( '/^[A-Za-z0-9_@-]{2,30}$/', $locale ) && switch_to_locale( $locale ) ) {
+            NAWS_Plugin::instance()->load_textdomain();
+        }
+    }
+
     public function get_chart_data() {
         check_ajax_referer( 'naws_public_nonce', 'nonce' );
         nocache_headers();
+        $this->use_page_locale();
 
         $module_id = $this->requested_module_id();
         if ( $module_id === false ) {
@@ -1048,6 +1069,7 @@ class NAWS_Ajax {
     public function get_latest() {
         check_ajax_referer( 'naws_public_nonce', 'nonce' );
         nocache_headers();
+        $this->use_page_locale();
 
         $module_id = $this->requested_module_id();
         if ( $module_id === false ) {

@@ -295,7 +295,6 @@ function naws_label( string $key ): string {
 
         // [naws_windrose] (since 1.9.12).
         case 'wr_title':                           return __( 'Wind rose', 'xtx-integration-for-netatmo' );
-        case 'wr_aria':                            return /* translators: 1: period, 2: number of readings, 3: main direction, 4: its share. */ __( 'Wind rose, %1$s: %2$s readings, main direction %3$s (%4$s).', 'xtx-integration-for-netatmo' );
         case 'wr_meta_wind':                       return __( 'Wind, 10-minute mean', 'xtx-integration-for-netatmo' );
         case 'wr_meta_gust':                       return __( 'Gusts, 10-minute peak', 'xtx-integration-for-netatmo' );
         case 'wr_period_year':                     return _x( 'this year', 'wind rose period', 'xtx-integration-for-netatmo' );
@@ -312,7 +311,6 @@ function naws_label( string $key ): string {
         case 'wr_peak_gust':                       return __( 'Strongest gust', 'xtx-integration-for-netatmo' );
         case 'wr_calm':                            return __( 'Calm', 'xtx-integration-for-netatmo' );
         case 'wr_calm_note':                       return /* translators: %s: wind speed with unit, e.g. "1 km/h". */ __( 'below %s', 'xtx-integration-for-netatmo' );
-        case 'wr_readings':                        return /* translators: %s: number of readings. */ __( '%s readings', 'xtx-integration-for-netatmo' );
         case 'wr_readings_label':                  return _x( 'Readings', 'wind rose', 'xtx-integration-for-netatmo' );
         case 'wr_on':                              return /* translators: %s: a date. */ _x( 'on %s', 'wind rose peak date', 'xtx-integration-for-netatmo' );
         case 'wr_bft':                             return /* translators: %d: Beaufort number. */ __( 'Bft %d', 'xtx-integration-for-netatmo' );
@@ -322,7 +320,6 @@ function naws_label( string $key ): string {
         case 'wr_col_dir':                         return __( 'Direction', 'xtx-integration-for-netatmo' );
         case 'wr_col_share':                       return __( 'Share', 'xtx-integration-for-netatmo' );
         case 'wr_empty':                           return __( 'No wind readings in this period.', 'xtx-integration-for-netatmo' );
-        case 'wr_calm_only':                       return /* translators: 1: number of readings, 2: wind speed with unit, e.g. "1 km/h". */ __( 'Calm the whole time: %1$s readings, all below %2$s.', 'xtx-integration-for-netatmo' );
         case 'wr_switch_period':                   return _x( 'Period', 'wind rose switcher', 'xtx-integration-for-netatmo' );
         case 'wr_switch_measure':                  return _x( 'Measure', 'wind rose switcher', 'xtx-integration-for-netatmo' );
 
@@ -526,7 +523,8 @@ function naws_label( string $key ): string {
  *
  * @param string $key Label key.
  * @param int    $n   The count the text is about.
- * @return string Format string with a %d for the count; '' for an unknown key.
+ * @return string Format string with a %d for the count, or a %s for the count
+ *                already formatted by number_format_i18n(); '' for an unknown key.
  */
 function naws_label_n( string $key, int $n ): string {
     switch ( $key ) {
@@ -539,6 +537,15 @@ function naws_label_n( string $key, int $n ): string {
         case 'mr_summer':
             /* translators: %d: number of summer days */
             return _n( '%d summer day', '%d summer days', $n, 'xtx-integration-for-netatmo' );
+        case 'wr_readings':
+            /* translators: %s: number of readings. */
+            return _n( '%s reading', '%s readings', $n, 'xtx-integration-for-netatmo' );
+        case 'wr_aria':
+            /* translators: 1: period, 2: number of readings, 3: main direction, 4: its share. */
+            return _n( 'Wind rose, %1$s: %2$s reading, main direction %3$s (%4$s).', 'Wind rose, %1$s: %2$s readings, main direction %3$s (%4$s).', $n, 'xtx-integration-for-netatmo' );
+        case 'wr_calm_only':
+            /* translators: 1: number of readings, 2: wind speed with unit, e.g. "1 km/h". */
+            return _n( 'Calm the whole time: %1$s reading, below %2$s.', 'Calm the whole time: %1$s readings, all below %2$s.', $n, 'xtx-integration-for-netatmo' );
     }
 
     return '';

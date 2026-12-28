@@ -182,6 +182,15 @@ check( 'Windstille: Meta-Zeile zaehlt die Messungen', str_contains( $h, '· 20 r
 check( 'Windstille: der Satz zur Windstille',      str_contains( $h, '<p class="naws-wr-empty">Calm the whole time: 20 readings, all below 1 km/h.</p>' ), true );
 check( 'Windstille: nicht "keine Messungen"',      str_contains( $h, 'No wind readings in this period.' ), false );
 check( 'Windstille: kein SVG',                     str_contains( $h, '<svg' ), false );
+$calm_rows[0]['n'] = '1';
+$h = render_windrose( atts( [ 'switcher' => 'no' ] ), [ '*' => NAWS_Windrose::shape( $calm_rows, 16 ) ] );
+check( 'one reading: singular in the meta line',   str_contains( $h, '· 1 reading</p>' ), true );
+check( 'one reading: singular in the calm line',   str_contains( $h, 'Calm the whole time: 1 reading, below 1 km/h.' ), true );
+$one = [ [ 'sector' => '1', 'bin' => '3', 'n' => '1', 'sum_v' => '22', 'max_v' => '22', 'first_at' => '1779602428' ] ];
+$h = render_windrose( atts( [ 'switcher' => 'no' ] ), [ '*' => NAWS_Windrose::shape( $one, 16 ) ] );
+check( 'one reading: singular in the label',       str_contains( $h, ': 1 reading, main direction' ), true );
+check( 'one reading: singular in the tooltip',     str_contains( $h, '%, 1 reading, Mean' ), true );
+check( 'one reading: other rays keep the plural',  str_contains( $h, '0.0 %, 0 readings' ), true );
 // Messungen ohne gueltige Richtung, keine Windstille: weiter der alte Satz.
 $odd_rows = [ [ 'sector' => '-2', 'bin' => '0', 'n' => '5', 'sum_v' => '15', 'max_v' => '4', 'first_at' => '1778000000' ] ];
 $h = render_windrose( atts( [ 'switcher' => 'no' ] ), [ '*' => NAWS_Windrose::shape( $odd_rows, 16 ) ] );

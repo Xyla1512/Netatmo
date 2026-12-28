@@ -628,6 +628,22 @@ class NAWS_Helpers {
     }
 
     /**
+     * admin-ajax.php for the public blocks, with the language of the page.
+     *
+     * admin-ajax.php does not know which page calls it: WordPress answers
+     * there in the language of the site, or of the profile for whoever is
+     * logged in. On an English page of a German site the pressure trend read
+     * "stable" until the first refresh and "stabil" ever after. So the page
+     * hands its language along, and NAWS_Ajax::use_page_locale() reads it.
+     *
+     * In the address rather than in the request body: every script posts to
+     * the address it was given, so none of them has to know about this.
+     */
+    public static function public_ajax_url(): string {
+        return admin_url( 'admin-ajax.php?naws_lang=' . rawurlencode( determine_locale() ) );
+    }
+
+    /**
      * The reference for one module, '' when the station has no such module.
      */
     public static function module_ref( string $module_id ): string {

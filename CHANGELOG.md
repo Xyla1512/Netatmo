@@ -2,6 +2,19 @@
 
 All notable changes to the XTX Netatmo plugin are documented here.
 
+## [Unreleased]
+
+## [2.3.4]
+
+### Fixed
+- **Heatmap on 1 January:** the map changed to the new year at once and was empty all day, because the running day is left out. The old year stays selected until the first day of the new one is over; the new year can still be chosen, and `year="2027"` works as before. The year now changes at midnight of the site's time zone instead of UTC.
+- **Records:** the running day no longer counts for the coldest day, warmest night, widest range, warmest and coldest month, or the runs of days. Minutes after midnight its first reading could stand there as the coldest day on record. A new high, low, gust or rain sum still counts at once.
+- **History charts:** a year with a single day so far is drawn as a point. Before, 1 January had its button but nothing in the line charts.
+- **Wind rose:** "1 reading" instead of "1 readings".
+- **German:** the default title of `[naws_history]` is translated ("Historische Wetterdaten").
+- **Appearance, year comparison:** the preview showed the wrong years next to the colours. It counted backwards from 2024, whatever data there was. The preview and the colour fields now name the years as the charts use them: the oldest year with data takes the first colour, later years follow.
+- **Pages in another language than the site:** what a block fetches after loading now comes in the language of the page. On an English page of a German site the pressure trend changed from "stable" to "stabil" with the first refresh; the weather icon's label, chart legends, heatmap tooltips and the paging of `[naws_month_review]` were affected in the same way, and so was anyone logged in whose profile language differs from the site's.
+
 ## [2.3.3]
 
 ### Changed

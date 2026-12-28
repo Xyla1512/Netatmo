@@ -44,7 +44,7 @@ foreach ( $hidden_modules as $hmod ) {
 }
 
 $nonce    = wp_create_nonce( 'naws_public_nonce' );
-$ajax_url = admin_url( 'admin-ajax.php' );
+$ajax_url = NAWS_Helpers::public_ajax_url();
 
 // ── Charts: which sensors get a 24h graph? ───────────────────────────────────
 $hidden_charts = (array) get_option( 'naws_live_hidden_charts', [] );

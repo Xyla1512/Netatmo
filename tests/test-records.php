@@ -265,6 +265,28 @@ check( 'Abdeckung: erster Tag mit Temperatur', $cov['first'], '2024-04-25' );
 check( 'Abdeckung: zwei Tage mit Temperatur',  $cov['days'], 2 );
 check( 'Abdeckung ohne Zeilen',           NAWS_Records::coverage( [] ), [ 'first' => null, 'days' => 0 ] );
 
+// The running day: its row is rewritten with every fetch. Three minutes past
+// midnight its maximum is one night reading, not the coldest day on record.
+$run = [
+    [ 'day_date' => '2027-01-01', 'temp_min' => 1.0,  'temp_max' => 8.0,  'temp_avg' => 4.0,  'rain_sum' => 2.0, 'gust_max' => 30.0 ],
+    [ 'day_date' => '2027-01-02', 'temp_min' => -5.0, 'temp_max' => 9.0,  'temp_avg' => 1.0,  'rain_sum' => 0.0, 'gust_max' => 20.0 ],
+    [ 'day_date' => '2027-01-03', 'temp_min' => -6.0, 'temp_max' => -6.0, 'temp_avg' => -6.0, 'rain_sum' => 0.0, 'gust_max' => 80.0 ],
+];
+$at = static fn( string $k, ?string $today = '2027-01-03' ) => NAWS_Records::compute( $run, $k, $today );
+check( 'running day: not the coldest day',        $at( 'coldest_day' ),   [ 'value' => 8.0, 'date' => '2027-01-01' ] );
+check( 'running day: counts once it is over',     $at( 'coldest_day', '2027-01-04' ), [ 'value' => -6.0, 'date' => '2027-01-03' ] );
+check( 'without a date every row counts',         $at( 'coldest_day', null ), [ 'value' => -6.0, 'date' => '2027-01-03' ] );
+check( 'running day: does not extend a dry spell', $at( 'longest_dry_spell' )['value'], 1 );
+check( 'running day: does not extend a frost run', $at( 'longest_frost' )['value'], 1 );
+check( 'running day: a new low counts at once',   $at( 'coldest_night' ), [ 'value' => -6.0, 'date' => '2027-01-03' ] );
+check( 'running day: a new gust counts at once',  $at( 'strongest_gust' ), [ 'value' => 80.0, 'date' => '2027-01-03' ] );
+$warm = [ $run[0], [ 'day_date' => '2027-01-02', 'temp_min' => 7.0, 'temp_max' => 7.0, 'temp_avg' => 7.0, 'rain_sum' => 9.0 ] ];
+check( 'running day: not the warmest night',      NAWS_Records::compute( $warm, 'warmest_night', '2027-01-02' )['value'], 1.0 );
+check( 'running day: a new hottest day counts',   NAWS_Records::compute( $run, 'hottest_day', '2027-01-02' )['value'], 9.0 );
+check( 'running day: a new wettest day counts',   NAWS_Records::compute( $warm, 'wettest_day', '2027-01-02' )['value'], 9.0 );
+check( 'running day: all() passes the date on',   NAWS_Records::all( $run, [ 'coldest_day' ], '2027-01-03' )['coldest_day']['value'], 8.0 );
+check( 'only the running day: no such tile',      array_keys( NAWS_Records::all( [ $run[2] ], [], '2027-01-03' ) ), [ 'hottest_day', 'coldest_night', 'wettest_day', 'strongest_gust' ] );
+
 echo "\n" . str_repeat( '-', 74 ) . "\n";
 printf( "%d bestanden, %d fehlgeschlagen\n\n", $passed, $failed );
 exit( $failed > 0 ? 1 : 0 );

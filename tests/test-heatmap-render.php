@@ -18,7 +18,7 @@ function number_format_i18n( $n, $d = 0 ) { return number_format( (float) $n, (i
 function esc_url( $s ) { return (string) $s; }
 function sanitize_text_field( $s ) { return is_string( $s ) ? trim( $s ) : $s; }
 require_once __DIR__ . '/i18n-stubs.php';
-function wp_date( $fmt, $ts ) { return gmdate( $fmt, $ts ); }
+function wp_date( $fmt, $ts = null ) { return gmdate( $fmt, $ts ?? $GLOBALS['now'] ?? time() ); }
 
 require_once $PLUGIN . 'includes/class-naws-helpers.php';
 
@@ -124,6 +124,23 @@ check( 'sonst ist sie da',                 str_contains( $html, 'naws-hm-legend'
 
 $bad = render_hm( [ 'year' => '1998' ] );
 check( 'ein Jahr ausserhalb des Bereichs faellt zurueck', str_contains( $bad, 'data-year="1998"' ), false );
+
+// On 1 January the only row of the new year is the running day, which the map
+// leaves empty. The old year stays selected until a day of the new one is over.
+NAWS_Database::$range = [ 'date_begin' => '2024-03-28', 'date_end' => '2027-01-01' ];
+$active = static fn( string $h ): string => preg_match( '/is-active"\s+data-year="(\d+)"/', $h, $m ) ? $m[1] : '';
+$GLOBALS['now'] = gmmktime( 12, 0, 0, 1, 1, 2027 );
+$ny = render_hm();
+check( '1 January: the old year is selected',       $active( $ny ), '2026' );
+check( '1 January: the new year can be chosen',     str_contains( $ny, 'data-year="2027"' ), true );
+check( '1 January: year="2027" is respected',       $active( render_hm( [ 'year' => '2027' ] ) ), '2027' );
+$GLOBALS['now'] = gmmktime( 0, 1, 0, 1, 2, 2027 );
+check( '2 January: the new year is selected',       $active( render_hm() ), '2027' );
+NAWS_Database::$range = [ 'date_begin' => '2027-01-01', 'date_end' => '2027-01-01' ];
+$GLOBALS['now'] = gmmktime( 12, 0, 0, 1, 1, 2027 );
+check( 'data begins on 1 January: that year',       $active( render_hm() ), '2027' );
+NAWS_Database::$range = [ 'date_begin' => '2024-03-28', 'date_end' => '2026-09-02' ];
+unset( $GLOBALS['now'] );
 
 $xss = render_hm( [ 'year' => '2026', 'title' => '<script>x</script>' ] );
 check( 'der Titel wird escaped', str_contains( $xss, '<script>x' ), false );

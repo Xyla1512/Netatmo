@@ -39,4 +39,8 @@ if ( ! function_exists( '_n' ) ) {
     function _n( $single, $plural, $number, $domain = null ) { return 1 === (int) $number ? $single : $plural; }
 }
 
+if ( ! function_exists( 'determine_locale' ) ) {
+    function determine_locale() { return 'en_US'; }
+}
+
 require_once __DIR__ . '/../includes/class-naws-labels.php';

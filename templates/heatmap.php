@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 $widget_id = 'naws-hm-' . wp_unique_id();
 $nonce     = wp_create_nonce( 'naws_public_nonce' );
-$ajax_url  = admin_url( 'admin-ajax.php' );
+$ajax_url  = NAWS_Helpers::public_ajax_url();
 
 // Welche Jahre es gibt. MIN()/MAX() liefern immer eine Zeile — auf einer
 // leeren Tabelle sind beide Spalten NULL, deshalb die Werte pruefen und
@@ -34,7 +34,9 @@ if ( $y_first < 2000 || $y_first > $y_last ) $y_first = $y_last;
 $years = range( $y_last, $y_first ); // neuestes zuerst
 
 $wanted = (int) ( $atts['year'] ?? 0 );
-$now    = (int) gmdate( 'Y' );
+// The running day stays empty on the map. On 1 January it is the only day of
+// the new year, so the old year stays selected until that day is over.
+$now    = (int) wp_date( 'Y' ) - ( wp_date( 'm-d' ) === '01-01' ? 1 : 0 );
 $year   = in_array( $wanted, $years, true ) ? $wanted
         : ( in_array( $now, $years, true ) ? $now : $y_last );
 

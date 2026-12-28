@@ -36,7 +36,7 @@ if ( $unknown ) {
         return;
     }
 }
-$found = NAWS_Records::all( $rows, $wanted );
+$found = NAWS_Records::all( $rows, $wanted, wp_date( 'Y-m-d' ) );
 if ( empty( $found ) ) {
     echo NAWS_Records::notice( 'naws_records', 'no_hits' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
     return;

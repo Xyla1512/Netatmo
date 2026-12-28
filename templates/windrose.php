@@ -67,7 +67,7 @@ $pct      = static fn( float $share ): string => number_format_i18n( $share * 10
 
 /** One sector's line for the <title>: "NNE · North-northeast: 47.9 %, 3,380 readings, Mean 3.0 km/h, Max 22 km/h". */
 $naws_wr_tip = static function ( int $i, array $s ) use ( $sectors, $unit, $pct ): string {
-    $line = NAWS_Windrose::compass( $i, $sectors ) . ' · ' . NAWS_Windrose::compass_long( $i, $sectors ) . ': ' . $pct( (float) $s['share'] ) . ', ' . sprintf( naws_label( 'wr_readings' ), number_format_i18n( $s['n'] ) );
+    $line = NAWS_Windrose::compass( $i, $sectors ) . ' · ' . NAWS_Windrose::compass_long( $i, $sectors ) . ': ' . $pct( (float) $s['share'] ) . ', ' . sprintf( naws_label_n( 'wr_readings', (int) $s['n'] ), number_format_i18n( $s['n'] ) );
     if ( $s['n'] > 0 ) {
         $line .= ', ' . naws_label( 'wr_mean' ) . ' ' . NAWS_Windrose::speed( (float) $s['mean'], 1 ) . ' ' . $unit
                . ', ' . __( 'Max', 'xtx-integration-for-netatmo' ) . ' ' . NAWS_Windrose::speed( (float) $s['max'] ) . ' ' . $unit;
@@ -107,13 +107,13 @@ $naws_wr_tip = static function ( int $i, array $s ) use ( $sectors, $unit, $pct 
     $second = $rose['top'][1] ?? null;
     $ring   = (float) $rose['ring'];
     $rad    = static fn( float $share ): float => $R0 + ( $ring > 0 ? $share / $ring : 0.0 ) * ( $RMAX - $R0 );
-    $meta   = NAWS_Windrose::meta_label( $m ) . ' · ' . $period . ' · ' . sprintf( naws_label( 'wr_readings' ), number_format_i18n( $n ) );
-    $aria   = $main === null ? '' : sprintf( naws_label( 'wr_aria' ), $period, number_format_i18n( $n ), NAWS_Windrose::compass_long( $main, $sectors ), $pct( (float) $rose['sectors'][ $main ]['share'] ) );
+    $meta   = NAWS_Windrose::meta_label( $m ) . ' · ' . $period . ' · ' . sprintf( naws_label_n( 'wr_readings', (int) $n ), number_format_i18n( $n ) );
+    $aria   = $main === null ? '' : sprintf( naws_label_n( 'wr_aria', (int) $n ), $period, number_format_i18n( $n ), NAWS_Windrose::compass_long( $main, $sectors ), $pct( (float) $rose['sectors'][ $main ]['share'] ) );
 ?>
   <div class="naws-wr-panel" data-period="<?php echo esc_attr( $k ); ?>" data-measure="<?php echo esc_attr( $m ); ?>"<?php if ( ! $active ) : ?> hidden<?php endif; ?>>
     <p class="naws-wr-meta"><?php echo esc_html( $meta ); ?></p>
 <?php if ( $n > 0 && $main === null && (int) $rose['calm'] === $n ) : ?>
-    <p class="naws-wr-empty"><?php echo esc_html( sprintf( naws_label( 'wr_calm_only' ), number_format_i18n( $n ), NAWS_Windrose::speed( (float) NAWS_Windrose::BINS[0] ) . ' ' . $unit ) ); ?></p>
+    <p class="naws-wr-empty"><?php echo esc_html( sprintf( naws_label_n( 'wr_calm_only', (int) $n ), number_format_i18n( $n ), NAWS_Windrose::speed( (float) NAWS_Windrose::BINS[0] ) . ' ' . $unit ) ); ?></p>
 <?php elseif ( $n === 0 || $main === null ) : ?>
     <p class="naws-wr-empty"><?php echo esc_html( naws_label( 'wr_empty' ) ); ?></p>
 <?php else : ?>

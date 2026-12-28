@@ -91,7 +91,7 @@ if ( $nav ) {
         esc_attr( $ym ),
         (int) $years,
         esc_attr( $title ),
-        esc_url( admin_url( 'admin-ajax.php' ) ),
+        esc_url( NAWS_Helpers::public_ajax_url() ),
         esc_attr( wp_create_nonce( 'naws_public_nonce' ) )
     );
 } else {
