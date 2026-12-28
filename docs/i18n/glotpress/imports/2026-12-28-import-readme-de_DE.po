@@ -1,0 +1,23 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XTX Integration for Netatmo - Stable Readme\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Fix: on 1 January the heatmap was empty all day. The old year now stays selected until the first day of the new year is over, and the history charts show a single day as a point."
+msgstr "Fix: Am 1. Januar war die Heatmap den ganzen Tag leer. Jetzt bleibt das alte Jahr ausgewählt, bis der erste Tag des neuen Jahres vorbei ist, und die Verlaufsdiagramme zeigen einen einzelnen Tag als Punkt."
+
+msgid "Fix: the records no longer count the running day for the coldest day, warmest night, widest range, months and runs of days. Minutes after midnight its first reading could be the \"coldest day\" on record."
+msgstr "Fix: Die Rekorde zählen den laufenden Tag nicht mehr für den kältesten Tag, die wärmste Nacht, die größte Tagesspanne, die Monate und die Serien. Kurz nach Mitternacht konnte sonst schon die erste Messung als „Kältester Tag“ gelten."
+
+msgid "Fix: on pages in another language than the site, content loaded later (pressure trend, chart legends, heatmap tooltips, month review) stays in the language of the page."
+msgstr "Fix: Auf Seiten in einer anderen Sprache als der der Website bleiben nachgeladene Inhalte (Luftdrucktrend, Diagrammlegenden, Heatmap-Hinweise, Monatsrückblick) in der Sprache der Seite."
+
+msgid "Fix: the year comparison under Appearance names the right year next to each color."
+msgstr "Fix: Der Jahresvergleich unter Darstellung nennt neben jeder Farbe das richtige Jahr."
+
+msgid "Fix: \"1 reading\" instead of \"1 readings\" in the wind rose, and a German default title for the history charts."
+msgstr "Fix: „1 Messung“ statt „1 Messungen“ in der Windrose und eine deutsche Standardüberschrift für die Verlaufsdiagramme."

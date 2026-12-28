@@ -13,7 +13,7 @@
  * Die Beispieladresse bleibt "yoursite.com": GlotPress prueft, ob die Links
  * in Original und Uebersetzung uebereinstimmen, und warnt sonst.
  *
- * Stand: 2026-12-25 — 147 Eintraege, alle uebersetzt.
+ * Stand: 2026-12-28 — 147 Eintraege, alle uebersetzt.
  */
 return [
 

@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - XTX Integration for Netatmo - Stable Readme (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-25 09:26:49+0000\n"
+"PO-Revision-Date: 2026-12-28 11:59:19+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -603,6 +603,31 @@ msgstr "Live-Dashboard mit Sensorkacheln und 24-Stunden-Verläufen"
 
 #. Found in changelog list item.
 #, gp-priority: low
+msgid "Fix: \"1 reading\" instead of \"1 readings\" in the wind rose, and a German default title for the history charts."
+msgstr "Fix: „1 Messung“ statt „1 Messungen“ in der Windrose und eine deutsche Standardüberschrift für die Verlaufsdiagramme."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fix: the year comparison under Appearance names the right year next to each color."
+msgstr "Fix: Der Jahresvergleich unter Darstellung nennt neben jeder Farbe das richtige Jahr."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fix: on pages in another language than the site, content loaded later (pressure trend, chart legends, heatmap tooltips, month review) stays in the language of the page."
+msgstr "Fix: Auf Seiten in einer anderen Sprache als der der Website bleiben nachgeladene Inhalte (Luftdrucktrend, Diagrammlegenden, Heatmap-Hinweise, Monatsrückblick) in der Sprache der Seite."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fix: the records no longer count the running day for the coldest day, warmest night, widest range, months and runs of days. Minutes after midnight its first reading could be the \"coldest day\" on record."
+msgstr "Fix: Die Rekorde zählen den laufenden Tag nicht mehr für den kältesten Tag, die wärmste Nacht, die größte Tagesspanne, die Monate und die Serien. Kurz nach Mitternacht konnte sonst schon die erste Messung als „Kältester Tag“ gelten."
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Fix: on 1 January the heatmap was empty all day. The old year now stays selected until the first day of the new year is over, and the history charts show a single day as a point."
+msgstr "Fix: Am 1. Januar war die Heatmap den ganzen Tag leer. Jetzt bleibt das alte Jahr ausgewählt, bis der erste Tag des neuen Jahres vorbei ist, und die Verlaufsdiagramme zeigen einen einzelnen Tag als Punkt."
+
+#. Found in changelog list item.
+#, gp-priority: low
 msgid "Improved plugin description."
 msgstr "Plugin-Beschreibung verbessert."
 
@@ -725,16 +750,6 @@ msgstr "Changed: Der Import holt Tageswerte (Netatmo <code>scale=1day</code>), e
 #, gp-priority: low
 msgid "Changed: the history import runs in the background via WP-Cron, one section about every 3 minutes, so it leaves room for Netatmo's limit of 100 calls per hour from March 2027. It counts every Netatmo call of the site, waits while the last hour is busy and pauses for an hour when Netatmo reports too many calls. The page may be closed."
 msgstr "Changed: Der Historien-Import läuft im Hintergrund über WP-Cron, etwa alle 3 Minuten ein Abschnitt, und lässt so Luft für Netatmos Grenze von 100 Abfragen pro Stunde ab März 2027. Er zählt jede Netatmo-Abfrage der Website, wartet, solange die letzte Stunde ausgelastet ist, und pausiert eine Stunde, wenn Netatmo zu viele Abfragen meldet. Die Seite darf geschlossen werden."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Fix: the error log filled up with \"All NAWS caches flushed.\" after every sync and pushed out real errors within a day and a half. The line is no longer written; stored ones are removed."
-msgstr "Fix: Das Fehlerprotokoll füllte sich nach jedem Abruf mit „All NAWS caches flushed.“ und verdrängte binnen anderthalb Tagen die echten Fehler. Die Zeile wird nicht mehr geschrieben; gespeicherte werden entfernt."
-
-#. Found in changelog list item.
-#, gp-priority: low
-msgid "Fix: the tiles of <code>[naws_month_review]</code> ignored the colour settings. The month review now follows the base theme and the colours of the \"Records\" tab on the Appearance page."
-msgstr "Fix: Die Kacheln von <code>[naws_month_review]</code> ignorierten die Farbeinstellungen. Der Monatsrückblick folgt jetzt dem Grundthema und den Farben des Reiters „Rekorde“ auf der Seite Darstellung."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
